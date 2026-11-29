@@ -4552,4 +4552,7 @@
   <data name="Ex_NewTermbase" xml:space="preserve">
     <value>새 텀베이스…</value>
   </data>
+  <data name="Ex_NothingToRead" xml:space="preserve">
+    <value>읽을 내용이 없습니다. 소스에 소스 언어 텍스트가 없거나 파일이 이 컴퓨터에 없습니다.</value>
+  </data>
 </root>

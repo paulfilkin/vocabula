@@ -4552,4 +4552,7 @@
   <data name="Ex_NewTermbase" xml:space="preserve">
     <value>新しい用語ベース…</value>
   </data>
+  <data name="Ex_NothingToRead" xml:space="preserve">
+    <value>読み取るものがありません。ソースに原文言語のテキストがないか、ファイルがこのコンピューターにありません。</value>
+  </data>
 </root>

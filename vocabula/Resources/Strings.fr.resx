@@ -4552,4 +4552,7 @@ Continuer ?</value>
   <data name="Ex_NewTermbase" xml:space="preserve">
     <value>Nouvelle base terminologique…</value>
   </data>
+  <data name="Ex_NothingToRead" xml:space="preserve">
+    <value>Rien à lire : les sources n'ont pas de texte dans la langue source, ou leurs fichiers ne sont pas sur cet ordinateur.</value>
+  </data>
 </root>

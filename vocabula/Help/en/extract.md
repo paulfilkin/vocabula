@@ -16,6 +16,8 @@ Sources come from three sections, each of which folds away and stays as you leav
 
 Choose the **Source language**, and a **Target language** to find translations, or **None** for terms in one language.  The **Termbase** starts as the one chosen in the Termbases workspace: terms already in it are marked, and accepted terms are added to it.  A document doesn't say what language it is in, so its source language comes from the termbase.  With no termbase chosen, the panel says so and offers **Open termbase…** and **New termbase…**; a new termbase starts with the languages of your projects and memories.
 
+The Trados Studio projects list leaves out the Trados Cloud projects Studio shows while you are signed in, when their files aren't on this computer; add those from **Trados Cloud projects** instead.  The sources are read before you run: if nothing can be read in the source language, the line above **Run** says so and **Run** stays unavailable, so nothing is sent to an AI model.
+
 ### Options
 
 | Option | What it does |

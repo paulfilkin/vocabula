@@ -273,9 +273,16 @@ public sealed class ExtractionSourceTests : IDisposable
             <ProjectServer Version="3.2.0.0"><Projects>
               <ProjectListItem ProjectFilePath="One\One.sdlproj"><ProjectInfo Name="First project" CreatedAt="2026-08-15T18:53:44.4075953Z" Status="Started"/></ProjectListItem>
               <ProjectListItem ProjectFilePath="Two\Two.sdlproj"><ProjectInfo Name="Second" Status="Completed"/></ProjectListItem>
+              <ProjectListItem ProjectFilePath="Cloud\Cloud.sdlproj"><ProjectInfo Name="Cloud only" LanguageCloudLocation="Root/Customers/x" Status="Started"/></ProjectListItem>
+              <ProjectListItem ProjectFilePath="Fetched\Fetched.sdlproj"><ProjectInfo Name="Cloud fetched" LanguageCloudLocation="Root/Customers/x" Status="Started"/></ProjectListItem>
             </Projects></ProjectServer>
             """);
         Write(@"Elsewhere\Projects\One\One.sdlproj", Project());
+        // Trados Cloud projects Studio lists while signed in: one with only its project file here, which is left out,
+        // and one whose files Studio has fetched, which stays.
+        Write(@"Elsewhere\Projects\Cloud\Cloud.sdlproj", Project());
+        Write(@"Elsewhere\Projects\Fetched\Fetched.sdlproj", Project());
+        Write(@"Elsewhere\Projects\Fetched\en-GB\a.docx.sdlxliff", Sdlxliff);
         // An older version with no ProjectProviders.json, its projects in Documents.
         Directory.CreateDirectory(Path.Combine(settings, "Studio17"));
         Write(@"Documents\Studio 2022\Projects\projects.xml", """<ProjectServer><Projects/></ProjectServer>""");
@@ -283,14 +290,15 @@ public sealed class ExtractionSourceTests : IDisposable
         var lists = StudioProjects.Installed(settings, documents);
         Assert.Equal(["Studio19", "Studio 2022"], lists.Select(l => l.Version));
         var projects = lists[0].Projects;
-        Assert.Equal(["First project", "Second"], projects.Select(p => p.Name));
+        Assert.Equal(["First project", "Second", "Cloud fetched"], projects.Select(p => p.Name));
         Assert.True(projects[0].Exists);
         Assert.False(projects[1].Exists);
         Assert.Equal("Started", projects[0].Status);
         Assert.Equal(2026, projects[0].CreatedAt?.Year);
         Assert.Empty(lists[1].Projects);
 
-        Assert.Single(StudioProjects.Scan(Path.Combine(_folder, "Elsewhere")));
+        // Scanning a folder finds every project file in it, the list's filter aside.
+        Assert.Equal(3, StudioProjects.Scan(Path.Combine(_folder, "Elsewhere")).Count());
     }
 
     [Fact]

@@ -4552,4 +4552,7 @@
   <data name="Ex_NewTermbase" xml:space="preserve">
     <value>מאגר מונחים חדש…</value>
   </data>
+  <data name="Ex_NothingToRead" xml:space="preserve">
+    <value>אין מה לקרוא: אין במקורות טקסט בשפת המקור, או שהקבצים שלהם אינם במחשב הזה.</value>
+  </data>
 </root>

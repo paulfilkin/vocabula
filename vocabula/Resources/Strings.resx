@@ -4579,4 +4579,7 @@ Go ahead?</value>
   <data name="Ex_NewTermbase" xml:space="preserve">
     <value>New termbase…</value>
   </data>
+  <data name="Ex_NothingToRead" xml:space="preserve">
+    <value>Nothing to read: the sources have no text in the source language, or their files aren't on this computer.</value>
+  </data>
 </root>
