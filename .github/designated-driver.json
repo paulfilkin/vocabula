@@ -17,7 +17,7 @@
   "notAvailable": [],
   "answers": {
     "description": "Terminology for translators: create, edit, search, convert and share termbases (.ttb, .sdltb, Trados Cloud) on Windows.",
-    "projectFile": "jet\\Vocabula.Jet.csproj",
+    "projectFile": "vocabula\\Vocabula.csproj",
     "testProject": "tests\\Vocabula.Tests\\Vocabula.Tests.csproj",
     "buildCommand": "",
     "testCommand": "",
