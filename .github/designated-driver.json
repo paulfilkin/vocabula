@@ -1,10 +1,10 @@
 {
   "conventionVersion": 1,
-  "setUp": "2026-11-27",
+  "setUp": "2026-11-29",
   "language": "dotnet",
   "options": {
     "releaseWorkflow": true,
-    "codeQl": false,
+    "codeQl": true,
     "discussions": false,
     "reviewRequired": true
   },
@@ -14,15 +14,10 @@
   },
   "selfTestCommand": "",
   "requiredCheck": "Build and test",
-  "notAvailable": [
-    "Ruleset",
-    "CodeOwners",
-    "PushProtection",
-    "CodeScanning"
-  ],
+  "notAvailable": [],
   "answers": {
-    "description": "",
-    "projectFile": "vocabula\\Vocabula.csproj",
+    "description": "Terminology for translators: create, edit, search, convert and share termbases (.ttb, .sdltb, Trados Cloud) on Windows.",
+    "projectFile": "jet\\Vocabula.Jet.csproj",
     "testProject": "tests\\Vocabula.Tests\\Vocabula.Tests.csproj",
     "buildCommand": "",
     "testCommand": "",
