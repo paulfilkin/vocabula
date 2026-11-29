@@ -104,7 +104,7 @@ Command line: `--workspace <Termbases|Convert|Extract|Cloud>`, `--theme <light|d
 writing settings or the log; `--size 1280x800` and `--scale 2` go with it.  Pictures go in `vocabula/shots/`
 (untracked).
 
-The version is `<Version>` in `vocabula/Vocabula.csproj` (0.1.0) and four lines of `vocabula/Vocabula.iss`.
+The version is `<Version>` in `vocabula/Vocabula.csproj` (0.1.1) and four lines of `vocabula/Vocabula.iss`.
 Installer: `dotnet publish vocabula/Vocabula.csproj -c Release -r win-x64 --self-contained true`, then
 `& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" vocabula\Vocabula.iss`.
 

@@ -43,9 +43,17 @@ open items moved over from `paulfilkin/vocabula-archive`, starting with updating
   with a copy of its `.sdlproj` added as a file: "Nothing to read", Run disabled; the accessibility report finds no
   problems.
 
+## 0.1.1
+
+- The version is 0.1.1 (#11): `vocabula/Vocabula.csproj`, the four version lines of `vocabula/Vocabula.iss`, the
+  changelog's heading, the readme and CLAUDE.md.  Merged by pull request, then built, tagged `v0.1.1` and published with
+  multifariousRelease, which no longer commits to `main` (the ruleset refuses it).  The first test of updating from
+  0.1.0.
+
 ## Hand checks
 
 - [ ] The Studio 2026 Release list in Extract has no Sample Project or other cloud-only projects; a cloud project opened
   in Studio (its files fetched) is listed.
 - [ ] Add a project with its files, or a document with a termbase chosen: the estimate and Run as before.
+- [ ] With 0.1.0 installed, Check for updates finds 0.1.1, its signature checks out, and it installs.
 
