@@ -19,7 +19,7 @@
 
   <ItemGroup>
     <!-- Its bundled SQLite (e_sqlite3) includes FTS5, which every .ttb file uses. -->
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
     <!-- Reads .docx, .xlsx and .pptx documents for term extraction (#16). -->
     <PackageReference Include="DocumentFormat.OpenXml" Version="3.2.0" />
   </ItemGroup>
