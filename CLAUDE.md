@@ -106,7 +106,11 @@ writing settings or the log; `--size 1280x800` and `--scale 2` go with it.  Pict
 
 The version is `<Version>` in `vocabula/Vocabula.csproj` (0.1.1) and four lines of `vocabula/Vocabula.iss`.
 Installer: `dotnet publish vocabula/Vocabula.csproj -c Release -r win-x64 --self-contained true`, then
-`& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" vocabula\Vocabula.iss`.
+`& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" vocabula\Vocabula.iss`, for trying out only.  Releases are made with
+multifariousRelease, start to finish: it writes the version and the changelog heading, makes and merges the release
+pull request, builds, signs, publishes to WordPress and GitHub, and tags.  Never change the version, date a changelog
+heading, or make a release branch, pull request, tag or GitHub release by hand; keep new changelog entries under a
+heading such as `## 0.1.2 - unreleased`.
 
 ## Working rules for this project
 
