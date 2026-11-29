@@ -4552,9 +4552,6 @@ Procedere?</value>
   <data name="Ex_NewTermbase" xml:space="preserve">
     <value>Nuova termbase…</value>
   </data>
-  <data name="Ex_FilesMissing" xml:space="preserve">
-    <value>{0} file su {1} non sono su questo computer e vengono tralasciati.</value>
-  </data>
   <data name="Ex_NothingToRead" xml:space="preserve">
     <value>Niente da leggere: le fonti non hanno testo nella lingua di origine, oppure i loro file non sono su questo computer.</value>
   </data>

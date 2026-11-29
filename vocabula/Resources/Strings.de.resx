@@ -4552,9 +4552,6 @@ Fortfahren?</value>
   <data name="Ex_NewTermbase" xml:space="preserve">
     <value>Neue Terminologiedatenbank…</value>
   </data>
-  <data name="Ex_FilesMissing" xml:space="preserve">
-    <value>{0} von {1} Dateien sind nicht auf diesem Computer und werden ausgelassen.</value>
-  </data>
   <data name="Ex_NothingToRead" xml:space="preserve">
     <value>Nichts zu lesen: Die Quellen enthalten keinen Text in der Ausgangssprache, oder ihre Dateien sind nicht auf diesem Computer.</value>
   </data>

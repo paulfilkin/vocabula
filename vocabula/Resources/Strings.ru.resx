@@ -4552,9 +4552,6 @@
   <data name="Ex_NewTermbase" xml:space="preserve">
     <value>Новая терминологическая база…</value>
   </data>
-  <data name="Ex_FilesMissing" xml:space="preserve">
-    <value>Файлов нет на этом компьютере: {0} из {1}; они пропускаются.</value>
-  </data>
   <data name="Ex_NothingToRead" xml:space="preserve">
     <value>Нечего читать: в источниках нет текста на исходном языке, или их файлов нет на этом компьютере.</value>
   </data>

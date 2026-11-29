@@ -351,9 +351,6 @@ public sealed partial class ExtractSourcesPanel : ContentControl
             text.Children.Add(new TextBlock { Text = source.Name, TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = source.Path }
                 .InDirection(LanguageManager.DirectionOfText(source.Name, LanguageManager.Direction)).Themed(TextBlock.ForegroundProperty, "Ink"));
             text.Children.Add(Note(SourceLine(source)));
-            // A Studio project whose files aren't beside it reads nothing from them (#9).
-            if (source.MissingFiles > 0)
-                text.Children.Add(Note(string.Format(CultureInfo.CurrentCulture, Strings.Ex_FilesMissing, source.MissingFiles, source.FileCount)).Themed(TextBlock.ForegroundProperty, "Warning"));
             row.Children.Add(text);
             _sources.Children.Add(row);
         }

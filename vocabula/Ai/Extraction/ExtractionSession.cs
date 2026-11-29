@@ -62,12 +62,6 @@ public sealed class ExtractionSource
 
     public StudioProject? Project { get; }
 
-    /// <summary>A Studio project's files (in every language); 0 for other sources (#9).</summary>
-    public int FileCount => Project?.Files.Count ?? 0;
-
-    /// <summary>A Studio project's files that aren't on this computer, which are left out when it is read (#9).</summary>
-    public int MissingFiles => Project?.Files.Count(f => !f.Exists) ?? 0;
-
     /// <summary>A Trados Cloud project's files on this computer (#72); its <see cref="Path"/> is the project's address.</summary>
     public Cloud.CloudProjectCopy? Cloud { get; }
 

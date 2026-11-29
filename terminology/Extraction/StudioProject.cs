@@ -258,6 +258,20 @@ public static class StudioProjects
         return lists;
     }
 
+    /// <summary>A cloud project with only its metadata here: no folder, or a folder with no language folders in it.</summary>
+    private static bool CloudOnly(string projectFile)
+    {
+        var folder = System.IO.Path.GetDirectoryName(projectFile);
+        try
+        {
+            return folder is null || !Directory.Exists(folder) || !Directory.EnumerateDirectories(folder).Any();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return true;
+        }
+    }
+
     private static int VersionNumber(string folderName) =>
         int.TryParse(folderName.AsSpan("Studio".Length), out var n) ? n : 0;
 
@@ -279,7 +293,11 @@ public static class StudioProjects
         return null;
     }
 
-    /// <summary>The projects a projects folder's projects.xml lists (empty where it has none or can't be read).</summary>
+    /// <summary>
+    /// The projects a projects folder's projects.xml lists (empty where it has none or can't be read), leaving out the
+    /// Trados Cloud projects Studio lists while signed in whose files aren't on this computer (#9): those marked with a
+    /// <c>LanguageCloudLocation</c> whose folder holds nothing but the project file.
+    /// </summary>
     public static IReadOnlyList<StudioProjectInfo> ReadList(string projectsFolder)
     {
         var file = System.IO.Path.Combine(projectsFolder, "projects.xml");
@@ -300,6 +318,7 @@ public static class StudioProjects
             if ((string?)item.Attribute("ProjectFilePath") is not { Length: > 0 } relative) continue;
             var path = System.IO.Path.GetFullPath(System.IO.Path.Combine(projectsFolder, relative));
             var info = item.Element("ProjectInfo");
+            if ((string?)info?.Attribute("LanguageCloudLocation") is { Length: > 0 } && CloudOnly(path)) continue;
             var name = (string?)info?.Attribute("Name") is { Length: > 0 } n ? n : System.IO.Path.GetFileNameWithoutExtension(path);
             DateTime? created = DateTime.TryParse((string?)info?.Attribute("CreatedAt"), System.Globalization.CultureInfo.InvariantCulture,
                 System.Globalization.DateTimeStyles.RoundtripKind, out var c) ? c : null;

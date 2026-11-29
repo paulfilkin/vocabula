@@ -117,7 +117,7 @@ public sealed class ExtractionSessionTests : IDisposable
     }
 
     [Fact]
-    public async Task A_project_whose_files_are_missing_is_counted_and_its_run_asks_the_model_nothing()
+    public async Task A_project_whose_files_are_missing_reads_nothing_and_its_run_asks_the_model_nothing()
     {
         // Only the .sdlproj: its English and German files aren't beside it, as with a project whose folders were removed.
         Directory.CreateDirectory(Path.Combine(_folder, "Gone"));
@@ -136,8 +136,6 @@ public sealed class ExtractionSessionTests : IDisposable
             </Project>
             """);
         var source = ExtractionSource.Open(project);
-        Assert.Equal((2, 2), (source.MissingFiles, source.FileCount));
-        Assert.Equal(0, ExtractionSource.Open(Tmx()).MissingFiles);
 
         // A model is set up, and every model the run makes is counted.
         var settings = new AssistantSettings();
