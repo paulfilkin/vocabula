@@ -1,0 +1,7 @@
+<Application x:Class="Vocabula.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose">
+    <!-- The Fluent controls, the palette and Ui/Theme.xaml are added by ThemeManager at start-up, so the theme can change. -->
+    <Application.Resources />
+</Application>

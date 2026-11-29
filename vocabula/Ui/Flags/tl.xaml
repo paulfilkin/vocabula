@@ -1,0 +1,12 @@
+<DrawingGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ClipGeometry="M0,0H640V480H0Z">
+<GeometryDrawing Geometry="M0,0H640V480H0Z" Brush="#00000000"/>
+<DrawingGroup Transform="0.9375,0,0,0.9375,0,0">
+<DrawingGroup>
+<DrawingGroup.ClipGeometry><GeometryGroup FillRule="Nonzero"><PathGeometry FillRule="Nonzero" Figures="M0 0h682.7v512H0Z"/></GeometryGroup></DrawingGroup.ClipGeometry>
+<GeometryDrawing Geometry="F0 M0 0h1031.2v512H0Z" Brush="#FFCB000F"/>
+<GeometryDrawing Geometry="F0 M0 0c3.2 0 512 256.7 512 256.7L0 512Z" Brush="#FFF8C00C"/>
+<GeometryDrawing Geometry="F0 M0 0c2.1 0 340.6 256.7 340.6 256.7L0 512Z" Brush="#FF000001"/>
+<GeometryDrawing Geometry="F0 M187.7 298.2L127 284.7l-31 52.8 -5 -59.7 -60.7 -13.3 54.9 -24.9 -3.3 -59.3 40.2 43.4 55.4 -25.3 -28.9 54 39.2 45.8Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+</DrawingGroup>
+</DrawingGroup>

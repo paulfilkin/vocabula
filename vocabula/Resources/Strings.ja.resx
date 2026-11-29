@@ -1,0 +1,4555 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Every user-visible string (TDD 6).  Keys are Component_Purpose.  English only for now; translations go in
+       Strings.<culture>.resx beside this file. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Application -->
+  <data name="App_Name" xml:space="preserve">
+    <value>vocabula</value>
+  </data>
+  <data name="App_Description" xml:space="preserve">
+    <value>vocabula は用語ベースの作成、編集、変換、共有を行います。</value>
+  </data>
+  <data name="Ws_Termbases" xml:space="preserve">
+    <value>用語ベース</value>
+  </data>
+  <data name="Ws_Termbases_Text" xml:space="preserve">
+    <value>.ttb と .sdltb の用語ベースを開き、作成し、管理します。まだ使用できません。</value>
+  </data>
+  <data name="Ws_Convert" xml:space="preserve">
+    <value>変換</value>
+  </data>
+  <data name="Ws_Convert_Text" xml:space="preserve">
+    <value>用語集と用語ベースを Excel、CSV、TBX、UTX、TMX、MultiTerm XML の間で変換します。まだ使用できません。</value>
+  </data>
+  <data name="Ws_Extract" xml:space="preserve">
+    <value>抽出</value>
+  </data>
+  <data name="Ws_Extract_Text" xml:space="preserve">
+    <value>ドキュメントと対訳ファイルから用語の候補を探します。まだ使用できません。</value>
+  </data>
+  <data name="Ws_Cloud" xml:space="preserve">
+    <value>クラウド</value>
+  </data>
+  <data name="Ws_Cloud_Text" xml:space="preserve">
+    <value>Trados Cloud アカウントの用語ベースを操作します。まだ使用できません。</value>
+  </data>
+  <data name="Tb_Open" xml:space="preserve">
+    <value>用語ベースを開く</value>
+  </data>
+  <data name="Tb_OpenTitle" xml:space="preserve">
+    <value>用語ベースを開く</value>
+  </data>
+  <data name="Tb_Filter" xml:space="preserve">
+    <value>用語ベース (*.ttb;*.sdltb)|*.ttb;*.sdltb|すべてのファイル (*.*)|*.*</value>
+  </data>
+  <data name="Tb_Recent" xml:space="preserve">
+    <value>最近使用した用語ベース</value>
+  </data>
+  <data name="Tb_NoRecent" xml:space="preserve">
+    <value>開いた用語ベースがここに表示されます。</value>
+  </data>
+  <data name="Tb_ForgetRecent" xml:space="preserve">
+    <value>この一覧から削除</value>
+  </data>
+  <data name="Tb_EmptyTitle" xml:space="preserve">
+    <value>開いている用語ベースはありません</value>
+  </data>
+  <data name="Tb_EmptyText" xml:space="preserve">
+    <value>上のボタンで .ttb または .sdltb 用語ベースを開きます。最近使用した用語ベースは下に表示されます。</value>
+  </data>
+  <data name="Tb_OpenList" xml:space="preserve">
+    <value>開いている用語ベース</value>
+  </data>
+  <data name="Tb_OpenCount" xml:space="preserve">
+    <value>{0} 個の用語ベース</value>
+  </data>
+  <data name="Tb_EntryCount" xml:space="preserve">
+    <value>{0:N0} エントリ</value>
+  </data>
+  <data name="Tb_UnsavedShort" xml:space="preserve">
+    <value>未保存</value>
+  </data>
+  <data name="Tb_Converting" xml:space="preserve">
+    <value>{0} を変換しています… {1:P0}</value>
+  </data>
+  <data name="Tb_KeepChanges" xml:space="preserve">
+    <value>{0} は vocabula で開いた後に別のプログラムによって変更されました。また、vocabula のコピーには保存されていない変更があります。
+
+変更を含む vocabula のコピーを残しますか？ [いいえ] を選択すると、現在の状態のファイルが開かれ、変更は失われます。</value>
+  </data>
+  <data name="Tb_CloseUnsaved" xml:space="preserve">
+    <value>{0} にはファイルに保存されていない変更があります。閉じて変更を破棄しますか？</value>
+  </data>
+  <data name="Tb_SdltbNote" xml:space="preserve">
+    <value>.sdltb ファイルから開きました。vocabula はコピーで作業します。変更は .ttb または .sdltb として保存するまでコピーに残り、次回もコピーとともに開かれます。</value>
+  </data>
+  <data name="Tb_SdltbUnsaved" xml:space="preserve">
+    <value>ファイルに保存されていない変更があります。</value>
+  </data>
+  <data name="Tb_SaveAsTtb" xml:space="preserve">
+    <value>.ttb として保存…</value>
+  </data>
+  <data name="Tb_SaveAsSdltb" xml:space="preserve">
+    <value>.sdltb として保存…</value>
+  </data>
+  <data name="Tb_SaveTtbTitle" xml:space="preserve">
+    <value>.ttb として保存</value>
+  </data>
+  <data name="Tb_SaveSdltbTitle" xml:space="preserve">
+    <value>.sdltb として保存</value>
+  </data>
+  <data name="Tb_TtbFilter" xml:space="preserve">
+    <value>用語ベース (*.ttb)|*.ttb</value>
+  </data>
+  <data name="Tb_SdltbFilter" xml:space="preserve">
+    <value>用語ベース (*.sdltb)|*.sdltb</value>
+  </data>
+  <data name="Tb_Saving" xml:space="preserve">
+    <value>{0} を保存しています…</value>
+  </data>
+  <data name="Tb_SavingProgress" xml:space="preserve">
+    <value>{0} を保存しています… {1:P0}</value>
+  </data>
+  <data name="Tb_Saved" xml:space="preserve">
+    <value>{0} を保存しました</value>
+  </data>
+  <data name="Tb_SaveFailed" xml:space="preserve">
+    <value>{0} を保存できませんでした。
+
+{1}</value>
+  </data>
+  <data name="Tb_SaveFailedShort" xml:space="preserve">
+    <value>{0} を保存できませんでした</value>
+  </data>
+  <data name="Tb_SaveTargetOpen" xml:space="preserve">
+    <value>{0} は vocabula で開いています。先に閉じるか、別の名前で保存してください。</value>
+  </data>
+  <data name="Tb_SourceChanged" xml:space="preserve">
+    <value>{0} は vocabula で開いた後に別のプログラムによって変更されました。保存すると、それらの変更は vocabula 内の用語ベースで置き換えられます。
+
+それでも保存しますか？</value>
+  </data>
+  <data name="TbErr_JetHelperMissing" xml:space="preserve">
+    <value>.sdltb ファイルの読み書きを行う {0} が見つかりません。vocabula を再インストールして復元してください。</value>
+  </data>
+  <data name="TbErr_SdltbUnreadable" xml:space="preserve">
+    <value>{0} を .sdltb 用語ベースとして読み取れません: {1}</value>
+  </data>
+  <data name="TbErr_SdltbNotWritten" xml:space="preserve">
+    <value>{0} を書き込めませんでした: {1}</value>
+  </data>
+  <data name="Tb_Stats" xml:space="preserve">
+    <value>{0:N0} エントリ · {1} 言語 · {2} フィールド</value>
+  </data>
+  <data name="Tb_Languages" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Tb_Fields" xml:space="preserve">
+    <value>フィールド</value>
+  </data>
+  <data name="Tb_Terms" xml:space="preserve">
+    <value>{0:N0} 用語</value>
+  </data>
+  <data name="Tb_Close" xml:space="preserve">
+    <value>この用語ベースを閉じる</value>
+  </data>
+  <data name="Tb_Opening" xml:space="preserve">
+    <value>{0} を開いています…</value>
+  </data>
+  <data name="Tb_Opened" xml:space="preserve">
+    <value>{0} を開きました</value>
+  </data>
+  <data name="Tb_Closed" xml:space="preserve">
+    <value>{0} を閉じました</value>
+  </data>
+  <data name="Tb_Missing" xml:space="preserve">
+    <value>{0} が元の場所にありません。</value>
+  </data>
+  <data name="Tb_OpenFailed" xml:space="preserve">
+    <value>{0} を開けませんでした。
+
+{1}</value>
+  </data>
+  <data name="Tb_OpenFailedShort" xml:space="preserve">
+    <value>{0} を開けませんでした</value>
+  </data>
+  <data name="Br_AllTermbases" xml:space="preserve">
+    <value>開いているすべての用語ベース</value>
+  </data>
+  <data name="Br_AllHint" xml:space="preserve">
+    <value>用語を入力して Enter キーを押すと、開いているすべての用語ベースを検索します。</value>
+  </data>
+  <data name="Br_Source" xml:space="preserve">
+    <value>原文言語</value>
+  </data>
+  <data name="Br_Target" xml:space="preserve">
+    <value>訳文言語</value>
+  </data>
+  <data name="Br_NoTarget" xml:space="preserve">
+    <value>(なし)</value>
+  </data>
+  <data name="Br_Swap" xml:space="preserve">
+    <value>原文言語と訳文言語を入れ替え</value>
+  </data>
+  <data name="Br_SearchBox" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="Br_SearchTip" xml:space="preserve">
+    <value>入力すると検索し、入力に合わせて結果が更新されます。Enter キーですぐに検索します。Esc キーで一覧に戻ります。</value>
+  </data>
+  <data name="Br_Mode" xml:space="preserve">
+    <value>検索の種類</value>
+  </data>
+  <data name="Br_ModeNormal" xml:space="preserve">
+    <value>前方一致</value>
+  </data>
+  <data name="Br_ModeExact" xml:space="preserve">
+    <value>完全一致</value>
+  </data>
+  <data name="Br_ModeFuzzy" xml:space="preserve">
+    <value>あいまい検索</value>
+  </data>
+  <data name="Br_ModeFullText" xml:space="preserve">
+    <value>全文検索</value>
+  </data>
+  <data name="Br_ModeBest" xml:space="preserve">
+    <value>最適一致</value>
+  </data>
+  <data name="Br_ModeLinguistic" xml:space="preserve">
+    <value>語形変化</value>
+  </data>
+  <data name="Br_ModePattern" xml:space="preserve">
+    <value>パターン</value>
+  </data>
+  <data name="Br_SearchOptions" xml:space="preserve">
+    <value>検索オプション</value>
+  </data>
+  <data name="Br_SearchIn" xml:space="preserve">
+    <value>検索対象</value>
+  </data>
+  <data name="Br_SearchInSource" xml:space="preserve">
+    <value>原文言語</value>
+  </data>
+  <data name="Br_SearchInAll" xml:space="preserve">
+    <value>すべての言語</value>
+  </data>
+  <data name="Br_MatchAccents" xml:space="preserve">
+    <value>アクセントを区別</value>
+  </data>
+  <data name="Br_MatchAccentsTip" xml:space="preserve">
+    <value>最適一致、語形変化、あいまい検索でアクセントを区別します。é で e は見つかりません。</value>
+  </data>
+  <data name="Br_MatchExact" xml:space="preserve">
+    <value>完全一致</value>
+  </data>
+  <data name="Br_MatchWordForm" xml:space="preserve">
+    <value>語形</value>
+  </data>
+  <data name="Br_MatchStartsWith" xml:space="preserve">
+    <value>前方一致</value>
+  </data>
+  <data name="Br_MatchWords" xml:space="preserve">
+    <value>単語</value>
+  </data>
+  <data name="Br_MatchContains" xml:space="preserve">
+    <value>部分一致</value>
+  </data>
+  <data name="Br_MatchSimilar" xml:space="preserve">
+    <value>類似 {0}%</value>
+  </data>
+  <data name="Br_MatchScore" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Br_PatternError" xml:space="preserve">
+    <value>パターンの {0} 文字目に誤りがあります。</value>
+  </data>
+  <data name="Br_List" xml:space="preserve">
+    <value>用語</value>
+  </data>
+  <data name="Br_IndexCount" xml:space="preserve">
+    <value>{1}の用語 {0:N0} 件 (アルファベット順)</value>
+  </data>
+  <data name="Br_Hits" xml:space="preserve">
+    <value>検索結果 {0:N0} 件</value>
+  </data>
+  <data name="Br_HitsMax" xml:space="preserve">
+    <value>最初の検索結果 {0:N0} 件</value>
+  </data>
+  <data name="Br_NoHits" xml:space="preserve">
+    <value>検索結果なし</value>
+  </data>
+  <data name="Br_SearchFailed" xml:space="preserve">
+    <value>検索を実行できませんでした。詳細はログにあります</value>
+  </data>
+  <data name="Br_Back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="Br_Forward" xml:space="preserve">
+    <value>進む</value>
+  </data>
+  <data name="Br_History" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="Br_EmptyTitle" xml:space="preserve">
+    <value>開いている用語ベースはありません</value>
+  </data>
+  <data name="Br_EmptyText" xml:space="preserve">
+    <value>[用語ベース] パネルで用語ベースを開くと、ここでそのエントリを閲覧、検索できます。</value>
+  </data>
+  <data name="Br_ListHide" xml:space="preserve">
+    <value>一覧を非表示</value>
+  </data>
+  <data name="Br_ListShow" xml:space="preserve">
+    <value>一覧を表示</value>
+  </data>
+  <data name="Pn_Terms" xml:space="preserve">
+    <value>用語</value>
+  </data>
+  <data name="Pn_Details" xml:space="preserve">
+    <value>用語ベースの詳細</value>
+  </data>
+  <data name="Pn_Show" xml:space="preserve">
+    <value>{0} を表示</value>
+  </data>
+  <data name="Pn_Fold" xml:space="preserve">
+    <value>{0} を折りたたむ</value>
+  </data>
+  <data name="Pn_Close" xml:space="preserve">
+    <value>{0} を閉じる</value>
+  </data>
+  <data name="Pn_ShowDetails" xml:space="preserve">
+    <value>用語ベースの詳細を表示</value>
+  </data>
+  <data name="Tbd_EmptyTitle" xml:space="preserve">
+    <value>用語ベースが選択されていません</value>
+  </data>
+  <data name="Tbd_EmptyText" xml:space="preserve">
+    <value>[用語ベース] パネルで用語ベースを選択すると、その言語、フィールド、その他の詳細が表示されます。</value>
+  </data>
+  <data name="Br_NoEntryTitle" xml:space="preserve">
+    <value>エントリが選択されていません</value>
+  </data>
+  <data name="Br_NoEntryText" xml:space="preserve">
+    <value>一覧で用語を選択するか、用語を検索してください。</value>
+  </data>
+  <data name="Br_LinkNotFound" xml:space="preserve">
+    <value>「{0}」はこの用語ベースにありません</value>
+  </data>
+  <data name="Br_New" xml:space="preserve">
+    <value>新規</value>
+  </data>
+  <data name="Br_NewTip" xml:space="preserve">
+    <value>新規エントリ</value>
+  </data>
+  <data name="Br_Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Br_EditTip" xml:space="preserve">
+    <value>このエントリを編集</value>
+  </data>
+  <data name="Br_Duplicate" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="Br_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Br_DeleteTip" xml:space="preserve">
+    <value>このエントリを削除</value>
+  </data>
+  <data name="Br_DeleteQuestion" xml:space="preserve">
+    <value>エントリ {0} ({1}) を削除しますか？
+
+この操作は元に戻せません。</value>
+  </data>
+  <data name="Br_Deleted" xml:space="preserve">
+    <value>エントリ {0} を削除しました</value>
+  </data>
+  <data name="Br_Saved" xml:space="preserve">
+    <value>エントリ {0} を保存しました</value>
+  </data>
+  <data name="Ed_NewTitle" xml:space="preserve">
+    <value>新規エントリ</value>
+  </data>
+  <data name="Ed_EditTitle" xml:space="preserve">
+    <value>エントリ {0} の編集</value>
+  </data>
+  <data name="Ed_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Ed_SaveTip" xml:space="preserve">
+    <value>エントリを保存</value>
+  </data>
+  <data name="Ed_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Ed_CancelTip" xml:space="preserve">
+    <value>保存せずに終了</value>
+  </data>
+  <data name="Ed_AddLanguage" xml:space="preserve">
+    <value>言語の追加</value>
+  </data>
+  <data name="Ed_AddTerm" xml:space="preserve">
+    <value>用語の追加</value>
+  </data>
+  <data name="Ed_AddField" xml:space="preserve">
+    <value>フィールドの追加</value>
+  </data>
+  <data name="Ed_RemoveLanguage" xml:space="preserve">
+    <value>このエントリから{0}を削除</value>
+  </data>
+  <data name="Ed_RemoveTerm" xml:space="preserve">
+    <value>この用語を削除</value>
+  </data>
+  <data name="Ed_RemoveField" xml:space="preserve">
+    <value>{0} フィールドを削除</value>
+  </data>
+  <data name="Ed_TermName" xml:space="preserve">
+    <value>{0}の用語</value>
+  </data>
+  <data name="Ed_Yes" xml:space="preserve">
+    <value>はい</value>
+  </data>
+  <data name="Ed_FileField" xml:space="preserve">
+    <value>ファイル: {0}</value>
+  </data>
+  <data name="Ed_AddLink" xml:space="preserve">
+    <value>リンクの追加</value>
+  </data>
+  <data name="Ed_AddLinkTip" xml:space="preserve">
+    <value>ボックス内のテキストを選択し、そこから用語または Web ページへのリンクを追加します</value>
+  </data>
+  <data name="Ed_RemoveLink" xml:space="preserve">
+    <value>このリンクを削除</value>
+  </data>
+  <data name="Ed_LinkSelectFirst" xml:space="preserve">
+    <value>先にリンクを設定するテキストを選択してください。</value>
+  </data>
+  <data name="Ed_LinkTextMissing" xml:space="preserve">
+    <value>このテキストはフィールドにもうないため、もう一度入力しない限りリンクは保存されません。</value>
+  </data>
+  <data name="Ed_NoFile" xml:space="preserve">
+    <value>ファイルが選択されていません</value>
+  </data>
+  <data name="Ed_ChooseFile" xml:space="preserve">
+    <value>ファイルの選択…</value>
+  </data>
+  <data name="Ed_ChooseFileTitle" xml:space="preserve">
+    <value>このフィールドのファイルを選択</value>
+  </data>
+  <data name="Ed_FileFilter" xml:space="preserve">
+    <value>画像 (*.jpg;*.jpeg;*.png;*.gif;*.bmp;*.tif)|*.jpg;*.jpeg;*.png;*.gif;*.bmp;*.tif;*.tiff|すべてのファイル (*.*)|*.*</value>
+  </data>
+  <data name="Ed_FileTooBig" xml:space="preserve">
+    <value>{0} は大きすぎます。用語ベースのファイルは {1} MB までです。</value>
+  </data>
+  <data name="Ed_ChangedElsewhere" xml:space="preserve">
+    <value>編集を始めた後に、別のプログラムがこのエントリを変更しました。
+
+このバージョンで上書き保存しますか？[いいえ] を選ぶと編集を続けます。保存するまで、もう一方の変更は失われません。</value>
+  </data>
+  <data name="Ed_DeletedElsewhere" xml:space="preserve">
+    <value>編集を始めた後に、別のプログラムがこのエントリを削除しました。
+
+このバージョンを新しいエントリとして保存しますか？</value>
+  </data>
+  <data name="Ln_Title" xml:space="preserve">
+    <value>リンクの追加</value>
+  </data>
+  <data name="Ln_Prompt" xml:space="preserve">
+    <value>「{0}」のリンク先を指定してください。</value>
+  </data>
+  <data name="Ln_ToTerm" xml:space="preserve">
+    <value>この用語ベースの用語へ</value>
+  </data>
+  <data name="Ln_ToWeb" xml:space="preserve">
+    <value>Web ページへ</value>
+  </data>
+  <data name="Ln_Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Ln_Term" xml:space="preserve">
+    <value>用語</value>
+  </data>
+  <data name="Ln_Address" xml:space="preserve">
+    <value>Web アドレス</value>
+  </data>
+  <data name="Ln_Add" xml:space="preserve">
+    <value>リンクの追加</value>
+  </data>
+  <data name="Ln_BadAddress" xml:space="preserve">
+    <value>https:// (または http://、mailto:) で始まる完全な Web アドレスを入力してください。</value>
+  </data>
+  <data name="Ln_NoSuchTerm" xml:space="preserve">
+    <value>「{0}」はこの用語ベースの{1}の用語ではありません。</value>
+  </data>
+  <data name="Ed_AtEntry" xml:space="preserve">
+    <value>エントリ</value>
+  </data>
+  <data name="Ed_SaveFailed" xml:space="preserve">
+    <value>エントリを保存できませんでした。
+
+{0}</value>
+  </data>
+  <data name="Ed_DiscardQuestion" xml:space="preserve">
+    <value>変更を保存せずにこのエントリを終了しますか？</value>
+  </data>
+  <data name="Ed_SaveQuestion" xml:space="preserve">
+    <value>編集中のエントリへの変更を保存しますか？</value>
+  </data>
+  <data name="Pr_NoTerms" xml:space="preserve">
+    <value>エントリには少なくとも 1 つの用語が必要です。</value>
+  </data>
+  <data name="Pr_UnknownLanguage" xml:space="preserve">
+    <value>この用語ベースに言語 {0} はありません。</value>
+  </data>
+  <data name="Pr_EmptyTerm" xml:space="preserve">
+    <value>{0}の用語が空です。入力するか、削除してください。</value>
+  </data>
+  <data name="Pr_MissingField" xml:space="preserve">
+    <value>{1}には {0} が必要です。</value>
+  </data>
+  <data name="Pr_RepeatedField" xml:space="preserve">
+    <value>{1}では {0} は 1 回しか使用できません。</value>
+  </data>
+  <data name="Pr_NotInPicklist" xml:space="preserve">
+    <value>「{1}」は {0} の値ではありません。</value>
+  </data>
+  <data name="Pr_NotANumber" xml:space="preserve">
+    <value>{0} には「{1}」ではなく数値を入力してください。</value>
+  </data>
+  <data name="Pr_NotADate" xml:space="preserve">
+    <value>{0} には「{1}」ではなく日付を入力してください。</value>
+  </data>
+  <data name="Pr_EmptyField" xml:space="preserve">
+    <value>{0} が空です。入力するか、削除してください。</value>
+  </data>
+  <data name="Pr_FieldNotInStructure" xml:space="preserve">
+    <value>{0} は、{1}に対する用語ベースの構造に含まれていません。そのまま保持されます。</value>
+  </data>
+  <data name="Entry_Number" xml:space="preserve">
+    <value>エントリ {0}</value>
+  </data>
+  <data name="Entry_Class" xml:space="preserve">
+    <value>クラス {0}</value>
+  </data>
+  <data name="Entry_LinkTip" xml:space="preserve">
+    <value>{0} に移動</value>
+  </data>
+  <data name="Entry_Created" xml:space="preserve">
+    <value>作成: {0}、{1}</value>
+  </data>
+  <data name="Entry_Modified" xml:space="preserve">
+    <value>変更: {0}、{1}</value>
+  </data>
+  <data name="FieldType_Text" xml:space="preserve">
+    <value>テキスト</value>
+  </data>
+  <data name="FieldType_Number" xml:space="preserve">
+    <value>数値</value>
+  </data>
+  <data name="FieldType_Date" xml:space="preserve">
+    <value>日付</value>
+  </data>
+  <data name="FieldType_Boolean" xml:space="preserve">
+    <value>はい/いいえ</value>
+  </data>
+  <data name="FieldType_Multimedia" xml:space="preserve">
+    <value>マルチメディア</value>
+  </data>
+  <data name="FieldType_PicklistCount" xml:space="preserve">
+    <value>属性値リスト ({0} 個)</value>
+  </data>
+  <data name="Assistant_Title" xml:space="preserve">
+    <value>アシスタント</value>
+  </data>
+  <data name="Assistant_Toggle" xml:space="preserve">
+    <value>アシスタントの表示/非表示</value>
+  </data>
+  <data name="Menu_Tooltip" xml:space="preserve">
+    <value>メニュー</value>
+  </data>
+  <data name="Opt_Theme" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="Opt_ThemeSystem" xml:space="preserve">
+    <value>Windows の設定に合わせる</value>
+  </data>
+  <data name="Opt_ThemeLight" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="Opt_ThemeDark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="Lang_Title" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Lang_System" xml:space="preserve">
+    <value>Windows の設定に合わせる</value>
+  </data>
+  <data name="Lang_Restart" xml:space="preserve">
+    <value>次回の起動時から、vocabula の表示言語は「{0}」になります。今すぐ再起動しますか？</value>
+  </data>
+  <data name="Opt_UserName" xml:space="preserve">
+    <value>作成または変更したエントリの履歴に記録される名前:</value>
+  </data>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>はい</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>いいえ</value>
+  </data>
+  <data name="Menu_About" xml:space="preserve">
+    <value>vocabula のバージョン情報</value>
+  </data>
+  <data name="Menu_Exit" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="Status_Ready" xml:space="preserve">
+    <value>準備完了</value>
+  </data>
+  <data name="Status_Version" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="Status_Termbase" xml:space="preserve">
+    <value>用語ベース: {0}</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>vocabula のバージョン情報</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="About_Copyright" xml:space="preserve">
+    <value>© {0} multifarious</value>
+  </data>
+  <data name="About_Support" xml:space="preserve">
+    <value>multifarious.filkin.com</value>
+  </data>
+  <data name="About_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>問題が発生しました: {0}
+
+詳細はログにあります。</value>
+  </data>
+  <data name="Menu_CheckUpdates" xml:space="preserve">
+    <value>更新プログラムの確認…</value>
+  </data>
+  <data name="Menu_Panels" xml:space="preserve">
+    <value>パネル</value>
+  </data>
+  <data name="Opt_Title" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Opt_General" xml:space="preserve">
+    <value>全般</value>
+  </data>
+  <data name="Opt_Updates" xml:space="preserve">
+    <value>更新プログラム</value>
+  </data>
+  <data name="Opt_WhenToCheck" xml:space="preserve">
+    <value>確認のタイミング</value>
+  </data>
+  <data name="Opt_CheckAtStart" xml:space="preserve">
+    <value>vocabula の起動時に更新プログラムを確認する</value>
+  </data>
+  <data name="Opt_CheckManually" xml:space="preserve">
+    <value>手動でのみ確認する (メニュー › 更新プログラムの確認…)</value>
+  </data>
+  <data name="Opt_WhichReleases" xml:space="preserve">
+    <value>対象のリリース</value>
+  </data>
+  <data name="Opt_Stable" xml:space="preserve">
+    <value>安定版リリース</value>
+  </data>
+  <data name="Opt_Beta" xml:space="preserve">
+    <value>ベータ版リリースも含める (問題がある可能性のある早期バージョン)</value>
+  </data>
+  <data name="Opt_CheckNow" xml:space="preserve">
+    <value>今すぐ確認</value>
+  </data>
+  <data name="Opt_UpdatesStatus" xml:space="preserve">
+    <value>vocabula {0} です。{1}更新プログラムは multifarious.filkin.com から提供され、インストール前にそれぞれ発行元の署名と照合して確認されます。</value>
+  </data>
+  <data name="Opt_LastChecked" xml:space="preserve">
+    <value>前回の確認: {0}。</value>
+  </data>
+  <data name="Opt_NotChecked" xml:space="preserve">
+    <value>まだ確認していません。</value>
+  </data>
+  <data name="Opt_Pages" xml:space="preserve">
+    <value>設定のページ</value>
+  </data>
+  <data name="Opt_Zoom" xml:space="preserve">
+    <value>ズーム</value>
+  </data>
+  <data name="Zoom_Level" xml:space="preserve">
+    <value>ズーム {0:P0}</value>
+  </data>
+  <data name="Opt_ZoomLevel" xml:space="preserve">
+    <value>上部バーより下の表示全体のズーム</value>
+  </data>
+  <data name="Opt_ZoomReset" xml:space="preserve">
+    <value>100% に戻す</value>
+  </data>
+  <data name="Opt_ZoomNote" xml:space="preserve">
+    <value>メイン ウィンドウでは、{0}と {1}で拡大と縮小、{2} で 100% に戻ります。Ctrl を押しながらマウス ホイールを回してもズームできます。</value>
+  </data>
+  <data name="Opt_Accessibility" xml:space="preserve">
+    <value>アクセシビリティ</value>
+  </data>
+  <data name="Opt_TextSize" xml:space="preserve">
+    <value>テキストのサイズ</value>
+  </data>
+  <data name="Opt_FollowTextSize" xml:space="preserve">
+    <value>Windows のテキストのサイズに合わせる</value>
+  </data>
+  <data name="Opt_TextSizeNote" xml:space="preserve">
+    <value>Windows のテキストのサイズは現在 {0:P0} です (Windows の [設定] › [アクセシビリティ] › [テキストのサイズ])。オンにすると、ズームに掛け合わされます。</value>
+  </data>
+  <data name="Upd_Title" xml:space="preserve">
+    <value>ソフトウェアの更新</value>
+  </data>
+  <data name="Upd_Notice" xml:space="preserve">
+    <value>更新プログラムがあります</value>
+  </data>
+  <data name="Upd_NoticeTip" xml:space="preserve">
+    <value>vocabula {0} を利用できます。クリックしてダウンロードし、インストールします。</value>
+  </data>
+  <data name="Upd_NoticeRequiredTip" xml:space="preserve">
+    <value>vocabula {0} が必要です。このバージョンはサポートが終了しています。クリックしてダウンロードし、インストールします。</value>
+  </data>
+  <data name="Upd_Checking" xml:space="preserve">
+    <value>更新プログラムを確認しています…</value>
+  </data>
+  <data name="Upd_UpToDate" xml:space="preserve">
+    <value>最新バージョンの vocabula ({0}) を使用しています。</value>
+  </data>
+  <data name="Upd_CheckFailed" xml:space="preserve">
+    <value>vocabula は更新プログラムを確認できませんでした: {0}</value>
+  </data>
+  <data name="Upd_Installing" xml:space="preserve">
+    <value>更新プログラムをインストールしています。vocabula はいったん終了し、再起動します。</value>
+  </data>
+  <data name="Upd_Cancelled" xml:space="preserve">
+    <value>更新はキャンセルされました。準備ができたら、もう一度更新プログラムを確認してください。</value>
+  </data>
+  <data name="Upd_Heading" xml:space="preserve">
+    <value>vocabula バージョン {0}</value>
+  </data>
+  <data name="Upd_HeadingRequired" xml:space="preserve">
+    <value>vocabula バージョン {0} が必要です</value>
+  </data>
+  <data name="Upd_AvailableText" xml:space="preserve">
+    <value>ダウンロードしてインストールできる更新プログラムがあります。現在のバージョンは {0} です。</value>
+  </data>
+  <data name="Upd_RequiredText" xml:space="preserve">
+    <value>現在のバージョン {0} はサポートが終了しています。vocabula を引き続き使用するには、このバージョンをインストールしてください。</value>
+  </data>
+  <data name="Upd_Published" xml:space="preserve">
+    <value>{0}{1} に公開されました。</value>
+  </data>
+  <data name="Upd_Beta" xml:space="preserve">
+    <value>{0}これはベータ版リリースで、問題がある可能性のある早期バージョンです。</value>
+  </data>
+  <data name="Upd_InstallNote" xml:space="preserve">
+    <value>[ダウンロードしてインストール] を選ぶと、更新プログラムを取得し、正規のリリースであることを確認します。保存されていない変更があるエントリがある場合は、終了時と同様に確認のメッセージが表示され、その後 vocabula が終了し、更新されて再起動します。</value>
+  </data>
+  <data name="Upd_Install" xml:space="preserve">
+    <value>ダウンロードしてインストール ({0})</value>
+  </data>
+  <data name="Upd_Later" xml:space="preserve">
+    <value>後で</value>
+  </data>
+  <data name="Upd_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Upd_Megabytes" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="Upd_Downloading" xml:space="preserve">
+    <value>ダウンロードしています…</value>
+  </data>
+  <data name="Upd_DownloadingProgress" xml:space="preserve">
+    <value>ダウンロードしています… {0}% ({1}/{2})</value>
+  </data>
+  <data name="Upd_Verifying" xml:space="preserve">
+    <value>正規のリリースであることを確認しています…</value>
+  </data>
+  <data name="Upd_Verified" xml:space="preserve">
+    <value>確認が完了しました。</value>
+  </data>
+  <data name="Upd_DownloadCancelled" xml:space="preserve">
+    <value>ダウンロードはキャンセルされました。</value>
+  </data>
+  <data name="Upd_CantInstall" xml:space="preserve">
+    <value>更新プログラムをインストールできません: {0}変更は何も行われていません。</value>
+  </data>
+  <data name="Upd_WhatsNew" xml:space="preserve">
+    <value>新機能</value>
+  </data>
+  <data name="Upd_NoNotes" xml:space="preserve">
+    <value>このバージョンにはリリース ノートが公開されていません。</value>
+  </data>
+  <data name="Upd_NotesLink" xml:space="preserve">
+    <value>リリース ノート</value>
+  </data>
+  <data name="Upd_ErrInvalidVersion" xml:space="preserve">
+    <value>更新サーバーが無効なバージョンを返しました。</value>
+  </data>
+  <data name="Upd_ErrNoAnswer" xml:space="preserve">
+    <value>更新サーバーから時間内に応答がありませんでした。</value>
+  </data>
+  <data name="Upd_ErrConnection" xml:space="preserve">
+    <value>更新サーバーに接続できませんでした ({0})。</value>
+  </data>
+  <data name="Upd_ErrServerStatus" xml:space="preserve">
+    <value>更新サーバーの応答: {0} {1}。</value>
+  </data>
+  <data name="Upd_ErrIncomplete" xml:space="preserve">
+    <value>更新サーバーの応答が不完全です。</value>
+  </data>
+  <data name="Upd_ErrOtherProduct" xml:space="preserve">
+    <value>更新サーバーが別の製品の情報を返しました ({0})。</value>
+  </data>
+  <data name="Upd_ErrDownloadNotOnServer" xml:space="preserve">
+    <value>ダウンロード先のアドレスが更新サーバー上にありません。</value>
+  </data>
+  <data name="Upd_ErrDownloadStatus" xml:space="preserve">
+    <value>ダウンロードに失敗しました: {0} {1}。</value>
+  </data>
+  <data name="Upd_ErrSizeWrong" xml:space="preserve">
+    <value>ファイル サイズが正しくありません (予期した値: {0} バイト、実際の値: {1})。</value>
+  </data>
+  <data name="Upd_ErrSizeTooLong" xml:space="preserve">
+    <value>ファイル サイズが正しくありません (予期した {0} バイトを超えています)。</value>
+  </data>
+  <data name="Upd_ErrFileMissing" xml:space="preserve">
+    <value>ダウンロードしたファイルが見つかりません。</value>
+  </data>
+  <data name="Upd_ErrHashMismatch" xml:space="preserve">
+    <value>ファイルの SHA-256 がリリースと一致しません。</value>
+  </data>
+  <data name="Upd_ErrUnknownKey" xml:space="preserve">
+    <value>このリリースは、このバージョンが認識できないキーで署名されています ({0})。代わりに multifarious.filkin.com から更新プログラムをダウンロードしてください。</value>
+  </data>
+  <data name="Upd_ErrSignatureNotBase64" xml:space="preserve">
+    <value>リリースの署名が有効な Base64 ではありません。</value>
+  </data>
+  <data name="Upd_ErrSignatureBad" xml:space="preserve">
+    <value>リリースの署名の検証に失敗しました。</value>
+  </data>
+  <data name="Upd_ErrSignatureUnchecked" xml:space="preserve">
+    <value>リリースの署名を確認できませんでした ({0})。</value>
+  </data>
+  <data name="TbErr_NotFound" xml:space="preserve">
+    <value>{0} が見つかりませんでした。</value>
+  </data>
+  <data name="TbErr_AlreadyExists" xml:space="preserve">
+    <value>{0} という名前のファイルが既に存在します。</value>
+  </data>
+  <data name="TbErr_NotATermbase" xml:space="preserve">
+    <value>{0} は vocabula で開ける用語ベースではありません ({1})。</value>
+  </data>
+  <data name="TbErr_MissingTables" xml:space="preserve">
+    <value>{0} は用語ベースではありません。すべての用語ベースにあるテーブルがありません ({1})。</value>
+  </data>
+  <data name="TbErr_NoDefinition" xml:space="preserve">
+    <value>{0} には用語ベースの定義がありません。</value>
+  </data>
+  <data name="TbErr_DefinitionUnreadable" xml:space="preserve">
+    <value>{0} の用語ベースの定義を vocabula で読み取れません ({1})。</value>
+  </data>
+  <data name="TbErr_DefinitionIncomplete" xml:space="preserve">
+    <value>{0} の用語ベースの定義を vocabula で読み取れません。{1} 要素がありません。</value>
+  </data>
+  <data name="TbErr_EntryLocked" xml:space="preserve">
+    <value>エントリ {0} は別のプログラムによってロックされています。</value>
+  </data>
+  <data name="TbErr_EntryChanged" xml:space="preserve">
+    <value>エントリ {0} は別のプログラムによって変更されました。</value>
+  </data>
+  <data name="TbErr_EntryDeleted" xml:space="preserve">
+    <value>エントリ {0} は別のプログラムによって削除されました。</value>
+  </data>
+  <data name="TbErr_NoIndex" xml:space="preserve">
+    <value>この用語ベースには {0} ({1}) のインデックスがありません。</value>
+  </data>
+  <data name="TbWarn_NoSchema" xml:space="preserve">
+    <value>用語ベースの定義にスキーマがありません。他のプログラムでこの用語ベースを開けない可能性があります。</value>
+  </data>
+  <data name="TbWarn_LanguageWithoutIndex" xml:space="preserve">
+    <value>言語 {0} ({1}) は用語ベースの定義にありますが、インデックスがありません。</value>
+  </data>
+  <data name="TbWarn_NoName" xml:space="preserve">
+    <value>この用語ベースには名前がありません。他のプログラムでは名前なしで表示される可能性があります。</value>
+  </data>
+  <data name="Br_View" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Br_ViewTerms" xml:space="preserve">
+    <value>用語のみ</value>
+  </data>
+  <data name="Br_ViewTermFields" xml:space="preserve">
+    <value>用語と用語フィールド</value>
+  </data>
+  <data name="Br_ViewFull" xml:space="preserve">
+    <value>エントリ全体</value>
+  </data>
+  <data name="Br_Layout" xml:space="preserve">
+    <value>レイアウト</value>
+  </data>
+  <data name="Br_LayoutTip" xml:space="preserve">
+    <value>エントリ フィールドの位置と言語の並べ方</value>
+  </data>
+  <data name="Br_PlaceAbove" xml:space="preserve">
+    <value>言語の上</value>
+  </data>
+  <data name="Br_PlaceBelow" xml:space="preserve">
+    <value>言語の下</value>
+  </data>
+  <data name="Br_PlaceBeside" xml:space="preserve">
+    <value>言語の横</value>
+  </data>
+  <data name="Br_PlaceOff" xml:space="preserve">
+    <value>オフ (必要なときに表示)</value>
+  </data>
+  <data name="Br_SideBySide" xml:space="preserve">
+    <value>原文言語と訳文言語を横に並べる</value>
+  </data>
+  <data name="Br_SourceTargetOnly" xml:space="preserve">
+    <value>原文言語と訳文言語のみ</value>
+  </data>
+  <data name="Br_Compact" xml:space="preserve">
+    <value>間隔を詰める</value>
+  </data>
+  <data name="Entry_Fields" xml:space="preserve">
+    <value>エントリ フィールド</value>
+  </data>
+  <data name="Entry_FieldCount" xml:space="preserve">
+    <value>フィールド: {0}</value>
+  </data>
+  <data name="Entry_TermCount" xml:space="preserve">
+    <value>用語: {0}</value>
+  </data>
+  <data name="Entry_TermFields" xml:space="preserve">
+    <value>{0} のフィールド</value>
+  </data>
+  <data name="Entry_FoldTip" xml:space="preserve">
+    <value>折りたたむ (Enter または Space)</value>
+  </data>
+  <data name="Entry_UnfoldTip" xml:space="preserve">
+    <value>表示する (Enter または Space)</value>
+  </data>
+  <data name="Opt_EntryView" xml:space="preserve">
+    <value>エントリの表示</value>
+  </data>
+  <data name="Opt_EntryViewNote" xml:space="preserve">
+    <value>[用語] パネルのエントリ ツール バーにも、[表示] リストと [レイアウト] メニューに同じ選択肢があります。折りたたんだセクションは言語ごとに、すべてのエントリで記憶されます。</value>
+  </data>
+  <data name="Br_DeleteKey" xml:space="preserve">
+    <value>一覧で {0} キー</value>
+  </data>
+  <data name="Key_Tip" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Key_Ctrl" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="Key_Shift" xml:space="preserve">
+    <value>Shift</value>
+  </data>
+  <data name="Key_Alt" xml:space="preserve">
+    <value>Alt</value>
+  </data>
+  <data name="Key_Del" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="Key_Ins" xml:space="preserve">
+    <value>Ins</value>
+  </data>
+  <data name="Key_Esc" xml:space="preserve">
+    <value>Esc</value>
+  </data>
+  <data name="Key_Left" xml:space="preserve">
+    <value>←</value>
+  </data>
+  <data name="Key_Right" xml:space="preserve">
+    <value>→</value>
+  </data>
+  <data name="Key_Up" xml:space="preserve">
+    <value>↑</value>
+  </data>
+  <data name="Key_Down" xml:space="preserve">
+    <value>↓</value>
+  </data>
+  <data name="Key_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Key_End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Key_PageUp" xml:space="preserve">
+    <value>PageUp</value>
+  </data>
+  <data name="Key_PageDown" xml:space="preserve">
+    <value>PageDown</value>
+  </data>
+  <data name="Key_Backspace" xml:space="preserve">
+    <value>BackSpace</value>
+  </data>
+  <data name="Key_Plus" xml:space="preserve">
+    <value>プラス</value>
+  </data>
+  <data name="Key_Minus" xml:space="preserve">
+    <value>マイナス</value>
+  </data>
+  <data name="Kb_Title" xml:space="preserve">
+    <value>キーボード ショートカット</value>
+  </data>
+  <data name="Kb_Search" xml:space="preserve">
+    <value>ショートカットの検索</value>
+  </data>
+  <data name="Kb_ResetAll" xml:space="preserve">
+    <value>すべてリセット</value>
+  </data>
+  <data name="Kb_AllReset" xml:space="preserve">
+    <value>すべてのショートカットが既定値に戻りました。[OK] で確定します。</value>
+  </data>
+  <data name="Kb_ScopeWindow" xml:space="preserve">
+    <value>すべての場所</value>
+  </data>
+  <data name="Kb_ScopeTermbases" xml:space="preserve">
+    <value>用語ベース ワークスペース</value>
+  </data>
+  <data name="Kb_ScopeTermsList" xml:space="preserve">
+    <value>用語一覧</value>
+  </data>
+  <data name="Kb_ScopeEditor" xml:space="preserve">
+    <value>エントリ エディター</value>
+  </data>
+  <data name="Kb_Change" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="Kb_ChangeFor" xml:space="preserve">
+    <value>{0} のショートカットを変更</value>
+  </data>
+  <data name="Kb_Reset" xml:space="preserve">
+    <value>リセット</value>
+  </data>
+  <data name="Kb_ResetFor" xml:space="preserve">
+    <value>{0} のショートカットをリセット</value>
+  </data>
+  <data name="Kb_Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Kb_RemoveFor" xml:space="preserve">
+    <value>{0} のショートカットを削除</value>
+  </data>
+  <data name="Kb_None" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Kb_PressKeys" xml:space="preserve">
+    <value>キーを押してください…</value>
+  </data>
+  <data name="Kb_Recording" xml:space="preserve">
+    <value>{0} の新しいショートカットを押してください。Esc または Tab で中止します。</value>
+  </data>
+  <data name="Kb_NotChanged" xml:space="preserve">
+    <value>変更されていません。</value>
+  </data>
+  <data name="Kb_ProblemFixed" xml:space="preserve">
+    <value>{0} は使用できません: Windows、スクリーン リーダー、または文字入力で使われています。</value>
+  </data>
+  <data name="Kb_ProblemNeedsModifier" xml:space="preserve">
+    <value>{0} は文字入力に使われます。Ctrl または Alt を追加してください。</value>
+  </data>
+  <data name="Kb_ConflictQuestion" xml:space="preserve">
+    <value>{0} は既に {1} のショートカットです。入れ替えて、{2} に {0} を、{1} に {2} の以前のショートカットを割り当てますか?</value>
+  </data>
+  <data name="Kb_Changed" xml:space="preserve">
+    <value>{0}: {1}。[OK] で確定します。</value>
+  </data>
+  <data name="Kb_FixedNote" xml:space="preserve">
+    <value>変更できない固定キー: Tab、Enter、Esc、Space、方向キー、検索ボックスの Enter、Esc、↓、設定の Ctrl+Tab、Ctrl+A、C、V、X、Y、Z。</value>
+  </data>
+  <data name="Kb_Settings" xml:space="preserve">
+    <value>設定を開く</value>
+  </data>
+  <data name="Kb_Panels" xml:space="preserve">
+    <value>パネルの一覧を表示</value>
+  </data>
+  <data name="Kb_NextPanel" xml:space="preserve">
+    <value>次のパネル</value>
+  </data>
+  <data name="Kb_PreviousPanel" xml:space="preserve">
+    <value>前のパネル</value>
+  </data>
+  <data name="Kb_FoldPanel" xml:space="preserve">
+    <value>パネルを折りたたむ/開く</value>
+  </data>
+  <data name="Kb_ClosePanel" xml:space="preserve">
+    <value>パネルを閉じる</value>
+  </data>
+  <data name="Kb_ZoomIn" xml:space="preserve">
+    <value>拡大</value>
+  </data>
+  <data name="Kb_ZoomOut" xml:space="preserve">
+    <value>縮小</value>
+  </data>
+  <data name="Kb_ZoomReset" xml:space="preserve">
+    <value>100% に戻す</value>
+  </data>
+  <data name="Kb_Open" xml:space="preserve">
+    <value>用語ベースを開く</value>
+  </data>
+  <data name="Kb_FindTerms" xml:space="preserve">
+    <value>用語を検索</value>
+  </data>
+  <data name="Kb_New" xml:space="preserve">
+    <value>新規エントリ</value>
+  </data>
+  <data name="Kb_Edit" xml:space="preserve">
+    <value>エントリを編集</value>
+  </data>
+  <data name="Kb_Back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="Kb_Forward" xml:space="preserve">
+    <value>進む</value>
+  </data>
+  <data name="Kb_ToggleList" xml:space="preserve">
+    <value>用語一覧を折りたたむ/戻す</value>
+  </data>
+  <data name="Kb_ViewTerms" xml:space="preserve">
+    <value>表示: 用語のみ</value>
+  </data>
+  <data name="Kb_ViewTermFields" xml:space="preserve">
+    <value>表示: 用語と用語フィールド</value>
+  </data>
+  <data name="Kb_ViewFull" xml:space="preserve">
+    <value>表示: エントリ全体</value>
+  </data>
+  <data name="Kb_History" xml:space="preserve">
+    <value>履歴の表示/非表示</value>
+  </data>
+  <data name="Kb_Delete" xml:space="preserve">
+    <value>エントリを削除</value>
+  </data>
+  <data name="Kb_Save" xml:space="preserve">
+    <value>エントリを保存</value>
+  </data>
+  <data name="Kb_Cancel" xml:space="preserve">
+    <value>保存せずに終了</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>vocabula ヘルプ</value>
+  </data>
+  <data name="Menu_Help" xml:space="preserve">
+    <value>ヘルプ</value>
+  </data>
+  <data name="Help_Contents" xml:space="preserve">
+    <value>目次</value>
+  </data>
+  <data name="Help_Search" xml:space="preserve">
+    <value>ヘルプを検索</value>
+  </data>
+  <data name="Help_NoResults" xml:space="preserve">
+    <value>すべての語を含むページはありません。</value>
+  </data>
+  <data name="Help_Missing" xml:space="preserve">
+    <value>このヘルプ ページがありません: {0}</value>
+  </data>
+  <data name="Help_Command" xml:space="preserve">
+    <value>コマンド</value>
+  </data>
+  <data name="Help_Shortcut" xml:space="preserve">
+    <value>ショートカット</value>
+  </data>
+  <data name="Help_Default" xml:space="preserve">
+    <value>既定</value>
+  </data>
+  <data name="Help_FixedKeys" xml:space="preserve">
+    <value>固定キー</value>
+  </data>
+  <data name="Kb_Help" xml:space="preserve">
+    <value>ヘルプを開く</value>
+  </data>
+  <data name="Kb_ScopeHelp" xml:space="preserve">
+    <value>ヘルプ ウィンドウ</value>
+  </data>
+  <data name="Kb_HelpBack" xml:space="preserve">
+    <value>ヘルプで戻る</value>
+  </data>
+  <data name="Kb_HelpForward" xml:space="preserve">
+    <value>ヘルプで進む</value>
+  </data>
+  <data name="Ft_Title" xml:space="preserve">
+    <value>用語ベース ファイル</value>
+  </data>
+  <data name="Ft_OpensWith" xml:space="preserve">
+    <value>{0} ファイルは {1} で開きます。</value>
+  </data>
+  <data name="Ft_OpensWithVocabula" xml:space="preserve">
+    <value>{0} ファイルは vocabula で開きます。</value>
+  </data>
+  <data name="Ft_OpensWithNothing" xml:space="preserve">
+    <value>{0} ファイルを開くプログラムはまだありません。</value>
+  </data>
+  <data name="Ft_Use" xml:space="preserve">
+    <value>vocabula を使う</value>
+  </data>
+  <data name="Ft_UseFor" xml:space="preserve">
+    <value>{0} ファイルに vocabula を使う</value>
+  </data>
+  <data name="Ft_Done" xml:space="preserve">
+    <value>{0} ファイルは vocabula で開くようになりました。</value>
+  </data>
+  <data name="Ft_WindowsChoice" xml:space="preserve">
+    <value>{0} ファイル用に選んだプログラムは Windows で保持されています。開いた Windows の [既定のアプリ] ページで vocabula を選んでください。</value>
+  </data>
+  <data name="Ft_TypeName" xml:space="preserve">
+    <value>vocabula 用語ベース</value>
+  </data>
+  <data name="Ft_RegisteredOnly" xml:space="preserve">
+    <value>{0} ファイルは「{1}」として登録されていますが、開くプログラムがありません。</value>
+  </data>
+  <data name="Def_NewTitle" xml:space="preserve">
+    <value>新しい用語ベース</value>
+  </data>
+  <data name="Def_EditTitle" xml:space="preserve">
+    <value>用語ベースの定義 - {0}</value>
+  </data>
+  <data name="Def_NewMenu" xml:space="preserve">
+    <value>新しい用語ベース…</value>
+  </data>
+  <data name="Def_NewTip" xml:space="preserve">
+    <value>新しい用語ベース</value>
+  </data>
+  <data name="Def_Menu" xml:space="preserve">
+    <value>用語ベースの定義…</value>
+  </data>
+  <data name="Def_Create" xml:space="preserve">
+    <value>用語ベースを作成</value>
+  </data>
+  <data name="Def_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Def_Created" xml:space="preserve">
+    <value>{0} を作成しました。</value>
+  </data>
+  <data name="Def_Saved" xml:space="preserve">
+    <value>{0} の定義を保存しました。</value>
+  </data>
+  <data name="Def_CreateFailed" xml:space="preserve">
+    <value>{0} を作成できませんでした: {1}</value>
+  </data>
+  <data name="Def_SaveFailed" xml:space="preserve">
+    <value>{0} の定義を保存できませんでした: {1}</value>
+  </data>
+  <data name="Def_FinishEditing" xml:space="preserve">
+    <value>編集中のエントリを先に保存するか、キャンセルしてください。エディターは現在の用語ベースの定義に基づいて動作します。</value>
+  </data>
+  <data name="Def_Discard" xml:space="preserve">
+    <value>これらの変更を破棄して閉じますか?</value>
+  </data>
+  <data name="Def_DefaultName" xml:space="preserve">
+    <value>新しい用語ベース</value>
+  </data>
+  <data name="Def_CopyName" xml:space="preserve">
+    <value>{0} (コピー)</value>
+  </data>
+  <data name="Def_StartTitle" xml:space="preserve">
+    <value>開始点</value>
+  </data>
+  <data name="Def_StartEmpty" xml:space="preserve">
+    <value>空</value>
+  </data>
+  <data name="Def_StartEmptyText" xml:space="preserve">
+    <value>言語が 1 つでフィールドはありません。必要なものを追加してください。</value>
+  </data>
+  <data name="Def_StartGlossary" xml:space="preserve">
+    <value>2 か国語の用語集</value>
+  </data>
+  <data name="Def_StartGlossaryText" xml:space="preserve">
+    <value>エントリごとに分野と注記、用語ごとにステータス。</value>
+  </data>
+  <data name="Def_StartMultilingual" xml:space="preserve">
+    <value>多言語の用語ベース</value>
+  </data>
+  <data name="Def_StartMultilingualText" xml:space="preserve">
+    <value>言語ごとに定義と出典、用語ごとにステータス、品詞、コンテキスト、注記。</value>
+  </data>
+  <data name="Def_StartCopy" xml:space="preserve">
+    <value>用語ベースをコピー</value>
+  </data>
+  <data name="Def_StartCopyText" xml:space="preserve">
+    <value>開いている用語ベースの言語とフィールド。</value>
+  </data>
+  <data name="Def_CopyFrom" xml:space="preserve">
+    <value>コピー元</value>
+  </data>
+  <data name="Def_ReplaceStart" xml:space="preserve">
+    <value>「{0}」からやり直しますか? これまでに選んだ言語とフィールドは置き換えられます。</value>
+  </data>
+  <data name="Def_GeneralTitle" xml:space="preserve">
+    <value>名前とファイル</value>
+  </data>
+  <data name="Def_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Def_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Def_Copyright" xml:space="preserve">
+    <value>著作権</value>
+  </data>
+  <data name="Def_File" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="Def_FileTitle" xml:space="preserve">
+    <value>新しい用語ベースの保存先</value>
+  </data>
+  <data name="Def_Browse" xml:space="preserve">
+    <value>参照…</value>
+  </data>
+  <data name="Def_LanguagesTitle" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Def_LanguagesCaption" xml:space="preserve">
+    <value>言語の名前またはコード (ドイツ語、de-CH など) を入力して Enter キーを押します。</value>
+  </data>
+  <data name="Def_AddLanguage" xml:space="preserve">
+    <value>言語を追加</value>
+  </data>
+  <data name="Def_AddLanguageHint" xml:space="preserve">
+    <value>言語の名前またはコードを入力します。下方向キーで一覧から選べます。</value>
+  </data>
+  <data name="Def_LanguageMatches" xml:space="preserve">
+    <value>一致する言語</value>
+  </data>
+  <data name="Def_NoLanguages" xml:space="preserve">
+    <value>まだ言語がありません。</value>
+  </data>
+  <data name="Def_RemoveLanguage" xml:space="preserve">
+    <value>{0} を削除</value>
+  </data>
+  <data name="Def_PathEmpty" xml:space="preserve">
+    <value>用語ベースのファイルを選んでください。</value>
+  </data>
+  <data name="Def_PathNotTtb" xml:space="preserve">
+    <value>ファイル名は .ttb で終わる必要があります。</value>
+  </data>
+  <data name="Def_PathExists" xml:space="preserve">
+    <value>{0} は既に存在します。別の名前を選んでください。</value>
+  </data>
+  <data name="Def_AndMore" xml:space="preserve">
+    <value>{0} (ほか {1} 件)</value>
+  </data>
+  <data name="Def_CloseElsewhere" xml:space="preserve">
+    <value>先に他のプログラムでこの用語ベースを閉じてください。開いている間は定義が保持されます。</value>
+  </data>
+  <data name="Def_FieldsTitle" xml:space="preserve">
+    <value>フィールド</value>
+  </data>
+  <data name="Def_FieldsCaption" xml:space="preserve">
+    <value>フィールドは使う場所に追加します。フィールドを開くと種類、値、規則を変更できます。移動するにはドラッグするか、ボタンを使います。</value>
+  </data>
+  <data name="Def_EntryLevel" xml:space="preserve">
+    <value>エントリ</value>
+  </data>
+  <data name="Def_EntryLevelCaption" xml:space="preserve">
+    <value>エントリごとに 1 回 (分野など)</value>
+  </data>
+  <data name="Def_LanguageLevel" xml:space="preserve">
+    <value>各言語</value>
+  </data>
+  <data name="Def_LanguageLevelCaption" xml:space="preserve">
+    <value>エントリの言語ごと (定義など)</value>
+  </data>
+  <data name="Def_TermLevel" xml:space="preserve">
+    <value>各用語</value>
+  </data>
+  <data name="Def_TermLevelCaption" xml:space="preserve">
+    <value>用語ごと (ステータスなど)</value>
+  </data>
+  <data name="Def_NoFieldsHere" xml:space="preserve">
+    <value>ここにはフィールドがありません。</value>
+  </data>
+  <data name="Def_AddField" xml:space="preserve">
+    <value>フィールドを追加</value>
+  </data>
+  <data name="Def_AddSubField" xml:space="preserve">
+    <value>サブフィールドを追加</value>
+  </data>
+  <data name="Def_NewField" xml:space="preserve">
+    <value>新しいフィールド</value>
+  </data>
+  <data name="Def_ExistingField" xml:space="preserve">
+    <value>この用語ベースのフィールド</value>
+  </data>
+  <data name="Def_FieldName" xml:space="preserve">
+    <value>フィールド {0}</value>
+  </data>
+  <data name="Def_DragTip" xml:space="preserve">
+    <value>ドラッグして移動</value>
+  </data>
+  <data name="Def_MoveUp" xml:space="preserve">
+    <value>{0} を上へ</value>
+  </data>
+  <data name="Def_MoveDown" xml:space="preserve">
+    <value>{0} を下へ</value>
+  </data>
+  <data name="Def_MoveTo" xml:space="preserve">
+    <value>{0} の移動先…</value>
+  </data>
+  <data name="Def_RemoveField" xml:space="preserve">
+    <value>{0} を削除</value>
+  </data>
+  <data name="Def_FieldUsedHere" xml:space="preserve">
+    <value>ここで {0} 個のエントリに使われているため、移動や削除はできません。</value>
+  </data>
+  <data name="Def_Required" xml:space="preserve">
+    <value>必須</value>
+  </data>
+  <data name="Def_CanRepeat" xml:space="preserve">
+    <value>繰り返し可</value>
+  </data>
+  <data name="Def_SubFieldCount" xml:space="preserve">
+    <value>サブフィールド {0} 個</value>
+  </data>
+  <data name="Def_InEntries" xml:space="preserve">
+    <value>{0} 個のエントリで使用</value>
+  </data>
+  <data name="Def_OpenDetails" xml:space="preserve">
+    <value>詳細を表示</value>
+  </data>
+  <data name="Def_CloseDetails" xml:space="preserve">
+    <value>詳細を非表示</value>
+  </data>
+  <data name="Def_FieldNameLabel" xml:space="preserve">
+    <value>フィールド名</value>
+  </data>
+  <data name="Def_Type" xml:space="preserve">
+    <value>種類</value>
+  </data>
+  <data name="Def_TypeFixed" xml:space="preserve">
+    <value>このフィールドはエントリで使われているため、種類は変更できません。</value>
+  </data>
+  <data name="Def_TypePicklist" xml:space="preserve">
+    <value>属性値リスト</value>
+  </data>
+  <data name="Def_Values" xml:space="preserve">
+    <value>値</value>
+  </data>
+  <data name="Def_NewValue" xml:space="preserve">
+    <value>新しい値</value>
+  </data>
+  <data name="Def_NewValueTip" xml:space="preserve">
+    <value>値を入力して Enter キーを押します。</value>
+  </data>
+  <data name="Def_AddValue" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Def_RemoveValue" xml:space="preserve">
+    <value>{0} を削除</value>
+  </data>
+  <data name="Def_AlsoAt" xml:space="preserve">
+    <value>ほかの場所: {0}。種類と値は共通です。</value>
+  </data>
+  <data name="Def_RequiredLong" xml:space="preserve">
+    <value>必須: どのエントリにもここで必要</value>
+  </data>
+  <data name="Def_CanRepeatLong" xml:space="preserve">
+    <value>繰り返し可: ここに複数置けます</value>
+  </data>
+  <data name="Def_History" xml:space="preserve">
+    <value>履歴を保持</value>
+  </data>
+  <data name="Def_FieldDescription" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Def_SubFields" xml:space="preserve">
+    <value>サブフィールド</value>
+  </data>
+  <data name="Def_Preview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="Def_PreviewEntry" xml:space="preserve">
+    <value>エントリ</value>
+  </data>
+  <data name="Def_PreviewEditor" xml:space="preserve">
+    <value>エディター</value>
+  </data>
+  <data name="Def_PreviewCaption" xml:space="preserve">
+    <value>エントリの表示例です。</value>
+  </data>
+  <data name="Def_PreviewEmptyTitle" xml:space="preserve">
+    <value>まだ表示するものがありません</value>
+  </data>
+  <data name="Def_PreviewEmptyText" xml:space="preserve">
+    <value>言語を追加すると、エントリの例が表示されます。</value>
+  </data>
+  <data name="Def_PreviewEditorIncomplete" xml:space="preserve">
+    <value>定義が完成するとエディターが表示されます。</value>
+  </data>
+  <data name="Def_SampleTerm" xml:space="preserve">
+    <value>用語の例</value>
+  </data>
+  <data name="Def_SampleValue" xml:space="preserve">
+    <value>{0} の例</value>
+  </data>
+  <data name="Def_SampleFile" xml:space="preserve">
+    <value>picture.png</value>
+  </data>
+  <data name="Kb_NewTermbase" xml:space="preserve">
+    <value>新しい用語ベース</value>
+  </data>
+  <data name="Dp_NoName" xml:space="preserve">
+    <value>用語ベースに名前を付けてください。</value>
+  </data>
+  <data name="Dp_NoLanguages" xml:space="preserve">
+    <value>言語を 1 つ以上追加してください。</value>
+  </data>
+  <data name="Dp_LanguageTwice" xml:space="preserve">
+    <value>{0} が 2 回あります。</value>
+  </data>
+  <data name="Dp_FieldNoName" xml:space="preserve">
+    <value>名前のないフィールドがあります。</value>
+  </data>
+  <data name="Dp_FieldTwice" xml:space="preserve">
+    <value>{0} という名前のフィールドが 2 つあります。</value>
+  </data>
+  <data name="Dp_PicklistEmpty" xml:space="preserve">
+    <value>属性値リスト {0} に値がありません。</value>
+  </data>
+  <data name="Dp_PicklistValueTwice" xml:space="preserve">
+    <value>{0} に値 {1} が 2 回あります。</value>
+  </data>
+  <data name="Dp_NameCharacter" xml:space="preserve">
+    <value>{0} に | または ' が含まれています。用語ベースの名前には使えません。</value>
+  </data>
+  <data name="Dp_PlacedTwice" xml:space="preserve">
+    <value>{0} が同じ場所に 2 回あります。</value>
+  </data>
+  <data name="Dp_PlacedNotDefined" xml:space="preserve">
+    <value>{0} は配置されていますが、定義されていません。</value>
+  </data>
+  <data name="TbErr_LanguageInUse" xml:space="preserve">
+    <value>{0} は削除できません。用語が {1} 個あります。</value>
+  </data>
+  <data name="TbErr_FieldInUse" xml:space="preserve">
+    <value>フィールド {0} は削除できません。{1} 個のエントリで使われています。</value>
+  </data>
+  <data name="TbErr_FieldTypeInUse" xml:space="preserve">
+    <value>フィールド {0} の種類は変更できません。エントリで使われています。</value>
+  </data>
+  <data name="TbErr_PicklistValueInUse" xml:space="preserve">
+    <value>値 {1} は {0} から削除できません。エントリで使われています。</value>
+  </data>
+  <data name="TbErr_FieldPlaceInUse" xml:space="preserve">
+    <value>フィールド {0} は移動も削除もできません。{1} 個のエントリが現在の場所で使っています。</value>
+  </data>
+  <data name="TbErr_DefinitionInvalid" xml:space="preserve">
+    <value>用語ベースの定義が完成していません ({0})。</value>
+  </data>
+  <data name="Tpl_Subject" xml:space="preserve">
+    <value>分野</value>
+  </data>
+  <data name="Tpl_Note" xml:space="preserve">
+    <value>注記</value>
+  </data>
+  <data name="Tpl_Status" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="Tpl_Preferred" xml:space="preserve">
+    <value>優先</value>
+  </data>
+  <data name="Tpl_Admitted" xml:space="preserve">
+    <value>許容</value>
+  </data>
+  <data name="Tpl_Forbidden" xml:space="preserve">
+    <value>禁止</value>
+  </data>
+  <data name="Tpl_Definition" xml:space="preserve">
+    <value>定義</value>
+  </data>
+  <data name="Tpl_Source" xml:space="preserve">
+    <value>出典</value>
+  </data>
+  <data name="Tpl_PartOfSpeech" xml:space="preserve">
+    <value>品詞</value>
+  </data>
+  <data name="Tpl_Noun" xml:space="preserve">
+    <value>名詞</value>
+  </data>
+  <data name="Tpl_Verb" xml:space="preserve">
+    <value>動詞</value>
+  </data>
+  <data name="Tpl_Adjective" xml:space="preserve">
+    <value>形容詞</value>
+  </data>
+  <data name="Tpl_Adverb" xml:space="preserve">
+    <value>副詞</value>
+  </data>
+  <data name="Tpl_Other" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="Tpl_Context" xml:space="preserve">
+    <value>コンテキスト</value>
+  </data>
+  <data name="Tpl_Image" xml:space="preserve">
+    <value>画像</value>
+  </data>
+  <data name="Opt_Languages" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Opt_ShowFlags" xml:space="preserve">
+    <value>言語の横に国旗を表示</value>
+  </data>
+  <data name="Opt_ShowFlagsNote" xml:space="preserve">
+    <value>言語の国旗はその国のもの、国のない言語では一般的なもの（英語ならイギリス）です。合う国旗がない言語（アラビア語、エスペラント、ラテン語）では、代わりに言語コードが表示されます。名前とコードは常に横に表示されます。</value>
+  </data>
+  <data name="About_Flags" xml:space="preserve">
+    <value>国旗: {0}、{1}、MIT ライセンス。</value>
+  </data>
+  <data name="About_Notices" xml:space="preserve">
+    <value>サードパーティに関する通知</value>
+  </data>
+  <data name="Def_EffectsTitle" xml:space="preserve">
+    <value>エントリへの変更</value>
+  </data>
+  <data name="Def_EffectsCaption" xml:space="preserve">
+    <value>保存時に一度に行われます。問題が起きた場合は何も変更されません。変更された各エントリの履歴にあなたの名前が記録されます。</value>
+  </data>
+  <data name="Def_EditLanguage" xml:space="preserve">
+    <value>{0} を変更</value>
+  </data>
+  <data name="Def_LanguageEntriesFollow" xml:space="preserve">
+    <value>名前またはコードを変更します。{0} 個の用語は保存時に追従します。</value>
+  </data>
+  <data name="Def_LanguageTermsGo" xml:space="preserve">
+    <value>削除します。{0} 個の用語は保存時にエントリから削除されます。</value>
+  </data>
+  <data name="Def_LanguageNameLabel" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Def_LanguageCodeLabel" xml:space="preserve">
+    <value>コード</value>
+  </data>
+  <data name="Def_ChangeLanguage" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="Def_FieldRemovedFrom" xml:space="preserve">
+    <value>削除します。保存時に {0} 個のエントリから削除されます。</value>
+  </data>
+  <data name="Def_NameFollows" xml:space="preserve">
+    <value>{0} 個のエントリがこのフィールドを使用しています。保存時に新しい名前に変わります。</value>
+  </data>
+  <data name="Def_RenameValue" xml:space="preserve">
+    <value>{0} の名前を変更</value>
+  </data>
+  <data name="Def_ValueEntriesAsked" xml:space="preserve">
+    <value>エントリがこの値を使用しています。削除すると、代わりに何を設定するかを尋ねます。</value>
+  </data>
+  <data name="Def_ValueReplaceTitle" xml:space="preserve">
+    <value>{0} を持つエントリに設定する値:</value>
+  </data>
+  <data name="Def_ValueNothing" xml:space="preserve">
+    <value>値なし (フィールドを削除)</value>
+  </data>
+  <data name="Def_ConfirmChanges" xml:space="preserve">
+    <value>定義を保存してエントリを変更しますか?
+
+{0}
+
+この操作は元に戻せません。</value>
+  </data>
+  <data name="Eff_RenameLanguage" xml:space="preserve">
+    <value>言語 {0} の名前を {1} に変更: {2} 個のエントリ</value>
+  </data>
+  <data name="Eff_RemoveLanguage" xml:space="preserve">
+    <value>言語 {0} を削除: {1} 個のエントリからその用語を削除</value>
+  </data>
+  <data name="Eff_EntriesDeleted" xml:space="preserve">
+    <value>削除する言語にしか用語がない {0} 個のエントリを削除</value>
+  </data>
+  <data name="Eff_RenameField" xml:space="preserve">
+    <value>フィールド {0} の名前を {1} に変更: {2} 個のエントリ</value>
+  </data>
+  <data name="Eff_RemoveField" xml:space="preserve">
+    <value>フィールド {0} を削除: {1} 個のエントリから削除</value>
+  </data>
+  <data name="Eff_RemoveFieldAt" xml:space="preserve">
+    <value>フィールド {0} を {1} から削除: {2} 個のエントリから削除</value>
+  </data>
+  <data name="Eff_ChangeValue" xml:space="preserve">
+    <value>{0} を {1} から {2} に変更: {3} 個のエントリ</value>
+  </data>
+  <data name="Eff_ClearValue" xml:space="preserve">
+    <value>{0} から {1} を削除: {2} 個のエントリからフィールドを削除</value>
+  </data>
+  <data name="Eff_PlaceEntry" xml:space="preserve">
+    <value>各エントリ</value>
+  </data>
+  <data name="Eff_PlaceLanguage" xml:space="preserve">
+    <value>各言語</value>
+  </data>
+  <data name="Eff_PlaceTerm" xml:space="preserve">
+    <value>各用語</value>
+  </data>
+  <data name="Eff_PlaceSubField" xml:space="preserve">
+    <value>他のフィールド</value>
+  </data>
+  <data name="Def_BooleanOnce" xml:space="preserve">
+    <value>はい/いいえフィールドは 1 回だけ使用できます。</value>
+  </data>
+  <data name="Br_Batch" xml:space="preserve">
+    <value>一括…</value>
+  </data>
+  <data name="Br_BatchTip" xml:space="preserve">
+    <value>多くのエントリを一度に変更または削除</value>
+  </data>
+  <data name="Kb_Batch" xml:space="preserve">
+    <value>一括変更</value>
+  </data>
+  <data name="Ev_Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Ev_ChangeEverywhere" xml:space="preserve">
+    <value>すべての場所で変更…</value>
+  </data>
+  <data name="Batch_Title" xml:space="preserve">
+    <value>一括変更 - {0}</value>
+  </data>
+  <data name="Batch_Heading" xml:space="preserve">
+    <value>変更内容</value>
+  </data>
+  <data name="Batch_Caption" xml:space="preserve">
+    <value>文の中で操作を選びます。下のプレビューに、変更される各エントリの変更前と変更後が表示されます。</value>
+  </data>
+  <data name="Batch_SlotScope" xml:space="preserve">
+    <value>対象のエントリ</value>
+  </data>
+  <data name="Batch_SlotVerb" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Batch_SlotWhich" xml:space="preserve">
+    <value>すべてまたは一部のエントリ</value>
+  </data>
+  <data name="Batch_SlotTarget" xml:space="preserve">
+    <value>用語またはフィールド</value>
+  </data>
+  <data name="Batch_SlotPlace" xml:space="preserve">
+    <value>フィールドの位置</value>
+  </data>
+  <data name="Batch_SlotLanguage" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Batch_SlotMatch" xml:space="preserve">
+    <value>照合方法</value>
+  </data>
+  <data name="Batch_SlotText" xml:space="preserve">
+    <value>照合するテキスト</value>
+  </data>
+  <data name="Batch_SlotValue" xml:space="preserve">
+    <value>新しい値</value>
+  </data>
+  <data name="Batch_MatchCase" xml:space="preserve">
+    <value>大文字と小文字を区別</value>
+  </data>
+  <data name="Batch_ScopeHits" xml:space="preserve">
+    <value>検索結果の {0} 件</value>
+  </data>
+  <data name="Batch_ScopeSelected" xml:space="preserve">
+    <value>選択した {0} 個のエントリ</value>
+  </data>
+  <data name="Batch_ScopeAll" xml:space="preserve">
+    <value>すべてのエントリ ({0})</value>
+  </data>
+  <data name="Batch_VerbChange" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="Batch_VerbSet" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Batch_VerbAdd" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Batch_VerbRemove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Batch_VerbDelete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Batch_WhichAll" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="Batch_WhichWhere" xml:space="preserve">
+    <value>次の条件のエントリ:</value>
+  </data>
+  <data name="Batch_MatchAny" xml:space="preserve">
+    <value>任意の値</value>
+  </data>
+  <data name="Batch_MatchContains" xml:space="preserve">
+    <value>を含む</value>
+  </data>
+  <data name="Batch_MatchExactly" xml:space="preserve">
+    <value>と完全に一致</value>
+  </data>
+  <data name="Batch_MatchStartsWith" xml:space="preserve">
+    <value>で始まる</value>
+  </data>
+  <data name="Batch_MatchWildcard" xml:space="preserve">
+    <value>ワイルドカードに一致</value>
+  </data>
+  <data name="Batch_MatchPattern" xml:space="preserve">
+    <value>パターンに一致</value>
+  </data>
+  <data name="Batch_TargetTerms" xml:space="preserve">
+    <value>用語</value>
+  </data>
+  <data name="Batch_PlaceAll" xml:space="preserve">
+    <value>すべての位置</value>
+  </data>
+  <data name="Batch_PlaceEntry" xml:space="preserve">
+    <value>エントリで</value>
+  </data>
+  <data name="Batch_PlaceLanguage" xml:space="preserve">
+    <value>各言語で</value>
+  </data>
+  <data name="Batch_PlaceTerm" xml:space="preserve">
+    <value>各用語で</value>
+  </data>
+  <data name="Batch_AnyLanguage" xml:space="preserve">
+    <value>すべての言語で</value>
+  </data>
+  <data name="Batch_InLanguage" xml:space="preserve">
+    <value>{0} で</value>
+  </data>
+  <data name="Batch_SentenceChange" xml:space="preserve">
+    <value>{scope} で、{target} {place} {language} が {text} {match} とき、{value} に {verb} 。</value>
+  </data>
+  <data name="Batch_SentenceSet" xml:space="preserve">
+    <value>{scope} で、{target} {place} {language} を {value} に {verb} 。</value>
+  </data>
+  <data name="Batch_SentenceAdd" xml:space="preserve">
+    <value>{scope} で、値 {value} の {target} を {place} {language} {verb} 。</value>
+  </data>
+  <data name="Batch_SentenceRemove" xml:space="preserve">
+    <value>{scope} で、{text} {match} {target} を {place} {language} {verb} 。</value>
+  </data>
+  <data name="Batch_SentenceDelete" xml:space="preserve">
+    <value>{scope} で、{which} {target} {language} が {text} {match} ものを {verb} 。</value>
+  </data>
+  <data name="Batch_SentenceDeleteAll" xml:space="preserve">
+    <value>{scope} で、{which} を {verb} 。</value>
+  </data>
+  <data name="Batch_PatternInvalid" xml:space="preserve">
+    <value>パターンが {0} 文字目で無効です。</value>
+  </data>
+  <data name="Batch_PatternHint" xml:space="preserve">
+    <value>新しい値では、$1 は最初のかっこのグループに一致した部分、$2 は 2 番目のグループに一致した部分になります。</value>
+  </data>
+  <data name="Batch_WildcardHint" xml:space="preserve">
+    <value>* は任意のテキスト、? は 1 文字を表します。値全体が一致する必要があります。</value>
+  </data>
+  <data name="Batch_PreviewTitle" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="Batch_PreviewIncomplete" xml:space="preserve">
+    <value>文を完成させると、変更内容が表示されます。</value>
+  </data>
+  <data name="Batch_PreviewLooking" xml:space="preserve">
+    <value>エントリを調べています…</value>
+  </data>
+  <data name="Batch_PreviewFailed" xml:space="preserve">
+    <value>プレビューを作成できませんでした。理由はログにあります。</value>
+  </data>
+  <data name="Batch_PreviewNone" xml:space="preserve">
+    <value>変更されるエントリはありません。</value>
+  </data>
+  <data name="Batch_PreviewChange" xml:space="preserve">
+    <value>{0} 個のエントリが変更され、{1} 個はそのままです。</value>
+  </data>
+  <data name="Batch_PreviewDelete" xml:space="preserve">
+    <value>{0} 個のエントリが削除され、{1} 個は残ります。</value>
+  </data>
+  <data name="Batch_PreviewSkipped" xml:space="preserve">
+    <value>{0} 個は除外されます。変更すると無効になるためです。</value>
+  </data>
+  <data name="Batch_PreviewFirst" xml:space="preserve">
+    <value>最初の {0} 個を表示しています。</value>
+  </data>
+  <data name="Batch_SkipsTitle" xml:space="preserve">
+    <value>除外</value>
+  </data>
+  <data name="Batch_SkipsTitleCount" xml:space="preserve">
+    <value>除外 ({0})</value>
+  </data>
+  <data name="Batch_SkipRow" xml:space="preserve">
+    <value>エントリ {0}、{1}: {2}</value>
+  </data>
+  <data name="Batch_SkipTimedOut" xml:space="preserve">
+    <value>このエントリでパターンの処理に時間がかかりすぎました</value>
+  </data>
+  <data name="Batch_SampleEntry" xml:space="preserve">
+    <value>エントリ {0}</value>
+  </data>
+  <data name="Batch_SampleDeleted" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Batch_Term" xml:space="preserve">
+    <value>用語</value>
+  </data>
+  <data name="Batch_SpokenAdded" xml:space="preserve">
+    <value>{0} を追加: {1}</value>
+  </data>
+  <data name="Batch_SpokenRemoved" xml:space="preserve">
+    <value>{0} を削除: {1}</value>
+  </data>
+  <data name="Batch_SpokenChanged" xml:space="preserve">
+    <value>{0}: {1} を {2} に</value>
+  </data>
+  <data name="Batch_RunNothing" xml:space="preserve">
+    <value>変更なし</value>
+  </data>
+  <data name="Batch_RunChange" xml:space="preserve">
+    <value>{0} 個のエントリを変更</value>
+  </data>
+  <data name="Batch_RunSet" xml:space="preserve">
+    <value>{0} 個のエントリで設定</value>
+  </data>
+  <data name="Batch_RunAdd" xml:space="preserve">
+    <value>{0} 個のエントリに追加</value>
+  </data>
+  <data name="Batch_RunRemove" xml:space="preserve">
+    <value>{0} 個のエントリから削除</value>
+  </data>
+  <data name="Batch_RunDelete" xml:space="preserve">
+    <value>{0} 個のエントリを削除</value>
+  </data>
+  <data name="Batch_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Batch_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Batch_Running" xml:space="preserve">
+    <value>{0} 個のエントリを変更しています…</value>
+  </data>
+  <data name="Batch_Cancelled" xml:space="preserve">
+    <value>キャンセルしました。何も変更されていません。</value>
+  </data>
+  <data name="Batch_Failed" xml:space="preserve">
+    <value>何も変更されていません: {0}</value>
+  </data>
+  <data name="Batch_DeleteQuestion" xml:space="preserve">
+    <value>{0} 個のエントリを削除しますか? 用語ベースが次に変更されるまで、ステータス バーから元に戻せます。</value>
+  </data>
+  <data name="Batch_DoneChange" xml:space="preserve">
+    <value>{0} 個のエントリを変更しました。</value>
+  </data>
+  <data name="Batch_DoneDelete" xml:space="preserve">
+    <value>{0} 個のエントリを削除しました。</value>
+  </data>
+  <data name="Batch_DoneSkipped" xml:space="preserve">
+    <value>{0} 個を除外しました。</value>
+  </data>
+  <data name="Batch_Undo" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="Batch_UndoName" xml:space="preserve">
+    <value>一括変更を元に戻す</value>
+  </data>
+  <data name="Batch_Undone" xml:space="preserve">
+    <value>{0} 個のエントリを元に戻しました。</value>
+  </data>
+  <data name="Batch_UndoFailed" xml:space="preserve">
+    <value>元に戻せませんでした: {0}</value>
+  </data>
+  <data name="TbErr_BatchChangedSince" xml:space="preserve">
+    <value>一括変更を元に戻せません。その後エントリ {0} が変更されました。</value>
+  </data>
+  <data name="Dup_Menu" xml:space="preserve">
+    <value>重複を検索…</value>
+  </data>
+  <data name="Dup_Title" xml:space="preserve">
+    <value>重複 - {0}</value>
+  </data>
+  <data name="Dup_Heading" xml:space="preserve">
+    <value>重複したエントリ</value>
+  </data>
+  <data name="Dup_Sentence" xml:space="preserve">
+    <value>用語が共通するエントリ</value>
+  </data>
+  <data name="Dup_SlotMatch" xml:space="preserve">
+    <value>用語の比較方法</value>
+  </data>
+  <data name="Dup_Exactly" xml:space="preserve">
+    <value>完全一致</value>
+  </data>
+  <data name="Dup_IgnoringCase" xml:space="preserve">
+    <value>大文字と小文字を区別しない</value>
+  </data>
+  <data name="Dup_IgnoringAccents" xml:space="preserve">
+    <value>大文字小文字とアクセントを区別しない</value>
+  </data>
+  <data name="Dup_Groups" xml:space="preserve">
+    <value>重複エントリのグループ</value>
+  </data>
+  <data name="Dup_Looking" xml:space="preserve">
+    <value>重複を探しています…</value>
+  </data>
+  <data name="Dup_Failed" xml:space="preserve">
+    <value>重複を検索できませんでした。理由はログにあります。</value>
+  </data>
+  <data name="Dup_None" xml:space="preserve">
+    <value>重複はありません。</value>
+  </data>
+  <data name="Dup_Found" xml:space="preserve">
+    <value>{0} グループ、合計 {1} 個のエントリ。</value>
+  </data>
+  <data name="Dup_NoneTitle" xml:space="preserve">
+    <value>重複なし</value>
+  </data>
+  <data name="Dup_NoneText" xml:space="preserve">
+    <value>上で選んだ比較方法では、用語が共通するエントリはありません。</value>
+  </data>
+  <data name="Dup_GroupDetail" xml:space="preserve">
+    <value>{0}、{1} 個のエントリ</value>
+  </data>
+  <data name="Dup_Merge" xml:space="preserve">
+    <value>これらのエントリを結合…</value>
+  </data>
+  <data name="Dup_Open" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="Dup_OpenName" xml:space="preserve">
+    <value>エントリ {0} を開く</value>
+  </data>
+  <data name="Dup_DeleteName" xml:space="preserve">
+    <value>エントリ {0} を削除</value>
+  </data>
+  <data name="Dup_DeleteQuestion" xml:space="preserve">
+    <value>エントリ {0} を削除しますか? 用語ベースが次に変更されるまで、ステータス バーから元に戻せます。</value>
+  </data>
+  <data name="Dup_Deleted" xml:space="preserve">
+    <value>エントリ {0} を削除しました。</value>
+  </data>
+  <data name="Dup_MergeTitle" xml:space="preserve">
+    <value>{0} 個のエントリをエントリ {1} に結合</value>
+  </data>
+  <data name="Dup_MergeCaption" xml:space="preserve">
+    <value>用語とフィールドが結合されます。1 回だけ使えるフィールドの値が異なる場合は、残す値を選んでください。</value>
+  </data>
+  <data name="Dup_NoDifferences" xml:space="preserve">
+    <value>選ぶものはありません。エントリ間に食い違いはありません。</value>
+  </data>
+  <data name="Dup_Option" xml:space="preserve">
+    <value>{0} (エントリ {1})</value>
+  </data>
+  <data name="Dup_MergeProblem" xml:space="preserve">
+    <value>結合したエントリはまだ保存できません: {0}</value>
+  </data>
+  <data name="Dup_Save" xml:space="preserve">
+    <value>エントリ {0} に結合</value>
+  </data>
+  <data name="Dup_Back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="Dup_MergedEntry" xml:space="preserve">
+    <value>結合後のエントリ</value>
+  </data>
+  <data name="Dup_Merged" xml:space="preserve">
+    <value>{0} 個のエントリをエントリ {1} に結合しました。</value>
+  </data>
+  <data name="Dup_ChangedMeanwhile" xml:space="preserve">
+    <value>その間にこれらのエントリのいずれかが変更または削除されました。何も変更されていません。</value>
+  </data>
+  <data name="Cmp_Menu" xml:space="preserve">
+    <value>最適化…</value>
+  </data>
+  <data name="Cmp_Sdltb" xml:space="preserve">
+    <value>.sdltb は保存するたびに新しく最適化された状態で書き込まれます。</value>
+  </data>
+  <data name="Cmp_Nothing" xml:space="preserve">
+    <value>{0} のサイズは {1} で、解放できる空き領域はありません。</value>
+  </data>
+  <data name="Cmp_Question" xml:space="preserve">
+    <value>{0} のサイズは {1} で、そのうち {2} が空き領域です。今すぐ最適化しますか? 先に他のプログラムで閉じてください。</value>
+  </data>
+  <data name="Cmp_Done" xml:space="preserve">
+    <value>{0} を最適化しました: {1} → {2}。</value>
+  </data>
+  <data name="Cmp_Size" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="TbErr_CompactBusy" xml:space="preserve">
+    <value>{0} は別のプログラムが使用中のため最適化できません。</value>
+  </data>
+  <data name="Batch_ScopeFilter" xml:space="preserve">
+    <value>フィルタ {1} の {0} 件のエントリ</value>
+  </data>
+  <data name="Br_Filter" xml:space="preserve">
+    <value>フィルタ</value>
+  </data>
+  <data name="Br_FilterTip" xml:space="preserve">
+    <value>フィルタのエントリだけを表示</value>
+  </data>
+  <data name="Br_FilterNone" xml:space="preserve">
+    <value>すべてのエントリ</value>
+  </data>
+  <data name="Br_FilterNew" xml:space="preserve">
+    <value>新しいフィルタ…</value>
+  </data>
+  <data name="Br_FilterEdit" xml:space="preserve">
+    <value>このフィルタを編集…</value>
+  </data>
+  <data name="Br_FilterCantRun" xml:space="preserve">
+    <value>別のプログラムで作成されたため、vocabula では条件を読み取れません。</value>
+  </data>
+  <data name="Br_FilterOneTermbase" xml:space="preserve">
+    <value>フィルタは一度に 1 つの用語ベースで使用できます。</value>
+  </data>
+  <data name="Br_FilterFailed" xml:space="preserve">
+    <value>フィルタを適用できません。すべてのエントリを表示しています。</value>
+  </data>
+  <data name="Br_InFilter" xml:space="preserve">
+    <value>(フィルタ: {0})</value>
+  </data>
+  <data name="Br_IndexCountFiltered" xml:space="preserve">
+    <value>フィルタ {2} の {1} の用語 {0:N0} 件</value>
+  </data>
+  <data name="Dup_AmongAll" xml:space="preserve">
+    <value>すべてのエントリの中で</value>
+  </data>
+  <data name="Dup_AmongFilter" xml:space="preserve">
+    <value>{0} のエントリの中で</value>
+  </data>
+  <data name="Dup_SlotAmong" xml:space="preserve">
+    <value>対象のエントリ</value>
+  </data>
+  <data name="Filter_Title" xml:space="preserve">
+    <value>フィルタ - {0}</value>
+  </data>
+  <data name="Filter_HeadingNew" xml:space="preserve">
+    <value>新しいフィルタ</value>
+  </data>
+  <data name="Filter_HeadingEdit" xml:space="preserve">
+    <value>フィルタの編集</value>
+  </data>
+  <data name="Filter_Caption" xml:space="preserve">
+    <value>これらの条件を満たすエントリだけを表示します。「かつ」で結ばれた条件は「または」で結ばれた条件より先にまとめて評価されます。</value>
+  </data>
+  <data name="Filter_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Filter_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Filter_Conditions" xml:space="preserve">
+    <value>条件</value>
+  </data>
+  <data name="Filter_AddCondition" xml:space="preserve">
+    <value>条件を追加</value>
+  </data>
+  <data name="Filter_RemoveCondition" xml:space="preserve">
+    <value>この条件を削除</value>
+  </data>
+  <data name="Filter_ConditionName" xml:space="preserve">
+    <value>条件 {0}</value>
+  </data>
+  <data name="Filter_RowFirst" xml:space="preserve">
+    <value>エントリの条件: {subject} {language} が {value} {operator}</value>
+  </data>
+  <data name="Filter_Row" xml:space="preserve">
+    <value>{join} {subject} {language} が {value} {operator}</value>
+  </data>
+  <data name="Filter_RowBetween" xml:space="preserve">
+    <value>{value} から {second} の間</value>
+  </data>
+  <data name="Filter_JoinAnd" xml:space="preserve">
+    <value>かつ</value>
+  </data>
+  <data name="Filter_JoinOr" xml:space="preserve">
+    <value>または</value>
+  </data>
+  <data name="Filter_SlotJoin" xml:space="preserve">
+    <value>前の条件との結び方</value>
+  </data>
+  <data name="Filter_SlotSubject" xml:space="preserve">
+    <value>対象</value>
+  </data>
+  <data name="Filter_SlotOperator" xml:space="preserve">
+    <value>比較方法</value>
+  </data>
+  <data name="Filter_SlotValue" xml:space="preserve">
+    <value>値</value>
+  </data>
+  <data name="Filter_SlotValue2" xml:space="preserve">
+    <value>2 つ目の値</value>
+  </data>
+  <data name="Filter_SourceLanguage" xml:space="preserve">
+    <value>原文言語で</value>
+  </data>
+  <data name="Filter_TargetLanguage" xml:space="preserve">
+    <value>訳文言語で</value>
+  </data>
+  <data name="Filter_SubjectTerm" xml:space="preserve">
+    <value>用語</value>
+  </data>
+  <data name="Filter_SubjectFirstTerm" xml:space="preserve">
+    <value>最初の用語</value>
+  </data>
+  <data name="Filter_FieldAt" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Filter_SubjectCreatedOn" xml:space="preserve">
+    <value>作成日</value>
+  </data>
+  <data name="Filter_SubjectChangedOn" xml:space="preserve">
+    <value>最終変更日</value>
+  </data>
+  <data name="Filter_SubjectCreatedBy" xml:space="preserve">
+    <value>作成者</value>
+  </data>
+  <data name="Filter_SubjectChangedBy" xml:space="preserve">
+    <value>最終変更者</value>
+  </data>
+  <data name="Filter_SubjectEntryNumber" xml:space="preserve">
+    <value>エントリ番号</value>
+  </data>
+  <data name="Filter_OpIs" xml:space="preserve">
+    <value>と一致する</value>
+  </data>
+  <data name="Filter_OpIsNot" xml:space="preserve">
+    <value>と一致しない</value>
+  </data>
+  <data name="Filter_OpStartsWith" xml:space="preserve">
+    <value>で始まる</value>
+  </data>
+  <data name="Filter_OpNotStartsWith" xml:space="preserve">
+    <value>で始まらない</value>
+  </data>
+  <data name="Filter_OpContains" xml:space="preserve">
+    <value>を含む</value>
+  </data>
+  <data name="Filter_OpNotContains" xml:space="preserve">
+    <value>を含まない</value>
+  </data>
+  <data name="Filter_OpEndsWith" xml:space="preserve">
+    <value>で終わる</value>
+  </data>
+  <data name="Filter_OpExists" xml:space="preserve">
+    <value>存在する</value>
+  </data>
+  <data name="Filter_OpMissing" xml:space="preserve">
+    <value>存在しない</value>
+  </data>
+  <data name="Filter_OpSynonyms" xml:space="preserve">
+    <value>同義語がある</value>
+  </data>
+  <data name="Filter_OpNoSynonyms" xml:space="preserve">
+    <value>同義語がない</value>
+  </data>
+  <data name="Filter_OpHasLink" xml:space="preserve">
+    <value>相互参照がある</value>
+  </data>
+  <data name="Filter_OpLinksTo" xml:space="preserve">
+    <value>への相互参照がある</value>
+  </data>
+  <data name="Filter_OpMore" xml:space="preserve">
+    <value>より大きい</value>
+  </data>
+  <data name="Filter_OpLess" xml:space="preserve">
+    <value>より小さい</value>
+  </data>
+  <data name="Filter_OpBetween" xml:space="preserve">
+    <value>である</value>
+  </data>
+  <data name="Filter_OpOn" xml:space="preserve">
+    <value>である</value>
+  </data>
+  <data name="Filter_OpNotOn" xml:space="preserve">
+    <value>ではない</value>
+  </data>
+  <data name="Filter_OpAfter" xml:space="preserve">
+    <value>より後</value>
+  </data>
+  <data name="Filter_OpBefore" xml:space="preserve">
+    <value>より前</value>
+  </data>
+  <data name="Filter_OpTicked" xml:space="preserve">
+    <value>オンである</value>
+  </data>
+  <data name="Filter_OpNotTicked" xml:space="preserve">
+    <value>オフである</value>
+  </data>
+  <data name="Filter_DateHint" xml:space="preserve">
+    <value>日付は 2026-11-28 の形式で入力します。</value>
+  </data>
+  <data name="Filter_LanguagesNote" xml:space="preserve">
+    <value>原文言語と訳文言語は用語パネルで選択したもので、現在は {0} と {1} です。</value>
+  </data>
+  <data name="Filter_Incomplete" xml:space="preserve">
+    <value>条件を完成させると、一致するエントリの数が表示されます。</value>
+  </data>
+  <data name="Filter_Counting" xml:space="preserve">
+    <value>カウント中…</value>
+  </data>
+  <data name="Filter_Count" xml:space="preserve">
+    <value>{1} 件中 {0} 件のエントリが一致します。</value>
+  </data>
+  <data name="Filter_CountFailed" xml:space="preserve">
+    <value>エントリを数えられません。</value>
+  </data>
+  <data name="Filter_Save" xml:space="preserve">
+    <value>フィルタを保存</value>
+  </data>
+  <data name="Filter_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Filter_Delete" xml:space="preserve">
+    <value>フィルタを削除</value>
+  </data>
+  <data name="Filter_DeleteQuestion" xml:space="preserve">
+    <value>フィルタ {0} を削除しますか? 元に戻すことはできません。</value>
+  </data>
+  <data name="Filter_Saved" xml:space="preserve">
+    <value>フィルタ {0} を保存しました。</value>
+  </data>
+  <data name="Filter_Deleted" xml:space="preserve">
+    <value>フィルタ {0} を削除しました。</value>
+  </data>
+  <data name="Filter_ExampleName" xml:space="preserve">
+    <value>承認済み、訳文用語なし</value>
+  </data>
+  <data name="Filter_StarterSynonyms" xml:space="preserve">
+    <value>原文に同義語あり</value>
+  </data>
+  <data name="Filter_StarterSynonymsText" xml:space="preserve">
+    <value>原文言語に複数の用語があるエントリ。</value>
+  </data>
+  <data name="Filter_StarterNoTarget" xml:space="preserve">
+    <value>訳文用語なし</value>
+  </data>
+  <data name="Filter_StarterNoTargetText" xml:space="preserve">
+    <value>訳文言語に用語がないエントリ。</value>
+  </data>
+  <data name="TbErr_FilterNameTaken" xml:space="preserve">
+    <value>{0} という名前のフィルタは既にあります。</value>
+  </data>
+  <data name="Br_InputModel" xml:space="preserve">
+    <value>入力モデル</value>
+  </data>
+  <data name="Br_InputModelTip" xml:space="preserve">
+    <value>新しいエントリは、ここで選んだ入力モデルのフィールドと値で始まります</value>
+  </data>
+  <data name="Br_InputModelNone" xml:space="preserve">
+    <value>入力モデルなし</value>
+  </data>
+  <data name="Br_InputModelNew" xml:space="preserve">
+    <value>新しい入力モデル…</value>
+  </data>
+  <data name="Br_InputModelEdit" xml:space="preserve">
+    <value>この入力モデルを編集…</value>
+  </data>
+  <data name="Br_InputModelOneTermbase" xml:space="preserve">
+    <value>入力モデルは一度に 1 つの用語ベースで使います。</value>
+  </data>
+  <data name="InputModel_Title" xml:space="preserve">
+    <value>入力モデル: {0}</value>
+  </data>
+  <data name="InputModel_HeadingNew" xml:space="preserve">
+    <value>新しい入力モデル</value>
+  </data>
+  <data name="InputModel_HeadingEdit" xml:space="preserve">
+    <value>入力モデル</value>
+  </data>
+  <data name="InputModel_Caption" xml:space="preserve">
+    <value>新しいエントリは、ここでチェックしたフィールドとその値で始まります。入力モデルは用語ベースに保存されるため、それを読む他のプログラムでも同じように新しいエントリを始められます。</value>
+  </data>
+  <data name="InputModel_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="InputModel_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="InputModel_IncludeName" xml:space="preserve">
+    <value>新しいエントリを {0} で始める</value>
+  </data>
+  <data name="InputModel_ValueName" xml:space="preserve">
+    <value>{0} の初期値</value>
+  </data>
+  <data name="InputModel_NoValue" xml:space="preserve">
+    <value>(なし)</value>
+  </data>
+  <data name="InputModel_Required" xml:space="preserve">
+    <value>必須</value>
+  </data>
+  <data name="InputModel_RequiredName" xml:space="preserve">
+    <value>{0} は入力が必要です</value>
+  </data>
+  <data name="InputModel_RequiredByDefinition" xml:space="preserve">
+    <value>用語ベースの定義で、このフィールドはすでに必須です。</value>
+  </data>
+  <data name="InputModel_ReadOnly" xml:space="preserve">
+    <value>読み取り専用</value>
+  </data>
+  <data name="InputModel_ReadOnlyName" xml:space="preserve">
+    <value>{0} は変更できません</value>
+  </data>
+  <data name="InputModel_ReadOnlyTip" xml:space="preserve">
+    <value>値のある読み取り専用フィールドは、エディターで変更も削除もできません。</value>
+  </data>
+  <data name="InputModel_NoFields" xml:space="preserve">
+    <value>ここにはフィールドがありません。</value>
+  </data>
+  <data name="InputModel_NoFieldsAtAll" xml:space="preserve">
+    <value>用語ベースにはまだフィールドがありません。先に [用語ベースの定義…] で追加してください。</value>
+  </data>
+  <data name="InputModel_ChooseField" xml:space="preserve">
+    <value>フィールドを 1 つ以上チェックしてください。</value>
+  </data>
+  <data name="InputModel_Save" xml:space="preserve">
+    <value>入力モデルを保存</value>
+  </data>
+  <data name="InputModel_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="InputModel_Delete" xml:space="preserve">
+    <value>入力モデルを削除</value>
+  </data>
+  <data name="InputModel_DeleteQuestion" xml:space="preserve">
+    <value>入力モデル {0} を削除しますか?</value>
+  </data>
+  <data name="InputModel_Saved" xml:space="preserve">
+    <value>入力モデル {0} を保存しました。</value>
+  </data>
+  <data name="InputModel_Deleted" xml:space="preserve">
+    <value>入力モデル {0} を削除しました。</value>
+  </data>
+  <data name="InputModel_ExampleName" xml:space="preserve">
+    <value>翻訳者</value>
+  </data>
+  <data name="Ed_ReadOnlyField" xml:space="preserve">
+    <value>入力モデルにより、このフィールドは読み取り専用です。</value>
+  </data>
+  <data name="TbErr_InputModelNameTaken" xml:space="preserve">
+    <value>{0} という入力モデルはすでにあります。</value>
+  </data>
+  <!-- Assistant (TDD 12, #18) -->
+  <data name="Asst_AddKeyFirst" xml:space="preserve">
+    <value>[設定] › [アシスタント] で {0} の API キーを追加してから、もう一度質問してください。</value>
+  </data>
+  <data name="Asst_AiService" xml:space="preserve">
+    <value>AI サービス</value>
+  </data>
+  <data name="Asst_LocalAiService" xml:space="preserve">
+    <value>このコンピューター上の AI サービス</value>
+  </data>
+  <data name="Asst_Allow" xml:space="preserve">
+    <value>許可</value>
+  </data>
+  <data name="Asst_AllowThis" xml:space="preserve">
+    <value>これを許可しますか?</value>
+  </data>
+  <data name="Asst_Allowed" xml:space="preserve">
+    <value>許可しました</value>
+  </data>
+  <data name="Asst_AllowedAlways" xml:space="preserve">
+    <value>許可しました (このツールは常に)</value>
+  </data>
+  <data name="Asst_AlwaysAllow" xml:space="preserve">
+    <value>常に許可</value>
+  </data>
+  <data name="Asst_AlwaysAllowTip" xml:space="preserve">
+    <value>今後は確認せずにこのツールを許可します ([設定] › [アシスタント] で元に戻せます)</value>
+  </data>
+  <data name="Asst_ApiKey" xml:space="preserve">
+    <value>API キー</value>
+  </data>
+  <data name="Asst_Arguments" xml:space="preserve">
+    <value>送信内容</value>
+  </data>
+  <data name="Asst_Result" xml:space="preserve">
+    <value>返された内容</value>
+  </data>
+  <data name="Asst_Asked" xml:space="preserve">
+    <value>確認済み</value>
+  </data>
+  <data name="Asst_ChangesMade" xml:space="preserve">
+    <value>この要求で変更された内容</value>
+  </data>
+  <data name="Asst_ChooseModel" xml:space="preserve">
+    <value>モデルが選択されていません。[設定] › [アシスタント] で選択してください。</value>
+  </data>
+  <data name="Asst_ClearPrompt" xml:space="preserve">
+    <value>新しい会話を始めますか? アシスタントはこの会話を忘れ、元に戻すことはできません。</value>
+  </data>
+  <data name="Asst_Cleared" xml:space="preserve">
+    <value>アシスタントとの新しい会話を始めました。</value>
+  </data>
+  <data name="Asst_Conversation" xml:space="preserve">
+    <value>アシスタントとの会話</value>
+  </data>
+  <data name="Asst_Copied" xml:space="preserve">
+    <value>コピーしました</value>
+  </data>
+  <data name="Asst_Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Asst_CopyConversation" xml:space="preserve">
+    <value>会話をコピー</value>
+  </data>
+  <data name="Asst_CopyTip" xml:space="preserve">
+    <value>この回答をコピー</value>
+  </data>
+  <data name="Asst_CutShort" xml:space="preserve">
+    <value>回答の最大長の設定 ({0:N0} トークン。推論モデルは推論もこれに含めます) で回答が途中で切れました。[設定] › [アシスタント] で上げてください。</value>
+  </data>
+  <data name="Asst_Decline" xml:space="preserve">
+    <value>拒否</value>
+  </data>
+  <data name="Asst_Declined" xml:space="preserve">
+    <value>拒否しました</value>
+  </data>
+  <data name="Asst_Done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Asst_EmptyHeading" xml:space="preserve">
+    <value>用語ベースについて質問する</value>
+  </data>
+  <data name="Asst_EmptyText" xml:space="preserve">
+    <value>アシスタントは開いている用語ベースを検索して読み取り、エントリを追加・変更します。変更はあなたの承認を待ち、要求ごとの変更は元に戻せます。</value>
+  </data>
+  <data name="Asst_Endpoint" xml:space="preserve">
+    <value>アドレス</value>
+  </data>
+  <data name="Asst_EndpointHint" xml:space="preserve">
+    <value>サービスのベース アドレスです。一覧から選ぶか、Azure OpenAI リソースのアドレスなど別のアドレスを入力してください。</value>
+  </data>
+  <data name="Asst_EntriesRead" xml:space="preserve">
+    <value>読み取ったエントリ: {0}</value>
+  </data>
+  <data name="Asst_EntryShown" xml:space="preserve">
+    <value>エントリ {0} を表示しました</value>
+  </data>
+  <data name="Asst_Failed" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="Asst_HelpContents" xml:space="preserve">
+    <value>目次</value>
+  </data>
+  <data name="Asst_HideDetails" xml:space="preserve">
+    <value>詳細を隠す</value>
+  </data>
+  <data name="Asst_ShowDetails" xml:space="preserve">
+    <value>詳細を表示</value>
+  </data>
+  <data name="Asst_HitsFound" xml:space="preserve">
+    <value>検索結果: {0:N0}</value>
+  </data>
+  <data name="Asst_HitsHeading" xml:space="preserve">
+    <value>{1} の検索結果 {0:N0} 件</value>
+  </data>
+  <data name="Asst_InputName" xml:space="preserve">
+    <value>アシスタントへのメッセージ</value>
+  </data>
+  <data name="Asst_InputTip" xml:space="preserve">
+    <value>Enter で送信、Shift+Enter で改行、Esc で要求を停止します。/clear で新しい会話を始めます。</value>
+  </data>
+  <data name="Asst_Instructions" xml:space="preserve">
+    <value>独自の指示</value>
+  </data>
+  <data name="Asst_InstructionsHint" xml:space="preserve">
+    <value>すべての会話に追加されます (例: 新しいエントリに付けるステータス)。</value>
+  </data>
+  <data name="Asst_KeyNone" xml:space="preserve">
+    <value>キーはまだ保存されていません。</value>
+  </data>
+  <data name="Asst_KeySaved" xml:space="preserve">
+    <value>このサービスのキーは保存されています。</value>
+  </data>
+  <data name="Asst_LanguagePair" xml:space="preserve">
+    <value>{0} → {1}</value>
+  </data>
+  <data name="Asst_LeftOut" xml:space="preserve">
+    <value>Ollama に設定したコンテキスト サイズ ({0:N0} トークン) に収めるため、この要求では会話の前の部分を省きました。</value>
+  </data>
+  <data name="Asst_ListModels" xml:space="preserve">
+    <value>サービスのモデルを一覧表示</value>
+  </data>
+  <data name="Asst_LoadingModels" xml:space="preserve">
+    <value>サービスにモデルを問い合わせています…</value>
+  </data>
+  <data name="Asst_MaxSteps" xml:space="preserve">
+    <value>要求あたりのステップ数</value>
+  </data>
+  <data name="Asst_MaxStepsHint" xml:space="preserve">
+    <value>1 つの要求でアシスタントがモデルに戻る最大回数 (1 ～ 100)。</value>
+  </data>
+  <data name="Asst_MaxTokens" xml:space="preserve">
+    <value>回答の最大長 (トークン)</value>
+  </data>
+  <data name="Asst_MaxTokensHint" xml:space="preserve">
+    <value>256 ～ 64,000。推論モデルは推論もこれに含めます。</value>
+  </data>
+  <data name="Asst_Model" xml:space="preserve">
+    <value>モデル</value>
+  </data>
+  <data name="Asst_ModelHint" xml:space="preserve">
+    <value>モデル名を入力するか、サービスが提供するモデルを一覧表示してください。</value>
+  </data>
+  <data name="Asst_ModelMissing" xml:space="preserve">
+    <value>モデル {0} は Ollama にインストールされていません。インストール済み: {1}。[設定] › [アシスタント] で選択してください。</value>
+  </data>
+  <data name="Asst_ModelMissingNone" xml:space="preserve">
+    <value>モデル {0} は Ollama にインストールされていません。Ollama にはまだモデルがありません。</value>
+  </data>
+  <data name="Asst_ModelNotOnService" xml:space="preserve">
+    <value>このサービスは {0} を提供していません。サービスのモデルから選んでください。</value>
+  </data>
+  <data name="Asst_ModelsAfterConnect" xml:space="preserve">
+    <value>サービスに接続できませんでした。キーを追加するか、このコンピューター上で動くサービスなら起動してください。</value>
+  </data>
+  <data name="Asst_ModelsFound" xml:space="preserve">
+    <value>サービスは {0:N0} 個のモデルを提供しています。</value>
+  </data>
+  <data name="Asst_NewConversationTip" xml:space="preserve">
+    <value>新しい会話 (アシスタントはこの会話を忘れます)</value>
+  </data>
+  <data name="Asst_NoAnswer" xml:space="preserve">
+    <value>モデルから回答がありませんでした。言い方を変えて、もう一度質問してください。</value>
+  </data>
+  <data name="Asst_NoChangesMade" xml:space="preserve">
+    <value>上の回答の内容にかかわらず、この要求では何も変更されていません。</value>
+  </data>
+  <data name="Asst_NoModels" xml:space="preserve">
+    <value>サービスにはモデルがありません。</value>
+  </data>
+  <data name="Asst_NotPossible" xml:space="preserve">
+    <value>実行できません</value>
+  </data>
+  <data name="Asst_OllamaAutoStart" xml:space="preserve">
+    <value>アシスタントが必要とするときに Ollama を起動する</value>
+  </data>
+  <data name="Asst_OllamaChecking" xml:space="preserve">
+    <value>Ollama が実行中か確認しています…</value>
+  </data>
+  <data name="Asst_OllamaContext" xml:space="preserve">
+    <value>コンテキスト サイズ (トークン)</value>
+  </data>
+  <data name="Asst_OllamaContextHint" xml:space="preserve">
+    <value>モデルが一度に参照する会話の量 (2,048 ～ 131,072)。大きくするとビデオ メモリが多く必要です。</value>
+  </data>
+  <data name="Asst_OllamaDidNotStart" xml:space="preserve">
+    <value>Ollama を起動できませんでした: {0}</value>
+  </data>
+  <data name="Asst_OllamaExited" xml:space="preserve">
+    <value>Ollama はすぐに停止しました (終了コード {0})。</value>
+  </data>
+  <data name="Asst_OllamaMissing" xml:space="preserve">
+    <value>このコンピューターには Ollama がインストールされていません。</value>
+  </data>
+  <data name="Asst_OllamaNoAnswer" xml:space="preserve">
+    <value>Ollama から 30 秒以内に応答がありませんでした。</value>
+  </data>
+  <data name="Asst_OllamaNotRunning" xml:space="preserve">
+    <value>Ollama が実行されていません。[設定] › [アシスタント] で起動するか、必要なときに vocabula に起動させてください。</value>
+  </data>
+  <data name="Asst_OllamaRunning" xml:space="preserve">
+    <value>Ollama は実行中です。</value>
+  </data>
+  <data name="Asst_OllamaRunningHere" xml:space="preserve">
+    <value>Ollama は vocabula によって起動され、実行中です。</value>
+  </data>
+  <data name="Asst_OllamaStart" xml:space="preserve">
+    <value>Ollama を起動または停止</value>
+  </data>
+  <data name="Asst_OllamaStopped" xml:space="preserve">
+    <value>Ollama は実行されていません。</value>
+  </data>
+  <data name="Asst_OllamaStopsHint" xml:space="preserve">
+    <value>Ollama はウィンドウなしで実行されます。vocabula が起動した場合は vocabula を閉じると停止し、それ以外の方法で起動した Ollama は実行されたままです。</value>
+  </data>
+  <data name="Asst_OllamaThink" xml:space="preserve">
+    <value>回答の前にモデルに考えさせる (遅くなり、コンテキストを多く使います)</value>
+  </data>
+  <data name="Asst_Open" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="Asst_OpenName" xml:space="preserve">
+    <value>{0} を開く</value>
+  </data>
+  <data name="Asst_OpenTip" xml:space="preserve">
+    <value>このエントリを [用語] パネルに表示</value>
+  </data>
+  <data name="Asst_PolicyAllow" xml:space="preserve">
+    <value>許可</value>
+  </data>
+  <data name="Asst_PolicyAlwaysAsk" xml:space="preserve">
+    <value>常に確認</value>
+  </data>
+  <data name="Asst_PolicyAsk" xml:space="preserve">
+    <value>先に確認</value>
+  </data>
+  <data name="Asst_PolicyOff" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="Asst_ProgramAsked" xml:space="preserve">
+    <value>{0} が確認を求めました</value>
+  </data>
+  <data name="Asst_ProgramAsks" xml:space="preserve">
+    <value>{0} が確認を求めています: 許可しますか?</value>
+  </data>
+  <data name="Asst_Provider" xml:space="preserve">
+    <value>サービス</value>
+  </data>
+  <data name="Asst_ProviderCompatible" xml:space="preserve">
+    <value>OpenAI 互換 (Azure OpenAI、Gemini、Mistral、DeepSeek、Ollama、LM Studio…)</value>
+  </data>
+  <data name="Asst_ProviderError" xml:space="preserve">
+    <value>{0} の応答 {1}: {2}</value>
+  </data>
+  <data name="Asst_ProviderErrorKey" xml:space="preserve">
+    <value>{0} の応答 {1}: {2} [設定] › [アシスタント] で API キーを確認してください。</value>
+  </data>
+  <data name="Asst_ProviderNoAnswer" xml:space="preserve">
+    <value>{0} から回答がありませんでした。</value>
+  </data>
+  <data name="Asst_ProviderNotJson" xml:space="preserve">
+    <value>{0} から JSON ではない回答が返されました。</value>
+  </data>
+  <data name="Asst_ProviderTimeout" xml:space="preserve">
+    <value>{0} から 5 分以内に回答がありませんでした。</value>
+  </data>
+  <data name="Asst_ProviderUnreachable" xml:space="preserve">
+    <value>{0} に接続できませんでした: {1}</value>
+  </data>
+  <data name="Asst_RemoveKey" xml:space="preserve">
+    <value>キーを削除</value>
+  </data>
+  <data name="Asst_ReplyReady" xml:space="preserve">
+    <value>アシスタントが回答しました。</value>
+  </data>
+  <data name="Asst_Revert" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="Asst_RevertFailed" xml:space="preserve">
+    <value>元に戻せませんでした: {0}</value>
+  </data>
+  <data name="Asst_RevertTip" xml:space="preserve">
+    <value>この要求による変更を元に戻す</value>
+  </data>
+  <data name="Asst_Reverted" xml:space="preserve">
+    <value>元に戻しました。</value>
+  </data>
+  <data name="Asst_Running" xml:space="preserve">
+    <value>実行中…</value>
+  </data>
+  <data name="Asst_Send" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="Asst_SendTip" xml:space="preserve">
+    <value>送信 (Enter)</value>
+  </data>
+  <data name="Asst_SetUpBanner" xml:space="preserve">
+    <value>質問する前に、[設定] で AI モデルを選び、その API キーを追加してください。</value>
+  </data>
+  <data name="Asst_ShowAll" xml:space="preserve">
+    <value>すべて ({0:N0} 件) 表示</value>
+  </data>
+  <data name="Asst_SkipApprovals" xml:space="preserve">
+    <value>ツールの実行前に確認しない。エントリの削除と統合は引き続き確認します。</value>
+  </data>
+  <data name="Asst_StartingOllama" xml:space="preserve">
+    <value>Ollama を起動しています…</value>
+  </data>
+  <data name="Asst_Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Asst_StopTip" xml:space="preserve">
+    <value>要求を停止 (Esc)</value>
+  </data>
+  <data name="Asst_Stopped" xml:space="preserve">
+    <value>停止しました。</value>
+  </data>
+  <data name="Asst_StoppedAfterSteps" xml:space="preserve">
+    <value>{0} ステップで停止しました ([設定] › [アシスタント])。必要なら続けるよう依頼してください。</value>
+  </data>
+  <data name="Asst_TermbaseClosed" xml:space="preserve">
+    <value>{0} はもう開いていません。</value>
+  </data>
+  <data name="Asst_TermbasesFound" xml:space="preserve">
+    <value>用語ベース: {0}</value>
+  </data>
+  <data name="Asst_TermsListed" xml:space="preserve">
+    <value>{1:N0} 件中 {0:N0} 件の用語</value>
+  </data>
+  <data name="Asst_Test" xml:space="preserve">
+    <value>テスト</value>
+  </data>
+  <data name="Asst_TestOk" xml:space="preserve">
+    <value>{0} の回答: {1}</value>
+  </data>
+  <data name="Asst_TestTimedOut" xml:space="preserve">
+    <value>モデルから 1 分以内に回答がありませんでした。</value>
+  </data>
+  <data name="Asst_TestTip" xml:space="preserve">
+    <value>この設定でモデルに短いメッセージを 1 つ送信</value>
+  </data>
+  <data name="Asst_Testing" xml:space="preserve">
+    <value>テストしています…</value>
+  </data>
+  <data name="Asst_Thinking" xml:space="preserve">
+    <value>考えています…</value>
+  </data>
+  <data name="Asst_ThinkingResults" xml:space="preserve">
+    <value>結果について考えています…</value>
+  </data>
+  <data name="Asst_TooLong" xml:space="preserve">
+    <value>会話がモデルにとって長すぎる可能性があります。新しい会話を始めるか、/clear と入力してください。</value>
+  </data>
+  <data name="Asst_TooLongOllama" xml:space="preserve">
+    <value>会話が Ollama に設定したコンテキスト サイズ ({0:N0} トークン) に対して長すぎます。新しい会話を始めるか、[設定] › [アシスタント] でコンテキスト サイズを上げてください。</value>
+  </data>
+  <data name="Asst_ToolCount" xml:space="preserve">
+    <value>ツール {0} 個</value>
+  </data>
+  <data name="Asst_ToolDetailsTip" xml:space="preserve">
+    <value>送信内容と返された内容の表示を切り替える</value>
+  </data>
+  <data name="Asst_ToolsHeader" xml:space="preserve">
+    <value>ツール</value>
+  </data>
+  <data name="Asst_ToolsHint" xml:space="preserve">
+    <value>アシスタントが自分で実行できること。エントリを変更するツールは既定で先に確認し、エントリの削除と統合は常に確認します。</value>
+  </data>
+  <data name="Asst_ToolsInGroups" xml:space="preserve">
+    <value>このコンピューター上のモデルにはグループ単位で送信</value>
+  </data>
+  <data name="Asst_UseTool" xml:space="preserve">
+    <value>{0} を使用します。</value>
+  </data>
+  <data name="Asst_WaitingForAnswer" xml:space="preserve">
+    <value>あなたの回答を待っています…</value>
+  </data>
+  <data name="Asst_WhatIsSent" xml:space="preserve">
+    <value>アシスタントは、要求と読み取った用語やエントリを、ここで選んだ AI サービスに送信します。Ollama などこのコンピューター上のサービスなら、すべてがこのコンピューター内にとどまります。キーは Windows アカウント用に暗号化されます。</value>
+  </data>
+  <data name="Asst_You" xml:space="preserve">
+    <value>あなた</value>
+  </data>
+  <data name="Asst_YouDeclined" xml:space="preserve">
+    <value>拒否しました。</value>
+  </data>
+  <data name="Asst_Tool_GetContext" xml:space="preserve">
+    <value>画面の内容を確認</value>
+  </data>
+  <data name="Asst_Tool_GetEntry" xml:space="preserve">
+    <value>エントリを読み取る</value>
+  </data>
+  <data name="Asst_Tool_GetTermbase" xml:space="preserve">
+    <value>用語ベースの定義を読み取る</value>
+  </data>
+  <data name="Asst_Tool_ListEntries" xml:space="preserve">
+    <value>エントリを一覧表示</value>
+  </data>
+  <data name="Asst_Tool_ListTermbases" xml:space="preserve">
+    <value>用語ベースを一覧表示</value>
+  </data>
+  <data name="Asst_Tool_ReadHelp" xml:space="preserve">
+    <value>ヘルプを読む</value>
+  </data>
+  <data name="Asst_Tool_SearchTerms" xml:space="preserve">
+    <value>用語を検索</value>
+  </data>
+  <data name="Asst_Tool_ShowEntry" xml:space="preserve">
+    <value>エントリを表示</value>
+  </data>
+  <data name="Asst_Tool_UseTools" xml:space="preserve">
+    <value>ツールを追加</value>
+  </data>
+  <data name="Kb_Assistant" xml:space="preserve">
+    <value>アシスタントを表示</value>
+  </data>
+  <data name="Opt_OtherPrograms" xml:space="preserve">
+    <value>他のプログラム</value>
+  </data>
+  <data name="Opt_ServerIntro" xml:space="preserve">
+    <value>Claude Desktop や Claude Code など、このコンピューター上の他のプログラムは、Model Context Protocol (MCP) を通じて、vocabula で開いている用語ベースに対してアシスタントのツールを使用できます。接続できるのは、トークンを持つこのコンピューター上のプログラムだけで、vocabula が開いている間に限られます。</value>
+  </data>
+  <data name="Opt_ServerOn" xml:space="preserve">
+    <value>他のプログラムに vocabula のツールの使用を許可する</value>
+  </data>
+  <data name="Opt_ServerPort" xml:space="preserve">
+    <value>ポート</value>
+  </data>
+  <data name="Opt_ServerConnect" xml:space="preserve">
+    <value>プログラムの接続</value>
+  </data>
+  <data name="Opt_CopyDesktop" xml:space="preserve">
+    <value>Claude Desktop 用にコピー</value>
+  </data>
+  <data name="Opt_CopyDesktopTip" xml:space="preserve">
+    <value>Claude Desktop の構成ファイル用の項目をコピーします (vocabula のリレーを起動します)</value>
+  </data>
+  <data name="Opt_CopyCode" xml:space="preserve">
+    <value>Claude Code 用にコピー</value>
+  </data>
+  <data name="Opt_CopyCodeTip" xml:space="preserve">
+    <value>トークン付きで vocabula を Claude Code に追加するコマンドをコピー</value>
+  </data>
+  <data name="Opt_CopiedDesktop" xml:space="preserve">
+    <value>コピーしました。Claude Desktop の構成の mcpServers に追加し、ここで [OK] を押してから Claude Desktop を再起動してください。</value>
+  </data>
+  <data name="Opt_CopiedCode" xml:space="preserve">
+    <value>コピーしました。ここで [OK] を押してから、ターミナルでコマンドを実行してください。</value>
+  </data>
+  <data name="Opt_NewToken" xml:space="preserve">
+    <value>新しいトークン</value>
+  </data>
+  <data name="Opt_NewTokenTip" xml:space="preserve">
+    <value>新しいトークンを作成します。古いトークンを使うプログラムは接続し直す必要があります</value>
+  </data>
+  <data name="Opt_TokenRenewed" xml:space="preserve">
+    <value>新しいトークンを作成しました。[OK] を押して保存し、各プログラムを接続し直してください。</value>
+  </data>
+  <data name="Opt_ServerApprovals" xml:space="preserve">
+    <value>エントリを変更するツールは、どのプログラムから呼び出されても、まず vocabula のアシスタント ペインで確認を求めます。変更はそこで元に戻せます。</value>
+  </data>
+  <!-- Assistant's editing and checking tools (TDD 12, #18) -->
+  <data name="Asst_AndMore" xml:space="preserve">
+    <value>{0} ほか {1} 件</value>
+  </data>
+  <data name="Asst_AddedHeading" xml:space="preserve">
+    <value>{0:N0} 件のエントリを追加しました</value>
+  </data>
+  <data name="Asst_BatchDone" xml:space="preserve">
+    <value>変更: {0:N0}、削除: {1:N0}</value>
+  </data>
+  <data name="Asst_BatchWouldChange" xml:space="preserve">
+    <value>変更対象: {0:N0}</value>
+  </data>
+  <data name="Asst_Chg_Added" xml:space="preserve">
+    <value>{0}: 追加したエントリ: {1}</value>
+  </data>
+  <data name="Asst_Chg_Updated" xml:space="preserve">
+    <value>{0}: 変更したエントリ: {1}</value>
+  </data>
+  <data name="Asst_Chg_Deleted" xml:space="preserve">
+    <value>{0}: 削除したエントリ: {1}</value>
+  </data>
+  <data name="Asst_Chg_Batch" xml:space="preserve">
+    <value>{0}: 一括変更、{1:N0} 件のエントリを変更、{2:N0} 件を削除</value>
+  </data>
+  <data name="Asst_Chg_Merged" xml:space="preserve">
+    <value>{0}: エントリ {1} をエントリ {2} に統合</value>
+  </data>
+  <data name="Asst_Desc_AddEntries" xml:space="preserve">
+    <value>{1} に {0} 件のエントリを追加します: {2}</value>
+  </data>
+  <data name="Asst_Desc_UpdateEntries" xml:space="preserve">
+    <value>{1} の {0} 件のエントリを変更します: {2}</value>
+  </data>
+  <data name="Asst_Desc_DeleteEntries" xml:space="preserve">
+    <value>{1} から {0} 件のエントリを削除します: {2}。このペインの [元に戻す] で復元できます。</value>
+  </data>
+  <data name="Asst_Desc_Batch" xml:space="preserve">
+    <value>{1} の {0:N0} 件のエントリを変更します。例: {2}</value>
+  </data>
+  <data name="Asst_Desc_BatchDelete" xml:space="preserve">
+    <value>{1} から {0:N0} 件のエントリを削除します。例: {2}</value>
+  </data>
+  <data name="Asst_Desc_Merge" xml:space="preserve">
+    <value>{1} の {0} 件のエントリをエントリ {2} に統合します: {3}。ほかのエントリは削除されます。</value>
+  </data>
+  <data name="Asst_Desc_MergeChoices" xml:space="preserve">
+    <value>値が異なる箇所: {0}</value>
+  </data>
+  <data name="Asst_DuplicateDetail" xml:space="preserve">
+    <value>{0}、エントリ {1}</value>
+  </data>
+  <data name="Asst_DuplicateGroups" xml:space="preserve">
+    <value>グループ: {0:N0}</value>
+  </data>
+  <data name="Asst_DuplicatesHeading" xml:space="preserve">
+    <value>用語が共通するエントリのグループ {0:N0} 個</value>
+  </data>
+  <data name="Asst_EntriesAdded" xml:space="preserve">
+    <value>追加したエントリ: {0}</value>
+  </data>
+  <data name="Asst_EntriesChanged" xml:space="preserve">
+    <value>変更したエントリ: {0}</value>
+  </data>
+  <data name="Asst_EntriesDeleted" xml:space="preserve">
+    <value>削除したエントリ: {0}</value>
+  </data>
+  <data name="Asst_EntriesFound" xml:space="preserve">
+    <value>エントリ: {0:N0}</value>
+  </data>
+  <data name="Asst_FilterHeading" xml:space="preserve">
+    <value>フィルタ {1} のエントリ {0:N0} 件</value>
+  </data>
+  <data name="Asst_InconsistenciesFound" xml:space="preserve">
+    <value>該当: {0:N0}</value>
+  </data>
+  <data name="Asst_InconsistenciesHeading" xml:space="preserve">
+    <value>{2} への訳が異なる {1} の用語 {0:N0} 件</value>
+  </data>
+  <data name="Asst_Merged" xml:space="preserve">
+    <value>{0} 件のエントリをエントリ {1} に統合しました</value>
+  </data>
+  <data name="Asst_MissingHeading" xml:space="preserve">
+    <value>{1} がないエントリ {0:N0} 件</value>
+  </data>
+  <data name="Asst_Op_Add" xml:space="preserve">
+    <value>{0} を追加: {1}</value>
+  </data>
+  <data name="Asst_Op_AddTerm" xml:space="preserve">
+    <value>{1} に用語 {0} を追加</value>
+  </data>
+  <data name="Asst_Op_ChangeTerm" xml:space="preserve">
+    <value>{0} を {1} に変更</value>
+  </data>
+  <data name="Asst_Op_Remove" xml:space="preserve">
+    <value>{0} を削除</value>
+  </data>
+  <data name="Asst_Op_RemoveLanguage" xml:space="preserve">
+    <value>{0} を用語ごと削除</value>
+  </data>
+  <data name="Asst_Op_RemoveTerm" xml:space="preserve">
+    <value>{1} から用語 {0} を削除</value>
+  </data>
+  <data name="Asst_Op_Set" xml:space="preserve">
+    <value>{0} を {1} に設定</value>
+  </data>
+  <data name="Asst_ProblemsHeading" xml:space="preserve">
+    <value>問題のあるエントリ {0:N0} 件</value>
+  </data>
+  <data name="Asst_Tool_AddEntries" xml:space="preserve">
+    <value>エントリを追加</value>
+  </data>
+  <data name="Asst_Tool_UpdateEntries" xml:space="preserve">
+    <value>エントリを変更</value>
+  </data>
+  <data name="Asst_Tool_DeleteEntries" xml:space="preserve">
+    <value>エントリを削除</value>
+  </data>
+  <data name="Asst_Tool_PreviewBatch" xml:space="preserve">
+    <value>一括変更をプレビュー</value>
+  </data>
+  <data name="Asst_Tool_RunBatch" xml:space="preserve">
+    <value>一括変更を実行</value>
+  </data>
+  <data name="Asst_Tool_FindDuplicates" xml:space="preserve">
+    <value>重複を検索</value>
+  </data>
+  <data name="Asst_Tool_MergeEntries" xml:space="preserve">
+    <value>エントリを統合</value>
+  </data>
+  <data name="Asst_Tool_RunFilter" xml:space="preserve">
+    <value>フィルタを実行</value>
+  </data>
+  <data name="Asst_Tool_FindMissing" xml:space="preserve">
+    <value>欠けている用語やフィールドを検索</value>
+  </data>
+  <data name="Asst_Tool_CheckEntries" xml:space="preserve">
+    <value>エントリをチェック</value>
+  </data>
+  <data name="Asst_Tool_FindInconsistencies" xml:space="preserve">
+    <value>一貫しない訳を検索</value>
+  </data>
+  <!-- The MCP server (TDD 12, #18) -->
+  <data name="Asst_ServerPortTaken" xml:space="preserve">
+    <value>他のプログラムが vocabula に接続できません: ポート {0} は使用中です。[設定] › [他のプログラム] で別のポートを選んでください。</value>
+  </data>
+  <!-- Costs: prices per model, the Assistant's conversation and term extraction (#16) -->
+  <data name="Cost_Amount" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Cost_Tokens" xml:space="preserve">
+    <value>入力 {0:N0} トークン、出力 {1:N0}</value>
+  </data>
+  <data name="Cost_Line" xml:space="preserve">
+    <value>{0} · 約 {1}</value>
+  </data>
+  <data name="Cost_LineAtLeast" xml:space="preserve">
+    <value>{0} · {1} 以上</value>
+  </data>
+  <data name="Asst_ConversationCost" xml:space="preserve">
+    <value>この会話: {0}</value>
+  </data>
+  <data name="Asst_CostHeader" xml:space="preserve">
+    <value>費用</value>
+  </data>
+  <data name="Asst_CostHint" xml:space="preserve">
+    <value>サービスはリクエストごとのトークン数を報告しますが、費用は報告しません。選択したモデルの 100 万トークンあたりの料金をサービスの価格表から入力すると、vocabula は会話と用語抽出の費用を随時表示します。</value>
+  </data>
+  <data name="Asst_PriceFor" xml:space="preserve">
+    <value>{0} の料金 (100 万トークンあたり)</value>
+  </data>
+  <data name="Asst_PriceInput" xml:space="preserve">
+    <value>入力</value>
+  </data>
+  <data name="Asst_PriceOutput" xml:space="preserve">
+    <value>出力</value>
+  </data>
+  <data name="Asst_PriceCached" xml:space="preserve">
+    <value>キャッシュ入力 (省略可)</value>
+  </data>
+  <data name="Asst_PriceLocal" xml:space="preserve">
+    <value>このコンピューター上のモデルには費用がかかりません。</value>
+  </data>
+  <data name="Asst_Currency" xml:space="preserve">
+    <value>通貨</value>
+  </data>
+  <data name="Asst_CurrencyHint" xml:space="preserve">
+    <value>金額の後に表示する形式: GBP、EUR、$…</value>
+  </data>
+  <data name="Asst_ExtractionLimit" xml:space="preserve">
+    <value>用語抽出 1 回あたりの上限金額</value>
+  </data>
+  <data name="Asst_ExtractionLimitHint" xml:space="preserve">
+    <value>見積もりが上限を超える抽出は開始前に確認し、上限に達した抽出はそこで停止して見つかったものを残します。上限を設けない場合は空欄にします。</value>
+  </data>
+  <!-- The Extract workspace (#16) -->
+  <data name="Ex_Sources" xml:space="preserve">
+    <value>ソース</value>
+  </data>
+  <data name="Ex_Candidates" xml:space="preserve">
+    <value>候補</value>
+  </data>
+  <data name="Ex_Context" xml:space="preserve">
+    <value>コンテキスト</value>
+  </data>
+  <data name="Ex_StudioProjects" xml:space="preserve">
+    <value>Trados Studio プロジェクト</value>
+  </data>
+  <data name="Ex_StudioProjectsHint" xml:space="preserve">
+    <value>このコンピューター上の各 Trados Studio バージョンのプロジェクト一覧から。プロジェクトにチェックを付けて追加します。</value>
+  </data>
+  <data name="Ex_SearchProjects" xml:space="preserve">
+    <value>プロジェクトを検索</value>
+  </data>
+  <data name="Ex_NoStudio" xml:space="preserve">
+    <value>このコンピューターに Trados Studio プロジェクトは見つかりませんでした。</value>
+  </data>
+  <data name="Ex_NoProjectsMatch" xml:space="preserve">
+    <value>一致するプロジェクトはありません。</value>
+  </data>
+  <data name="Ex_AddProjects" xml:space="preserve">
+    <value>チェックしたプロジェクトを追加</value>
+  </data>
+  <data name="Ex_AddFiles" xml:space="preserve">
+    <value>ファイルを追加…</value>
+  </data>
+  <data name="Ex_AddFolder" xml:space="preserve">
+    <value>フォルダーを追加…</value>
+  </data>
+  <data name="Ex_FileFilter" xml:space="preserve">
+    <value>ソース|*.sdlproj;*.sdlppx;*.sdlrpx;*.sdlxliff;*.tmx;*.txt;*.docx;*.xlsx;*.pptx;*.htm;*.html;*.xml|Studio プロジェクトとパッケージ|*.sdlproj;*.sdlppx;*.sdlrpx|SDLXLIFF|*.sdlxliff|TMX|*.tmx|ドキュメント|*.txt;*.docx;*.xlsx;*.pptx;*.htm;*.html;*.xml|すべてのファイル|*.*</value>
+  </data>
+  <data name="Ex_FolderTitle" xml:space="preserve">
+    <value>Studio プロジェクトを探すフォルダーを選択</value>
+  </data>
+  <data name="Ex_NoProjectsInFolder" xml:space="preserve">
+    <value>{0} に Studio プロジェクトは見つかりませんでした。</value>
+  </data>
+  <data name="Ex_ChosenSources" xml:space="preserve">
+    <value>選択したソース</value>
+  </data>
+  <data name="Ex_NoSources" xml:space="preserve">
+    <value>Studio プロジェクト、ファイル、またはフォルダーを追加します。</value>
+  </data>
+  <data name="Ex_Remove" xml:space="preserve">
+    <value>{0} を削除</value>
+  </data>
+  <data name="Ex_KindProject" xml:space="preserve">
+    <value>Studio プロジェクト</value>
+  </data>
+  <data name="Ex_KindPackage" xml:space="preserve">
+    <value>Studio パッケージ</value>
+  </data>
+  <data name="Ex_KindDocument" xml:space="preserve">
+    <value>ドキュメント</value>
+  </data>
+  <data name="Ex_SourceLanguage" xml:space="preserve">
+    <value>原文言語</value>
+  </data>
+  <data name="Ex_TargetLanguage" xml:space="preserve">
+    <value>訳文言語</value>
+  </data>
+  <data name="Ex_NoTarget" xml:space="preserve">
+    <value>なし: 1 言語のみ</value>
+  </data>
+  <data name="Ex_Termbase" xml:space="preserve">
+    <value>用語ベース</value>
+  </data>
+  <data name="Ex_NoTermbase" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Ex_TermbaseHint" xml:space="preserve">
+    <value>既にある用語には印が付き、承認した用語はここに追加されます。</value>
+  </data>
+  <data name="Ex_Options" xml:space="preserve">
+    <value>オプション</value>
+  </data>
+  <data name="Ex_MinFrequency" xml:space="preserve">
+    <value>最小出現回数</value>
+  </data>
+  <data name="Ex_MaxWords" xml:space="preserve">
+    <value>用語あたりの最大語数</value>
+  </data>
+  <data name="Ex_SegmentsCount" xml:space="preserve">
+    <value>訳語に使う分節</value>
+  </data>
+  <data name="Ex_SegmentsTranslated" xml:space="preserve">
+    <value>翻訳済み、承認済み、サインオフ済み、またはロック</value>
+  </data>
+  <data name="Ex_SegmentsApproved" xml:space="preserve">
+    <value>承認済みとサインオフ済みのみ</value>
+  </data>
+  <data name="Ex_Model" xml:space="preserve">
+    <value>AI モデル</value>
+  </data>
+  <data name="Ex_ModelCandidates" xml:space="preserve">
+    <value>AI モデルで候補を探す</value>
+  </data>
+  <data name="Ex_ModelTargets" xml:space="preserve">
+    <value>AI モデルで訳語を探す</value>
+  </data>
+  <data name="Ex_ModelBaseForms" xml:space="preserve">
+    <value>AI モデルで基本形を探す</value>
+  </data>
+  <data name="Ex_ModelSegments" xml:space="preserve">
+    <value>AI モデルが読む分節</value>
+  </data>
+  <data name="Ex_ModelTerms" xml:space="preserve">
+    <value>訳語と基本形のために送る用語</value>
+  </data>
+  <data name="Ex_NoModel" xml:space="preserve">
+    <value>AI モデルが設定されていないため、抽出は統計のみを使います。モデルを使うと結果が良くなります。</value>
+  </data>
+  <data name="Ex_Estimate" xml:space="preserve">
+    <value>見積もり: {0:N0} リクエスト、入力 約 {1:N0} トークン、出力 {2:N0}</value>
+  </data>
+  <data name="Ex_EstimateCost" xml:space="preserve">
+    <value>約 {0}</value>
+  </data>
+  <data name="Ex_EstimateLocal" xml:space="preserve">
+    <value>このコンピューター上</value>
+  </data>
+  <data name="Ex_EstimateNone" xml:space="preserve">
+    <value>統計のみ: AI モデルへのリクエストはありません。</value>
+  </data>
+  <data name="Ex_Estimating" xml:space="preserve">
+    <value>見積もりのためにソースを読み込んでいます…</value>
+  </data>
+  <data name="Ex_Run" xml:space="preserve">
+    <value>実行</value>
+  </data>
+  <data name="Ex_RunTip" xml:space="preserve">
+    <value>ソースから用語候補を探す</value>
+  </data>
+  <data name="Ex_Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Ex_StageReading" xml:space="preserve">
+    <value>ソースを読み込んでいます…</value>
+  </data>
+  <data name="Ex_StageCandidates" xml:space="preserve">
+    <value>統計で候補を探しています…</value>
+  </data>
+  <data name="Ex_StageModelCandidates" xml:space="preserve">
+    <value>AI モデル: 候補を探しています ({1} 件中 {0} 件)</value>
+  </data>
+  <data name="Ex_StagePairing" xml:space="preserve">
+    <value>用語を訳語と対応付けています…</value>
+  </data>
+  <data name="Ex_StageModelTargets" xml:space="preserve">
+    <value>AI モデル: 訳語を探しています ({1} 件中 {0} 件)</value>
+  </data>
+  <data name="Ex_StageModelBaseForms" xml:space="preserve">
+    <value>AI モデル: 基本形を探しています ({1} 件中 {0} 件)</value>
+  </data>
+  <data name="Ex_StageDefinitions" xml:space="preserve">
+    <value>AI モデル: 定義の草案を作成しています ({1} 件中 {0} 件)</value>
+  </data>
+  <data name="Ex_RunCost" xml:space="preserve">
+    <value>今回の抽出: {0}</value>
+  </data>
+  <data name="Ex_Done" xml:space="preserve">
+    <value>{1:N0} 分節から {0:N0} 件の候補が見つかりました。</value>
+  </data>
+  <data name="Ex_Stopped" xml:space="preserve">
+    <value>停止しました。</value>
+  </data>
+  <data name="Ex_LimitReached" xml:space="preserve">
+    <value>上限金額 {0} に達しました。AI モデルはそこで停止し、見つかったものは残されます。</value>
+  </data>
+  <data name="Ex_OverLimitAsk" xml:space="preserve">
+    <value>見積もり (約 {0}) が上限金額 {1} を超えています。それでも続けますか?</value>
+  </data>
+  <data name="Ex_StepCandidates" xml:space="preserve">
+    <value>候補</value>
+  </data>
+  <data name="Ex_StepTargets" xml:space="preserve">
+    <value>訳語</value>
+  </data>
+  <data name="Ex_StepBaseForms" xml:space="preserve">
+    <value>基本形</value>
+  </data>
+  <data name="Ex_StepDefinitions" xml:space="preserve">
+    <value>定義</value>
+  </data>
+  <data name="Ex_Report" xml:space="preserve">
+    <value>{0}: リクエスト {1} 件、回答 {2} 件、本文にないため除外 {3} 件。</value>
+  </data>
+  <data name="Ex_Accept" xml:space="preserve">
+    <value>承認</value>
+  </data>
+  <data name="Ex_AcceptTip" xml:space="preserve">
+    <value>選択した候補を承認</value>
+  </data>
+  <data name="Ex_Reject" xml:space="preserve">
+    <value>却下</value>
+  </data>
+  <data name="Ex_RejectTip" xml:space="preserve">
+    <value>選択した候補を却下</value>
+  </data>
+  <data name="Ex_Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Ex_EditTip" xml:space="preserve">
+    <value>一覧で用語と訳語を編集</value>
+  </data>
+  <data name="Ex_Merge" xml:space="preserve">
+    <value>結合</value>
+  </data>
+  <data name="Ex_MergeTip" xml:space="preserve">
+    <value>選択した候補を 1 つのエントリにし、他は同義語にする</value>
+  </data>
+  <data name="Ex_AskModel" xml:space="preserve">
+    <value>AI モデルに問い合わせる</value>
+  </data>
+  <data name="Ex_AskModelTip" xml:space="preserve">
+    <value>選択した候補の訳語と基本形を AI モデルで探す</value>
+  </data>
+  <data name="Ex_Definitions" xml:space="preserve">
+    <value>定義の草案を作成</value>
+  </data>
+  <data name="Ex_DefinitionsTip" xml:space="preserve">
+    <value>選択した候補の定義草案を AI モデルで作成</value>
+  </data>
+  <data name="Ex_AddAccepted" xml:space="preserve">
+    <value>承認済みを用語ベースに追加…</value>
+  </data>
+  <data name="Ex_AddAcceptedTip" xml:space="preserve">
+    <value>承認した候補を新しいエントリとして用語ベースに追加</value>
+  </data>
+  <data name="Ex_Filter" xml:space="preserve">
+    <value>候補を絞り込む</value>
+  </data>
+  <data name="Ex_View" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Ex_ViewAll" xml:space="preserve">
+    <value>すべての候補</value>
+  </data>
+  <data name="Ex_ViewNone" xml:space="preserve">
+    <value>未レビュー</value>
+  </data>
+  <data name="Ex_ViewAccepted" xml:space="preserve">
+    <value>承認済み</value>
+  </data>
+  <data name="Ex_ViewRejected" xml:space="preserve">
+    <value>却下</value>
+  </data>
+  <data name="Ex_ShowKnown" xml:space="preserve">
+    <value>用語ベースにある用語</value>
+  </data>
+  <data name="Ex_Count" xml:space="preserve">
+    <value>{1:N0} 件中 {0:N0} 件の候補を表示、承認済み {2:N0} 件</value>
+  </data>
+  <data name="Ex_NoRun" xml:space="preserve">
+    <value>ソースを追加し、[実行] を選んで用語候補を探します。</value>
+  </data>
+  <data name="Ex_SortBy" xml:space="preserve">
+    <value>{0} で並べ替え</value>
+  </data>
+  <data name="Ex_ColState" xml:space="preserve">
+    <value>レビュー</value>
+  </data>
+  <data name="Ex_ColTerm" xml:space="preserve">
+    <value>用語</value>
+  </data>
+  <data name="Ex_ColTarget" xml:space="preserve">
+    <value>訳語</value>
+  </data>
+  <data name="Ex_ColFrequency" xml:space="preserve">
+    <value>出現回数</value>
+  </data>
+  <data name="Ex_ColDocuments" xml:space="preserve">
+    <value>ドキュメント</value>
+  </data>
+  <data name="Ex_ColScore" xml:space="preserve">
+    <value>スコア</value>
+  </data>
+  <data name="Ex_ColFoundBy" xml:space="preserve">
+    <value>検出方法</value>
+  </data>
+  <data name="Ex_ColNotes" xml:space="preserve">
+    <value>メモ</value>
+  </data>
+  <data name="Ex_StateAccepted" xml:space="preserve">
+    <value>承認済み</value>
+  </data>
+  <data name="Ex_StateRejected" xml:space="preserve">
+    <value>却下</value>
+  </data>
+  <data name="Ex_StateAdded" xml:space="preserve">
+    <value>追加済み</value>
+  </data>
+  <data name="Ex_FoundStatistics" xml:space="preserve">
+    <value>統計</value>
+  </data>
+  <data name="Ex_FoundModel" xml:space="preserve">
+    <value>AI モデル</value>
+  </data>
+  <data name="Ex_FoundBoth" xml:space="preserve">
+    <value>両方</value>
+  </data>
+  <data name="Ex_FlagKnown" xml:space="preserve">
+    <value>用語ベースにあり</value>
+  </data>
+  <data name="Ex_FlagVariants" xml:space="preserve">
+    <value>複数の訳語あり</value>
+  </data>
+  <data name="Ex_FlagDifferent" xml:space="preserve">
+    <value>訳語が異なる?</value>
+  </data>
+  <data name="Ex_MergeNeedsTwo" xml:space="preserve">
+    <value>結合する候補を 2 つ以上選びます。</value>
+  </data>
+  <data name="Ex_Merged" xml:space="preserve">
+    <value>{0} 件の候補を {1} に結合しました。</value>
+  </data>
+  <data name="Ex_SelectFirst" xml:space="preserve">
+    <value>まず候補を 1 つ以上選びます。</value>
+  </data>
+  <data name="Ex_AskConfirm" xml:space="preserve">
+    <value>{0}
+
+続けますか?</value>
+  </data>
+  <data name="Ex_NoTermbaseToAdd" xml:space="preserve">
+    <value>まず [ソース] で用語ベースを選びます。</value>
+  </data>
+  <data name="Ex_NoSourceIndex" xml:space="preserve">
+    <value>{0} には {1} の言語がありません。</value>
+  </data>
+  <data name="Ex_NothingAccepted" xml:space="preserve">
+    <value>まず追加する候補を承認します。</value>
+  </data>
+  <data name="Ex_Added" xml:space="preserve">
+    <value>{1} に {0:N0} 件のエントリを追加しました。</value>
+  </data>
+  <data name="Ex_AddTitle" xml:space="preserve">
+    <value>用語ベースに追加</value>
+  </data>
+  <data name="Ex_AddIntro" xml:space="preserve">
+    <value>承認済みの候補 {0:N0} 件が {1} の新しいエントリになります。既にある {2:N0} 件は除外されます。</value>
+  </data>
+  <data name="Ex_AddContextField" xml:space="preserve">
+    <value>文脈の文の追加先</value>
+  </data>
+  <data name="Ex_AddDefinitionField" xml:space="preserve">
+    <value>定義草案の追加先</value>
+  </data>
+  <data name="Ex_AddStatusField" xml:space="preserve">
+    <value>ステータスの追加先</value>
+  </data>
+  <data name="Ex_AddStatusValue" xml:space="preserve">
+    <value>ステータスの値</value>
+  </data>
+  <data name="Ex_FieldNone" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Ex_AddButton" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Ex_ContextEmpty" xml:space="preserve">
+    <value>候補を選ぶと、その語形、訳語、分節が表示されます。</value>
+  </data>
+  <data name="Ex_BaseForm" xml:space="preserve">
+    <value>AI モデルによる基本形。</value>
+  </data>
+  <data name="Ex_Synonyms" xml:space="preserve">
+    <value>結合済み: {0}</value>
+  </data>
+  <data name="Ex_Forms" xml:space="preserve">
+    <value>本文中の語形</value>
+  </data>
+  <data name="Ex_FormLine" xml:space="preserve">
+    <value>{0} ({1:N0})</value>
+  </data>
+  <data name="Ex_Translations" xml:space="preserve">
+    <value>訳語</value>
+  </data>
+  <data name="Ex_NoTranslations" xml:space="preserve">
+    <value>訳語は見つかりませんでした。</value>
+  </data>
+  <data name="Ex_TranslationLine" xml:space="preserve">
+    <value>{0} · logDice {1:N1} · {2:N0} 分節 · {3}</value>
+  </data>
+  <data name="Ex_TranslationLineModel" xml:space="preserve">
+    <value>{0} · {1:N0} 分節 · {2}</value>
+  </data>
+  <data name="Ex_UseTranslation" xml:space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="Ex_UseTranslationName" xml:space="preserve">
+    <value>{0} を訳語として使う</value>
+  </data>
+  <data name="Ex_Unmatched" xml:space="preserve">
+    <value>いずれも含まない分節: {0:N0}</value>
+  </data>
+  <data name="Ex_Known" xml:space="preserve">
+    <value>用語ベースにあり</value>
+  </data>
+  <data name="Ex_KnownTargets" xml:space="preserve">
+    <value>そこでの訳語: {0}</value>
+  </data>
+  <data name="Ex_Definition" xml:space="preserve">
+    <value>定義草案</value>
+  </data>
+  <data name="Ex_DefinitionFromSource" xml:space="preserve">
+    <value>ソースに基づく: {0}</value>
+  </data>
+  <data name="Ex_DefinitionFromModel" xml:space="preserve">
+    <value>ソースではなく AI モデル自身の知識による。</value>
+  </data>
+  <data name="Ex_Segments" xml:space="preserve">
+    <value>分節 ({0:N0})</value>
+  </data>
+  <data name="Ex_SegmentPlace" xml:space="preserve">
+    <value>{0}、{1}</value>
+  </data>
+  <data name="Ex_MoreSegments" xml:space="preserve">
+    <value>ほか {0:N0} 件。</value>
+  </data>
+  <data name="Kb_ScopeExtract" xml:space="preserve">
+    <value>抽出ワークスペース</value>
+  </data>
+  <data name="Kb_ExtractRun" xml:space="preserve">
+    <value>抽出を実行</value>
+  </data>
+  <data name="Kb_ExtractAccept" xml:space="preserve">
+    <value>候補を承認</value>
+  </data>
+  <data name="Kb_ExtractReject" xml:space="preserve">
+    <value>候補を却下</value>
+  </data>
+  <data name="Kb_ExtractEdit" xml:space="preserve">
+    <value>候補を編集</value>
+  </data>
+  <data name="Kb_ExtractMerge" xml:space="preserve">
+    <value>候補を結合</value>
+  </data>
+  <data name="Kb_ExtractFilter" xml:space="preserve">
+    <value>候補を絞り込む</value>
+  </data>
+  <data name="Kb_ExtractAskModel" xml:space="preserve">
+    <value>候補について AI モデルに問い合わせる</value>
+  </data>
+  <data name="Kb_ExtractDefinitions" xml:space="preserve">
+    <value>定義の草案を作成</value>
+  </data>
+  <data name="Kb_ExtractAdd" xml:space="preserve">
+    <value>承認済みを用語ベースに追加</value>
+  </data>
+  <data name="SrcErr_NotFound" xml:space="preserve">
+    <value>{0} が見つかりません。</value>
+  </data>
+  <data name="SrcErr_Unreadable" xml:space="preserve">
+    <value>{0} を読み込めません: {1}</value>
+  </data>
+  <data name="SrcErr_NoProjectInPackage" xml:space="preserve">
+    <value>{0} に Studio プロジェクトは含まれていません。</value>
+  </data>
+  <data name="SrcErr_NotASource" xml:space="preserve">
+    <value>{0} は用語抽出で読める種類のファイルではありません。</value>
+  </data>
+  <!-- The Assistant's tools for term extraction (#16) -->
+  <data name="Asst_Tool_GetExtraction" xml:space="preserve">
+    <value>抽出を確認</value>
+  </data>
+  <data name="Asst_Tool_AddSources" xml:space="preserve">
+    <value>抽出ソースを追加</value>
+  </data>
+  <data name="Asst_Tool_SetExtraction" xml:space="preserve">
+    <value>抽出を設定</value>
+  </data>
+  <data name="Asst_Tool_RunExtraction" xml:space="preserve">
+    <value>抽出を実行</value>
+  </data>
+  <data name="Asst_Tool_ListCandidates" xml:space="preserve">
+    <value>候補を一覧表示</value>
+  </data>
+  <data name="Asst_Tool_GetCandidate" xml:space="preserve">
+    <value>候補を読む</value>
+  </data>
+  <data name="Asst_Tool_ReviewCandidates" xml:space="preserve">
+    <value>候補をレビュー</value>
+  </data>
+  <data name="Asst_Tool_AskModel" xml:space="preserve">
+    <value>候補について AI モデルに問い合わせる</value>
+  </data>
+  <data name="Asst_Tool_AddAccepted" xml:space="preserve">
+    <value>承認済みの候補を用語ベースに追加</value>
+  </data>
+  <data name="Asst_CandidatesListed" xml:space="preserve">
+    <value>{1:N0} 件中 {0:N0} 件の候補</value>
+  </data>
+  <data name="Asst_SourcesAdded" xml:space="preserve">
+    <value>ソースを {0:N0} 件追加、合計 {1:N0} 件</value>
+  </data>
+  <data name="Asst_ExtractionSet" xml:space="preserve">
+    <value>抽出を設定しました</value>
+  </data>
+  <data name="Asst_Desc_RunExtraction" xml:space="preserve">
+    <value>{0} 件のソースで用語抽出を実行します。</value>
+  </data>
+  <data name="Asst_Desc_OverLimit" xml:space="preserve">
+    <value>上限金額 {0} を超えています。</value>
+  </data>
+  <data name="Asst_Desc_AskTranslations" xml:space="preserve">
+    <value>{0} 件の候補の訳語と基本形を AI モデルに問い合わせます。</value>
+  </data>
+  <data name="Asst_Desc_AskDefinitions" xml:space="preserve">
+    <value>{0} 件の候補の定義草案を AI モデルで作成します。</value>
+  </data>
+  <data name="Asst_Desc_AddAccepted" xml:space="preserve">
+    <value>承認済みの候補 {0} 件を新しいエントリとして {1} に追加します。</value>
+  </data>
+  <data name="Asst_Chg_Reviewed" xml:space="preserve">
+    <value>抽出ワークスペースで {0} 件の候補をレビューしました。</value>
+  </data>
+  <data name="Asst_Chg_AddedFromExtraction" xml:space="preserve">
+    <value>抽出ワークスペースから {1} に {0} 件のエントリを追加しました。</value>
+  </data>
+  <data name="Opt_Cloud" xml:space="preserve">
+    <value>Trados Cloud</value>
+  </data>
+  <data name="Opt_CloudIntro" xml:space="preserve">
+    <value>vocabula は Trados Cloud アプリケーションとして Trados Cloud で動作します。管理者が Integrations › Applications でサービス ユーザー用に作成し、そのユーザーのグループによって表示・変更できる範囲が決まります。アプリケーションの API Access タブにクライアント ID とシークレットが表示されます。</value>
+  </data>
+  <data name="Opt_CloudAccounts" xml:space="preserve">
+    <value>アカウント</value>
+  </data>
+  <data name="Opt_CloudAdd" xml:space="preserve">
+    <value>アカウントを追加</value>
+  </data>
+  <data name="Opt_CloudRemove" xml:space="preserve">
+    <value>アカウントを削除</value>
+  </data>
+  <data name="Opt_CloudMakeDefault" xml:space="preserve">
+    <value>既定にする</value>
+  </data>
+  <data name="Opt_CloudDefault" xml:space="preserve">
+    <value>既定</value>
+  </data>
+  <data name="Opt_CloudNew" xml:space="preserve">
+    <value>新しいアカウント</value>
+  </data>
+  <data name="Opt_CloudIncomplete" xml:space="preserve">
+    <value>アカウント ID、クライアント ID、シークレットが必要です</value>
+  </data>
+  <data name="Opt_CloudRemoveAsk" xml:space="preserve">
+    <value>Trados Cloud アカウント {0} を削除しますか? [OK] をクリックすると、クライアント シークレットとサインイン トークンがこのコンピューターから削除されます。</value>
+  </data>
+  <data name="Opt_CloudName" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Opt_CloudNameHint" xml:space="preserve">
+    <value>アカウントに付ける名前 (例: "ACME 本番")。名前がない場合は、[接続をテスト] で Trados Cloud 上の名前が付けられます。</value>
+  </data>
+  <data name="Opt_CloudRegion" xml:space="preserve">
+    <value>リージョン</value>
+  </data>
+  <data name="Opt_CloudRegionHint" xml:space="preserve">
+    <value>アカウントが保管されている場所です。一覧は Trados Cloud のリージョン サービスから取得されます。</value>
+  </data>
+  <data name="Opt_CloudTenant" xml:space="preserve">
+    <value>アカウント ID</value>
+  </data>
+  <data name="Opt_CloudTenantHint" xml:space="preserve">
+    <value>Trados Cloud の Manage Account › Account Information › Trados Account ID。</value>
+  </data>
+  <data name="Opt_CloudClientId" xml:space="preserve">
+    <value>クライアント ID</value>
+  </data>
+  <data name="Opt_CloudSecret" xml:space="preserve">
+    <value>クライアント シークレット</value>
+  </data>
+  <data name="Opt_CloudSecretSaved" xml:space="preserve">
+    <value>このアカウントのシークレットは保存されています。</value>
+  </data>
+  <data name="Opt_CloudSecretNone" xml:space="preserve">
+    <value>このアカウントのシークレットは保存されていません。</value>
+  </data>
+  <data name="Opt_CloudRemoveSecret" xml:space="preserve">
+    <value>シークレットを削除</value>
+  </data>
+  <data name="Opt_CloudSecretHint" xml:space="preserve">
+    <value>シークレットとサインイン トークンは Windows アカウント用に暗号化して保存され、再表示されることはありません。トークンは 1 日間再利用されます。Trados Cloud では、アプリケーションごとに 1 日 16 回までサインインできます。</value>
+  </data>
+  <data name="Opt_CloudTest" xml:space="preserve">
+    <value>接続をテスト</value>
+  </data>
+  <data name="Opt_CloudTesting" xml:space="preserve">
+    <value>Trados Cloud にサインインしています…</value>
+  </data>
+  <data name="Opt_CloudTestOk" xml:space="preserve">
+    <value>{1} として {0} に接続しました。用語ベース {2} 件とプロジェクト {3} 件を表示できます。</value>
+  </data>
+  <data name="Opt_CloudTimedOut" xml:space="preserve">
+    <value>Trados Cloud から時間内に応答がありませんでした。後でもう一度お試しください。</value>
+  </data>
+  <data name="Cloud_ErrNotSetUp" xml:space="preserve">
+    <value>この Trados Cloud アカウントには、アカウント ID、クライアント ID、クライアント シークレットが必要です ([設定] › [Trados Cloud])。</value>
+  </data>
+  <data name="Cloud_ErrSignInUnreachable" xml:space="preserve">
+    <value>Trados Cloud のサインイン サービス ({0}) に接続できませんでした: {1}</value>
+  </data>
+  <data name="Cloud_ErrSignInRefused" xml:space="preserve">
+    <value>Trados Cloud はクライアント ID とシークレットを受け付けませんでした ({0})。Trados Cloud のアプリケーションの API Access タブで確認してください。</value>
+  </data>
+  <data name="Cloud_ErrSignInFailed" xml:space="preserve">
+    <value>Trados Cloud へのサインインに失敗しました: HTTP {0} {1}</value>
+  </data>
+  <data name="Cloud_ErrNoToken" xml:space="preserve">
+    <value>Trados Cloud のサインイン サービスからトークンが返されませんでした。</value>
+  </data>
+  <data name="Cloud_ErrUnreachable" xml:space="preserve">
+    <value>Trados Cloud ({0}) に接続できませんでした: {1}</value>
+  </data>
+  <data name="Cloud_ErrWrongAccount" xml:space="preserve">
+    <value>Trados Cloud はクライアント ID とシークレットを受け付けましたが、要求を拒否しました ({0})。アカウント ID を確認してください。</value>
+  </data>
+  <data name="Cloud_ErrNotAllowed" xml:space="preserve">
+    <value>Trados Cloud に拒否されました ({0})。アプリケーションのサービス ユーザーにはこの操作が許可されていません。表示・変更できる範囲はそのユーザーのグループによって決まります。</value>
+  </data>
+  <data name="Cloud_ErrRateLimited" xml:space="preserve">
+    <value>Trados Cloud の要求の上限に達しました ({0})。後でもう一度お試しください。</value>
+  </data>
+  <data name="Cloud_ErrNotFound" xml:space="preserve">
+    <value>Trados Cloud で見つかりませんでした ({0})。</value>
+  </data>
+  <data name="Cloud_ErrRefused" xml:space="preserve">
+    <value>Trados Cloud に拒否されました: HTTP {0} {1}</value>
+  </data>
+  <data name="Cloud_ErrBadAnswer" xml:space="preserve">
+    <value>Trados Cloud の応答を読み取れませんでした: {0}</value>
+  </data>
+  <data name="Cloud_TraceId" xml:space="preserve">
+    <value>トレース ID {0}。</value>
+  </data>
+  <data name="Cl_Account" xml:space="preserve">
+    <value>Trados Cloud アカウント</value>
+  </data>
+  <data name="Cl_AllFilter" xml:space="preserve">
+    <value>すべてのファイル</value>
+  </data>
+  <data name="Cl_Browse" xml:space="preserve">
+    <value>参照…</value>
+  </data>
+  <data name="Cl_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Cl_ConvertXdt" xml:space="preserve">
+    <value>.xdt を変換…</value>
+  </data>
+  <data name="Cl_ConvertXdtTip" xml:space="preserve">
+    <value>MultiTerm の用語ベース定義 (.xdt) からテンプレートを作成します</value>
+  </data>
+  <data name="Cl_Copyright" xml:space="preserve">
+    <value>著作権: {0}</value>
+  </data>
+  <data name="Cl_CopyrightLabel" xml:space="preserve">
+    <value>著作権</value>
+  </data>
+  <data name="Cl_DescriptionLabel" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Cl_Details" xml:space="preserve">
+    <value>用語ベースの詳細</value>
+  </data>
+  <data name="Cl_DetailsEmptyText" xml:space="preserve">
+    <value>[用語ベース] パネルで用語ベースを選択すると、言語とフィールドの表示、ダウンロード、インポートができます。</value>
+  </data>
+  <data name="Cl_DetailsEmptyTitle" xml:space="preserve">
+    <value>用語ベースが選択されていません</value>
+  </data>
+  <data name="Cl_Download" xml:space="preserve">
+    <value>.ttb としてダウンロード…</value>
+  </data>
+  <data name="Cl_DownloadNumbersAsText" xml:space="preserve">
+    <value>小数を含む数値フィールドはテキスト フィールドになりました: {0}。</value>
+  </data>
+  <data name="Cl_DownloadOpen" xml:space="preserve">
+    <value>その用語ベースは vocabula で開いています。先に閉じるか、別のファイルを選択してください。</value>
+  </data>
+  <data name="Cl_DownloadOpenAsk" xml:space="preserve">
+    <value>{0} を今すぐ開きますか?</value>
+  </data>
+  <data name="Cl_DownloadRenamed" xml:space="preserve">
+    <value>1 つの名前に 2 つの種類があったため名前を変更したフィールド: {0}。</value>
+  </data>
+  <data name="Cl_DownloadTitle" xml:space="preserve">
+    <value>.ttb としてダウンロード</value>
+  </data>
+  <data name="Cl_Downloaded" xml:space="preserve">
+    <value>{0} 件のエントリを {1} にダウンロードしました。</value>
+  </data>
+  <data name="Cl_DupHeading" xml:space="preserve">
+    <value>用語ベースに既にあるエントリ</value>
+  </data>
+  <data name="Cl_DupHint" xml:space="preserve">
+    <value>Trados Cloud は、エントリ番号、または Trados Cloud からエクスポートしたファイル内の ID でエントリを識別します。</value>
+  </data>
+  <data name="Cl_DupIgnore" xml:space="preserve">
+    <value>そのままにする</value>
+  </data>
+  <data name="Cl_DupMerge" xml:space="preserve">
+    <value>ファイルのエントリを結合する</value>
+  </data>
+  <data name="Cl_DupOverwrite" xml:space="preserve">
+    <value>ファイルのエントリで置き換える</value>
+  </data>
+  <data name="Cl_Export" xml:space="preserve">
+    <value>エクスポート…</value>
+  </data>
+  <data name="Cl_ExportTitle" xml:space="preserve">
+    <value>Trados Cloud からエクスポート</value>
+  </data>
+  <data name="Cl_Exported" xml:space="preserve">
+    <value>{0} にエクスポートしました。</value>
+  </data>
+  <data name="Cl_Failed" xml:space="preserve">
+    <value>実行できませんでした: {0}</value>
+  </data>
+  <data name="Cl_Folder" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="Cl_Import" xml:space="preserve">
+    <value>ファイルをインポート…</value>
+  </data>
+  <data name="Cl_ImportButton" xml:space="preserve">
+    <value>インポート</value>
+  </data>
+  <data name="Cl_ImportChecked" xml:space="preserve">
+    <value>ファイルを確認しました。</value>
+  </data>
+  <data name="Cl_ImportClean" xml:space="preserve">
+    <value>{0} 件のエントリ。ファイルのすべての言語とフィールドが用語ベースにあります。</value>
+  </data>
+  <data name="Cl_ImportFilter" xml:space="preserve">
+    <value>MultiTerm XML と TBX</value>
+  </data>
+  <data name="Cl_ImportInto" xml:space="preserve">
+    <value>{0} を {1} にインポートします。</value>
+  </data>
+  <data name="Cl_ImportLoses" xml:space="preserve">
+    <value>{0} 件のエントリ。用語ベースにないものは、Trados Cloud が通知なしで除外します:</value>
+  </data>
+  <data name="Cl_ImportLosesField" xml:space="preserve">
+    <value>{1} レベルのフィールド {0} ({2} 件のエントリ)</value>
+  </data>
+  <data name="Cl_ImportLosesLanguage" xml:space="preserve">
+    <value>言語 {0} ({1} 件のエントリ)</value>
+  </data>
+  <data name="Cl_ImportTbxUnchecked" xml:space="preserve">
+    <value>TBX ファイルは確認されません。用語ベースにない言語やフィールドは Trados Cloud が除外します。</value>
+  </data>
+  <data name="Cl_ImportTitle" xml:space="preserve">
+    <value>Trados Cloud にインポート</value>
+  </data>
+  <data name="Cl_Imported" xml:space="preserve">
+    <value>{0} をインポートしました。エントリ数: 前 {1} 件、現在 {2} 件。</value>
+  </data>
+  <data name="Cl_InFolder" xml:space="preserve">
+    <value>フォルダー: {0}</value>
+  </data>
+  <data name="Cl_JobDone" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Cl_JobProcessing" xml:space="preserve">
+    <value>処理中</value>
+  </data>
+  <data name="Cl_JobQueued" xml:space="preserve">
+    <value>開始待ち</value>
+  </data>
+  <data name="Cl_LevelEntry" xml:space="preserve">
+    <value>エントリ</value>
+  </data>
+  <data name="Cl_LevelLanguage" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Cl_LevelTerm" xml:space="preserve">
+    <value>用語</value>
+  </data>
+  <data name="Cl_Loading" xml:space="preserve">
+    <value>用語ベースを読み込んでいます…</value>
+  </data>
+  <data name="Cl_LoadingFolders" xml:space="preserve">
+    <value>アカウントのフォルダーを読み込んでいます…</value>
+  </data>
+  <data name="Cl_NameNeeded" xml:space="preserve">
+    <value>名前を入力してください。</value>
+  </data>
+  <data name="Cl_NoAccount" xml:space="preserve">
+    <value>Trados Cloud アカウントが設定されていません。[設定] › [Trados Cloud] で、Trados Cloud アプリケーションのクライアント ID とシークレットを使って追加してください。</value>
+  </data>
+  <data name="Cl_NoAccountAsk" xml:space="preserve">
+    <value>Trados Cloud アカウントが設定されていません。[設定] › [Trados Cloud] を開きますか?</value>
+  </data>
+  <data name="Cl_NoTermbases" xml:space="preserve">
+    <value>このアカウントで表示できる用語ベースはありません。</value>
+  </data>
+  <data name="Cl_NoneFound" xml:space="preserve">
+    <value>名前にそれを含む用語ベースはありません。</value>
+  </data>
+  <data name="Cl_Progress" xml:space="preserve">
+    <value>進行状況</value>
+  </data>
+  <data name="Cl_Refresh" xml:space="preserve">
+    <value>用語ベースを再読み込み</value>
+  </data>
+  <data name="Cl_RootFolder" xml:space="preserve">
+    <value>ルート フォルダー</value>
+  </data>
+  <data name="Cl_RowCaption" xml:space="preserve">
+    <value>{0} 言語 · {1}</value>
+  </data>
+  <data name="Cl_Saving" xml:space="preserve">
+    <value>保存しています…</value>
+  </data>
+  <data name="Cl_Search" xml:space="preserve">
+    <value>用語ベースの名前を検索</value>
+  </data>
+  <data name="Cl_SetUp" xml:space="preserve">
+    <value>アカウントを設定</value>
+  </data>
+  <data name="Cl_StageCounting" xml:space="preserve">
+    <value>エントリを数えています…</value>
+  </data>
+  <data name="Cl_StageCreating" xml:space="preserve">
+    <value>Trados Cloud に用語ベースを作成しています…</value>
+  </data>
+  <data name="Cl_StageExporting" xml:space="preserve">
+    <value>Trados Cloud からエクスポート中: {0}</value>
+  </data>
+  <data name="Cl_StageImporting" xml:space="preserve">
+    <value>Trados Cloud にインポート中: {0}</value>
+  </data>
+  <data name="Cl_StagePreparing" xml:space="preserve">
+    <value>エントリを準備しています: {0}/{1}</value>
+  </data>
+  <data name="Cl_StageReading" xml:space="preserve">
+    <value>ファイルを読み込んでいます…</value>
+  </data>
+  <data name="Cl_StageWriting" xml:space="preserve">
+    <value>エントリを書き込んでいます: {0}/{1}</value>
+  </data>
+  <data name="Cl_Stats" xml:space="preserve">
+    <value>エントリ {0} 件 · 言語 {1} · フィールド {2}</value>
+  </data>
+  <data name="Cl_StatsCounting" xml:space="preserve">
+    <value>エントリを数えています… · 言語 {0} · フィールド {1}</value>
+  </data>
+  <data name="Cl_Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Cl_Stopped" xml:space="preserve">
+    <value>停止しました。</value>
+  </data>
+  <data name="Cl_TbxFilter" xml:space="preserve">
+    <value>TBX</value>
+  </data>
+  <data name="Cl_TemplateCaption" xml:space="preserve">
+    <value>{0} · フィールド {1}</value>
+  </data>
+  <data name="Cl_TemplateIntro" xml:space="preserve">
+    <value>Trados Cloud が .xdt からこれらの言語とフィールドを作成しました。アカウントに用語ベース テンプレートとして保存してください。</value>
+  </data>
+  <data name="Cl_TemplateName" xml:space="preserve">
+    <value>テンプレート名</value>
+  </data>
+  <data name="Cl_TemplateNoFields" xml:space="preserve">
+    <value>フィールドはありません。</value>
+  </data>
+  <data name="Cl_TemplateOwn" xml:space="preserve">
+    <value>アカウント独自</value>
+  </data>
+  <data name="Cl_TemplateSave" xml:space="preserve">
+    <value>テンプレートを保存</value>
+  </data>
+  <data name="Cl_TemplateSaved" xml:space="preserve">
+    <value>テンプレート {0} を Trados Cloud に保存しました。</value>
+  </data>
+  <data name="Cl_TemplateSystem" xml:space="preserve">
+    <value>Trados Cloud 標準</value>
+  </data>
+  <data name="Cl_TemplateTitle" xml:space="preserve">
+    <value>テンプレートとして保存</value>
+  </data>
+  <data name="Cl_Templates" xml:space="preserve">
+    <value>テンプレート</value>
+  </data>
+  <data name="Cl_Termbases" xml:space="preserve">
+    <value>用語ベース</value>
+  </data>
+  <data name="Cl_TtbFilter" xml:space="preserve">
+    <value>用語ベース (.ttb)</value>
+  </data>
+  <data name="Cl_Upload" xml:space="preserve">
+    <value>用語ベースをアップロード</value>
+  </data>
+  <data name="Cl_UploadButton" xml:space="preserve">
+    <value>アップロード</value>
+  </data>
+  <data name="Cl_UploadFits" xml:space="preserve">
+    <value>この用語ベースの内容はすべて Trados Cloud に収まります。</value>
+  </data>
+  <data name="Cl_UploadFlattened" xml:space="preserve">
+    <value>他のフィールド内のフィールドは、同じレベルの独立したフィールドになります: {0} ({1} 件のエントリ)。</value>
+  </data>
+  <data name="Cl_UploadIntro" xml:space="preserve">
+    <value>この用語ベースは、エントリと共にアカウント {0} の新しい用語ベースになります。</value>
+  </data>
+  <data name="Cl_UploadLinks" xml:space="preserve">
+    <value>他のエントリへのリンクは除外されます: {0}。</value>
+  </data>
+  <data name="Cl_UploadMenu" xml:space="preserve">
+    <value>Trados Cloud にアップロード…</value>
+  </data>
+  <data name="Cl_UploadMultimedia" xml:space="preserve">
+    <value>マルチメディア フィールドは除外されます: {0} ({1} 個の値)。</value>
+  </data>
+  <data name="Cl_UploadName" xml:space="preserve">
+    <value>Trados Cloud での名前</value>
+  </data>
+  <data name="Cl_UploadNoLanguages" xml:space="preserve">
+    <value>用語ベースの言語はどれも Trados Cloud に渡せません。</value>
+  </data>
+  <data name="Cl_UploadReady" xml:space="preserve">
+    <value>準備完了: エントリ {0} 件、言語 {1}、フィールド {2}。</value>
+  </data>
+  <data name="Cl_UploadSource" xml:space="preserve">
+    <value>用語ベース</value>
+  </data>
+  <data name="Cl_UploadTitle" xml:space="preserve">
+    <value>Trados Cloud にアップロード</value>
+  </data>
+  <data name="Cl_UploadUnknownLanguages" xml:space="preserve">
+    <value>Windows が認識しない言語は除外されます: {0}。</value>
+  </data>
+  <data name="Cl_UploadWontFit" xml:space="preserve">
+    <value>Trados Cloud の用語ベースに収まらないものがあります:</value>
+  </data>
+  <data name="Cl_Uploaded" xml:space="preserve">
+    <value>{0} は Trados Cloud にあり、エントリは {2} 件中 {1} 件です。</value>
+  </data>
+  <data name="Cl_XdtConverted" xml:space="preserve">
+    <value>{0} を変換しました。</value>
+  </data>
+  <data name="Cl_XdtFilter" xml:space="preserve">
+    <value>MultiTerm 用語ベース定義 (.xdt)</value>
+  </data>
+  <data name="Cl_XdtTitle" xml:space="preserve">
+    <value>用語ベース定義を変換</value>
+  </data>
+  <data name="Cl_XmlFilter" xml:space="preserve">
+    <value>MultiTerm XML</value>
+  </data>
+  <data name="Cloud_ErrJobFailed" xml:space="preserve">
+    <value>Trados Cloud のタスクが完了せずに終了しました: {0}</value>
+  </data>
+  <data name="Cloud_ErrJobTooLong" xml:space="preserve">
+    <value>Trados Cloud のタスクが {0} 分以内に終わりませんでした。</value>
+  </data>
+  <data name="Tb_CloudPlace" xml:space="preserve">
+    <value>Trados Cloud › {0} › {1}</value>
+  </data>
+  <data name="Cl_Open" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="Cl_StageSaving" xml:space="preserve">
+    <value>エントリを Trados Cloud に送信しています: {0}/{1}</value>
+  </data>
+  <data name="Cl_Opened" xml:space="preserve">
+    <value>{0} を [用語ベース] ワークスペースで開きました: エントリ {1} 件。</value>
+  </data>
+  <data name="Tb_CloudDefinition" xml:space="preserve">
+    <value>この用語ベースの言語とフィールドは Trados Cloud の用語ベースのものです。Trados Cloud で変更してから、ここで閉じ、[クラウド] ワークスペースから開き直してください。</value>
+  </data>
+  <data name="Tb_CloudConflictsAsk" xml:space="preserve">
+    <value>読み込み後に Trados Cloud で {0} 件のエントリが変更され、{1} 件が削除されました (エントリ {2})。自分のもので上書きしますか?</value>
+  </data>
+  <data name="Tb_CloudSaved" xml:space="preserve">
+    <value>{0}: Trados Cloud でエントリを {1} 件追加、{2} 件変更、{3} 件削除しました。</value>
+  </data>
+  <data name="Tb_CloudHeld" xml:space="preserve">
+    <value>{0} 件のエントリは保留しました。Trados Cloud でも変更されています。</value>
+  </data>
+  <data name="Tb_CloudLeftOut" xml:space="preserve">
+    <value>Trados Cloud に入れる場所のない値またはリンク {0} 個を除外しました。</value>
+  </data>
+  <data name="Tb_CloudRefused" xml:space="preserve">
+    <value>{0} 件のエントリは Trados Cloud に拒否され、ここで未保存のままです。</value>
+  </data>
+  <data name="Tb_CloudRefusedList" xml:space="preserve">
+    <value>Trados Cloud はこれらのエントリを拒否しました。ここでは未保存のままです。修正してからもう一度保存してください。</value>
+  </data>
+  <data name="Tb_CloudRefusedEntry" xml:space="preserve">
+    <value>エントリ {0}: {1}</value>
+  </data>
+  <data name="Tb_CloudRefreshed" xml:space="preserve">
+    <value>{0}: Trados Cloud からエントリを {1} 件追加、{2} 件変更、{3} 件削除しました。</value>
+  </data>
+  <data name="Tb_CloudKept" xml:space="preserve">
+    <value>ここと Trados Cloud の両方で変更された {0} 件のエントリは、ここでの内容のままにしました (エントリ {1})。</value>
+  </data>
+  <data name="Tb_CloudFailedShort" xml:space="preserve">
+    <value>Trados Cloud で実行されませんでした。</value>
+  </data>
+  <data name="Tb_CloudNote" xml:space="preserve">
+    <value>vocabula はこの Trados Cloud 用語ベースのコピーで作業します。変更は Trados Cloud に保存するまでコピー内に残ります。[更新] で Trados Cloud での変更を取り込みます。</value>
+  </data>
+  <data name="Tb_CloudRead" xml:space="preserve">
+    <value>Trados Cloud から読み込み: {0}</value>
+  </data>
+  <data name="Tb_CloudUnsaved" xml:space="preserve">
+    <value>このコピーには、Trados Cloud にまだ保存していない変更があります。</value>
+  </data>
+  <data name="Tb_SaveToCloud" xml:space="preserve">
+    <value>Trados Cloud に保存</value>
+  </data>
+  <data name="Tb_RefreshFromCloud" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Cloud_ErrStructureChanged" xml:space="preserve">
+    <value>vocabula が読み込んだ後、Trados Cloud で {0} の言語またはフィールドが変更されました。閉じてから [クラウド] ワークスペースで開き直してください。保存していない変更は閉じると失われます。</value>
+  </data>
+  <data name="Asst_Tool_ListCloudTermbases" xml:space="preserve">
+    <value>Trados Cloud の用語ベースを一覧表示</value>
+  </data>
+  <data name="Asst_Tool_GetCloudTermbase" xml:space="preserve">
+    <value>Trados Cloud 用語ベースの詳細を読み込む</value>
+  </data>
+  <data name="Asst_Tool_SearchCloudTermbase" xml:space="preserve">
+    <value>Trados Cloud 用語ベースを検索</value>
+  </data>
+  <data name="Asst_Tool_OpenCloudTermbase" xml:space="preserve">
+    <value>Trados Cloud 用語ベースを開く</value>
+  </data>
+  <data name="Asst_Tool_SaveToCloud" xml:space="preserve">
+    <value>変更を Trados Cloud に保存</value>
+  </data>
+  <data name="Asst_Tool_RefreshFromCloud" xml:space="preserve">
+    <value>Trados Cloud から更新</value>
+  </data>
+  <data name="Asst_Tool_UploadToCloud" xml:space="preserve">
+    <value>用語ベースを Trados Cloud にアップロード</value>
+  </data>
+  <data name="Asst_CloudTermbasesFound" xml:space="preserve">
+    <value>{1} の用語ベース {0} 件</value>
+  </data>
+  <data name="Asst_CloudHits" xml:space="preserve">
+    <value>{1} で {0} 件の用語が見つかりました</value>
+  </data>
+  <data name="Asst_CloudOpened" xml:space="preserve">
+    <value>{0} を Trados Cloud から開きました: エントリ {1} 件</value>
+  </data>
+  <data name="Asst_Desc_SaveToCloud" xml:space="preserve">
+    <value>{0} を Trados Cloud に保存します: エントリの追加 {1} 件、変更 {2} 件、削除 {3} 件。ほかの利用者にも変更が反映され、ここから元に戻すことはできません。</value>
+  </data>
+  <data name="Asst_Desc_SaveToCloudOverwrite" xml:space="preserve">
+    <value>読み込み後に Trados Cloud で変更または削除されたエントリは上書きされます。</value>
+  </data>
+  <data name="Asst_Chg_SavedToCloud" xml:space="preserve">
+    <value>{0} を Trados Cloud に保存しました: 追加 {1}、変更 {2}、削除 {3}。</value>
+  </data>
+  <data name="Asst_Chg_SavedToCloudRefused" xml:space="preserve">
+    <value>{0} 件は Trados Cloud に拒否されました。</value>
+  </data>
+  <data name="Asst_Desc_RefreshFromCloud" xml:space="preserve">
+    <value>Trados Cloud で行われた変更を {0} に取り込みます。</value>
+  </data>
+  <data name="Asst_Chg_RefreshedFromCloud" xml:space="preserve">
+    <value>{0} を Trados Cloud から更新しました: 追加 {1}、変更 {2}、削除 {3}。</value>
+  </data>
+  <data name="Asst_Desc_UploadToCloud" xml:space="preserve">
+    <value>{0} を新しい用語ベース {1} として、Trados Cloud のアカウント {2} に {3} 件のエントリと共にアップロードします。</value>
+  </data>
+  <data name="Asst_Desc_UploadToCloudLoses" xml:space="preserve">
+    <value>フィールド内のフィールドは独立したフィールドになり、マルチメディア フィールド、リンク、Windows が認識しない言語は除外されます。</value>
+  </data>
+  <data name="Asst_Chg_UploadedToCloud" xml:space="preserve">
+    <value>{0} を {1} 件のエントリと共に Trados Cloud ({2}) にアップロードしました。</value>
+  </data>
+  <data name="Ex_CloudProjects" xml:space="preserve">
+    <value>Trados Cloud プロジェクト</value>
+  </data>
+  <data name="Ex_CloudProjectsHint" xml:space="preserve">
+    <value>Trados Cloud アカウントから取得します。プロジェクトにチェックを付けて追加すると、ファイルは一度ダウンロードされ、新しいバージョンができるまで保持されます。</value>
+  </data>
+  <data name="Ex_FilesAndFolders" xml:space="preserve">
+    <value>ファイルとフォルダー</value>
+  </data>
+  <data name="Ex_FilesHint" xml:space="preserve">
+    <value>Studio のプロジェクトとパッケージ、SDLXLIFF、TMX、文書。フォルダーからは Studio プロジェクトを探します。</value>
+  </data>
+  <data name="Ex_CloudRefresh" xml:space="preserve">
+    <value>プロジェクトを再読み込み</value>
+  </data>
+  <data name="Ex_SearchCloudProjects" xml:space="preserve">
+    <value>プロジェクト名を検索</value>
+  </data>
+  <data name="Ex_CloudLoading" xml:space="preserve">
+    <value>プロジェクトを読み込んでいます…</value>
+  </data>
+  <data name="Ex_NoCloudProjects" xml:space="preserve">
+    <value>このアカウントで表示できるプロジェクトはありません。</value>
+  </data>
+  <data name="Ex_StatusCreated" xml:space="preserve">
+    <value>作成済み</value>
+  </data>
+  <data name="Ex_StatusInProgress" xml:space="preserve">
+    <value>進行中</value>
+  </data>
+  <data name="Ex_StatusCompleted" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Ex_StatusArchived" xml:space="preserve">
+    <value>アーカイブ済み</value>
+  </data>
+  <data name="Ex_CloudFetching" xml:space="preserve">
+    <value>{0} を取得しています: {2} 個中 {1} 個のファイル</value>
+  </data>
+  <data name="Ex_CloudFetched" xml:space="preserve">
+    <value>{0}: {1} 個のファイルをダウンロードし、{2} 個は以前のものを使いました。</value>
+  </data>
+  <data name="Ex_CloudNoFiles" xml:space="preserve">
+    <value>{0} にはまだ読み込めるファイルがありません。</value>
+  </data>
+  <data name="Ex_KindCloudProject" xml:space="preserve">
+    <value>Trados Cloud プロジェクト</value>
+  </data>
+  <data name="TbErr_ImportUnreadable" xml:space="preserve">
+    <value>{0} を読み取れません: {1}</value>
+  </data>
+  <data name="TbErr_ImportNotMultiTermXml" xml:space="preserve">
+    <value>{0} は MultiTerm XML ファイルではありません。</value>
+  </data>
+  <data name="Def_StartFile" xml:space="preserve">
+    <value>定義を読み込む</value>
+  </data>
+  <data name="Def_StartFileText" xml:space="preserve">
+    <value>MultiTerm が保存する定義ファイル (.xdt) の言語とフィールド。</value>
+  </data>
+  <data name="Def_StartFileTitle" xml:space="preserve">
+    <value>用語ベースの定義を読み込む</value>
+  </data>
+  <data name="Def_StartFileFilter" xml:space="preserve">
+    <value>定義ファイル (*.xdt)|*.xdt|すべてのファイル (*.*)|*.*</value>
+  </data>
+  <data name="Imp_Menu" xml:space="preserve">
+    <value>インポート…</value>
+  </data>
+  <data name="Imp_Title" xml:space="preserve">
+    <value>{0} にインポート</value>
+  </data>
+  <data name="Imp_Heading" xml:space="preserve">
+    <value>ファイルからエントリをインポート</value>
+  </data>
+  <data name="Imp_File" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="Imp_Choose" xml:space="preserve">
+    <value>選択…</value>
+  </data>
+  <data name="Imp_ChooseTitle" xml:space="preserve">
+    <value>インポートするファイルを選択</value>
+  </data>
+  <data name="Imp_FileFilter" xml:space="preserve">
+    <value>用語ファイル (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods|MultiTerm XML (*.xml)|*.xml|スプレッドシート (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|テキスト (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|すべてのファイル (*.*)|*.*</value>
+  </data>
+  <data name="Imp_MatchLabel" xml:space="preserve">
+    <value>ファイル内のエントリ</value>
+  </data>
+  <data name="Imp_MatchNone" xml:space="preserve">
+    <value>すべて新しいエントリとして追加</value>
+  </data>
+  <data name="Imp_MatchNumber" xml:space="preserve">
+    <value>エントリ番号が同じエントリと照合</value>
+  </data>
+  <data name="Imp_MatchTerm" xml:space="preserve">
+    <value>次の言語で用語が共通するエントリと照合:</value>
+  </data>
+  <data name="Imp_TermLanguage" xml:space="preserve">
+    <value>用語を照合する言語</value>
+  </data>
+  <data name="Imp_MatchedLabel" xml:space="preserve">
+    <value>エントリが一致した場合</value>
+  </data>
+  <data name="Imp_Merge" xml:space="preserve">
+    <value>マージ: 不足している用語とフィールド値を追加</value>
+  </data>
+  <data name="Imp_Overwrite" xml:space="preserve">
+    <value>ファイルのエントリで上書き</value>
+  </data>
+  <data name="Imp_Leave" xml:space="preserve">
+    <value>そのままにする</value>
+  </data>
+  <data name="Imp_UnmatchedLabel" xml:space="preserve">
+    <value>一致するエントリがない場合</value>
+  </data>
+  <data name="Imp_Add" xml:space="preserve">
+    <value>新しいエントリとして追加</value>
+  </data>
+  <data name="Imp_Skip" xml:space="preserve">
+    <value>スキップ</value>
+  </data>
+  <data name="Imp_ChooseFile" xml:space="preserve">
+    <value>ファイルを選択すると、インポートの内容が表示されます。</value>
+  </data>
+  <data name="Imp_NoFile" xml:space="preserve">
+    <value>{0} が見つかりません。</value>
+  </data>
+  <data name="Imp_Reading" xml:space="preserve">
+    <value>ファイルを読み取っています…</value>
+  </data>
+  <data name="Imp_ReadingCount" xml:space="preserve">
+    <value>ファイルを読み取っています: これまでに {0} 件のエントリ…</value>
+  </data>
+  <data name="Imp_NoEntries" xml:space="preserve">
+    <value>ファイルにエントリがありません。</value>
+  </data>
+  <data name="Imp_SummaryNew" xml:space="preserve">
+    <value>ファイル内のエントリ {0} 件のうち、{1} 件が新しいエントリとして追加されます。</value>
+  </data>
+  <data name="Imp_Summary" xml:space="preserve">
+    <value>ファイル内のエントリ {0} 件: 新規 {1}、変更 {2}、用語ベースと同じ {3}。</value>
+  </data>
+  <data name="Imp_Ambiguous" xml:space="preserve">
+    <value>{0} 件は複数のエントリと用語が共通するため、スキップされます。</value>
+  </data>
+  <data name="Imp_OnlyInTermbase" xml:space="preserve">
+    <value>用語ベースのエントリ {0} 件はファイルにありません。そのまま残ります。</value>
+  </data>
+  <data name="Imp_Empty" xml:space="preserve">
+    <value>{0} 件はこの用語ベースの言語に用語がないため、スキップされます。</value>
+  </data>
+  <data name="Imp_LeftOutLanguages" xml:space="preserve">
+    <value>この用語ベースにない言語はスキップされます: {0}。</value>
+  </data>
+  <data name="Imp_LeftOutFields" xml:space="preserve">
+    <value>この用語ベースにないフィールドはスキップされます: {0}。</value>
+  </data>
+  <data name="Imp_LeftOutItem" xml:space="preserve">
+    <value>{0} (エントリ: {1})</value>
+  </data>
+  <data name="Imp_MissingFiles" xml:space="preserve">
+    <value>{0} 件のマルチメディア ファイルがフォルダー {1} にありません。これらのフィールドにはファイル名だけが残ります。</value>
+  </data>
+  <data name="Imp_Import" xml:space="preserve">
+    <value>インポート</value>
+  </data>
+  <data name="Imp_Importing" xml:space="preserve">
+    <value>インポートしています…</value>
+  </data>
+  <data name="Imp_Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Imp_Stopped" xml:space="preserve">
+    <value>停止しました。何もインポートされていません。</value>
+  </data>
+  <data name="Imp_Done" xml:space="preserve">
+    <value>{0} にインポートしました: 追加 {1}、マージ {2}、上書き {3}、変更なし {4}。</value>
+  </data>
+  <data name="Imp_ChangedSince" xml:space="preserve">
+    <value>ファイルの比較後にエントリ {0} が変更されたため、何もインポートされていません。ファイルを再度比較します。概要を確認してから、もう一度インポートしてください。</value>
+  </data>
+  <data name="Imp_FileUnreadable" xml:space="preserve">
+    <value>{0} を読み取れません: {1}</value>
+  </data>
+  <data name="Exp_Menu" xml:space="preserve">
+    <value>エクスポート…</value>
+  </data>
+  <data name="Exp_Title" xml:space="preserve">
+    <value>{0} をエクスポート</value>
+  </data>
+  <data name="Exp_Heading" xml:space="preserve">
+    <value>エントリをファイルにエクスポート</value>
+  </data>
+  <data name="Exp_ChooseTitle" xml:space="preserve">
+    <value>ファイルにエクスポート</value>
+  </data>
+  <data name="Exp_Entries" xml:space="preserve">
+    <value>エントリ</value>
+  </data>
+  <data name="Exp_All" xml:space="preserve">
+    <value>すべてのエントリ ({0})</value>
+  </data>
+  <data name="Exp_Filter" xml:space="preserve">
+    <value>フィルタ {0} のエントリ</value>
+  </data>
+  <data name="Exp_Definition" xml:space="preserve">
+    <value>用語ベースの定義 (.xdt) もファイルと同じ場所に保存</value>
+  </data>
+  <data name="Exp_Media" xml:space="preserve">
+    <value>マルチメディア ファイルは、Trados Studio と MultiTerm の形式どおり、ファイルと同じ場所のフォルダーに保存されます。</value>
+  </data>
+  <data name="Exp_Export" xml:space="preserve">
+    <value>エクスポート</value>
+  </data>
+  <data name="Exp_Exporting" xml:space="preserve">
+    <value>エクスポートしています…</value>
+  </data>
+  <data name="Exp_Stopped" xml:space="preserve">
+    <value>停止しました。何もエクスポートされていません。</value>
+  </data>
+  <data name="Exp_Replace" xml:space="preserve">
+    <value>{0} は既に存在します。置き換えますか?</value>
+  </data>
+  <data name="Exp_Done" xml:space="preserve">
+    <value>{1} のエントリ {0} 件を {2} にエクスポートしました。</value>
+  </data>
+  <data name="Exp_DoneFiles" xml:space="preserve">
+    <value>マルチメディア ファイル {0} 件は {1} にあります。</value>
+  </data>
+  <data name="Exp_Failed" xml:space="preserve">
+    <value>{0} に書き込めません: {1}</value>
+  </data>
+  <data name="Imp_Columns" xml:space="preserve">
+    <value>列</value>
+  </data>
+  <data name="Imp_ColumnsNote" xml:space="preserve">
+    <value>最初のシートの各列の割り当て先です。同じ列を持つファイルにはこの設定が保持されます。</value>
+  </data>
+  <data name="Imp_ColHeader" xml:space="preserve">
+    <value>列</value>
+  </data>
+  <data name="Imp_ColExample" xml:space="preserve">
+    <value>例</value>
+  </data>
+  <data name="Imp_ColTarget" xml:space="preserve">
+    <value>割り当て先</value>
+  </data>
+  <data name="Imp_ColTargetOf" xml:space="preserve">
+    <value>{0} の割り当て先</value>
+  </data>
+  <data name="Imp_ColLeaveOut" xml:space="preserve">
+    <value>スキップ</value>
+  </data>
+  <data name="Imp_ColEntryNumber" xml:space="preserve">
+    <value>エントリ番号</value>
+  </data>
+  <data name="Imp_ColTerms" xml:space="preserve">
+    <value>{0} の用語</value>
+  </data>
+  <data name="Imp_ColEntryField" xml:space="preserve">
+    <value>エントリ フィールド: {0}</value>
+  </data>
+  <data name="Imp_ColLanguageField" xml:space="preserve">
+    <value>言語フィールド: {0} ({1})</value>
+  </data>
+  <data name="Imp_ColTermField" xml:space="preserve">
+    <value>用語フィールド: {0} ({1})</value>
+  </data>
+  <data name="Imp_ColSubField" xml:space="preserve">
+    <value>フィールド内のフィールド: {0}</value>
+  </data>
+  <data name="Imp_ColCreatedBy" xml:space="preserve">
+    <value>作成者</value>
+  </data>
+  <data name="Imp_ColCreatedOn" xml:space="preserve">
+    <value>作成日</value>
+  </data>
+  <data name="Imp_ColChangedBy" xml:space="preserve">
+    <value>最終更新者</value>
+  </data>
+  <data name="Imp_ColChangedOn" xml:space="preserve">
+    <value>最終更新日</value>
+  </data>
+  <data name="Imp_ColMissing" xml:space="preserve">
+    <value>{0} (この用語ベースにないためスキップ)</value>
+  </data>
+  <data name="Imp_Separator" xml:space="preserve">
+    <value>1 つのセル内の同義語と値の区切り:</value>
+  </data>
+  <data name="Exp_Format" xml:space="preserve">
+    <value>形式</value>
+  </data>
+  <data name="Exp_FormatXml" xml:space="preserve">
+    <value>MultiTerm XML (*.xml)</value>
+  </data>
+  <data name="Exp_FormatExcel" xml:space="preserve">
+    <value>Excel ブック (*.xlsx)</value>
+  </data>
+  <data name="Exp_FormatCsv" xml:space="preserve">
+    <value>コンマ区切り (*.csv)</value>
+  </data>
+  <data name="Exp_FormatTxt" xml:space="preserve">
+    <value>タブ区切りテキスト (*.txt)</value>
+  </data>
+  <data name="Exp_Languages" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Exp_RowPerSynonym" xml:space="preserve">
+    <value>同義語ごとに 1 行</value>
+  </data>
+  <data name="Exp_HistoryColumns" xml:space="preserve">
+    <value>履歴の列: 作成と最終更新の担当者と日時</value>
+  </data>
+  <data name="Exp_Group" xml:space="preserve">
+    <value>フィールドの列をグループ化して折りたためるようにする</value>
+  </data>
+  <data name="Exp_MediaSheet" xml:space="preserve">
+    <value>マルチメディア フィールドはファイル名だけになります。</value>
+  </data>
+  <data name="Exp_NoLanguages" xml:space="preserve">
+    <value>エクスポートする言語を 1 つ以上選択してください。</value>
+  </data>
+  <data name="Ex_NoTermbasePrompt" xml:space="preserve">
+    <value>これらの用語の用語ベースを選択してください。ドキュメントの言語はこの用語ベースから決まり、承認した用語はここに追加されます。</value>
+  </data>
+  <data name="Ex_OpenTermbase" xml:space="preserve">
+    <value>用語ベースを開く…</value>
+  </data>
+  <data name="Ex_NewTermbase" xml:space="preserve">
+    <value>新しい用語ベース…</value>
+  </data>
+</root>

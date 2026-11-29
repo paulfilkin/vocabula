@@ -1,0 +1,4555 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Every user-visible string (TDD 6).  Keys are Component_Purpose.  English only for now; translations go in
+       Strings.<culture>.resx beside this file. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Application -->
+  <data name="App_Name" xml:space="preserve">
+    <value>vocabula</value>
+  </data>
+  <data name="App_Description" xml:space="preserve">
+    <value>vocabula crea, edita, convierte y comparte bases de datos terminológicas.</value>
+  </data>
+  <data name="Ws_Termbases" xml:space="preserve">
+    <value>Bases terminológicas</value>
+  </data>
+  <data name="Ws_Termbases_Text" xml:space="preserve">
+    <value>Abrir, crear y gestionar bases de datos terminológicas .ttb y .sdltb.  Aún no disponible.</value>
+  </data>
+  <data name="Ws_Convert" xml:space="preserve">
+    <value>Convertir</value>
+  </data>
+  <data name="Ws_Convert_Text" xml:space="preserve">
+    <value>Convertir glosarios y bases de datos terminológicas entre Excel, CSV, TBX, UTX, TMX y MultiTerm XML.  Aún no disponible.</value>
+  </data>
+  <data name="Ws_Extract" xml:space="preserve">
+    <value>Extraer</value>
+  </data>
+  <data name="Ws_Extract_Text" xml:space="preserve">
+    <value>Buscar términos candidatos en documentos y archivos bilingües.  Aún no disponible.</value>
+  </data>
+  <data name="Ws_Cloud" xml:space="preserve">
+    <value>Cloud</value>
+  </data>
+  <data name="Ws_Cloud_Text" xml:space="preserve">
+    <value>Trabajar con las bases de datos terminológicas de una cuenta de Trados Cloud.  Aún no disponible.</value>
+  </data>
+  <data name="Tb_Open" xml:space="preserve">
+    <value>Abrir base de datos terminológica</value>
+  </data>
+  <data name="Tb_OpenTitle" xml:space="preserve">
+    <value>Abrir base de datos terminológica</value>
+  </data>
+  <data name="Tb_Filter" xml:space="preserve">
+    <value>Bases de datos terminológicas (*.ttb;*.sdltb)|*.ttb;*.sdltb|Todos los archivos (*.*)|*.*</value>
+  </data>
+  <data name="Tb_Recent" xml:space="preserve">
+    <value>Recientes</value>
+  </data>
+  <data name="Tb_NoRecent" xml:space="preserve">
+    <value>Aquí aparecerán las bases de datos terminológicas que abra.</value>
+  </data>
+  <data name="Tb_ForgetRecent" xml:space="preserve">
+    <value>Quitar de esta lista</value>
+  </data>
+  <data name="Tb_EmptyTitle" xml:space="preserve">
+    <value>No hay ninguna base de datos terminológica abierta</value>
+  </data>
+  <data name="Tb_EmptyText" xml:space="preserve">
+    <value>Abra una base de datos terminológica .ttb o .sdltb con el botón de arriba.  Las recientes aparecen debajo.</value>
+  </data>
+  <data name="Tb_OpenList" xml:space="preserve">
+    <value>Bases de datos terminológicas abiertas</value>
+  </data>
+  <data name="Tb_OpenCount" xml:space="preserve">
+    <value>{0} bases de datos terminológicas</value>
+  </data>
+  <data name="Tb_EntryCount" xml:space="preserve">
+    <value>{0:N0} entradas</value>
+  </data>
+  <data name="Tb_UnsavedShort" xml:space="preserve">
+    <value>Sin guardar</value>
+  </data>
+  <data name="Tb_Converting" xml:space="preserve">
+    <value>Convirtiendo {0}… {1:P0}</value>
+  </data>
+  <data name="Tb_KeepChanges" xml:space="preserve">
+    <value>Otro programa ha modificado {0} desde que vocabula lo abrió, y la copia de vocabula tiene cambios sin guardar.
+
+¿Conservar la copia de vocabula con sus cambios?  Con «No» se abre el archivo tal como está ahora y se pierden sus cambios.</value>
+  </data>
+  <data name="Tb_CloseUnsaved" xml:space="preserve">
+    <value>{0} tiene cambios que no se han guardado en un archivo.  ¿Cerrarlo y perderlos?</value>
+  </data>
+  <data name="Tb_SdltbNote" xml:space="preserve">
+    <value>Abierta desde un archivo .sdltb.  vocabula trabaja con una copia: los cambios se quedan en la copia, y se vuelven a abrir con ella, hasta que los guarde como .ttb o .sdltb.</value>
+  </data>
+  <data name="Tb_SdltbUnsaved" xml:space="preserve">
+    <value>Hay cambios que no se han guardado en un archivo.</value>
+  </data>
+  <data name="Tb_SaveAsTtb" xml:space="preserve">
+    <value>Guardar como .ttb…</value>
+  </data>
+  <data name="Tb_SaveAsSdltb" xml:space="preserve">
+    <value>Guardar como .sdltb…</value>
+  </data>
+  <data name="Tb_SaveTtbTitle" xml:space="preserve">
+    <value>Guardar como .ttb</value>
+  </data>
+  <data name="Tb_SaveSdltbTitle" xml:space="preserve">
+    <value>Guardar como .sdltb</value>
+  </data>
+  <data name="Tb_TtbFilter" xml:space="preserve">
+    <value>Bases de datos terminológicas (*.ttb)|*.ttb</value>
+  </data>
+  <data name="Tb_SdltbFilter" xml:space="preserve">
+    <value>Bases de datos terminológicas (*.sdltb)|*.sdltb</value>
+  </data>
+  <data name="Tb_Saving" xml:space="preserve">
+    <value>Guardando {0}…</value>
+  </data>
+  <data name="Tb_SavingProgress" xml:space="preserve">
+    <value>Guardando {0}… {1:P0}</value>
+  </data>
+  <data name="Tb_Saved" xml:space="preserve">
+    <value>{0} se ha guardado</value>
+  </data>
+  <data name="Tb_SaveFailed" xml:space="preserve">
+    <value>No se ha podido guardar {0}.
+
+{1}</value>
+  </data>
+  <data name="Tb_SaveFailedShort" xml:space="preserve">
+    <value>No se ha podido guardar {0}</value>
+  </data>
+  <data name="Tb_SaveTargetOpen" xml:space="preserve">
+    <value>{0} está abierto en vocabula.  Ciérrelo primero o guarde con otro nombre.</value>
+  </data>
+  <data name="Tb_SourceChanged" xml:space="preserve">
+    <value>Otro programa ha modificado {0} desde que vocabula lo abrió.  Al guardar, esos cambios se sustituyen por la base de datos terminológica tal como está en vocabula.
+
+¿Guardar de todos modos?</value>
+  </data>
+  <data name="TbErr_JetHelperMissing" xml:space="preserve">
+    <value>Falta {0}, que lee y escribe archivos .sdltb.  Vuelva a instalar vocabula para restaurarlo.</value>
+  </data>
+  <data name="TbErr_SdltbUnreadable" xml:space="preserve">
+    <value>{0} no se puede leer como base de datos terminológica .sdltb: {1}</value>
+  </data>
+  <data name="TbErr_SdltbNotWritten" xml:space="preserve">
+    <value>No se ha podido escribir {0}: {1}</value>
+  </data>
+  <data name="Tb_Stats" xml:space="preserve">
+    <value>{0:N0} entradas · {1} idiomas · {2} campos</value>
+  </data>
+  <data name="Tb_Languages" xml:space="preserve">
+    <value>Idiomas</value>
+  </data>
+  <data name="Tb_Fields" xml:space="preserve">
+    <value>Campos</value>
+  </data>
+  <data name="Tb_Terms" xml:space="preserve">
+    <value>{0:N0} términos</value>
+  </data>
+  <data name="Tb_Close" xml:space="preserve">
+    <value>Cerrar esta base de datos terminológica</value>
+  </data>
+  <data name="Tb_Opening" xml:space="preserve">
+    <value>Abriendo {0}…</value>
+  </data>
+  <data name="Tb_Opened" xml:space="preserve">
+    <value>{0} está abierta</value>
+  </data>
+  <data name="Tb_Closed" xml:space="preserve">
+    <value>{0} está cerrada</value>
+  </data>
+  <data name="Tb_Missing" xml:space="preserve">
+    <value>{0} ya no está donde estaba.</value>
+  </data>
+  <data name="Tb_OpenFailed" xml:space="preserve">
+    <value>No se pudo abrir {0}.
+
+{1}</value>
+  </data>
+  <data name="Tb_OpenFailedShort" xml:space="preserve">
+    <value>No se pudo abrir {0}</value>
+  </data>
+  <data name="Br_AllTermbases" xml:space="preserve">
+    <value>Todas las bases abiertas</value>
+  </data>
+  <data name="Br_AllHint" xml:space="preserve">
+    <value>Escriba un término y pulse Entrar para buscar en todas las bases de datos terminológicas abiertas.</value>
+  </data>
+  <data name="Br_Source" xml:space="preserve">
+    <value>Origen</value>
+  </data>
+  <data name="Br_Target" xml:space="preserve">
+    <value>Destino</value>
+  </data>
+  <data name="Br_NoTarget" xml:space="preserve">
+    <value>(ninguno)</value>
+  </data>
+  <data name="Br_Swap" xml:space="preserve">
+    <value>Intercambiar origen y destino</value>
+  </data>
+  <data name="Br_SearchBox" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="Br_SearchTip" xml:space="preserve">
+    <value>Escriba para buscar: los resultados siguen lo que escribe y Entrar busca al instante.  Esc vuelve a la lista alfabética.</value>
+  </data>
+  <data name="Br_Mode" xml:space="preserve">
+    <value>Tipo de búsqueda</value>
+  </data>
+  <data name="Br_ModeNormal" xml:space="preserve">
+    <value>Empieza por</value>
+  </data>
+  <data name="Br_ModeExact" xml:space="preserve">
+    <value>Exacta</value>
+  </data>
+  <data name="Br_ModeFuzzy" xml:space="preserve">
+    <value>Coincidencia parcial</value>
+  </data>
+  <data name="Br_ModeFullText" xml:space="preserve">
+    <value>Texto completo</value>
+  </data>
+  <data name="Br_ModeBest" xml:space="preserve">
+    <value>Mejor coincidencia</value>
+  </data>
+  <data name="Br_ModeLinguistic" xml:space="preserve">
+    <value>Lingüística</value>
+  </data>
+  <data name="Br_ModePattern" xml:space="preserve">
+    <value>Patrón</value>
+  </data>
+  <data name="Br_SearchOptions" xml:space="preserve">
+    <value>Opciones de búsqueda</value>
+  </data>
+  <data name="Br_SearchIn" xml:space="preserve">
+    <value>Buscar en</value>
+  </data>
+  <data name="Br_SearchInSource" xml:space="preserve">
+    <value>El idioma de origen</value>
+  </data>
+  <data name="Br_SearchInAll" xml:space="preserve">
+    <value>Todos los idiomas</value>
+  </data>
+  <data name="Br_MatchAccents" xml:space="preserve">
+    <value>Distinguir acentos</value>
+  </data>
+  <data name="Br_MatchAccentsTip" xml:space="preserve">
+    <value>Los acentos cuentan en las búsquedas de mejor coincidencia, lingüísticas y de coincidencia parcial: é no encuentra e.</value>
+  </data>
+  <data name="Br_MatchExact" xml:space="preserve">
+    <value>exacta</value>
+  </data>
+  <data name="Br_MatchWordForm" xml:space="preserve">
+    <value>forma de la palabra</value>
+  </data>
+  <data name="Br_MatchStartsWith" xml:space="preserve">
+    <value>empieza por</value>
+  </data>
+  <data name="Br_MatchWords" xml:space="preserve">
+    <value>palabras</value>
+  </data>
+  <data name="Br_MatchContains" xml:space="preserve">
+    <value>contiene</value>
+  </data>
+  <data name="Br_MatchSimilar" xml:space="preserve">
+    <value>similar {0} %</value>
+  </data>
+  <data name="Br_MatchScore" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="Br_PatternError" xml:space="preserve">
+    <value>El patrón tiene un error en el carácter {0}.</value>
+  </data>
+  <data name="Br_List" xml:space="preserve">
+    <value>Términos</value>
+  </data>
+  <data name="Br_IndexCount" xml:space="preserve">
+    <value>{0:N0} términos ({1}), en orden alfabético</value>
+  </data>
+  <data name="Br_Hits" xml:space="preserve">
+    <value>{0:N0} resultados</value>
+  </data>
+  <data name="Br_HitsMax" xml:space="preserve">
+    <value>Los primeros {0:N0} resultados</value>
+  </data>
+  <data name="Br_NoHits" xml:space="preserve">
+    <value>Sin resultados</value>
+  </data>
+  <data name="Br_SearchFailed" xml:space="preserve">
+    <value>No se pudo realizar la búsqueda; los detalles están en el registro</value>
+  </data>
+  <data name="Br_Back" xml:space="preserve">
+    <value>Atrás</value>
+  </data>
+  <data name="Br_Forward" xml:space="preserve">
+    <value>Adelante</value>
+  </data>
+  <data name="Br_History" xml:space="preserve">
+    <value>Historial</value>
+  </data>
+  <data name="Br_EmptyTitle" xml:space="preserve">
+    <value>No hay ninguna base de datos terminológica abierta</value>
+  </data>
+  <data name="Br_EmptyText" xml:space="preserve">
+    <value>Abra una base de datos terminológica en el panel Bases terminológicas para examinar y buscar aquí sus entradas.</value>
+  </data>
+  <data name="Br_ListHide" xml:space="preserve">
+    <value>Ocultar la lista</value>
+  </data>
+  <data name="Br_ListShow" xml:space="preserve">
+    <value>Mostrar la lista</value>
+  </data>
+  <data name="Pn_Terms" xml:space="preserve">
+    <value>Términos</value>
+  </data>
+  <data name="Pn_Details" xml:space="preserve">
+    <value>Detalles de la base de datos terminológica</value>
+  </data>
+  <data name="Pn_Show" xml:space="preserve">
+    <value>Mostrar {0}</value>
+  </data>
+  <data name="Pn_Fold" xml:space="preserve">
+    <value>Contraer {0}</value>
+  </data>
+  <data name="Pn_Close" xml:space="preserve">
+    <value>Cerrar {0}</value>
+  </data>
+  <data name="Pn_ShowDetails" xml:space="preserve">
+    <value>Mostrar los detalles de la base de datos terminológica</value>
+  </data>
+  <data name="Tbd_EmptyTitle" xml:space="preserve">
+    <value>No hay ninguna base de datos terminológica seleccionada</value>
+  </data>
+  <data name="Tbd_EmptyText" xml:space="preserve">
+    <value>Elija una base de datos terminológica en el panel Bases terminológicas para ver sus idiomas, campos y otros detalles.</value>
+  </data>
+  <data name="Br_NoEntryTitle" xml:space="preserve">
+    <value>No hay ninguna entrada seleccionada</value>
+  </data>
+  <data name="Br_NoEntryText" xml:space="preserve">
+    <value>Elija un término de la lista o búsquelo.</value>
+  </data>
+  <data name="Br_LinkNotFound" xml:space="preserve">
+    <value>"{0}" no está en esta base de datos terminológica</value>
+  </data>
+  <data name="Br_New" xml:space="preserve">
+    <value>Nueva</value>
+  </data>
+  <data name="Br_NewTip" xml:space="preserve">
+    <value>Nueva entrada</value>
+  </data>
+  <data name="Br_Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Br_EditTip" xml:space="preserve">
+    <value>Editar esta entrada</value>
+  </data>
+  <data name="Br_Duplicate" xml:space="preserve">
+    <value>Duplicar</value>
+  </data>
+  <data name="Br_Delete" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="Br_DeleteTip" xml:space="preserve">
+    <value>Eliminar esta entrada</value>
+  </data>
+  <data name="Br_DeleteQuestion" xml:space="preserve">
+    <value>¿Eliminar la entrada {0} ({1})?
+
+No se puede deshacer.</value>
+  </data>
+  <data name="Br_Deleted" xml:space="preserve">
+    <value>Entrada {0} eliminada</value>
+  </data>
+  <data name="Br_Saved" xml:space="preserve">
+    <value>Entrada {0} guardada</value>
+  </data>
+  <data name="Ed_NewTitle" xml:space="preserve">
+    <value>Nueva entrada</value>
+  </data>
+  <data name="Ed_EditTitle" xml:space="preserve">
+    <value>Editando la entrada {0}</value>
+  </data>
+  <data name="Ed_Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Ed_SaveTip" xml:space="preserve">
+    <value>Guardar la entrada</value>
+  </data>
+  <data name="Ed_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Ed_CancelTip" xml:space="preserve">
+    <value>Salir sin guardar</value>
+  </data>
+  <data name="Ed_AddLanguage" xml:space="preserve">
+    <value>Agregar idioma</value>
+  </data>
+  <data name="Ed_AddTerm" xml:space="preserve">
+    <value>Agregar término</value>
+  </data>
+  <data name="Ed_AddField" xml:space="preserve">
+    <value>Agregar campo</value>
+  </data>
+  <data name="Ed_RemoveLanguage" xml:space="preserve">
+    <value>Quitar {0} de esta entrada</value>
+  </data>
+  <data name="Ed_RemoveTerm" xml:space="preserve">
+    <value>Quitar este término</value>
+  </data>
+  <data name="Ed_RemoveField" xml:space="preserve">
+    <value>Quitar el campo {0}</value>
+  </data>
+  <data name="Ed_TermName" xml:space="preserve">
+    <value>Término en {0}</value>
+  </data>
+  <data name="Ed_Yes" xml:space="preserve">
+    <value>Sí</value>
+  </data>
+  <data name="Ed_FileField" xml:space="preserve">
+    <value>Archivo: {0}</value>
+  </data>
+  <data name="Ed_AddLink" xml:space="preserve">
+    <value>Agregar vínculo</value>
+  </data>
+  <data name="Ed_AddLinkTip" xml:space="preserve">
+    <value>Seleccione texto en el cuadro y agregue desde él un vínculo a un término o a una página web</value>
+  </data>
+  <data name="Ed_RemoveLink" xml:space="preserve">
+    <value>Quitar este vínculo</value>
+  </data>
+  <data name="Ed_LinkSelectFirst" xml:space="preserve">
+    <value>Seleccione primero el texto en el que debe ir el vínculo.</value>
+  </data>
+  <data name="Ed_LinkTextMissing" xml:space="preserve">
+    <value>Este texto ya no está en el campo, así que el vínculo no se guardará a menos que se vuelva a escribir.</value>
+  </data>
+  <data name="Ed_NoFile" xml:space="preserve">
+    <value>Ningún archivo elegido</value>
+  </data>
+  <data name="Ed_ChooseFile" xml:space="preserve">
+    <value>Elegir archivo…</value>
+  </data>
+  <data name="Ed_ChooseFileTitle" xml:space="preserve">
+    <value>Elegir un archivo para este campo</value>
+  </data>
+  <data name="Ed_FileFilter" xml:space="preserve">
+    <value>Imágenes (*.jpg;*.jpeg;*.png;*.gif;*.bmp;*.tif)|*.jpg;*.jpeg;*.png;*.gif;*.bmp;*.tif;*.tiff|Todos los archivos (*.*)|*.*</value>
+  </data>
+  <data name="Ed_FileTooBig" xml:space="preserve">
+    <value>{0} es demasiado grande.  Los archivos de una base de datos terminológica pueden tener hasta {1} MB.</value>
+  </data>
+  <data name="Ed_ChangedElsewhere" xml:space="preserve">
+    <value>Otro programa ha modificado esta entrada desde que empezó a editarla.
+
+¿Guardar su versión encima?  Elija No para seguir editando; los otros cambios no se pierden hasta que guarde.</value>
+  </data>
+  <data name="Ed_DeletedElsewhere" xml:space="preserve">
+    <value>Otro programa ha eliminado esta entrada desde que empezó a editarla.
+
+¿Guardar su versión como una entrada nueva?</value>
+  </data>
+  <data name="Ln_Title" xml:space="preserve">
+    <value>Agregar vínculo</value>
+  </data>
+  <data name="Ln_Prompt" xml:space="preserve">
+    <value>¿Adónde debe llevar "{0}"?</value>
+  </data>
+  <data name="Ln_ToTerm" xml:space="preserve">
+    <value>A un término de esta base de datos terminológica</value>
+  </data>
+  <data name="Ln_ToWeb" xml:space="preserve">
+    <value>A una página web</value>
+  </data>
+  <data name="Ln_Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Ln_Term" xml:space="preserve">
+    <value>Término</value>
+  </data>
+  <data name="Ln_Address" xml:space="preserve">
+    <value>Dirección web</value>
+  </data>
+  <data name="Ln_Add" xml:space="preserve">
+    <value>Agregar vínculo</value>
+  </data>
+  <data name="Ln_BadAddress" xml:space="preserve">
+    <value>Escriba una dirección web completa que empiece por https:// (o http://, o mailto:).</value>
+  </data>
+  <data name="Ln_NoSuchTerm" xml:space="preserve">
+    <value>"{0}" no es un término en {1} de esta base de datos terminológica.</value>
+  </data>
+  <data name="Ed_AtEntry" xml:space="preserve">
+    <value>la entrada</value>
+  </data>
+  <data name="Ed_SaveFailed" xml:space="preserve">
+    <value>No se pudo guardar la entrada.
+
+{0}</value>
+  </data>
+  <data name="Ed_DiscardQuestion" xml:space="preserve">
+    <value>¿Salir de esta entrada sin guardar los cambios?</value>
+  </data>
+  <data name="Ed_SaveQuestion" xml:space="preserve">
+    <value>¿Guardar los cambios en la entrada que está editando?</value>
+  </data>
+  <data name="Pr_NoTerms" xml:space="preserve">
+    <value>La entrada necesita al menos un término.</value>
+  </data>
+  <data name="Pr_UnknownLanguage" xml:space="preserve">
+    <value>La base de datos terminológica no tiene el idioma {0}.</value>
+  </data>
+  <data name="Pr_EmptyTerm" xml:space="preserve">
+    <value>Hay un término en {0} vacío: escríbalo o quítelo.</value>
+  </data>
+  <data name="Pr_MissingField" xml:space="preserve">
+    <value>{0} es obligatorio en {1}.</value>
+  </data>
+  <data name="Pr_RepeatedField" xml:space="preserve">
+    <value>{0} solo puede aparecer una vez en {1}.</value>
+  </data>
+  <data name="Pr_NotInPicklist" xml:space="preserve">
+    <value>"{1}" no es uno de los valores de {0}.</value>
+  </data>
+  <data name="Pr_NotANumber" xml:space="preserve">
+    <value>{0} debe ser un número, no "{1}".</value>
+  </data>
+  <data name="Pr_NotADate" xml:space="preserve">
+    <value>{0} debe ser una fecha, no "{1}".</value>
+  </data>
+  <data name="Pr_EmptyField" xml:space="preserve">
+    <value>{0} está vacío: rellénelo o quítelo.</value>
+  </data>
+  <data name="Pr_FieldNotInStructure" xml:space="preserve">
+    <value>{0} no forma parte de la estructura de la base de datos terminológica en {1}.  Se conserva tal cual.</value>
+  </data>
+  <data name="Entry_Number" xml:space="preserve">
+    <value>Entrada {0}</value>
+  </data>
+  <data name="Entry_Class" xml:space="preserve">
+    <value>clase {0}</value>
+  </data>
+  <data name="Entry_LinkTip" xml:space="preserve">
+    <value>Ir a {0}</value>
+  </data>
+  <data name="Entry_Created" xml:space="preserve">
+    <value>Creada por {0}, {1}</value>
+  </data>
+  <data name="Entry_Modified" xml:space="preserve">
+    <value>Modificada por {0}, {1}</value>
+  </data>
+  <data name="FieldType_Text" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="FieldType_Number" xml:space="preserve">
+    <value>Número</value>
+  </data>
+  <data name="FieldType_Date" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="FieldType_Boolean" xml:space="preserve">
+    <value>Sí o no</value>
+  </data>
+  <data name="FieldType_Multimedia" xml:space="preserve">
+    <value>Multimedia</value>
+  </data>
+  <data name="FieldType_PicklistCount" xml:space="preserve">
+    <value>Lista de selección ({0} valores)</value>
+  </data>
+  <data name="Assistant_Title" xml:space="preserve">
+    <value>Asistente</value>
+  </data>
+  <data name="Assistant_Toggle" xml:space="preserve">
+    <value>Mostrar u ocultar el Asistente</value>
+  </data>
+  <data name="Menu_Tooltip" xml:space="preserve">
+    <value>Menú</value>
+  </data>
+  <data name="Opt_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Opt_ThemeSystem" xml:space="preserve">
+    <value>Como Windows</value>
+  </data>
+  <data name="Opt_ThemeLight" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="Opt_ThemeDark" xml:space="preserve">
+    <value>Oscuro</value>
+  </data>
+  <data name="Lang_Title" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Lang_System" xml:space="preserve">
+    <value>Como Windows</value>
+  </data>
+  <data name="Lang_Restart" xml:space="preserve">
+    <value>Idioma de vocabula a partir del próximo inicio: {0}.  ¿Reiniciar ahora?</value>
+  </data>
+  <data name="Opt_UserName" xml:space="preserve">
+    <value>El nombre que se escribe en el historial de las entradas que cree y modifique:</value>
+  </data>
+  <data name="Common_OK" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Sí</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Menu_About" xml:space="preserve">
+    <value>Acerca de vocabula</value>
+  </data>
+  <data name="Menu_Exit" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+  <data name="Status_Ready" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="Status_Version" xml:space="preserve">
+    <value>Versión {0}</value>
+  </data>
+  <data name="Status_Termbase" xml:space="preserve">
+    <value>Base de datos terminológica: {0}</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Acerca de vocabula</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Versión {0}</value>
+  </data>
+  <data name="About_Copyright" xml:space="preserve">
+    <value>© {0} multifarious</value>
+  </data>
+  <data name="About_Support" xml:space="preserve">
+    <value>multifarious.filkin.com</value>
+  </data>
+  <data name="About_Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Algo ha fallado: {0}
+
+Los detalles están en el registro.</value>
+  </data>
+  <data name="Menu_CheckUpdates" xml:space="preserve">
+    <value>Buscar actualizaciones…</value>
+  </data>
+  <data name="Menu_Panels" xml:space="preserve">
+    <value>Paneles</value>
+  </data>
+  <data name="Opt_Title" xml:space="preserve">
+    <value>Configuración</value>
+  </data>
+  <data name="Opt_General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Opt_Updates" xml:space="preserve">
+    <value>Actualizaciones</value>
+  </data>
+  <data name="Opt_WhenToCheck" xml:space="preserve">
+    <value>Cuándo buscar</value>
+  </data>
+  <data name="Opt_CheckAtStart" xml:space="preserve">
+    <value>Buscar actualizaciones al iniciar vocabula</value>
+  </data>
+  <data name="Opt_CheckManually" xml:space="preserve">
+    <value>Buscar solo cuando lo pida (Menú › Buscar actualizaciones…)</value>
+  </data>
+  <data name="Opt_WhichReleases" xml:space="preserve">
+    <value>Qué versiones</value>
+  </data>
+  <data name="Opt_Stable" xml:space="preserve">
+    <value>Versiones estables</value>
+  </data>
+  <data name="Opt_Beta" xml:space="preserve">
+    <value>También versiones beta (versiones preliminares que pueden tener problemas)</value>
+  </data>
+  <data name="Opt_CheckNow" xml:space="preserve">
+    <value>Buscar ahora</value>
+  </data>
+  <data name="Opt_UpdatesStatus" xml:space="preserve">
+    <value>Esta es la versión {0} de vocabula.  {1}  Las actualizaciones proceden de multifarious.filkin.com y cada una se comprueba con la firma del editor antes de instalarse.</value>
+  </data>
+  <data name="Opt_LastChecked" xml:space="preserve">
+    <value>Última búsqueda: {0}.</value>
+  </data>
+  <data name="Opt_NotChecked" xml:space="preserve">
+    <value>Aún no se ha buscado.</value>
+  </data>
+  <data name="Opt_Pages" xml:space="preserve">
+    <value>Páginas de configuración</value>
+  </data>
+  <data name="Opt_Zoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="Zoom_Level" xml:space="preserve">
+    <value>Zoom {0:P0}</value>
+  </data>
+  <data name="Opt_ZoomLevel" xml:space="preserve">
+    <value>Zoom de todo lo que está debajo de la barra superior</value>
+  </data>
+  <data name="Opt_ZoomReset" xml:space="preserve">
+    <value>Restablecer al 100 %</value>
+  </data>
+  <data name="Opt_ZoomNote" xml:space="preserve">
+    <value>En la ventana principal: {0} y {1} acercan y alejan, {2} vuelve al 100 % y Ctrl con la rueda del ratón también cambia el zoom.</value>
+  </data>
+  <data name="Opt_Accessibility" xml:space="preserve">
+    <value>Accesibilidad</value>
+  </data>
+  <data name="Opt_TextSize" xml:space="preserve">
+    <value>Tamaño del texto</value>
+  </data>
+  <data name="Opt_FollowTextSize" xml:space="preserve">
+    <value>Usar el tamaño del texto de Windows</value>
+  </data>
+  <data name="Opt_TextSizeNote" xml:space="preserve">
+    <value>El tamaño del texto de Windows es ahora {0:P0} (en Windows: Configuración › Accesibilidad › Tamaño del texto). Con esta opción activada, se multiplica por el zoom.</value>
+  </data>
+  <data name="Upd_Title" xml:space="preserve">
+    <value>Actualización de software</value>
+  </data>
+  <data name="Upd_Notice" xml:space="preserve">
+    <value>Actualización disponible</value>
+  </data>
+  <data name="Upd_NoticeTip" xml:space="preserve">
+    <value>Ya está disponible la versión {0} de vocabula.  Haga clic para descargarla e instalarla.</value>
+  </data>
+  <data name="Upd_NoticeRequiredTip" xml:space="preserve">
+    <value>Se requiere la versión {0} de vocabula: esta versión ya no tiene soporte.  Haga clic para descargarla e instalarla.</value>
+  </data>
+  <data name="Upd_Checking" xml:space="preserve">
+    <value>Buscando actualizaciones…</value>
+  </data>
+  <data name="Upd_UpToDate" xml:space="preserve">
+    <value>Tiene la versión más reciente de vocabula ({0}).</value>
+  </data>
+  <data name="Upd_CheckFailed" xml:space="preserve">
+    <value>vocabula no pudo buscar actualizaciones: {0}</value>
+  </data>
+  <data name="Upd_Installing" xml:space="preserve">
+    <value>Instalando la actualización: vocabula se cierra y se vuelve a iniciar.</value>
+  </data>
+  <data name="Upd_Cancelled" xml:space="preserve">
+    <value>Se canceló la actualización.  Vuelva a buscar actualizaciones cuando quiera.</value>
+  </data>
+  <data name="Upd_Heading" xml:space="preserve">
+    <value>Versión {0} de vocabula</value>
+  </data>
+  <data name="Upd_HeadingRequired" xml:space="preserve">
+    <value>Se requiere la versión {0} de vocabula</value>
+  </data>
+  <data name="Upd_AvailableText" xml:space="preserve">
+    <value>Hay una actualización disponible para descargar e instalar.  Su versión actual es la {0}.</value>
+  </data>
+  <data name="Upd_RequiredText" xml:space="preserve">
+    <value>Su versión actual es la {0}, que ya no tiene soporte.  Instale esta versión para seguir usando vocabula.</value>
+  </data>
+  <data name="Upd_Published" xml:space="preserve">
+    <value>{0}  Publicada el {1}.</value>
+  </data>
+  <data name="Upd_Beta" xml:space="preserve">
+    <value>{0}  Esta es una versión beta: una versión preliminar que puede tener problemas.</value>
+  </data>
+  <data name="Upd_InstallNote" xml:space="preserve">
+    <value>"Descargar e instalar" obtiene la actualización y comprueba que sea la versión auténtica.  Si una entrada tiene cambios sin guardar, se le pregunta por ellos, como al cerrar, y después vocabula se cierra, se actualiza y se vuelve a iniciar.</value>
+  </data>
+  <data name="Upd_Install" xml:space="preserve">
+    <value>Descargar e instalar ({0})</value>
+  </data>
+  <data name="Upd_Later" xml:space="preserve">
+    <value>Más tarde</value>
+  </data>
+  <data name="Upd_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Upd_Megabytes" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="Upd_Downloading" xml:space="preserve">
+    <value>Descargando…</value>
+  </data>
+  <data name="Upd_DownloadingProgress" xml:space="preserve">
+    <value>Descargando… {0} % ({1} de {2})</value>
+  </data>
+  <data name="Upd_Verifying" xml:space="preserve">
+    <value>Comprobando que sea la versión auténtica…</value>
+  </data>
+  <data name="Upd_Verified" xml:space="preserve">
+    <value>Verificado.</value>
+  </data>
+  <data name="Upd_DownloadCancelled" xml:space="preserve">
+    <value>Se canceló la descarga.</value>
+  </data>
+  <data name="Upd_CantInstall" xml:space="preserve">
+    <value>No se puede instalar la actualización: {0}  No se ha cambiado nada.</value>
+  </data>
+  <data name="Upd_WhatsNew" xml:space="preserve">
+    <value>Novedades</value>
+  </data>
+  <data name="Upd_NoNotes" xml:space="preserve">
+    <value>Esta versión se publicó sin notas de la versión.</value>
+  </data>
+  <data name="Upd_NotesLink" xml:space="preserve">
+    <value>Notas de la versión</value>
+  </data>
+  <data name="Upd_ErrInvalidVersion" xml:space="preserve">
+    <value>El servidor de actualizaciones devolvió una versión no válida.</value>
+  </data>
+  <data name="Upd_ErrNoAnswer" xml:space="preserve">
+    <value>El servidor de actualizaciones no respondió a tiempo.</value>
+  </data>
+  <data name="Upd_ErrConnection" xml:space="preserve">
+    <value>No se pudo conectar con el servidor de actualizaciones ({0}).</value>
+  </data>
+  <data name="Upd_ErrServerStatus" xml:space="preserve">
+    <value>El servidor de actualizaciones respondió {0} {1}.</value>
+  </data>
+  <data name="Upd_ErrIncomplete" xml:space="preserve">
+    <value>La respuesta del servidor de actualizaciones está incompleta.</value>
+  </data>
+  <data name="Upd_ErrOtherProduct" xml:space="preserve">
+    <value>El servidor de actualizaciones describió otro producto ({0}).</value>
+  </data>
+  <data name="Upd_ErrDownloadNotOnServer" xml:space="preserve">
+    <value>La dirección de descarga no está en el servidor de actualizaciones.</value>
+  </data>
+  <data name="Upd_ErrDownloadStatus" xml:space="preserve">
+    <value>Error en la descarga: {0} {1}.</value>
+  </data>
+  <data name="Upd_ErrSizeWrong" xml:space="preserve">
+    <value>El tamaño del archivo no es correcto (se esperaban {0} bytes y se obtuvieron {1}).</value>
+  </data>
+  <data name="Upd_ErrSizeTooLong" xml:space="preserve">
+    <value>El tamaño del archivo no es correcto (supera los {0} bytes esperados).</value>
+  </data>
+  <data name="Upd_ErrFileMissing" xml:space="preserve">
+    <value>Falta el archivo descargado.</value>
+  </data>
+  <data name="Upd_ErrHashMismatch" xml:space="preserve">
+    <value>El SHA-256 del archivo no coincide con el de la actualización.</value>
+  </data>
+  <data name="Upd_ErrUnknownKey" xml:space="preserve">
+    <value>La actualización está firmada con una clave que esta versión de vocabula no conoce ({0}).  Descargue la actualización desde multifarious.filkin.com.</value>
+  </data>
+  <data name="Upd_ErrSignatureNotBase64" xml:space="preserve">
+    <value>La firma de la actualización no es Base64 válido.</value>
+  </data>
+  <data name="Upd_ErrSignatureBad" xml:space="preserve">
+    <value>La firma de la actualización no es válida.</value>
+  </data>
+  <data name="Upd_ErrSignatureUnchecked" xml:space="preserve">
+    <value>No se pudo comprobar la firma de la actualización ({0}).</value>
+  </data>
+  <data name="TbErr_NotFound" xml:space="preserve">
+    <value>No se encontró {0}.</value>
+  </data>
+  <data name="TbErr_AlreadyExists" xml:space="preserve">
+    <value>Ya existe un archivo llamado {0}.</value>
+  </data>
+  <data name="TbErr_NotATermbase" xml:space="preserve">
+    <value>{0} no es una base de datos terminológica que vocabula pueda abrir ({1}).</value>
+  </data>
+  <data name="TbErr_MissingTables" xml:space="preserve">
+    <value>{0} no es una base de datos terminológica: le faltan tablas que tienen todas las bases de datos terminológicas ({1}).</value>
+  </data>
+  <data name="TbErr_NoDefinition" xml:space="preserve">
+    <value>{0} no tiene definición de base de datos terminológica.</value>
+  </data>
+  <data name="TbErr_DefinitionUnreadable" xml:space="preserve">
+    <value>{0} tiene una definición de base de datos terminológica que vocabula no puede leer ({1}).</value>
+  </data>
+  <data name="TbErr_DefinitionIncomplete" xml:space="preserve">
+    <value>{0} tiene una definición de base de datos terminológica que vocabula no puede leer: le falta el elemento {1}.</value>
+  </data>
+  <data name="TbErr_EntryLocked" xml:space="preserve">
+    <value>La entrada {0} está bloqueada por otro programa.</value>
+  </data>
+  <data name="TbErr_EntryChanged" xml:space="preserve">
+    <value>Otro programa ha modificado la entrada {0}.</value>
+  </data>
+  <data name="TbErr_EntryDeleted" xml:space="preserve">
+    <value>Otro programa ha eliminado la entrada {0}.</value>
+  </data>
+  <data name="TbErr_NoIndex" xml:space="preserve">
+    <value>La base de datos terminológica no tiene ningún índice para {0} ({1}).</value>
+  </data>
+  <data name="TbWarn_NoSchema" xml:space="preserve">
+    <value>La definición de la base de datos terminológica no tiene esquema; es posible que otros programas no puedan abrir la base de datos terminológica.</value>
+  </data>
+  <data name="TbWarn_LanguageWithoutIndex" xml:space="preserve">
+    <value>El idioma {0} ({1}) figura en la definición de la base de datos terminológica, pero no tiene índice.</value>
+  </data>
+  <data name="TbWarn_NoName" xml:space="preserve">
+    <value>La base de datos terminológica no tiene nombre; es posible que otros programas la muestren sin nombre.</value>
+  </data>
+  <data name="Br_View" xml:space="preserve">
+    <value>Vista</value>
+  </data>
+  <data name="Br_ViewTerms" xml:space="preserve">
+    <value>Solo términos</value>
+  </data>
+  <data name="Br_ViewTermFields" xml:space="preserve">
+    <value>Términos y campos de término</value>
+  </data>
+  <data name="Br_ViewFull" xml:space="preserve">
+    <value>Entrada completa</value>
+  </data>
+  <data name="Br_Layout" xml:space="preserve">
+    <value>Diseño</value>
+  </data>
+  <data name="Br_LayoutTip" xml:space="preserve">
+    <value>Dónde van los campos de entrada y cómo se disponen los idiomas</value>
+  </data>
+  <data name="Br_PlaceAbove" xml:space="preserve">
+    <value>Encima de los idiomas</value>
+  </data>
+  <data name="Br_PlaceBelow" xml:space="preserve">
+    <value>Debajo de los idiomas</value>
+  </data>
+  <data name="Br_PlaceBeside" xml:space="preserve">
+    <value>Junto a los idiomas</value>
+  </data>
+  <data name="Br_PlaceOff" xml:space="preserve">
+    <value>Desactivados (se muestran a petición)</value>
+  </data>
+  <data name="Br_SideBySide" xml:space="preserve">
+    <value>Origen y destino uno al lado del otro</value>
+  </data>
+  <data name="Br_SourceTargetOnly" xml:space="preserve">
+    <value>Solo los idiomas de origen y destino</value>
+  </data>
+  <data name="Br_Compact" xml:space="preserve">
+    <value>Espaciado compacto</value>
+  </data>
+  <data name="Entry_Fields" xml:space="preserve">
+    <value>Campos de entrada</value>
+  </data>
+  <data name="Entry_FieldCount" xml:space="preserve">
+    <value>Campos: {0}</value>
+  </data>
+  <data name="Entry_TermCount" xml:space="preserve">
+    <value>Términos: {0}</value>
+  </data>
+  <data name="Entry_TermFields" xml:space="preserve">
+    <value>Campos de {0}</value>
+  </data>
+  <data name="Entry_FoldTip" xml:space="preserve">
+    <value>Contraer (Intro o Espacio)</value>
+  </data>
+  <data name="Entry_UnfoldTip" xml:space="preserve">
+    <value>Mostrar (Intro o Espacio)</value>
+  </data>
+  <data name="Opt_EntryView" xml:space="preserve">
+    <value>Vista de entrada</value>
+  </data>
+  <data name="Opt_EntryViewNote" xml:space="preserve">
+    <value>La barra de la entrada en el panel Términos ofrece las mismas opciones, en su lista Vista y su menú Diseño. Las secciones contraídas se recuerdan por idioma, para todas las entradas.</value>
+  </data>
+  <data name="Br_DeleteKey" xml:space="preserve">
+    <value>{0} en la lista</value>
+  </data>
+  <data name="Key_Tip" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Key_Ctrl" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="Key_Shift" xml:space="preserve">
+    <value>Mayús</value>
+  </data>
+  <data name="Key_Alt" xml:space="preserve">
+    <value>Alt</value>
+  </data>
+  <data name="Key_Del" xml:space="preserve">
+    <value>Supr</value>
+  </data>
+  <data name="Key_Ins" xml:space="preserve">
+    <value>Insert</value>
+  </data>
+  <data name="Key_Esc" xml:space="preserve">
+    <value>Esc</value>
+  </data>
+  <data name="Key_Left" xml:space="preserve">
+    <value>Flecha izquierda</value>
+  </data>
+  <data name="Key_Right" xml:space="preserve">
+    <value>Flecha derecha</value>
+  </data>
+  <data name="Key_Up" xml:space="preserve">
+    <value>Flecha arriba</value>
+  </data>
+  <data name="Key_Down" xml:space="preserve">
+    <value>Flecha abajo</value>
+  </data>
+  <data name="Key_Home" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="Key_End" xml:space="preserve">
+    <value>Fin</value>
+  </data>
+  <data name="Key_PageUp" xml:space="preserve">
+    <value>Re Pág</value>
+  </data>
+  <data name="Key_PageDown" xml:space="preserve">
+    <value>Av Pág</value>
+  </data>
+  <data name="Key_Backspace" xml:space="preserve">
+    <value>Retroceso</value>
+  </data>
+  <data name="Key_Plus" xml:space="preserve">
+    <value>Más</value>
+  </data>
+  <data name="Key_Minus" xml:space="preserve">
+    <value>Menos</value>
+  </data>
+  <data name="Kb_Title" xml:space="preserve">
+    <value>Métodos abreviados de teclado</value>
+  </data>
+  <data name="Kb_Search" xml:space="preserve">
+    <value>Buscar métodos abreviados</value>
+  </data>
+  <data name="Kb_ResetAll" xml:space="preserve">
+    <value>Restablecer todos</value>
+  </data>
+  <data name="Kb_AllReset" xml:space="preserve">
+    <value>Todos los métodos abreviados vuelven a sus valores predeterminados. Aceptar los conserva.</value>
+  </data>
+  <data name="Kb_ScopeWindow" xml:space="preserve">
+    <value>En todas partes</value>
+  </data>
+  <data name="Kb_ScopeTermbases" xml:space="preserve">
+    <value>Área de trabajo Bases terminológicas</value>
+  </data>
+  <data name="Kb_ScopeTermsList" xml:space="preserve">
+    <value>Lista de términos</value>
+  </data>
+  <data name="Kb_ScopeEditor" xml:space="preserve">
+    <value>Editor de entradas</value>
+  </data>
+  <data name="Kb_Change" xml:space="preserve">
+    <value>Cambiar</value>
+  </data>
+  <data name="Kb_ChangeFor" xml:space="preserve">
+    <value>Cambiar el método abreviado de {0}</value>
+  </data>
+  <data name="Kb_Reset" xml:space="preserve">
+    <value>Restablecer</value>
+  </data>
+  <data name="Kb_ResetFor" xml:space="preserve">
+    <value>Restablecer el método abreviado de {0}</value>
+  </data>
+  <data name="Kb_Remove" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="Kb_RemoveFor" xml:space="preserve">
+    <value>Quitar el método abreviado de {0}</value>
+  </data>
+  <data name="Kb_None" xml:space="preserve">
+    <value>ninguno</value>
+  </data>
+  <data name="Kb_PressKeys" xml:space="preserve">
+    <value>Pulse las teclas…</value>
+  </data>
+  <data name="Kb_Recording" xml:space="preserve">
+    <value>Pulse el nuevo método abreviado para {0}. Esc o Tab detiene.</value>
+  </data>
+  <data name="Kb_NotChanged" xml:space="preserve">
+    <value>Sin cambios.</value>
+  </data>
+  <data name="Kb_ProblemFixed" xml:space="preserve">
+    <value>{0} no se puede usar: Windows, los lectores de pantalla o la escritura dependen de él.</value>
+  </data>
+  <data name="Kb_ProblemNeedsModifier" xml:space="preserve">
+    <value>{0} se usa para escribir. Añada Ctrl o Alt.</value>
+  </data>
+  <data name="Kb_ConflictQuestion" xml:space="preserve">
+    <value>{0} ya es el método abreviado de {1}. ¿Intercambiarlos, de modo que {2} reciba {0} y {1} reciba el método abreviado que tenía {2}?</value>
+  </data>
+  <data name="Kb_Changed" xml:space="preserve">
+    <value>{0}: {1}. Aceptar lo conserva.</value>
+  </data>
+  <data name="Kb_FixedNote" xml:space="preserve">
+    <value>Teclas fijas, que no se pueden cambiar: Tab, Intro, Esc, Espacio y las teclas de flecha; Intro, Esc y Flecha abajo en el cuadro de búsqueda; Ctrl+Tab en Configuración; Ctrl+A, C, V, X, Y y Z.</value>
+  </data>
+  <data name="Kb_Settings" xml:space="preserve">
+    <value>Abrir Configuración</value>
+  </data>
+  <data name="Kb_Panels" xml:space="preserve">
+    <value>Mostrar la lista de paneles</value>
+  </data>
+  <data name="Kb_NextPanel" xml:space="preserve">
+    <value>Panel siguiente</value>
+  </data>
+  <data name="Kb_PreviousPanel" xml:space="preserve">
+    <value>Panel anterior</value>
+  </data>
+  <data name="Kb_FoldPanel" xml:space="preserve">
+    <value>Contraer o abrir el panel</value>
+  </data>
+  <data name="Kb_ClosePanel" xml:space="preserve">
+    <value>Cerrar el panel</value>
+  </data>
+  <data name="Kb_ZoomIn" xml:space="preserve">
+    <value>Acercar</value>
+  </data>
+  <data name="Kb_ZoomOut" xml:space="preserve">
+    <value>Alejar</value>
+  </data>
+  <data name="Kb_ZoomReset" xml:space="preserve">
+    <value>Zoom al 100 %</value>
+  </data>
+  <data name="Kb_Open" xml:space="preserve">
+    <value>Abrir una base de datos terminológica</value>
+  </data>
+  <data name="Kb_FindTerms" xml:space="preserve">
+    <value>Buscar los términos</value>
+  </data>
+  <data name="Kb_New" xml:space="preserve">
+    <value>Nueva entrada</value>
+  </data>
+  <data name="Kb_Edit" xml:space="preserve">
+    <value>Editar la entrada</value>
+  </data>
+  <data name="Kb_Back" xml:space="preserve">
+    <value>Atrás</value>
+  </data>
+  <data name="Kb_Forward" xml:space="preserve">
+    <value>Adelante</value>
+  </data>
+  <data name="Kb_ToggleList" xml:space="preserve">
+    <value>Contraer o recuperar la lista de términos</value>
+  </data>
+  <data name="Kb_ViewTerms" xml:space="preserve">
+    <value>Vista: solo términos</value>
+  </data>
+  <data name="Kb_ViewTermFields" xml:space="preserve">
+    <value>Vista: términos y campos de término</value>
+  </data>
+  <data name="Kb_ViewFull" xml:space="preserve">
+    <value>Vista: entrada completa</value>
+  </data>
+  <data name="Kb_History" xml:space="preserve">
+    <value>Mostrar u ocultar el historial</value>
+  </data>
+  <data name="Kb_Delete" xml:space="preserve">
+    <value>Eliminar la entrada</value>
+  </data>
+  <data name="Kb_Save" xml:space="preserve">
+    <value>Guardar la entrada</value>
+  </data>
+  <data name="Kb_Cancel" xml:space="preserve">
+    <value>Salir sin guardar</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>Ayuda de vocabula</value>
+  </data>
+  <data name="Menu_Help" xml:space="preserve">
+    <value>Ayuda</value>
+  </data>
+  <data name="Help_Contents" xml:space="preserve">
+    <value>Contenido</value>
+  </data>
+  <data name="Help_Search" xml:space="preserve">
+    <value>Buscar en la ayuda</value>
+  </data>
+  <data name="Help_NoResults" xml:space="preserve">
+    <value>Ninguna página contiene todas las palabras.</value>
+  </data>
+  <data name="Help_Missing" xml:space="preserve">
+    <value>Falta esta página de ayuda: {0}</value>
+  </data>
+  <data name="Help_Command" xml:space="preserve">
+    <value>Comando</value>
+  </data>
+  <data name="Help_Shortcut" xml:space="preserve">
+    <value>Método abreviado</value>
+  </data>
+  <data name="Help_Default" xml:space="preserve">
+    <value>Predeterminado</value>
+  </data>
+  <data name="Help_FixedKeys" xml:space="preserve">
+    <value>Teclas fijas</value>
+  </data>
+  <data name="Kb_Help" xml:space="preserve">
+    <value>Abrir la ayuda</value>
+  </data>
+  <data name="Kb_ScopeHelp" xml:space="preserve">
+    <value>Ventana de ayuda</value>
+  </data>
+  <data name="Kb_HelpBack" xml:space="preserve">
+    <value>Atrás en la ayuda</value>
+  </data>
+  <data name="Kb_HelpForward" xml:space="preserve">
+    <value>Adelante en la ayuda</value>
+  </data>
+  <data name="Ft_Title" xml:space="preserve">
+    <value>Archivos de base de datos terminológica</value>
+  </data>
+  <data name="Ft_OpensWith" xml:space="preserve">
+    <value>Los archivos {0} se abren con {1}.</value>
+  </data>
+  <data name="Ft_OpensWithVocabula" xml:space="preserve">
+    <value>Los archivos {0} se abren con vocabula.</value>
+  </data>
+  <data name="Ft_OpensWithNothing" xml:space="preserve">
+    <value>Ningún programa abre todavía los archivos {0}.</value>
+  </data>
+  <data name="Ft_Use" xml:space="preserve">
+    <value>Usar vocabula</value>
+  </data>
+  <data name="Ft_UseFor" xml:space="preserve">
+    <value>Usar vocabula para los archivos {0}</value>
+  </data>
+  <data name="Ft_Done" xml:space="preserve">
+    <value>vocabula abre ahora los archivos {0}.</value>
+  </data>
+  <data name="Ft_WindowsChoice" xml:space="preserve">
+    <value>Windows mantiene el programa que eligió para los archivos {0}. Elija vocabula en la página Aplicaciones predeterminadas de Windows, ya abierta.</value>
+  </data>
+  <data name="Ft_TypeName" xml:space="preserve">
+    <value>Base de datos terminológica de vocabula</value>
+  </data>
+  <data name="Ft_RegisteredOnly" xml:space="preserve">
+    <value>Los archivos {0} están registrados como «{1}», pero ningún programa los abre.</value>
+  </data>
+  <data name="Def_NewTitle" xml:space="preserve">
+    <value>Nueva base de datos terminológica</value>
+  </data>
+  <data name="Def_EditTitle" xml:space="preserve">
+    <value>Definición de la base de datos terminológica - {0}</value>
+  </data>
+  <data name="Def_NewMenu" xml:space="preserve">
+    <value>Nueva base de datos terminológica…</value>
+  </data>
+  <data name="Def_NewTip" xml:space="preserve">
+    <value>Nueva base de datos terminológica</value>
+  </data>
+  <data name="Def_Menu" xml:space="preserve">
+    <value>Definición de la base de datos terminológica…</value>
+  </data>
+  <data name="Def_Create" xml:space="preserve">
+    <value>Crear base de datos terminológica</value>
+  </data>
+  <data name="Def_Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Def_Created" xml:space="preserve">
+    <value>Se ha creado {0}.</value>
+  </data>
+  <data name="Def_Saved" xml:space="preserve">
+    <value>Se ha guardado la definición de {0}.</value>
+  </data>
+  <data name="Def_CreateFailed" xml:space="preserve">
+    <value>No se ha podido crear {0}: {1}</value>
+  </data>
+  <data name="Def_SaveFailed" xml:space="preserve">
+    <value>No se ha podido guardar la definición de {0}: {1}</value>
+  </data>
+  <data name="Def_FinishEditing" xml:space="preserve">
+    <value>Guarde o cancele primero la entrada que se está editando. El editor trabaja con la definición actual de la base de datos terminológica.</value>
+  </data>
+  <data name="Def_Discard" xml:space="preserve">
+    <value>¿Cerrar sin conservar estos cambios?</value>
+  </data>
+  <data name="Def_DefaultName" xml:space="preserve">
+    <value>Nueva base de datos terminológica</value>
+  </data>
+  <data name="Def_CopyName" xml:space="preserve">
+    <value>{0} (copia)</value>
+  </data>
+  <data name="Def_StartTitle" xml:space="preserve">
+    <value>Punto de partida</value>
+  </data>
+  <data name="Def_StartEmpty" xml:space="preserve">
+    <value>Vacía</value>
+  </data>
+  <data name="Def_StartEmptyText" xml:space="preserve">
+    <value>Un idioma y ningún campo. Añada lo que necesite.</value>
+  </data>
+  <data name="Def_StartGlossary" xml:space="preserve">
+    <value>Glosario bilingüe</value>
+  </data>
+  <data name="Def_StartGlossaryText" xml:space="preserve">
+    <value>Una materia y una nota para cada entrada, y un estado para cada término.</value>
+  </data>
+  <data name="Def_StartMultilingual" xml:space="preserve">
+    <value>Base de datos terminológica multilingüe</value>
+  </data>
+  <data name="Def_StartMultilingualText" xml:space="preserve">
+    <value>Definiciones y fuentes para cada idioma; estado, categoría gramatical, contexto y notas para cada término.</value>
+  </data>
+  <data name="Def_StartCopy" xml:space="preserve">
+    <value>Copiar una base de datos terminológica</value>
+  </data>
+  <data name="Def_StartCopyText" xml:space="preserve">
+    <value>Los idiomas y campos de una base de datos terminológica abierta.</value>
+  </data>
+  <data name="Def_CopyFrom" xml:space="preserve">
+    <value>Copiar de</value>
+  </data>
+  <data name="Def_ReplaceStart" xml:space="preserve">
+    <value>¿Volver a empezar con «{0}»? Se sustituirán los idiomas y campos elegidos hasta ahora.</value>
+  </data>
+  <data name="Def_GeneralTitle" xml:space="preserve">
+    <value>Nombre y archivo</value>
+  </data>
+  <data name="Def_Name" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Def_Description" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="Def_Copyright" xml:space="preserve">
+    <value>Copyright</value>
+  </data>
+  <data name="Def_File" xml:space="preserve">
+    <value>Archivo</value>
+  </data>
+  <data name="Def_FileTitle" xml:space="preserve">
+    <value>Guardar la nueva base de datos terminológica como</value>
+  </data>
+  <data name="Def_Browse" xml:space="preserve">
+    <value>Examinar…</value>
+  </data>
+  <data name="Def_LanguagesTitle" xml:space="preserve">
+    <value>Idiomas</value>
+  </data>
+  <data name="Def_LanguagesCaption" xml:space="preserve">
+    <value>Escriba el nombre o el código de un idioma, como alemán o de-CH, y pulse Intro.</value>
+  </data>
+  <data name="Def_AddLanguage" xml:space="preserve">
+    <value>Añadir un idioma</value>
+  </data>
+  <data name="Def_AddLanguageHint" xml:space="preserve">
+    <value>Escriba el nombre o el código de un idioma; la flecha abajo elige de la lista.</value>
+  </data>
+  <data name="Def_LanguageMatches" xml:space="preserve">
+    <value>Idiomas coincidentes</value>
+  </data>
+  <data name="Def_NoLanguages" xml:space="preserve">
+    <value>Todavía no hay idiomas.</value>
+  </data>
+  <data name="Def_RemoveLanguage" xml:space="preserve">
+    <value>Quitar {0}</value>
+  </data>
+  <data name="Def_PathEmpty" xml:space="preserve">
+    <value>Elija un archivo para la base de datos terminológica.</value>
+  </data>
+  <data name="Def_PathNotTtb" xml:space="preserve">
+    <value>El nombre del archivo debe terminar en .ttb.</value>
+  </data>
+  <data name="Def_PathExists" xml:space="preserve">
+    <value>{0} ya existe. Elija otro nombre.</value>
+  </data>
+  <data name="Def_AndMore" xml:space="preserve">
+    <value>{0} (y {1} más)</value>
+  </data>
+  <data name="Def_CloseElsewhere" xml:space="preserve">
+    <value>Cierre primero esta base de datos terminológica en otros programas: conservan su definición mientras está abierta.</value>
+  </data>
+  <data name="Def_FieldsTitle" xml:space="preserve">
+    <value>Campos</value>
+  </data>
+  <data name="Def_FieldsCaption" xml:space="preserve">
+    <value>Añada cada campo donde corresponde. Abra un campo para cambiar su tipo, valores y reglas; arrástrelo, o use sus botones, para moverlo.</value>
+  </data>
+  <data name="Def_EntryLevel" xml:space="preserve">
+    <value>Entrada</value>
+  </data>
+  <data name="Def_EntryLevelCaption" xml:space="preserve">
+    <value>una vez por entrada, como una materia</value>
+  </data>
+  <data name="Def_LanguageLevel" xml:space="preserve">
+    <value>Cada idioma</value>
+  </data>
+  <data name="Def_LanguageLevelCaption" xml:space="preserve">
+    <value>para cada idioma de una entrada, como una definición</value>
+  </data>
+  <data name="Def_TermLevel" xml:space="preserve">
+    <value>Cada término</value>
+  </data>
+  <data name="Def_TermLevelCaption" xml:space="preserve">
+    <value>para cada término, como su estado</value>
+  </data>
+  <data name="Def_NoFieldsHere" xml:space="preserve">
+    <value>No hay campos aquí.</value>
+  </data>
+  <data name="Def_AddField" xml:space="preserve">
+    <value>Añadir campo</value>
+  </data>
+  <data name="Def_AddSubField" xml:space="preserve">
+    <value>Añadir subcampo</value>
+  </data>
+  <data name="Def_NewField" xml:space="preserve">
+    <value>Campo nuevo</value>
+  </data>
+  <data name="Def_ExistingField" xml:space="preserve">
+    <value>Un campo de esta base de datos terminológica</value>
+  </data>
+  <data name="Def_FieldName" xml:space="preserve">
+    <value>Campo {0}</value>
+  </data>
+  <data name="Def_DragTip" xml:space="preserve">
+    <value>Arrastre para mover</value>
+  </data>
+  <data name="Def_MoveUp" xml:space="preserve">
+    <value>Subir {0}</value>
+  </data>
+  <data name="Def_MoveDown" xml:space="preserve">
+    <value>Bajar {0}</value>
+  </data>
+  <data name="Def_MoveTo" xml:space="preserve">
+    <value>Mover {0} a…</value>
+  </data>
+  <data name="Def_RemoveField" xml:space="preserve">
+    <value>Quitar {0}</value>
+  </data>
+  <data name="Def_FieldUsedHere" xml:space="preserve">
+    <value>Se usa aquí en {0} entradas, así que se mantiene.</value>
+  </data>
+  <data name="Def_Required" xml:space="preserve">
+    <value>obligatorio</value>
+  </data>
+  <data name="Def_CanRepeat" xml:space="preserve">
+    <value>repetible</value>
+  </data>
+  <data name="Def_SubFieldCount" xml:space="preserve">
+    <value>{0} subcampos</value>
+  </data>
+  <data name="Def_InEntries" xml:space="preserve">
+    <value>en {0} entradas</value>
+  </data>
+  <data name="Def_OpenDetails" xml:space="preserve">
+    <value>Mostrar detalles</value>
+  </data>
+  <data name="Def_CloseDetails" xml:space="preserve">
+    <value>Ocultar detalles</value>
+  </data>
+  <data name="Def_FieldNameLabel" xml:space="preserve">
+    <value>Nombre del campo</value>
+  </data>
+  <data name="Def_Type" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Def_TypeFixed" xml:space="preserve">
+    <value>Hay entradas que usan este campo, así que su tipo se mantiene.</value>
+  </data>
+  <data name="Def_TypePicklist" xml:space="preserve">
+    <value>Lista de selección</value>
+  </data>
+  <data name="Def_Values" xml:space="preserve">
+    <value>Valores</value>
+  </data>
+  <data name="Def_NewValue" xml:space="preserve">
+    <value>Valor nuevo</value>
+  </data>
+  <data name="Def_NewValueTip" xml:space="preserve">
+    <value>Escriba un valor y pulse Intro.</value>
+  </data>
+  <data name="Def_AddValue" xml:space="preserve">
+    <value>Añadir</value>
+  </data>
+  <data name="Def_RemoveValue" xml:space="preserve">
+    <value>Quitar {0}</value>
+  </data>
+  <data name="Def_AlsoAt" xml:space="preserve">
+    <value>También en: {0}. El tipo y los valores son comunes.</value>
+  </data>
+  <data name="Def_RequiredLong" xml:space="preserve">
+    <value>Obligatorio: todas las entradas lo necesitan aquí</value>
+  </data>
+  <data name="Def_CanRepeatLong" xml:space="preserve">
+    <value>Repetible: aquí se permite más de uno</value>
+  </data>
+  <data name="Def_History" xml:space="preserve">
+    <value>Guardar su historial</value>
+  </data>
+  <data name="Def_FieldDescription" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="Def_SubFields" xml:space="preserve">
+    <value>Subcampos</value>
+  </data>
+  <data name="Def_Preview" xml:space="preserve">
+    <value>Vista previa</value>
+  </data>
+  <data name="Def_PreviewEntry" xml:space="preserve">
+    <value>Entrada</value>
+  </data>
+  <data name="Def_PreviewEditor" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="Def_PreviewCaption" xml:space="preserve">
+    <value>Una entrada de ejemplo, mostrada como lo serán las entradas.</value>
+  </data>
+  <data name="Def_PreviewEmptyTitle" xml:space="preserve">
+    <value>Todavía no hay nada que mostrar</value>
+  </data>
+  <data name="Def_PreviewEmptyText" xml:space="preserve">
+    <value>Añada un idioma para ver una entrada de ejemplo.</value>
+  </data>
+  <data name="Def_PreviewEditorIncomplete" xml:space="preserve">
+    <value>El editor aparece cuando la definición está completa.</value>
+  </data>
+  <data name="Def_SampleTerm" xml:space="preserve">
+    <value>término de ejemplo</value>
+  </data>
+  <data name="Def_SampleValue" xml:space="preserve">
+    <value>Ejemplo de {0}</value>
+  </data>
+  <data name="Def_SampleFile" xml:space="preserve">
+    <value>imagen.png</value>
+  </data>
+  <data name="Kb_NewTermbase" xml:space="preserve">
+    <value>Nueva base de datos terminológica</value>
+  </data>
+  <data name="Dp_NoName" xml:space="preserve">
+    <value>Dé un nombre a la base de datos terminológica.</value>
+  </data>
+  <data name="Dp_NoLanguages" xml:space="preserve">
+    <value>Añada al menos un idioma.</value>
+  </data>
+  <data name="Dp_LanguageTwice" xml:space="preserve">
+    <value>{0} aparece dos veces.</value>
+  </data>
+  <data name="Dp_FieldNoName" xml:space="preserve">
+    <value>Un campo no tiene nombre.</value>
+  </data>
+  <data name="Dp_FieldTwice" xml:space="preserve">
+    <value>Hay dos campos llamados {0}.</value>
+  </data>
+  <data name="Dp_PicklistEmpty" xml:space="preserve">
+    <value>La lista de selección {0} no tiene valores.</value>
+  </data>
+  <data name="Dp_PicklistValueTwice" xml:space="preserve">
+    <value>{0} tiene el valor {1} dos veces.</value>
+  </data>
+  <data name="Dp_NameCharacter" xml:space="preserve">
+    <value>{0} contiene | o ', que las bases de datos terminológicas no admiten en los nombres.</value>
+  </data>
+  <data name="Dp_PlacedTwice" xml:space="preserve">
+    <value>{0} está dos veces en el mismo lugar.</value>
+  </data>
+  <data name="Dp_PlacedNotDefined" xml:space="preserve">
+    <value>{0} está colocado pero no definido.</value>
+  </data>
+  <data name="TbErr_LanguageInUse" xml:space="preserve">
+    <value>No se puede quitar {0}: tiene {1} términos.</value>
+  </data>
+  <data name="TbErr_FieldInUse" xml:space="preserve">
+    <value>No se puede quitar el campo {0}: lo usan {1} entradas.</value>
+  </data>
+  <data name="TbErr_FieldTypeInUse" xml:space="preserve">
+    <value>No se puede cambiar el tipo del campo {0}: hay entradas que lo usan.</value>
+  </data>
+  <data name="TbErr_PicklistValueInUse" xml:space="preserve">
+    <value>No se puede quitar el valor {1} de {0}: hay entradas que lo usan.</value>
+  </data>
+  <data name="TbErr_FieldPlaceInUse" xml:space="preserve">
+    <value>No se puede mover ni quitar el campo {0}: lo usan {1} entradas donde está.</value>
+  </data>
+  <data name="TbErr_DefinitionInvalid" xml:space="preserve">
+    <value>La definición de la base de datos terminológica no está completa ({0}).</value>
+  </data>
+  <data name="Tpl_Subject" xml:space="preserve">
+    <value>Materia</value>
+  </data>
+  <data name="Tpl_Note" xml:space="preserve">
+    <value>Nota</value>
+  </data>
+  <data name="Tpl_Status" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="Tpl_Preferred" xml:space="preserve">
+    <value>Preferido</value>
+  </data>
+  <data name="Tpl_Admitted" xml:space="preserve">
+    <value>Admitido</value>
+  </data>
+  <data name="Tpl_Forbidden" xml:space="preserve">
+    <value>Prohibido</value>
+  </data>
+  <data name="Tpl_Definition" xml:space="preserve">
+    <value>Definición</value>
+  </data>
+  <data name="Tpl_Source" xml:space="preserve">
+    <value>Fuente</value>
+  </data>
+  <data name="Tpl_PartOfSpeech" xml:space="preserve">
+    <value>Categoría gramatical</value>
+  </data>
+  <data name="Tpl_Noun" xml:space="preserve">
+    <value>Sustantivo</value>
+  </data>
+  <data name="Tpl_Verb" xml:space="preserve">
+    <value>Verbo</value>
+  </data>
+  <data name="Tpl_Adjective" xml:space="preserve">
+    <value>Adjetivo</value>
+  </data>
+  <data name="Tpl_Adverb" xml:space="preserve">
+    <value>Adverbio</value>
+  </data>
+  <data name="Tpl_Other" xml:space="preserve">
+    <value>Otro</value>
+  </data>
+  <data name="Tpl_Context" xml:space="preserve">
+    <value>Contexto</value>
+  </data>
+  <data name="Tpl_Image" xml:space="preserve">
+    <value>Imagen</value>
+  </data>
+  <data name="Opt_Languages" xml:space="preserve">
+    <value>Idiomas</value>
+  </data>
+  <data name="Opt_ShowFlags" xml:space="preserve">
+    <value>Mostrar banderas junto a los idiomas</value>
+  </data>
+  <data name="Opt_ShowFlagsNote" xml:space="preserve">
+    <value>La bandera de un idioma es la de su país o, para un idioma sin país, una habitual (el Reino Unido para el inglés). Cuando ninguna bandera encaja (árabe, esperanto, latín), se muestra el código del idioma. El nombre y el código siempre aparecen al lado.</value>
+  </data>
+  <data name="About_Flags" xml:space="preserve">
+    <value>Banderas: {0}, {1}, con licencia MIT.</value>
+  </data>
+  <data name="About_Notices" xml:space="preserve">
+    <value>Avisos de terceros</value>
+  </data>
+  <data name="Def_EffectsTitle" xml:space="preserve">
+    <value>Cambios en las entradas</value>
+  </data>
+  <data name="Def_EffectsCaption" xml:space="preserve">
+    <value>Se aplican al guardar, todos a la vez: si algo falla, no cambia nada. Cada entrada modificada recibe su nombre en el historial.</value>
+  </data>
+  <data name="Def_EditLanguage" xml:space="preserve">
+    <value>Cambiar {0}</value>
+  </data>
+  <data name="Def_LanguageEntriesFollow" xml:space="preserve">
+    <value>Cambiar su nombre o código: sus {0} términos se actualizan al guardar.</value>
+  </data>
+  <data name="Def_LanguageTermsGo" xml:space="preserve">
+    <value>Quitarlo: sus {0} términos se quitan de las entradas al guardar.</value>
+  </data>
+  <data name="Def_LanguageNameLabel" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Def_LanguageCodeLabel" xml:space="preserve">
+    <value>Código</value>
+  </data>
+  <data name="Def_ChangeLanguage" xml:space="preserve">
+    <value>Cambiar</value>
+  </data>
+  <data name="Def_FieldRemovedFrom" xml:space="preserve">
+    <value>Quitarlo: {0} entradas lo pierden al guardar.</value>
+  </data>
+  <data name="Def_NameFollows" xml:space="preserve">
+    <value>{0} entradas usan este campo: adoptan el nombre nuevo al guardar.</value>
+  </data>
+  <data name="Def_RenameValue" xml:space="preserve">
+    <value>Cambiar el nombre de {0}</value>
+  </data>
+  <data name="Def_ValueEntriesAsked" xml:space="preserve">
+    <value>Hay entradas que usan este valor: al quitarlo se pregunta qué reciben en su lugar.</value>
+  </data>
+  <data name="Def_ValueReplaceTitle" xml:space="preserve">
+    <value>Las entradas con {0} reciben:</value>
+  </data>
+  <data name="Def_ValueNothing" xml:space="preserve">
+    <value>Ningún valor (se quita el campo)</value>
+  </data>
+  <data name="Def_ConfirmChanges" xml:space="preserve">
+    <value>¿Guardar la definición y cambiar las entradas?
+
+{0}
+
+No se puede deshacer.</value>
+  </data>
+  <data name="Eff_RenameLanguage" xml:space="preserve">
+    <value>Cambiar el nombre del idioma {0} a {1}: {2} entradas</value>
+  </data>
+  <data name="Eff_RemoveLanguage" xml:space="preserve">
+    <value>Quitar el idioma {0}: sus términos se quitan de {1} entradas</value>
+  </data>
+  <data name="Eff_EntriesDeleted" xml:space="preserve">
+    <value>Eliminar {0} entradas cuyos únicos términos están en idiomas quitados</value>
+  </data>
+  <data name="Eff_RenameField" xml:space="preserve">
+    <value>Cambiar el nombre del campo {0} a {1}: {2} entradas</value>
+  </data>
+  <data name="Eff_RemoveField" xml:space="preserve">
+    <value>Quitar el campo {0}: {1} entradas lo pierden</value>
+  </data>
+  <data name="Eff_RemoveFieldAt" xml:space="preserve">
+    <value>Quitar el campo {0} de {1}: {2} entradas lo pierden</value>
+  </data>
+  <data name="Eff_ChangeValue" xml:space="preserve">
+    <value>Cambiar {0} de {1} a {2}: {3} entradas</value>
+  </data>
+  <data name="Eff_ClearValue" xml:space="preserve">
+    <value>Quitar {1} de {0}: {2} entradas pierden el campo</value>
+  </data>
+  <data name="Eff_PlaceEntry" xml:space="preserve">
+    <value>cada entrada</value>
+  </data>
+  <data name="Eff_PlaceLanguage" xml:space="preserve">
+    <value>cada idioma</value>
+  </data>
+  <data name="Eff_PlaceTerm" xml:space="preserve">
+    <value>cada término</value>
+  </data>
+  <data name="Eff_PlaceSubField" xml:space="preserve">
+    <value>otros campos</value>
+  </data>
+  <data name="Def_BooleanOnce" xml:space="preserve">
+    <value>Un campo de sí/no aparece una sola vez.</value>
+  </data>
+  <data name="Br_Batch" xml:space="preserve">
+    <value>Por lotes…</value>
+  </data>
+  <data name="Br_BatchTip" xml:space="preserve">
+    <value>Cambiar o eliminar muchas entradas a la vez</value>
+  </data>
+  <data name="Kb_Batch" xml:space="preserve">
+    <value>Cambios por lotes</value>
+  </data>
+  <data name="Ev_Copy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Ev_ChangeEverywhere" xml:space="preserve">
+    <value>Cambiar en todas partes…</value>
+  </data>
+  <data name="Batch_Title" xml:space="preserve">
+    <value>Cambios por lotes - {0}</value>
+  </data>
+  <data name="Batch_Heading" xml:space="preserve">
+    <value>Qué cambiar</value>
+  </data>
+  <data name="Batch_Caption" xml:space="preserve">
+    <value>Elija en la frase qué hacer. La vista previa muestra cada entrada que cambia, antes y después.</value>
+  </data>
+  <data name="Batch_SlotScope" xml:space="preserve">
+    <value>Qué entradas</value>
+  </data>
+  <data name="Batch_SlotVerb" xml:space="preserve">
+    <value>Qué hacer</value>
+  </data>
+  <data name="Batch_SlotWhich" xml:space="preserve">
+    <value>Todas las entradas o algunas</value>
+  </data>
+  <data name="Batch_SlotTarget" xml:space="preserve">
+    <value>Términos o campo</value>
+  </data>
+  <data name="Batch_SlotPlace" xml:space="preserve">
+    <value>Dónde está el campo</value>
+  </data>
+  <data name="Batch_SlotLanguage" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Batch_SlotMatch" xml:space="preserve">
+    <value>Cómo coincidir</value>
+  </data>
+  <data name="Batch_SlotText" xml:space="preserve">
+    <value>Texto que buscar</value>
+  </data>
+  <data name="Batch_SlotValue" xml:space="preserve">
+    <value>Valor nuevo</value>
+  </data>
+  <data name="Batch_MatchCase" xml:space="preserve">
+    <value>Coincidir mayúsculas y minúsculas</value>
+  </data>
+  <data name="Batch_ScopeHits" xml:space="preserve">
+    <value>los {0} resultados de búsqueda</value>
+  </data>
+  <data name="Batch_ScopeSelected" xml:space="preserve">
+    <value>las {0} entradas seleccionadas</value>
+  </data>
+  <data name="Batch_ScopeAll" xml:space="preserve">
+    <value>todas las entradas ({0})</value>
+  </data>
+  <data name="Batch_VerbChange" xml:space="preserve">
+    <value>cambiar</value>
+  </data>
+  <data name="Batch_VerbSet" xml:space="preserve">
+    <value>establecer</value>
+  </data>
+  <data name="Batch_VerbAdd" xml:space="preserve">
+    <value>añadir</value>
+  </data>
+  <data name="Batch_VerbRemove" xml:space="preserve">
+    <value>quitar</value>
+  </data>
+  <data name="Batch_VerbDelete" xml:space="preserve">
+    <value>eliminar</value>
+  </data>
+  <data name="Batch_WhichAll" xml:space="preserve">
+    <value>todas</value>
+  </data>
+  <data name="Batch_WhichWhere" xml:space="preserve">
+    <value>las entradas donde</value>
+  </data>
+  <data name="Batch_MatchAny" xml:space="preserve">
+    <value>tiene cualquier valor</value>
+  </data>
+  <data name="Batch_MatchContains" xml:space="preserve">
+    <value>contiene</value>
+  </data>
+  <data name="Batch_MatchExactly" xml:space="preserve">
+    <value>es exactamente</value>
+  </data>
+  <data name="Batch_MatchStartsWith" xml:space="preserve">
+    <value>empieza por</value>
+  </data>
+  <data name="Batch_MatchWildcard" xml:space="preserve">
+    <value>coincide con el comodín</value>
+  </data>
+  <data name="Batch_MatchPattern" xml:space="preserve">
+    <value>coincide con el patrón</value>
+  </data>
+  <data name="Batch_TargetTerms" xml:space="preserve">
+    <value>términos</value>
+  </data>
+  <data name="Batch_PlaceAll" xml:space="preserve">
+    <value>dondequiera que esté</value>
+  </data>
+  <data name="Batch_PlaceEntry" xml:space="preserve">
+    <value>en la entrada</value>
+  </data>
+  <data name="Batch_PlaceLanguage" xml:space="preserve">
+    <value>en cada idioma</value>
+  </data>
+  <data name="Batch_PlaceTerm" xml:space="preserve">
+    <value>en cada término</value>
+  </data>
+  <data name="Batch_AnyLanguage" xml:space="preserve">
+    <value>en cualquier idioma</value>
+  </data>
+  <data name="Batch_InLanguage" xml:space="preserve">
+    <value>en {0}</value>
+  </data>
+  <data name="Batch_SentenceChange" xml:space="preserve">
+    <value>En {scope}, {verb} {target} {place} {language} donde {match} {text} por {value} .</value>
+  </data>
+  <data name="Batch_SentenceSet" xml:space="preserve">
+    <value>En {scope}, {verb} {target} {place} {language} en {value} .</value>
+  </data>
+  <data name="Batch_SentenceAdd" xml:space="preserve">
+    <value>En {scope}, {verb} {target} {place} {language} con el valor {value} .</value>
+  </data>
+  <data name="Batch_SentenceRemove" xml:space="preserve">
+    <value>En {scope}, {verb} {target} {place} {language} donde {match} {text} .</value>
+  </data>
+  <data name="Batch_SentenceDelete" xml:space="preserve">
+    <value>En {scope}, {verb} {which} {target} {language} {match} {text} .</value>
+  </data>
+  <data name="Batch_SentenceDeleteAll" xml:space="preserve">
+    <value>En {scope}, {verb} {which} .</value>
+  </data>
+  <data name="Batch_PatternInvalid" xml:space="preserve">
+    <value>El patrón no es válido en el carácter {0}.</value>
+  </data>
+  <data name="Batch_PatternHint" xml:space="preserve">
+    <value>En el valor nuevo, $1 inserta lo que coincidió con el primer grupo entre paréntesis, $2 el segundo, etc.</value>
+  </data>
+  <data name="Batch_WildcardHint" xml:space="preserve">
+    <value>* representa cualquier texto y ? un carácter; debe coincidir el valor completo.</value>
+  </data>
+  <data name="Batch_PreviewTitle" xml:space="preserve">
+    <value>Vista previa</value>
+  </data>
+  <data name="Batch_PreviewIncomplete" xml:space="preserve">
+    <value>Complete la frase para ver qué cambia.</value>
+  </data>
+  <data name="Batch_PreviewLooking" xml:space="preserve">
+    <value>Revisando las entradas…</value>
+  </data>
+  <data name="Batch_PreviewFailed" xml:space="preserve">
+    <value>No se pudo crear la vista previa; el registro tiene el motivo.</value>
+  </data>
+  <data name="Batch_PreviewNone" xml:space="preserve">
+    <value>Ninguna entrada cambiaría.</value>
+  </data>
+  <data name="Batch_PreviewChange" xml:space="preserve">
+    <value>Cambiarán {0} entradas; {1} se quedan como están.</value>
+  </data>
+  <data name="Batch_PreviewDelete" xml:space="preserve">
+    <value>Se eliminarán {0} entradas; {1} se quedan.</value>
+  </data>
+  <data name="Batch_PreviewSkipped" xml:space="preserve">
+    <value>Se omiten {0}: el cambio las haría no válidas.</value>
+  </data>
+  <data name="Batch_PreviewFirst" xml:space="preserve">
+    <value>Se muestran las primeras {0}.</value>
+  </data>
+  <data name="Batch_SkipsTitle" xml:space="preserve">
+    <value>Omitidas</value>
+  </data>
+  <data name="Batch_SkipsTitleCount" xml:space="preserve">
+    <value>Omitidas ({0})</value>
+  </data>
+  <data name="Batch_SkipRow" xml:space="preserve">
+    <value>Entrada {0}, {1}: {2}</value>
+  </data>
+  <data name="Batch_SkipTimedOut" xml:space="preserve">
+    <value>el patrón tardó demasiado en esta entrada</value>
+  </data>
+  <data name="Batch_SampleEntry" xml:space="preserve">
+    <value>Entrada {0}</value>
+  </data>
+  <data name="Batch_SampleDeleted" xml:space="preserve">
+    <value>Eliminada</value>
+  </data>
+  <data name="Batch_Term" xml:space="preserve">
+    <value>Término</value>
+  </data>
+  <data name="Batch_SpokenAdded" xml:space="preserve">
+    <value>{0} añadido: {1}</value>
+  </data>
+  <data name="Batch_SpokenRemoved" xml:space="preserve">
+    <value>{0} quitado: {1}</value>
+  </data>
+  <data name="Batch_SpokenChanged" xml:space="preserve">
+    <value>{0}: {1} a {2}</value>
+  </data>
+  <data name="Batch_RunNothing" xml:space="preserve">
+    <value>Nada que cambiar</value>
+  </data>
+  <data name="Batch_RunChange" xml:space="preserve">
+    <value>Cambiar {0} entradas</value>
+  </data>
+  <data name="Batch_RunSet" xml:space="preserve">
+    <value>Establecer en {0} entradas</value>
+  </data>
+  <data name="Batch_RunAdd" xml:space="preserve">
+    <value>Añadir a {0} entradas</value>
+  </data>
+  <data name="Batch_RunRemove" xml:space="preserve">
+    <value>Quitar de {0} entradas</value>
+  </data>
+  <data name="Batch_RunDelete" xml:space="preserve">
+    <value>Eliminar {0} entradas</value>
+  </data>
+  <data name="Batch_Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Batch_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Batch_Running" xml:space="preserve">
+    <value>Cambiando {0} entradas…</value>
+  </data>
+  <data name="Batch_Cancelled" xml:space="preserve">
+    <value>Cancelado; no ha cambiado nada.</value>
+  </data>
+  <data name="Batch_Failed" xml:space="preserve">
+    <value>No ha cambiado nada: {0}</value>
+  </data>
+  <data name="Batch_DeleteQuestion" xml:space="preserve">
+    <value>¿Eliminar {0} entradas? Puede deshacerlo desde la barra de estado hasta que la base terminológica vuelva a cambiar.</value>
+  </data>
+  <data name="Batch_DoneChange" xml:space="preserve">
+    <value>Se cambiaron {0} entradas.</value>
+  </data>
+  <data name="Batch_DoneDelete" xml:space="preserve">
+    <value>Se eliminaron {0} entradas.</value>
+  </data>
+  <data name="Batch_DoneSkipped" xml:space="preserve">
+    <value>{0} omitidas.</value>
+  </data>
+  <data name="Batch_Undo" xml:space="preserve">
+    <value>Deshacer</value>
+  </data>
+  <data name="Batch_UndoName" xml:space="preserve">
+    <value>Deshacer el cambio por lotes</value>
+  </data>
+  <data name="Batch_Undone" xml:space="preserve">
+    <value>Se restauraron {0} entradas.</value>
+  </data>
+  <data name="Batch_UndoFailed" xml:space="preserve">
+    <value>No se pudo deshacer: {0}</value>
+  </data>
+  <data name="TbErr_BatchChangedSince" xml:space="preserve">
+    <value>No se puede deshacer el cambio por lotes: la entrada {0} ha cambiado desde entonces.</value>
+  </data>
+  <data name="Dup_Menu" xml:space="preserve">
+    <value>Buscar duplicados…</value>
+  </data>
+  <data name="Dup_Title" xml:space="preserve">
+    <value>Duplicados - {0}</value>
+  </data>
+  <data name="Dup_Heading" xml:space="preserve">
+    <value>Entradas duplicadas</value>
+  </data>
+  <data name="Dup_Sentence" xml:space="preserve">
+    <value>Entradas que comparten un término</value>
+  </data>
+  <data name="Dup_SlotMatch" xml:space="preserve">
+    <value>Cómo se comparan los términos</value>
+  </data>
+  <data name="Dup_Exactly" xml:space="preserve">
+    <value>exactamente</value>
+  </data>
+  <data name="Dup_IgnoringCase" xml:space="preserve">
+    <value>sin distinguir mayúsculas</value>
+  </data>
+  <data name="Dup_IgnoringAccents" xml:space="preserve">
+    <value>sin distinguir mayúsculas ni acentos</value>
+  </data>
+  <data name="Dup_Groups" xml:space="preserve">
+    <value>Grupos de entradas duplicadas</value>
+  </data>
+  <data name="Dup_Looking" xml:space="preserve">
+    <value>Buscando duplicados…</value>
+  </data>
+  <data name="Dup_Failed" xml:space="preserve">
+    <value>No se pudieron buscar duplicados; el registro tiene el motivo.</value>
+  </data>
+  <data name="Dup_None" xml:space="preserve">
+    <value>No hay duplicados.</value>
+  </data>
+  <data name="Dup_Found" xml:space="preserve">
+    <value>{0} grupos, {1} entradas en total.</value>
+  </data>
+  <data name="Dup_NoneTitle" xml:space="preserve">
+    <value>Sin duplicados</value>
+  </data>
+  <data name="Dup_NoneText" xml:space="preserve">
+    <value>Ningún par de entradas comparte un término, comparando como se eligió arriba.</value>
+  </data>
+  <data name="Dup_GroupDetail" xml:space="preserve">
+    <value>{0}, {1} entradas</value>
+  </data>
+  <data name="Dup_Merge" xml:space="preserve">
+    <value>Combinar estas entradas…</value>
+  </data>
+  <data name="Dup_Open" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="Dup_OpenName" xml:space="preserve">
+    <value>Abrir la entrada {0}</value>
+  </data>
+  <data name="Dup_DeleteName" xml:space="preserve">
+    <value>Eliminar la entrada {0}</value>
+  </data>
+  <data name="Dup_DeleteQuestion" xml:space="preserve">
+    <value>¿Eliminar la entrada {0}? Puede deshacerlo desde la barra de estado hasta que la base terminológica vuelva a cambiar.</value>
+  </data>
+  <data name="Dup_Deleted" xml:space="preserve">
+    <value>Se eliminó la entrada {0}.</value>
+  </data>
+  <data name="Dup_MergeTitle" xml:space="preserve">
+    <value>Combinar {0} entradas en la entrada {1}</value>
+  </data>
+  <data name="Dup_MergeCaption" xml:space="preserve">
+    <value>Los términos y campos se combinan. Donde un campo que aparece una vez tiene valores distintos, elija el que se conserva.</value>
+  </data>
+  <data name="Dup_NoDifferences" xml:space="preserve">
+    <value>Nada que elegir: las entradas no difieren.</value>
+  </data>
+  <data name="Dup_Option" xml:space="preserve">
+    <value>{0} (entrada {1})</value>
+  </data>
+  <data name="Dup_MergeProblem" xml:space="preserve">
+    <value>La entrada combinada aún no se puede guardar: {0}</value>
+  </data>
+  <data name="Dup_Save" xml:space="preserve">
+    <value>Combinar en la entrada {0}</value>
+  </data>
+  <data name="Dup_Back" xml:space="preserve">
+    <value>Atrás</value>
+  </data>
+  <data name="Dup_MergedEntry" xml:space="preserve">
+    <value>Entrada combinada</value>
+  </data>
+  <data name="Dup_Merged" xml:space="preserve">
+    <value>Se combinaron {0} entradas en la entrada {1}.</value>
+  </data>
+  <data name="Dup_ChangedMeanwhile" xml:space="preserve">
+    <value>Una de estas entradas se cambió o eliminó mientras tanto; no ha cambiado nada.</value>
+  </data>
+  <data name="Cmp_Menu" xml:space="preserve">
+    <value>Compactar…</value>
+  </data>
+  <data name="Cmp_Sdltb" xml:space="preserve">
+    <value>Un .sdltb se escribe nuevo y compacto cada vez que se guarda.</value>
+  </data>
+  <data name="Cmp_Nothing" xml:space="preserve">
+    <value>{0} ocupa {1} y no tiene espacio libre que recuperar.</value>
+  </data>
+  <data name="Cmp_Question" xml:space="preserve">
+    <value>{0} ocupa {1}, de los cuales {2} son espacio libre. ¿Compactarlo ahora? Ciérrelo antes en otros programas.</value>
+  </data>
+  <data name="Cmp_Done" xml:space="preserve">
+    <value>Se compactó {0}: de {1} a {2}.</value>
+  </data>
+  <data name="Cmp_Size" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="TbErr_CompactBusy" xml:space="preserve">
+    <value>{0} no se puede compactar mientras otro programa lo usa.</value>
+  </data>
+  <data name="Batch_ScopeFilter" xml:space="preserve">
+    <value>las {0} entradas del filtro {1}</value>
+  </data>
+  <data name="Br_Filter" xml:space="preserve">
+    <value>Filtro</value>
+  </data>
+  <data name="Br_FilterTip" xml:space="preserve">
+    <value>Mostrar solo las entradas de un filtro</value>
+  </data>
+  <data name="Br_FilterNone" xml:space="preserve">
+    <value>Todas las entradas</value>
+  </data>
+  <data name="Br_FilterNew" xml:space="preserve">
+    <value>Nuevo filtro…</value>
+  </data>
+  <data name="Br_FilterEdit" xml:space="preserve">
+    <value>Editar este filtro…</value>
+  </data>
+  <data name="Br_FilterCantRun" xml:space="preserve">
+    <value>Creado en otro programa; vocabula no puede leer sus condiciones.</value>
+  </data>
+  <data name="Br_FilterOneTermbase" xml:space="preserve">
+    <value>Los filtros funcionan en una base de datos terminológica cada vez.</value>
+  </data>
+  <data name="Br_FilterFailed" xml:space="preserve">
+    <value>No se puede aplicar el filtro; se muestran todas las entradas.</value>
+  </data>
+  <data name="Br_InFilter" xml:space="preserve">
+    <value>(filtro: {0})</value>
+  </data>
+  <data name="Br_IndexCountFiltered" xml:space="preserve">
+    <value>{0:N0} términos en {1} en el filtro {2}</value>
+  </data>
+  <data name="Dup_AmongAll" xml:space="preserve">
+    <value>entre todas las entradas</value>
+  </data>
+  <data name="Dup_AmongFilter" xml:space="preserve">
+    <value>entre las entradas de {0}</value>
+  </data>
+  <data name="Dup_SlotAmong" xml:space="preserve">
+    <value>Qué entradas</value>
+  </data>
+  <data name="Filter_Title" xml:space="preserve">
+    <value>Filtro - {0}</value>
+  </data>
+  <data name="Filter_HeadingNew" xml:space="preserve">
+    <value>Nuevo filtro</value>
+  </data>
+  <data name="Filter_HeadingEdit" xml:space="preserve">
+    <value>Editar filtro</value>
+  </data>
+  <data name="Filter_Caption" xml:space="preserve">
+    <value>Mostrar solo las entradas que cumplen estas condiciones. Las condiciones unidas por "y" se toman juntas antes que las unidas por "o".</value>
+  </data>
+  <data name="Filter_Name" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Filter_Description" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="Filter_Conditions" xml:space="preserve">
+    <value>Condiciones</value>
+  </data>
+  <data name="Filter_AddCondition" xml:space="preserve">
+    <value>Añadir una condición</value>
+  </data>
+  <data name="Filter_RemoveCondition" xml:space="preserve">
+    <value>Quitar esta condición</value>
+  </data>
+  <data name="Filter_ConditionName" xml:space="preserve">
+    <value>Condición {0}</value>
+  </data>
+  <data name="Filter_RowFirst" xml:space="preserve">
+    <value>Entradas en las que {subject} {language} {operator} {value}</value>
+  </data>
+  <data name="Filter_Row" xml:space="preserve">
+    <value>{join} {subject} {language} {operator} {value}</value>
+  </data>
+  <data name="Filter_RowBetween" xml:space="preserve">
+    <value>{value} y {second}</value>
+  </data>
+  <data name="Filter_JoinAnd" xml:space="preserve">
+    <value>y</value>
+  </data>
+  <data name="Filter_JoinOr" xml:space="preserve">
+    <value>o</value>
+  </data>
+  <data name="Filter_SlotJoin" xml:space="preserve">
+    <value>Cómo se une a la condición anterior</value>
+  </data>
+  <data name="Filter_SlotSubject" xml:space="preserve">
+    <value>Qué se examina</value>
+  </data>
+  <data name="Filter_SlotOperator" xml:space="preserve">
+    <value>Cómo se compara</value>
+  </data>
+  <data name="Filter_SlotValue" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="Filter_SlotValue2" xml:space="preserve">
+    <value>Segundo valor</value>
+  </data>
+  <data name="Filter_SourceLanguage" xml:space="preserve">
+    <value>en el idioma de origen</value>
+  </data>
+  <data name="Filter_TargetLanguage" xml:space="preserve">
+    <value>en el idioma de destino</value>
+  </data>
+  <data name="Filter_SubjectTerm" xml:space="preserve">
+    <value>un término</value>
+  </data>
+  <data name="Filter_SubjectFirstTerm" xml:space="preserve">
+    <value>el primer término</value>
+  </data>
+  <data name="Filter_FieldAt" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Filter_SubjectCreatedOn" xml:space="preserve">
+    <value>la fecha de creación</value>
+  </data>
+  <data name="Filter_SubjectChangedOn" xml:space="preserve">
+    <value>la fecha del último cambio</value>
+  </data>
+  <data name="Filter_SubjectCreatedBy" xml:space="preserve">
+    <value>la persona que la creó</value>
+  </data>
+  <data name="Filter_SubjectChangedBy" xml:space="preserve">
+    <value>la persona que la cambió por última vez</value>
+  </data>
+  <data name="Filter_SubjectEntryNumber" xml:space="preserve">
+    <value>el número de entrada</value>
+  </data>
+  <data name="Filter_OpIs" xml:space="preserve">
+    <value>es</value>
+  </data>
+  <data name="Filter_OpIsNot" xml:space="preserve">
+    <value>no es</value>
+  </data>
+  <data name="Filter_OpStartsWith" xml:space="preserve">
+    <value>empieza por</value>
+  </data>
+  <data name="Filter_OpNotStartsWith" xml:space="preserve">
+    <value>no empieza por</value>
+  </data>
+  <data name="Filter_OpContains" xml:space="preserve">
+    <value>contiene</value>
+  </data>
+  <data name="Filter_OpNotContains" xml:space="preserve">
+    <value>no contiene</value>
+  </data>
+  <data name="Filter_OpEndsWith" xml:space="preserve">
+    <value>termina en</value>
+  </data>
+  <data name="Filter_OpExists" xml:space="preserve">
+    <value>existe</value>
+  </data>
+  <data name="Filter_OpMissing" xml:space="preserve">
+    <value>falta</value>
+  </data>
+  <data name="Filter_OpSynonyms" xml:space="preserve">
+    <value>tiene sinónimos</value>
+  </data>
+  <data name="Filter_OpNoSynonyms" xml:space="preserve">
+    <value>no tiene sinónimos</value>
+  </data>
+  <data name="Filter_OpHasLink" xml:space="preserve">
+    <value>tiene una referencia cruzada</value>
+  </data>
+  <data name="Filter_OpLinksTo" xml:space="preserve">
+    <value>tiene una referencia cruzada a</value>
+  </data>
+  <data name="Filter_OpMore" xml:space="preserve">
+    <value>es mayor que</value>
+  </data>
+  <data name="Filter_OpLess" xml:space="preserve">
+    <value>es menor que</value>
+  </data>
+  <data name="Filter_OpBetween" xml:space="preserve">
+    <value>está entre</value>
+  </data>
+  <data name="Filter_OpOn" xml:space="preserve">
+    <value>es el</value>
+  </data>
+  <data name="Filter_OpNotOn" xml:space="preserve">
+    <value>no es el</value>
+  </data>
+  <data name="Filter_OpAfter" xml:space="preserve">
+    <value>es posterior al</value>
+  </data>
+  <data name="Filter_OpBefore" xml:space="preserve">
+    <value>es anterior al</value>
+  </data>
+  <data name="Filter_OpTicked" xml:space="preserve">
+    <value>está marcado</value>
+  </data>
+  <data name="Filter_OpNotTicked" xml:space="preserve">
+    <value>no está marcado</value>
+  </data>
+  <data name="Filter_DateHint" xml:space="preserve">
+    <value>Las fechas se escriben como 2026-11-28.</value>
+  </data>
+  <data name="Filter_LanguagesNote" xml:space="preserve">
+    <value>Los idiomas de origen y destino son los elegidos en el panel Términos, ahora {0} y {1}.</value>
+  </data>
+  <data name="Filter_Incomplete" xml:space="preserve">
+    <value>Complete las condiciones para ver cuántas entradas coinciden.</value>
+  </data>
+  <data name="Filter_Counting" xml:space="preserve">
+    <value>Contando…</value>
+  </data>
+  <data name="Filter_Count" xml:space="preserve">
+    <value>Coinciden {0} de {1} entradas.</value>
+  </data>
+  <data name="Filter_CountFailed" xml:space="preserve">
+    <value>No se pueden contar las entradas.</value>
+  </data>
+  <data name="Filter_Save" xml:space="preserve">
+    <value>Guardar filtro</value>
+  </data>
+  <data name="Filter_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Filter_Delete" xml:space="preserve">
+    <value>Eliminar filtro</value>
+  </data>
+  <data name="Filter_DeleteQuestion" xml:space="preserve">
+    <value>¿Eliminar el filtro {0}? No se puede deshacer.</value>
+  </data>
+  <data name="Filter_Saved" xml:space="preserve">
+    <value>Filtro {0} guardado.</value>
+  </data>
+  <data name="Filter_Deleted" xml:space="preserve">
+    <value>Filtro {0} eliminado.</value>
+  </data>
+  <data name="Filter_ExampleName" xml:space="preserve">
+    <value>Aprobado, sin término de destino</value>
+  </data>
+  <data name="Filter_StarterSynonyms" xml:space="preserve">
+    <value>El origen tiene sinónimos</value>
+  </data>
+  <data name="Filter_StarterSynonymsText" xml:space="preserve">
+    <value>Entradas con más de un término en el idioma de origen.</value>
+  </data>
+  <data name="Filter_StarterNoTarget" xml:space="preserve">
+    <value>Sin término de destino</value>
+  </data>
+  <data name="Filter_StarterNoTargetText" xml:space="preserve">
+    <value>Entradas sin término en el idioma de destino.</value>
+  </data>
+  <data name="TbErr_FilterNameTaken" xml:space="preserve">
+    <value>Ya existe un filtro llamado {0}.</value>
+  </data>
+  <data name="Br_InputModel" xml:space="preserve">
+    <value>Modelo de entrada</value>
+  </data>
+  <data name="Br_InputModelTip" xml:space="preserve">
+    <value>Las entradas nuevas empiezan con los campos y valores del modelo de entrada elegido aquí</value>
+  </data>
+  <data name="Br_InputModelNone" xml:space="preserve">
+    <value>Ningún modelo de entrada</value>
+  </data>
+  <data name="Br_InputModelNew" xml:space="preserve">
+    <value>Nuevo modelo de entrada…</value>
+  </data>
+  <data name="Br_InputModelEdit" xml:space="preserve">
+    <value>Editar este modelo de entrada…</value>
+  </data>
+  <data name="Br_InputModelOneTermbase" xml:space="preserve">
+    <value>Los modelos de entrada se aplican a una sola base de datos terminológica cada vez.</value>
+  </data>
+  <data name="InputModel_Title" xml:space="preserve">
+    <value>Modelo de entrada: {0}</value>
+  </data>
+  <data name="InputModel_HeadingNew" xml:space="preserve">
+    <value>Nuevo modelo de entrada</value>
+  </data>
+  <data name="InputModel_HeadingEdit" xml:space="preserve">
+    <value>Modelo de entrada</value>
+  </data>
+  <data name="InputModel_Caption" xml:space="preserve">
+    <value>Las entradas nuevas empiezan con los campos marcados aquí, rellenos con sus valores.  El modelo de entrada se guarda en la base de datos terminológica, de modo que otros programas que la lean pueden empezar las entradas nuevas del mismo modo.</value>
+  </data>
+  <data name="InputModel_Name" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="InputModel_Description" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="InputModel_IncludeName" xml:space="preserve">
+    <value>Las entradas nuevas empiezan con {0}</value>
+  </data>
+  <data name="InputModel_ValueName" xml:space="preserve">
+    <value>Valor inicial de {0}</value>
+  </data>
+  <data name="InputModel_NoValue" xml:space="preserve">
+    <value>(ninguno)</value>
+  </data>
+  <data name="InputModel_Required" xml:space="preserve">
+    <value>Obligatorio</value>
+  </data>
+  <data name="InputModel_RequiredName" xml:space="preserve">
+    <value>Hay que rellenar {0}</value>
+  </data>
+  <data name="InputModel_RequiredByDefinition" xml:space="preserve">
+    <value>La definición de la base de datos terminológica ya hace obligatorio este campo.</value>
+  </data>
+  <data name="InputModel_ReadOnly" xml:space="preserve">
+    <value>Solo lectura</value>
+  </data>
+  <data name="InputModel_ReadOnlyName" xml:space="preserve">
+    <value>{0} no se puede cambiar</value>
+  </data>
+  <data name="InputModel_ReadOnlyTip" xml:space="preserve">
+    <value>Un campo de solo lectura con un valor no se puede cambiar ni quitar en el editor.</value>
+  </data>
+  <data name="InputModel_NoFields" xml:space="preserve">
+    <value>Aquí no hay campos.</value>
+  </data>
+  <data name="InputModel_NoFieldsAtAll" xml:space="preserve">
+    <value>La base de datos terminológica aún no tiene campos; añádalos antes en Definición de la base de datos terminológica…</value>
+  </data>
+  <data name="InputModel_ChooseField" xml:space="preserve">
+    <value>Marque al menos un campo.</value>
+  </data>
+  <data name="InputModel_Save" xml:space="preserve">
+    <value>Guardar modelo de entrada</value>
+  </data>
+  <data name="InputModel_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="InputModel_Delete" xml:space="preserve">
+    <value>Eliminar modelo de entrada</value>
+  </data>
+  <data name="InputModel_DeleteQuestion" xml:space="preserve">
+    <value>¿Eliminar el modelo de entrada {0}?</value>
+  </data>
+  <data name="InputModel_Saved" xml:space="preserve">
+    <value>Se ha guardado el modelo de entrada {0}.</value>
+  </data>
+  <data name="InputModel_Deleted" xml:space="preserve">
+    <value>Se ha eliminado el modelo de entrada {0}.</value>
+  </data>
+  <data name="InputModel_ExampleName" xml:space="preserve">
+    <value>Traductor</value>
+  </data>
+  <data name="Ed_ReadOnlyField" xml:space="preserve">
+    <value>El modelo de entrada hace este campo de solo lectura.</value>
+  </data>
+  <data name="TbErr_InputModelNameTaken" xml:space="preserve">
+    <value>Ya existe un modelo de entrada llamado {0}.</value>
+  </data>
+  <!-- Assistant (TDD 12, #18) -->
+  <data name="Asst_AddKeyFirst" xml:space="preserve">
+    <value>Añada una clave de API para {0} en Configuración › Asistente y vuelva a preguntar.</value>
+  </data>
+  <data name="Asst_AiService" xml:space="preserve">
+    <value>servicio de IA</value>
+  </data>
+  <data name="Asst_LocalAiService" xml:space="preserve">
+    <value>servicio de IA en este equipo</value>
+  </data>
+  <data name="Asst_Allow" xml:space="preserve">
+    <value>Permitir</value>
+  </data>
+  <data name="Asst_AllowThis" xml:space="preserve">
+    <value>¿Permitir esto?</value>
+  </data>
+  <data name="Asst_Allowed" xml:space="preserve">
+    <value>Permitido</value>
+  </data>
+  <data name="Asst_AllowedAlways" xml:space="preserve">
+    <value>Permitido (siempre para esta herramienta)</value>
+  </data>
+  <data name="Asst_AlwaysAllow" xml:space="preserve">
+    <value>Permitir siempre</value>
+  </data>
+  <data name="Asst_AlwaysAllowTip" xml:space="preserve">
+    <value>Permitir esta herramienta a partir de ahora sin preguntar (se puede cambiar en Configuración › Asistente)</value>
+  </data>
+  <data name="Asst_ApiKey" xml:space="preserve">
+    <value>Clave de API</value>
+  </data>
+  <data name="Asst_Arguments" xml:space="preserve">
+    <value>Enviado</value>
+  </data>
+  <data name="Asst_Result" xml:space="preserve">
+    <value>Devuelto</value>
+  </data>
+  <data name="Asst_Asked" xml:space="preserve">
+    <value>Preguntado</value>
+  </data>
+  <data name="Asst_ChangesMade" xml:space="preserve">
+    <value>Cambiado en esta solicitud</value>
+  </data>
+  <data name="Asst_ChooseModel" xml:space="preserve">
+    <value>No hay ningún modelo elegido. Elija uno en Configuración › Asistente.</value>
+  </data>
+  <data name="Asst_ClearPrompt" xml:space="preserve">
+    <value>¿Empezar una conversación nueva? El Asistente olvida esta y no se puede recuperar.</value>
+  </data>
+  <data name="Asst_Cleared" xml:space="preserve">
+    <value>Se ha empezado una conversación nueva con el Asistente.</value>
+  </data>
+  <data name="Asst_Conversation" xml:space="preserve">
+    <value>Conversación con el Asistente</value>
+  </data>
+  <data name="Asst_Copied" xml:space="preserve">
+    <value>Copiado</value>
+  </data>
+  <data name="Asst_Copy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Asst_CopyConversation" xml:space="preserve">
+    <value>Copiar la conversación</value>
+  </data>
+  <data name="Asst_CopyTip" xml:space="preserve">
+    <value>Copiar esta respuesta</value>
+  </data>
+  <data name="Asst_CutShort" xml:space="preserve">
+    <value>La respuesta se ha cortado por el ajuste de respuesta más larga ({0:N0} tokens; los modelos de razonamiento cuentan su razonamiento en él). Auméntelo en Configuración › Asistente.</value>
+  </data>
+  <data name="Asst_Decline" xml:space="preserve">
+    <value>Rechazar</value>
+  </data>
+  <data name="Asst_Declined" xml:space="preserve">
+    <value>Rechazado</value>
+  </data>
+  <data name="Asst_Done" xml:space="preserve">
+    <value>Hecho</value>
+  </data>
+  <data name="Asst_EmptyHeading" xml:space="preserve">
+    <value>Pregunte sobre sus bases de datos terminológicas</value>
+  </data>
+  <data name="Asst_EmptyText" xml:space="preserve">
+    <value>El Asistente busca y lee las bases de datos terminológicas abiertas, y añade y cambia entradas. Los cambios esperan su aprobación, y los de cada solicitud se pueden revertir.</value>
+  </data>
+  <data name="Asst_Endpoint" xml:space="preserve">
+    <value>Dirección</value>
+  </data>
+  <data name="Asst_EndpointHint" xml:space="preserve">
+    <value>La dirección base del servicio. Elija una de la lista o escriba otra, como la de su recurso de Azure OpenAI.</value>
+  </data>
+  <data name="Asst_EntriesRead" xml:space="preserve">
+    <value>Entradas leídas: {0}</value>
+  </data>
+  <data name="Asst_EntryShown" xml:space="preserve">
+    <value>Entrada {0} mostrada</value>
+  </data>
+  <data name="Asst_Failed" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Asst_HelpContents" xml:space="preserve">
+    <value>Contenido</value>
+  </data>
+  <data name="Asst_HideDetails" xml:space="preserve">
+    <value>Ocultar detalles</value>
+  </data>
+  <data name="Asst_ShowDetails" xml:space="preserve">
+    <value>Mostrar detalles</value>
+  </data>
+  <data name="Asst_HitsFound" xml:space="preserve">
+    <value>Resultados: {0:N0}</value>
+  </data>
+  <data name="Asst_HitsHeading" xml:space="preserve">
+    <value>{0:N0} resultados para {1}</value>
+  </data>
+  <data name="Asst_InputName" xml:space="preserve">
+    <value>Mensaje para el Asistente</value>
+  </data>
+  <data name="Asst_InputTip" xml:space="preserve">
+    <value>Intro envía; Mayús+Intro empieza una línea nueva; Esc detiene una solicitud. /clear empieza una conversación nueva.</value>
+  </data>
+  <data name="Asst_Instructions" xml:space="preserve">
+    <value>Sus instrucciones</value>
+  </data>
+  <data name="Asst_InstructionsHint" xml:space="preserve">
+    <value>Se añaden a cada conversación, por ejemplo qué estado reciben las entradas nuevas.</value>
+  </data>
+  <data name="Asst_KeyNone" xml:space="preserve">
+    <value>Aún no hay ninguna clave guardada.</value>
+  </data>
+  <data name="Asst_KeySaved" xml:space="preserve">
+    <value>Hay una clave guardada para este servicio.</value>
+  </data>
+  <data name="Asst_LanguagePair" xml:space="preserve">
+    <value>{0} → {1}</value>
+  </data>
+  <data name="Asst_LeftOut" xml:space="preserve">
+    <value>Se han omitido partes anteriores de la conversación en esta solicitud para ajustarse al tamaño de contexto definido para Ollama ({0:N0} tokens).</value>
+  </data>
+  <data name="Asst_ListModels" xml:space="preserve">
+    <value>Mostrar los modelos del servicio</value>
+  </data>
+  <data name="Asst_LoadingModels" xml:space="preserve">
+    <value>Preguntando al servicio por sus modelos…</value>
+  </data>
+  <data name="Asst_MaxSteps" xml:space="preserve">
+    <value>Pasos por solicitud</value>
+  </data>
+  <data name="Asst_MaxStepsHint" xml:space="preserve">
+    <value>Las veces que, como máximo, el Asistente vuelve al modelo en una solicitud, de 1 a 100.</value>
+  </data>
+  <data name="Asst_MaxTokens" xml:space="preserve">
+    <value>Respuesta más larga (tokens)</value>
+  </data>
+  <data name="Asst_MaxTokensHint" xml:space="preserve">
+    <value>De 256 a 64 000. Los modelos de razonamiento cuentan su razonamiento en él.</value>
+  </data>
+  <data name="Asst_Model" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="Asst_ModelHint" xml:space="preserve">
+    <value>Escriba el nombre de un modelo o muestre los modelos que ofrece el servicio.</value>
+  </data>
+  <data name="Asst_ModelMissing" xml:space="preserve">
+    <value>El modelo {0} no está instalado en Ollama, que tiene: {1}. Elija uno en Configuración › Asistente.</value>
+  </data>
+  <data name="Asst_ModelMissingNone" xml:space="preserve">
+    <value>El modelo {0} no está instalado en Ollama, que aún no tiene modelos.</value>
+  </data>
+  <data name="Asst_ModelNotOnService" xml:space="preserve">
+    <value>Este servicio no ofrece {0}; elija uno de sus modelos.</value>
+  </data>
+  <data name="Asst_ModelsAfterConnect" xml:space="preserve">
+    <value>No se ha podido contactar con el servicio: añada su clave o inícielo si se ejecuta en este equipo.</value>
+  </data>
+  <data name="Asst_ModelsFound" xml:space="preserve">
+    <value>El servicio ofrece {0:N0} modelos.</value>
+  </data>
+  <data name="Asst_NewConversationTip" xml:space="preserve">
+    <value>Conversación nueva (el Asistente olvida esta)</value>
+  </data>
+  <data name="Asst_NoAnswer" xml:space="preserve">
+    <value>El modelo no ha respondido. Vuelva a preguntar, quizá con otras palabras.</value>
+  </data>
+  <data name="Asst_NoChangesMade" xml:space="preserve">
+    <value>En esta solicitud no se ha cambiado nada, diga lo que diga la respuesta anterior.</value>
+  </data>
+  <data name="Asst_NoModels" xml:space="preserve">
+    <value>El servicio no ofrece modelos.</value>
+  </data>
+  <data name="Asst_NotPossible" xml:space="preserve">
+    <value>No es posible</value>
+  </data>
+  <data name="Asst_OllamaAutoStart" xml:space="preserve">
+    <value>Iniciar Ollama cuando el Asistente lo necesite</value>
+  </data>
+  <data name="Asst_OllamaChecking" xml:space="preserve">
+    <value>Comprobando si Ollama está en ejecución…</value>
+  </data>
+  <data name="Asst_OllamaContext" xml:space="preserve">
+    <value>Tamaño de contexto (tokens)</value>
+  </data>
+  <data name="Asst_OllamaContextHint" xml:space="preserve">
+    <value>Cuánta conversación ve el modelo a la vez, de 2048 a 131 072. Un tamaño mayor necesita más memoria de vídeo.</value>
+  </data>
+  <data name="Asst_OllamaDidNotStart" xml:space="preserve">
+    <value>Ollama no se ha iniciado: {0}</value>
+  </data>
+  <data name="Asst_OllamaExited" xml:space="preserve">
+    <value>Ollama se ha detenido de inmediato (código de salida {0}).</value>
+  </data>
+  <data name="Asst_OllamaMissing" xml:space="preserve">
+    <value>Ollama no está instalado en este equipo.</value>
+  </data>
+  <data name="Asst_OllamaNoAnswer" xml:space="preserve">
+    <value>Ollama no ha respondido en 30 segundos.</value>
+  </data>
+  <data name="Asst_OllamaNotRunning" xml:space="preserve">
+    <value>Ollama no está en ejecución. Inícielo en Configuración › Asistente o deje que vocabula lo inicie cuando haga falta.</value>
+  </data>
+  <data name="Asst_OllamaRunning" xml:space="preserve">
+    <value>Ollama está en ejecución.</value>
+  </data>
+  <data name="Asst_OllamaRunningHere" xml:space="preserve">
+    <value>Ollama está en ejecución, iniciado por vocabula.</value>
+  </data>
+  <data name="Asst_OllamaStart" xml:space="preserve">
+    <value>Iniciar o detener Ollama</value>
+  </data>
+  <data name="Asst_OllamaStopped" xml:space="preserve">
+    <value>Ollama no está en ejecución.</value>
+  </data>
+  <data name="Asst_OllamaStopsHint" xml:space="preserve">
+    <value>Ollama se ejecuta sin ventana. Si lo inició vocabula, se detiene al cerrar vocabula; si se inició de otro modo, sigue en ejecución.</value>
+  </data>
+  <data name="Asst_OllamaThink" xml:space="preserve">
+    <value>Dejar que el modelo piense antes de responder (más lento, y usa más contexto)</value>
+  </data>
+  <data name="Asst_Open" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="Asst_OpenName" xml:space="preserve">
+    <value>Abrir {0}</value>
+  </data>
+  <data name="Asst_OpenTip" xml:space="preserve">
+    <value>Mostrar esta entrada en el panel Términos</value>
+  </data>
+  <data name="Asst_PolicyAllow" xml:space="preserve">
+    <value>Permitir</value>
+  </data>
+  <data name="Asst_PolicyAlwaysAsk" xml:space="preserve">
+    <value>Preguntar siempre</value>
+  </data>
+  <data name="Asst_PolicyAsk" xml:space="preserve">
+    <value>Preguntar antes</value>
+  </data>
+  <data name="Asst_PolicyOff" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="Asst_ProgramAsked" xml:space="preserve">
+    <value>{0} preguntó</value>
+  </data>
+  <data name="Asst_ProgramAsks" xml:space="preserve">
+    <value>{0} pregunta: ¿permitir esto?</value>
+  </data>
+  <data name="Asst_Provider" xml:space="preserve">
+    <value>Servicio</value>
+  </data>
+  <data name="Asst_ProviderCompatible" xml:space="preserve">
+    <value>Compatible con OpenAI (Azure OpenAI, Gemini, Mistral, DeepSeek, Ollama, LM Studio…)</value>
+  </data>
+  <data name="Asst_ProviderError" xml:space="preserve">
+    <value>{0} respondió {1}: {2}</value>
+  </data>
+  <data name="Asst_ProviderErrorKey" xml:space="preserve">
+    <value>{0} respondió {1}: {2} Compruebe la clave de API en Configuración › Asistente.</value>
+  </data>
+  <data name="Asst_ProviderNoAnswer" xml:space="preserve">
+    <value>{0} no ha enviado respuesta.</value>
+  </data>
+  <data name="Asst_ProviderNotJson" xml:space="preserve">
+    <value>{0} ha enviado una respuesta que no es JSON.</value>
+  </data>
+  <data name="Asst_ProviderTimeout" xml:space="preserve">
+    <value>{0} no ha respondido en cinco minutos.</value>
+  </data>
+  <data name="Asst_ProviderUnreachable" xml:space="preserve">
+    <value>No se ha podido contactar con {0}: {1}</value>
+  </data>
+  <data name="Asst_RemoveKey" xml:space="preserve">
+    <value>Quitar la clave</value>
+  </data>
+  <data name="Asst_ReplyReady" xml:space="preserve">
+    <value>El Asistente ha respondido.</value>
+  </data>
+  <data name="Asst_Revert" xml:space="preserve">
+    <value>Revertir</value>
+  </data>
+  <data name="Asst_RevertFailed" xml:space="preserve">
+    <value>No revertido: {0}</value>
+  </data>
+  <data name="Asst_RevertTip" xml:space="preserve">
+    <value>Deshacer lo que cambió esta solicitud</value>
+  </data>
+  <data name="Asst_Reverted" xml:space="preserve">
+    <value>Revertido.</value>
+  </data>
+  <data name="Asst_Running" xml:space="preserve">
+    <value>En ejecución…</value>
+  </data>
+  <data name="Asst_Send" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
+  <data name="Asst_SendTip" xml:space="preserve">
+    <value>Enviar (Intro)</value>
+  </data>
+  <data name="Asst_SetUpBanner" xml:space="preserve">
+    <value>Elija un modelo de IA y añada su clave de API en Configuración antes de preguntar.</value>
+  </data>
+  <data name="Asst_ShowAll" xml:space="preserve">
+    <value>Mostrar los {0:N0}</value>
+  </data>
+  <data name="Asst_SkipApprovals" xml:space="preserve">
+    <value>No preguntar antes de usar herramientas. Eliminar y combinar entradas sigue preguntando.</value>
+  </data>
+  <data name="Asst_StartingOllama" xml:space="preserve">
+    <value>Iniciando Ollama…</value>
+  </data>
+  <data name="Asst_Stop" xml:space="preserve">
+    <value>Detener</value>
+  </data>
+  <data name="Asst_StopTip" xml:space="preserve">
+    <value>Detener la solicitud (Esc)</value>
+  </data>
+  <data name="Asst_Stopped" xml:space="preserve">
+    <value>Detenido.</value>
+  </data>
+  <data name="Asst_StoppedAfterSteps" xml:space="preserve">
+    <value>Detenido tras {0} pasos (Configuración › Asistente). Pídale que continúe si hace falta.</value>
+  </data>
+  <data name="Asst_TermbaseClosed" xml:space="preserve">
+    <value>{0} ya no está abierta.</value>
+  </data>
+  <data name="Asst_TermbasesFound" xml:space="preserve">
+    <value>Bases de datos terminológicas: {0}</value>
+  </data>
+  <data name="Asst_TermsListed" xml:space="preserve">
+    <value>{0:N0} de {1:N0} términos</value>
+  </data>
+  <data name="Asst_Test" xml:space="preserve">
+    <value>Probar</value>
+  </data>
+  <data name="Asst_TestOk" xml:space="preserve">
+    <value>{0} respondió: {1}</value>
+  </data>
+  <data name="Asst_TestTimedOut" xml:space="preserve">
+    <value>El modelo no ha respondido en un minuto.</value>
+  </data>
+  <data name="Asst_TestTip" xml:space="preserve">
+    <value>Enviar un mensaje breve al modelo con estos ajustes</value>
+  </data>
+  <data name="Asst_Testing" xml:space="preserve">
+    <value>Probando…</value>
+  </data>
+  <data name="Asst_Thinking" xml:space="preserve">
+    <value>Pensando…</value>
+  </data>
+  <data name="Asst_ThinkingResults" xml:space="preserve">
+    <value>Pensando en los resultados…</value>
+  </data>
+  <data name="Asst_TooLong" xml:space="preserve">
+    <value>Puede que la conversación sea ya demasiado larga para el modelo. Empiece una conversación nueva o escriba /clear.</value>
+  </data>
+  <data name="Asst_TooLongOllama" xml:space="preserve">
+    <value>La conversación es demasiado larga para el tamaño de contexto definido para Ollama ({0:N0} tokens). Empiece una conversación nueva o aumente el tamaño de contexto en Configuración › Asistente.</value>
+  </data>
+  <data name="Asst_ToolCount" xml:space="preserve">
+    <value>{0} herramientas</value>
+  </data>
+  <data name="Asst_ToolDetailsTip" xml:space="preserve">
+    <value>Mostrar u ocultar lo que se envió y lo que se devolvió</value>
+  </data>
+  <data name="Asst_ToolsHeader" xml:space="preserve">
+    <value>Herramientas</value>
+  </data>
+  <data name="Asst_ToolsHint" xml:space="preserve">
+    <value>Lo que el Asistente puede hacer por sí mismo. Las herramientas que cambian entradas preguntan antes de forma predeterminada; eliminar y combinar entradas siempre pregunta.</value>
+  </data>
+  <data name="Asst_ToolsInGroups" xml:space="preserve">
+    <value>enviadas por grupos a un modelo en este equipo</value>
+  </data>
+  <data name="Asst_UseTool" xml:space="preserve">
+    <value>Usar {0}.</value>
+  </data>
+  <data name="Asst_WaitingForAnswer" xml:space="preserve">
+    <value>Esperando su respuesta…</value>
+  </data>
+  <data name="Asst_WhatIsSent" xml:space="preserve">
+    <value>El Asistente envía sus solicitudes, con los términos y entradas que lee, al servicio de IA elegido aquí. Un servicio en este equipo, como Ollama, lo mantiene todo en él. Las claves se cifran para su cuenta de Windows.</value>
+  </data>
+  <data name="Asst_You" xml:space="preserve">
+    <value>Usted</value>
+  </data>
+  <data name="Asst_YouDeclined" xml:space="preserve">
+    <value>Lo ha rechazado.</value>
+  </data>
+  <data name="Asst_Tool_GetContext" xml:space="preserve">
+    <value>Comprobar lo que hay en pantalla</value>
+  </data>
+  <data name="Asst_Tool_GetEntry" xml:space="preserve">
+    <value>Leer entradas</value>
+  </data>
+  <data name="Asst_Tool_GetTermbase" xml:space="preserve">
+    <value>Leer la definición de una base de datos terminológica</value>
+  </data>
+  <data name="Asst_Tool_ListEntries" xml:space="preserve">
+    <value>Mostrar entradas</value>
+  </data>
+  <data name="Asst_Tool_ListTermbases" xml:space="preserve">
+    <value>Mostrar bases de datos terminológicas</value>
+  </data>
+  <data name="Asst_Tool_ReadHelp" xml:space="preserve">
+    <value>Leer la ayuda</value>
+  </data>
+  <data name="Asst_Tool_SearchTerms" xml:space="preserve">
+    <value>Buscar términos</value>
+  </data>
+  <data name="Asst_Tool_ShowEntry" xml:space="preserve">
+    <value>Mostrar una entrada</value>
+  </data>
+  <data name="Asst_Tool_UseTools" xml:space="preserve">
+    <value>Obtener más herramientas</value>
+  </data>
+  <data name="Kb_Assistant" xml:space="preserve">
+    <value>Mostrar el Asistente</value>
+  </data>
+  <data name="Opt_OtherPrograms" xml:space="preserve">
+    <value>Otros programas</value>
+  </data>
+  <data name="Opt_ServerIntro" xml:space="preserve">
+    <value>Otros programas de este equipo, como Claude Desktop o Claude Code, pueden usar las herramientas del Asistente en las bases de datos terminológicas abiertas en vocabula, mediante el Model Context Protocol (MCP). Solo pueden conectarse los programas de este equipo que tengan el token, y solo mientras vocabula esté abierto.</value>
+  </data>
+  <data name="Opt_ServerOn" xml:space="preserve">
+    <value>Permitir que otros programas usen las herramientas de vocabula</value>
+  </data>
+  <data name="Opt_ServerPort" xml:space="preserve">
+    <value>Puerto</value>
+  </data>
+  <data name="Opt_ServerConnect" xml:space="preserve">
+    <value>Conectar un programa</value>
+  </data>
+  <data name="Opt_CopyDesktop" xml:space="preserve">
+    <value>Copiar para Claude Desktop</value>
+  </data>
+  <data name="Opt_CopyDesktopTip" xml:space="preserve">
+    <value>Copiar la sección para el archivo de configuración de Claude Desktop, que inicia el relé de vocabula</value>
+  </data>
+  <data name="Opt_CopyCode" xml:space="preserve">
+    <value>Copiar para Claude Code</value>
+  </data>
+  <data name="Opt_CopyCodeTip" xml:space="preserve">
+    <value>Copiar el comando que añade vocabula a Claude Code, con el token</value>
+  </data>
+  <data name="Opt_CopiedDesktop" xml:space="preserve">
+    <value>Copiado. Añádalo en mcpServers en la configuración de Claude Desktop, pulse Aceptar aquí y reinicie Claude Desktop.</value>
+  </data>
+  <data name="Opt_CopiedCode" xml:space="preserve">
+    <value>Copiado. Pulse Aceptar aquí y ejecute el comando en un terminal.</value>
+  </data>
+  <data name="Opt_NewToken" xml:space="preserve">
+    <value>Token nuevo</value>
+  </data>
+  <data name="Opt_NewTokenTip" xml:space="preserve">
+    <value>Crear un token nuevo; los programas que usan el anterior deben volver a conectarse</value>
+  </data>
+  <data name="Opt_TokenRenewed" xml:space="preserve">
+    <value>Se ha creado un token nuevo. Pulse Aceptar para conservarlo y vuelva a conectar cada programa.</value>
+  </data>
+  <data name="Opt_ServerApprovals" xml:space="preserve">
+    <value>Una herramienta que cambia entradas le pregunta primero en el panel del Asistente de vocabula, sea cual sea el programa que la llame, y el cambio se puede revertir allí.</value>
+  </data>
+  <!-- Assistant's editing and checking tools (TDD 12, #18) -->
+  <data name="Asst_AndMore" xml:space="preserve">
+    <value>{0} y {1} más</value>
+  </data>
+  <data name="Asst_AddedHeading" xml:space="preserve">
+    <value>{0:N0} entradas añadidas</value>
+  </data>
+  <data name="Asst_BatchDone" xml:space="preserve">
+    <value>Cambiadas: {0:N0}, eliminadas: {1:N0}</value>
+  </data>
+  <data name="Asst_BatchWouldChange" xml:space="preserve">
+    <value>Cambiaría: {0:N0}</value>
+  </data>
+  <data name="Asst_Chg_Added" xml:space="preserve">
+    <value>{0}: entradas añadidas: {1}</value>
+  </data>
+  <data name="Asst_Chg_Updated" xml:space="preserve">
+    <value>{0}: entradas cambiadas: {1}</value>
+  </data>
+  <data name="Asst_Chg_Deleted" xml:space="preserve">
+    <value>{0}: entradas eliminadas: {1}</value>
+  </data>
+  <data name="Asst_Chg_Batch" xml:space="preserve">
+    <value>{0}: cambio por lotes, {1:N0} entradas cambiadas y {2:N0} eliminadas</value>
+  </data>
+  <data name="Asst_Chg_Merged" xml:space="preserve">
+    <value>{0}: entradas {1} combinadas en la entrada {2}</value>
+  </data>
+  <data name="Asst_Desc_AddEntries" xml:space="preserve">
+    <value>Añadir {0} entradas a {1}: {2}</value>
+  </data>
+  <data name="Asst_Desc_UpdateEntries" xml:space="preserve">
+    <value>Cambiar {0} entradas en {1}: {2}</value>
+  </data>
+  <data name="Asst_Desc_DeleteEntries" xml:space="preserve">
+    <value>Eliminar {0} entradas de {1}: {2}. Revertir en este panel las recupera.</value>
+  </data>
+  <data name="Asst_Desc_Batch" xml:space="preserve">
+    <value>Cambiar {0:N0} entradas en {1}, por ejemplo: {2}</value>
+  </data>
+  <data name="Asst_Desc_BatchDelete" xml:space="preserve">
+    <value>Eliminar {0:N0} entradas de {1}, por ejemplo: {2}</value>
+  </data>
+  <data name="Asst_Desc_Merge" xml:space="preserve">
+    <value>Combinar {0} entradas de {1} en la entrada {2}: {3}. Las demás se eliminan.</value>
+  </data>
+  <data name="Asst_Desc_MergeChoices" xml:space="preserve">
+    <value>Donde los valores difieren: {0}</value>
+  </data>
+  <data name="Asst_DuplicateDetail" xml:space="preserve">
+    <value>{0}, entradas {1}</value>
+  </data>
+  <data name="Asst_DuplicateGroups" xml:space="preserve">
+    <value>Grupos: {0:N0}</value>
+  </data>
+  <data name="Asst_DuplicatesHeading" xml:space="preserve">
+    <value>{0:N0} grupos de entradas que comparten un término</value>
+  </data>
+  <data name="Asst_EntriesAdded" xml:space="preserve">
+    <value>Entradas añadidas: {0}</value>
+  </data>
+  <data name="Asst_EntriesChanged" xml:space="preserve">
+    <value>Entradas cambiadas: {0}</value>
+  </data>
+  <data name="Asst_EntriesDeleted" xml:space="preserve">
+    <value>Entradas eliminadas: {0}</value>
+  </data>
+  <data name="Asst_EntriesFound" xml:space="preserve">
+    <value>Entradas: {0:N0}</value>
+  </data>
+  <data name="Asst_FilterHeading" xml:space="preserve">
+    <value>{0:N0} entradas en el filtro {1}</value>
+  </data>
+  <data name="Asst_InconsistenciesFound" xml:space="preserve">
+    <value>Casos: {0:N0}</value>
+  </data>
+  <data name="Asst_InconsistenciesHeading" xml:space="preserve">
+    <value>{0:N0} términos en {1} traducidos de forma distinta al {2}</value>
+  </data>
+  <data name="Asst_Merged" xml:space="preserve">
+    <value>{0} entradas combinadas en la entrada {1}</value>
+  </data>
+  <data name="Asst_MissingHeading" xml:space="preserve">
+    <value>{0:N0} entradas sin {1}</value>
+  </data>
+  <data name="Asst_Op_Add" xml:space="preserve">
+    <value>{0} añadido: {1}</value>
+  </data>
+  <data name="Asst_Op_AddTerm" xml:space="preserve">
+    <value>término {0} añadido en {1}</value>
+  </data>
+  <data name="Asst_Op_ChangeTerm" xml:space="preserve">
+    <value>{0} cambiado a {1}</value>
+  </data>
+  <data name="Asst_Op_Remove" xml:space="preserve">
+    <value>{0} quitado</value>
+  </data>
+  <data name="Asst_Op_RemoveLanguage" xml:space="preserve">
+    <value>{0} quitado con sus términos</value>
+  </data>
+  <data name="Asst_Op_RemoveTerm" xml:space="preserve">
+    <value>término {0} quitado de {1}</value>
+  </data>
+  <data name="Asst_Op_Set" xml:space="preserve">
+    <value>{0} establecido en {1}</value>
+  </data>
+  <data name="Asst_ProblemsHeading" xml:space="preserve">
+    <value>{0:N0} entradas con problemas</value>
+  </data>
+  <data name="Asst_Tool_AddEntries" xml:space="preserve">
+    <value>Añadir entradas</value>
+  </data>
+  <data name="Asst_Tool_UpdateEntries" xml:space="preserve">
+    <value>Cambiar entradas</value>
+  </data>
+  <data name="Asst_Tool_DeleteEntries" xml:space="preserve">
+    <value>Eliminar entradas</value>
+  </data>
+  <data name="Asst_Tool_PreviewBatch" xml:space="preserve">
+    <value>Vista previa de un cambio por lotes</value>
+  </data>
+  <data name="Asst_Tool_RunBatch" xml:space="preserve">
+    <value>Ejecutar un cambio por lotes</value>
+  </data>
+  <data name="Asst_Tool_FindDuplicates" xml:space="preserve">
+    <value>Buscar duplicados</value>
+  </data>
+  <data name="Asst_Tool_MergeEntries" xml:space="preserve">
+    <value>Combinar entradas</value>
+  </data>
+  <data name="Asst_Tool_RunFilter" xml:space="preserve">
+    <value>Aplicar un filtro</value>
+  </data>
+  <data name="Asst_Tool_FindMissing" xml:space="preserve">
+    <value>Buscar términos o campos que faltan</value>
+  </data>
+  <data name="Asst_Tool_CheckEntries" xml:space="preserve">
+    <value>Comprobar entradas</value>
+  </data>
+  <data name="Asst_Tool_FindInconsistencies" xml:space="preserve">
+    <value>Buscar traducciones incoherentes</value>
+  </data>
+  <!-- The MCP server (TDD 12, #18) -->
+  <data name="Asst_ServerPortTaken" xml:space="preserve">
+    <value>Otros programas no pueden acceder a vocabula: el puerto {0} está en uso. Elija otro en Configuración › Otros programas.</value>
+  </data>
+  <!-- Costs: prices per model, the Assistant's conversation and term extraction (#16) -->
+  <data name="Cost_Amount" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Cost_Tokens" xml:space="preserve">
+    <value>{0:N0} tokens de entrada, {1:N0} de salida</value>
+  </data>
+  <data name="Cost_Line" xml:space="preserve">
+    <value>{0} · unos {1}</value>
+  </data>
+  <data name="Cost_LineAtLeast" xml:space="preserve">
+    <value>{0} · al menos {1}</value>
+  </data>
+  <data name="Asst_ConversationCost" xml:space="preserve">
+    <value>Esta conversación: {0}</value>
+  </data>
+  <data name="Asst_CostHeader" xml:space="preserve">
+    <value>Costes</value>
+  </data>
+  <data name="Asst_CostHint" xml:space="preserve">
+    <value>Los servicios indican los tokens de cada solicitud, pero no su coste. Introduzca lo que paga por el modelo elegido por millón de tokens, según la lista de precios del servicio, y vocabula mostrará sobre la marcha lo que cuestan las conversaciones y la extracción de términos.</value>
+  </data>
+  <data name="Asst_PriceFor" xml:space="preserve">
+    <value>Precios de {0}, por millón de tokens</value>
+  </data>
+  <data name="Asst_PriceInput" xml:space="preserve">
+    <value>Entrada</value>
+  </data>
+  <data name="Asst_PriceOutput" xml:space="preserve">
+    <value>Salida</value>
+  </data>
+  <data name="Asst_PriceCached" xml:space="preserve">
+    <value>Entrada en caché (opcional)</value>
+  </data>
+  <data name="Asst_PriceLocal" xml:space="preserve">
+    <value>Los modelos de este equipo no cuestan nada.</value>
+  </data>
+  <data name="Asst_Currency" xml:space="preserve">
+    <value>Moneda</value>
+  </data>
+  <data name="Asst_CurrencyHint" xml:space="preserve">
+    <value>Tal como aparece tras los importes: GBP, EUR, $…</value>
+  </data>
+  <data name="Asst_ExtractionLimit" xml:space="preserve">
+    <value>Límite de gasto por extracción de términos</value>
+  </data>
+  <data name="Asst_ExtractionLimitHint" xml:space="preserve">
+    <value>Una extracción cuya estimación lo supere pregunta antes, y una que lo alcance se detiene y conserva lo encontrado. Déjelo vacío para no tener límite.</value>
+  </data>
+  <!-- The Extract workspace (#16) -->
+  <data name="Ex_Sources" xml:space="preserve">
+    <value>Fuentes</value>
+  </data>
+  <data name="Ex_Candidates" xml:space="preserve">
+    <value>Candidatos</value>
+  </data>
+  <data name="Ex_Context" xml:space="preserve">
+    <value>Contexto</value>
+  </data>
+  <data name="Ex_StudioProjects" xml:space="preserve">
+    <value>Proyectos de Trados Studio</value>
+  </data>
+  <data name="Ex_StudioProjectsHint" xml:space="preserve">
+    <value>De la lista de proyectos de cada versión de Trados Studio en este equipo. Marque proyectos y añádalos.</value>
+  </data>
+  <data name="Ex_SearchProjects" xml:space="preserve">
+    <value>Buscar proyectos</value>
+  </data>
+  <data name="Ex_NoStudio" xml:space="preserve">
+    <value>No se encontraron proyectos de Trados Studio en este equipo.</value>
+  </data>
+  <data name="Ex_NoProjectsMatch" xml:space="preserve">
+    <value>Ningún proyecto coincide.</value>
+  </data>
+  <data name="Ex_AddProjects" xml:space="preserve">
+    <value>Añadir los proyectos marcados</value>
+  </data>
+  <data name="Ex_AddFiles" xml:space="preserve">
+    <value>Añadir archivos…</value>
+  </data>
+  <data name="Ex_AddFolder" xml:space="preserve">
+    <value>Añadir carpeta…</value>
+  </data>
+  <data name="Ex_FileFilter" xml:space="preserve">
+    <value>Fuentes|*.sdlproj;*.sdlppx;*.sdlrpx;*.sdlxliff;*.tmx;*.txt;*.docx;*.xlsx;*.pptx;*.htm;*.html;*.xml|Proyectos y paquetes de Studio|*.sdlproj;*.sdlppx;*.sdlrpx|SDLXLIFF|*.sdlxliff|TMX|*.tmx|Documentos|*.txt;*.docx;*.xlsx;*.pptx;*.htm;*.html;*.xml|Todos los archivos|*.*</value>
+  </data>
+  <data name="Ex_FolderTitle" xml:space="preserve">
+    <value>Elija una carpeta donde buscar proyectos de Studio</value>
+  </data>
+  <data name="Ex_NoProjectsInFolder" xml:space="preserve">
+    <value>No se encontraron proyectos de Studio en {0}.</value>
+  </data>
+  <data name="Ex_ChosenSources" xml:space="preserve">
+    <value>Fuentes elegidas</value>
+  </data>
+  <data name="Ex_NoSources" xml:space="preserve">
+    <value>Añada proyectos de Studio, archivos o una carpeta.</value>
+  </data>
+  <data name="Ex_Remove" xml:space="preserve">
+    <value>Quitar {0}</value>
+  </data>
+  <data name="Ex_KindProject" xml:space="preserve">
+    <value>Proyecto de Studio</value>
+  </data>
+  <data name="Ex_KindPackage" xml:space="preserve">
+    <value>Paquete de Studio</value>
+  </data>
+  <data name="Ex_KindDocument" xml:space="preserve">
+    <value>Documento</value>
+  </data>
+  <data name="Ex_SourceLanguage" xml:space="preserve">
+    <value>Idioma de origen</value>
+  </data>
+  <data name="Ex_TargetLanguage" xml:space="preserve">
+    <value>Idioma de destino</value>
+  </data>
+  <data name="Ex_NoTarget" xml:space="preserve">
+    <value>Ninguno: un solo idioma</value>
+  </data>
+  <data name="Ex_Termbase" xml:space="preserve">
+    <value>Base de datos terminológica</value>
+  </data>
+  <data name="Ex_NoTermbase" xml:space="preserve">
+    <value>Ninguna</value>
+  </data>
+  <data name="Ex_TermbaseHint" xml:space="preserve">
+    <value>Los términos que ya contiene se marcan y los términos aceptados se le añaden.</value>
+  </data>
+  <data name="Ex_Options" xml:space="preserve">
+    <value>Opciones</value>
+  </data>
+  <data name="Ex_MinFrequency" xml:space="preserve">
+    <value>Mínimo de apariciones</value>
+  </data>
+  <data name="Ex_MaxWords" xml:space="preserve">
+    <value>Máximo de palabras por término</value>
+  </data>
+  <data name="Ex_SegmentsCount" xml:space="preserve">
+    <value>Segmentos usados para las traducciones</value>
+  </data>
+  <data name="Ex_SegmentsTranslated" xml:space="preserve">
+    <value>Traducidos, aprobados, firmados o bloqueados</value>
+  </data>
+  <data name="Ex_SegmentsApproved" xml:space="preserve">
+    <value>Solo aprobados y firmados</value>
+  </data>
+  <data name="Ex_Model" xml:space="preserve">
+    <value>Modelo de IA</value>
+  </data>
+  <data name="Ex_ModelCandidates" xml:space="preserve">
+    <value>Buscar candidatos con el modelo de IA</value>
+  </data>
+  <data name="Ex_ModelTargets" xml:space="preserve">
+    <value>Buscar traducciones con el modelo de IA</value>
+  </data>
+  <data name="Ex_ModelBaseForms" xml:space="preserve">
+    <value>Buscar formas base con el modelo de IA</value>
+  </data>
+  <data name="Ex_ModelSegments" xml:space="preserve">
+    <value>Segmentos que lee el modelo de IA</value>
+  </data>
+  <data name="Ex_ModelTerms" xml:space="preserve">
+    <value>Términos enviados para traducciones y formas base</value>
+  </data>
+  <data name="Ex_NoModel" xml:space="preserve">
+    <value>No hay ningún modelo de IA configurado, así que la extracción usa solo estadística. Los resultados mejoran con uno.</value>
+  </data>
+  <data name="Ex_Estimate" xml:space="preserve">
+    <value>Estimación: {0:N0} solicitudes, unos {1:N0} tokens de entrada y {2:N0} de salida</value>
+  </data>
+  <data name="Ex_EstimateCost" xml:space="preserve">
+    <value>unos {0}</value>
+  </data>
+  <data name="Ex_EstimateLocal" xml:space="preserve">
+    <value>en este equipo</value>
+  </data>
+  <data name="Ex_EstimateNone" xml:space="preserve">
+    <value>Solo estadística: ninguna solicitud a un modelo de IA.</value>
+  </data>
+  <data name="Ex_Estimating" xml:space="preserve">
+    <value>Leyendo las fuentes para la estimación…</value>
+  </data>
+  <data name="Ex_Run" xml:space="preserve">
+    <value>Ejecutar</value>
+  </data>
+  <data name="Ex_RunTip" xml:space="preserve">
+    <value>Buscar términos candidatos en las fuentes</value>
+  </data>
+  <data name="Ex_Stop" xml:space="preserve">
+    <value>Detener</value>
+  </data>
+  <data name="Ex_StageReading" xml:space="preserve">
+    <value>Leyendo las fuentes…</value>
+  </data>
+  <data name="Ex_StageCandidates" xml:space="preserve">
+    <value>Buscando candidatos por estadística…</value>
+  </data>
+  <data name="Ex_StageModelCandidates" xml:space="preserve">
+    <value>Modelo de IA: buscando candidatos, {0} de {1} solicitudes</value>
+  </data>
+  <data name="Ex_StagePairing" xml:space="preserve">
+    <value>Emparejando términos con sus traducciones…</value>
+  </data>
+  <data name="Ex_StageModelTargets" xml:space="preserve">
+    <value>Modelo de IA: buscando traducciones, {0} de {1} solicitudes</value>
+  </data>
+  <data name="Ex_StageModelBaseForms" xml:space="preserve">
+    <value>Modelo de IA: buscando formas base, {0} de {1} solicitudes</value>
+  </data>
+  <data name="Ex_StageDefinitions" xml:space="preserve">
+    <value>Modelo de IA: redactando definiciones, {0} de {1} solicitudes</value>
+  </data>
+  <data name="Ex_RunCost" xml:space="preserve">
+    <value>Esta extracción: {0}</value>
+  </data>
+  <data name="Ex_Done" xml:space="preserve">
+    <value>{0:N0} candidatos encontrados en {1:N0} segmentos.</value>
+  </data>
+  <data name="Ex_Stopped" xml:space="preserve">
+    <value>Detenido.</value>
+  </data>
+  <data name="Ex_LimitReached" xml:space="preserve">
+    <value>Se alcanzó el límite de gasto de {0}: el modelo de IA se detuvo ahí y se conserva lo que encontró.</value>
+  </data>
+  <data name="Ex_OverLimitAsk" xml:space="preserve">
+    <value>La estimación, unos {0}, supera su límite de gasto de {1}. ¿Continuar de todos modos?</value>
+  </data>
+  <data name="Ex_StepCandidates" xml:space="preserve">
+    <value>Candidatos</value>
+  </data>
+  <data name="Ex_StepTargets" xml:space="preserve">
+    <value>Traducciones</value>
+  </data>
+  <data name="Ex_StepBaseForms" xml:space="preserve">
+    <value>Formas base</value>
+  </data>
+  <data name="Ex_StepDefinitions" xml:space="preserve">
+    <value>Definiciones</value>
+  </data>
+  <data name="Ex_Report" xml:space="preserve">
+    <value>{0}: {1} solicitudes, {2} respuestas, {3} no están en el texto y se omiten.</value>
+  </data>
+  <data name="Ex_Accept" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="Ex_AcceptTip" xml:space="preserve">
+    <value>Aceptar los candidatos elegidos</value>
+  </data>
+  <data name="Ex_Reject" xml:space="preserve">
+    <value>Rechazar</value>
+  </data>
+  <data name="Ex_RejectTip" xml:space="preserve">
+    <value>Rechazar los candidatos elegidos</value>
+  </data>
+  <data name="Ex_Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Ex_EditTip" xml:space="preserve">
+    <value>Editar el término y la traducción en la lista</value>
+  </data>
+  <data name="Ex_Merge" xml:space="preserve">
+    <value>Combinar</value>
+  </data>
+  <data name="Ex_MergeTip" xml:space="preserve">
+    <value>Convertir los candidatos elegidos en una entrada, los demás como sinónimos</value>
+  </data>
+  <data name="Ex_AskModel" xml:space="preserve">
+    <value>Preguntar al modelo de IA</value>
+  </data>
+  <data name="Ex_AskModelTip" xml:space="preserve">
+    <value>Buscar traducciones y formas base de los candidatos elegidos con el modelo de IA</value>
+  </data>
+  <data name="Ex_Definitions" xml:space="preserve">
+    <value>Redactar definiciones</value>
+  </data>
+  <data name="Ex_DefinitionsTip" xml:space="preserve">
+    <value>Redactar definiciones de los candidatos elegidos con el modelo de IA</value>
+  </data>
+  <data name="Ex_AddAccepted" xml:space="preserve">
+    <value>Añadir aceptados a la base de datos terminológica…</value>
+  </data>
+  <data name="Ex_AddAcceptedTip" xml:space="preserve">
+    <value>Añadir los candidatos aceptados a la base de datos terminológica como entradas nuevas</value>
+  </data>
+  <data name="Ex_Filter" xml:space="preserve">
+    <value>Filtrar candidatos</value>
+  </data>
+  <data name="Ex_View" xml:space="preserve">
+    <value>Mostrar</value>
+  </data>
+  <data name="Ex_ViewAll" xml:space="preserve">
+    <value>Todos los candidatos</value>
+  </data>
+  <data name="Ex_ViewNone" xml:space="preserve">
+    <value>Sin revisar</value>
+  </data>
+  <data name="Ex_ViewAccepted" xml:space="preserve">
+    <value>Aceptados</value>
+  </data>
+  <data name="Ex_ViewRejected" xml:space="preserve">
+    <value>Rechazados</value>
+  </data>
+  <data name="Ex_ShowKnown" xml:space="preserve">
+    <value>Términos de la base de datos terminológica</value>
+  </data>
+  <data name="Ex_Count" xml:space="preserve">
+    <value>{0:N0} de {1:N0} candidatos mostrados, {2:N0} aceptados</value>
+  </data>
+  <data name="Ex_NoRun" xml:space="preserve">
+    <value>Añada fuentes y elija Ejecutar para buscar términos candidatos.</value>
+  </data>
+  <data name="Ex_SortBy" xml:space="preserve">
+    <value>Ordenar por {0}</value>
+  </data>
+  <data name="Ex_ColState" xml:space="preserve">
+    <value>Revisión</value>
+  </data>
+  <data name="Ex_ColTerm" xml:space="preserve">
+    <value>Término</value>
+  </data>
+  <data name="Ex_ColTarget" xml:space="preserve">
+    <value>Traducción</value>
+  </data>
+  <data name="Ex_ColFrequency" xml:space="preserve">
+    <value>Apariciones</value>
+  </data>
+  <data name="Ex_ColDocuments" xml:space="preserve">
+    <value>Documentos</value>
+  </data>
+  <data name="Ex_ColScore" xml:space="preserve">
+    <value>Puntuación</value>
+  </data>
+  <data name="Ex_ColFoundBy" xml:space="preserve">
+    <value>Encontrado por</value>
+  </data>
+  <data name="Ex_ColNotes" xml:space="preserve">
+    <value>Notas</value>
+  </data>
+  <data name="Ex_StateAccepted" xml:space="preserve">
+    <value>Aceptado</value>
+  </data>
+  <data name="Ex_StateRejected" xml:space="preserve">
+    <value>Rechazado</value>
+  </data>
+  <data name="Ex_StateAdded" xml:space="preserve">
+    <value>Añadido</value>
+  </data>
+  <data name="Ex_FoundStatistics" xml:space="preserve">
+    <value>Estadística</value>
+  </data>
+  <data name="Ex_FoundModel" xml:space="preserve">
+    <value>Modelo de IA</value>
+  </data>
+  <data name="Ex_FoundBoth" xml:space="preserve">
+    <value>Ambos</value>
+  </data>
+  <data name="Ex_FlagKnown" xml:space="preserve">
+    <value>En la base de datos terminológica</value>
+  </data>
+  <data name="Ex_FlagVariants" xml:space="preserve">
+    <value>Traducido de varias formas</value>
+  </data>
+  <data name="Ex_FlagDifferent" xml:space="preserve">
+    <value>¿Traducción distinta?</value>
+  </data>
+  <data name="Ex_MergeNeedsTwo" xml:space="preserve">
+    <value>Elija dos o más candidatos para combinar.</value>
+  </data>
+  <data name="Ex_Merged" xml:space="preserve">
+    <value>{0} candidatos combinados en {1}.</value>
+  </data>
+  <data name="Ex_SelectFirst" xml:space="preserve">
+    <value>Elija primero uno o varios candidatos.</value>
+  </data>
+  <data name="Ex_AskConfirm" xml:space="preserve">
+    <value>{0}
+
+¿Continuar?</value>
+  </data>
+  <data name="Ex_NoTermbaseToAdd" xml:space="preserve">
+    <value>Elija primero una base de datos terminológica en Fuentes.</value>
+  </data>
+  <data name="Ex_NoSourceIndex" xml:space="preserve">
+    <value>{0} no tiene ningún idioma para {1}.</value>
+  </data>
+  <data name="Ex_NothingAccepted" xml:space="preserve">
+    <value>Acepte primero los candidatos que quiere añadir.</value>
+  </data>
+  <data name="Ex_Added" xml:space="preserve">
+    <value>{0:N0} entradas añadidas a {1}.</value>
+  </data>
+  <data name="Ex_AddTitle" xml:space="preserve">
+    <value>Añadir a la base de datos terminológica</value>
+  </data>
+  <data name="Ex_AddIntro" xml:space="preserve">
+    <value>{0:N0} candidatos aceptados se convierten en entradas nuevas de {1}. Se omiten {2:N0} que ya contiene.</value>
+  </data>
+  <data name="Ex_AddContextField" xml:space="preserve">
+    <value>Frase de contexto en</value>
+  </data>
+  <data name="Ex_AddDefinitionField" xml:space="preserve">
+    <value>Borrador de definición en</value>
+  </data>
+  <data name="Ex_AddStatusField" xml:space="preserve">
+    <value>Estado en</value>
+  </data>
+  <data name="Ex_AddStatusValue" xml:space="preserve">
+    <value>Valor del estado</value>
+  </data>
+  <data name="Ex_FieldNone" xml:space="preserve">
+    <value>Ninguno</value>
+  </data>
+  <data name="Ex_AddButton" xml:space="preserve">
+    <value>Añadir</value>
+  </data>
+  <data name="Ex_ContextEmpty" xml:space="preserve">
+    <value>Elija un candidato para ver sus formas, traducciones y segmentos.</value>
+  </data>
+  <data name="Ex_BaseForm" xml:space="preserve">
+    <value>Forma base del modelo de IA.</value>
+  </data>
+  <data name="Ex_Synonyms" xml:space="preserve">
+    <value>Combinados: {0}</value>
+  </data>
+  <data name="Ex_Forms" xml:space="preserve">
+    <value>Formas en el texto</value>
+  </data>
+  <data name="Ex_FormLine" xml:space="preserve">
+    <value>{0} ({1:N0})</value>
+  </data>
+  <data name="Ex_Translations" xml:space="preserve">
+    <value>Traducciones</value>
+  </data>
+  <data name="Ex_NoTranslations" xml:space="preserve">
+    <value>No se encontró ninguna traducción.</value>
+  </data>
+  <data name="Ex_TranslationLine" xml:space="preserve">
+    <value>{0} · logDice {1:N1} · {2:N0} segmentos · {3}</value>
+  </data>
+  <data name="Ex_TranslationLineModel" xml:space="preserve">
+    <value>{0} · {1:N0} segmentos · {2}</value>
+  </data>
+  <data name="Ex_UseTranslation" xml:space="preserve">
+    <value>Usar</value>
+  </data>
+  <data name="Ex_UseTranslationName" xml:space="preserve">
+    <value>Usar {0} como traducción</value>
+  </data>
+  <data name="Ex_Unmatched" xml:space="preserve">
+    <value>{0:N0} segmentos sin ninguna de ellas.</value>
+  </data>
+  <data name="Ex_Known" xml:space="preserve">
+    <value>En la base de datos terminológica</value>
+  </data>
+  <data name="Ex_KnownTargets" xml:space="preserve">
+    <value>Sus traducciones allí: {0}</value>
+  </data>
+  <data name="Ex_Definition" xml:space="preserve">
+    <value>Borrador de definición</value>
+  </data>
+  <data name="Ex_DefinitionFromSource" xml:space="preserve">
+    <value>Basada en la fuente: {0}</value>
+  </data>
+  <data name="Ex_DefinitionFromModel" xml:space="preserve">
+    <value>Del propio conocimiento del modelo de IA, no de la fuente.</value>
+  </data>
+  <data name="Ex_Segments" xml:space="preserve">
+    <value>Segmentos ({0:N0})</value>
+  </data>
+  <data name="Ex_SegmentPlace" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Ex_MoreSegments" xml:space="preserve">
+    <value>Y {0:N0} más.</value>
+  </data>
+  <data name="Kb_ScopeExtract" xml:space="preserve">
+    <value>Espacio de trabajo Extraer</value>
+  </data>
+  <data name="Kb_ExtractRun" xml:space="preserve">
+    <value>Ejecutar la extracción</value>
+  </data>
+  <data name="Kb_ExtractAccept" xml:space="preserve">
+    <value>Aceptar candidatos</value>
+  </data>
+  <data name="Kb_ExtractReject" xml:space="preserve">
+    <value>Rechazar candidatos</value>
+  </data>
+  <data name="Kb_ExtractEdit" xml:space="preserve">
+    <value>Editar un candidato</value>
+  </data>
+  <data name="Kb_ExtractMerge" xml:space="preserve">
+    <value>Combinar candidatos</value>
+  </data>
+  <data name="Kb_ExtractFilter" xml:space="preserve">
+    <value>Filtrar candidatos</value>
+  </data>
+  <data name="Kb_ExtractAskModel" xml:space="preserve">
+    <value>Preguntar al modelo de IA por los candidatos</value>
+  </data>
+  <data name="Kb_ExtractDefinitions" xml:space="preserve">
+    <value>Redactar definiciones</value>
+  </data>
+  <data name="Kb_ExtractAdd" xml:space="preserve">
+    <value>Añadir aceptados a la base de datos terminológica</value>
+  </data>
+  <data name="SrcErr_NotFound" xml:space="preserve">
+    <value>No se encontró {0}.</value>
+  </data>
+  <data name="SrcErr_Unreadable" xml:space="preserve">
+    <value>No se puede leer {0}: {1}</value>
+  </data>
+  <data name="SrcErr_NoProjectInPackage" xml:space="preserve">
+    <value>{0} no contiene ningún proyecto de Studio.</value>
+  </data>
+  <data name="SrcErr_NotASource" xml:space="preserve">
+    <value>{0} no es un tipo de archivo que lea la extracción de términos.</value>
+  </data>
+  <!-- The Assistant's tools for term extraction (#16) -->
+  <data name="Asst_Tool_GetExtraction" xml:space="preserve">
+    <value>Ver la extracción</value>
+  </data>
+  <data name="Asst_Tool_AddSources" xml:space="preserve">
+    <value>Añadir fuentes de extracción</value>
+  </data>
+  <data name="Asst_Tool_SetExtraction" xml:space="preserve">
+    <value>Configurar la extracción</value>
+  </data>
+  <data name="Asst_Tool_RunExtraction" xml:space="preserve">
+    <value>Ejecutar la extracción</value>
+  </data>
+  <data name="Asst_Tool_ListCandidates" xml:space="preserve">
+    <value>Enumerar candidatos</value>
+  </data>
+  <data name="Asst_Tool_GetCandidate" xml:space="preserve">
+    <value>Leer un candidato</value>
+  </data>
+  <data name="Asst_Tool_ReviewCandidates" xml:space="preserve">
+    <value>Revisar candidatos</value>
+  </data>
+  <data name="Asst_Tool_AskModel" xml:space="preserve">
+    <value>Preguntar al modelo de IA por los candidatos</value>
+  </data>
+  <data name="Asst_Tool_AddAccepted" xml:space="preserve">
+    <value>Añadir candidatos aceptados a una base de datos terminológica</value>
+  </data>
+  <data name="Asst_CandidatesListed" xml:space="preserve">
+    <value>{0:N0} de {1:N0} candidatos</value>
+  </data>
+  <data name="Asst_SourcesAdded" xml:space="preserve">
+    <value>{0:N0} fuentes añadidas; {1:N0} en total</value>
+  </data>
+  <data name="Asst_ExtractionSet" xml:space="preserve">
+    <value>Extracción configurada</value>
+  </data>
+  <data name="Asst_Desc_RunExtraction" xml:space="preserve">
+    <value>Ejecutar la extracción de términos en {0} fuentes.</value>
+  </data>
+  <data name="Asst_Desc_OverLimit" xml:space="preserve">
+    <value>Esto supera su límite de gasto de {0}.</value>
+  </data>
+  <data name="Asst_Desc_AskTranslations" xml:space="preserve">
+    <value>Pedir al modelo de IA traducciones y formas base de {0} candidatos.</value>
+  </data>
+  <data name="Asst_Desc_AskDefinitions" xml:space="preserve">
+    <value>Redactar definiciones de {0} candidatos con el modelo de IA.</value>
+  </data>
+  <data name="Asst_Desc_AddAccepted" xml:space="preserve">
+    <value>Añadir {0} candidatos aceptados a {1} como entradas nuevas.</value>
+  </data>
+  <data name="Asst_Chg_Reviewed" xml:space="preserve">
+    <value>Revisados {0} candidatos en el espacio de trabajo Extraer.</value>
+  </data>
+  <data name="Asst_Chg_AddedFromExtraction" xml:space="preserve">
+    <value>Añadidas {0} entradas a {1} desde el espacio de trabajo Extraer.</value>
+  </data>
+  <data name="Opt_Cloud" xml:space="preserve">
+    <value>Trados Cloud</value>
+  </data>
+  <data name="Opt_CloudIntro" xml:space="preserve">
+    <value>vocabula trabaja en Trados Cloud como una aplicación de Trados Cloud. Un administrador la crea en Integrations › Applications para un usuario de servicio, cuyos grupos deciden qué puede ver y cambiar. La pestaña API Access de la aplicación muestra su ID de cliente y su secreto.</value>
+  </data>
+  <data name="Opt_CloudAccounts" xml:space="preserve">
+    <value>Cuentas</value>
+  </data>
+  <data name="Opt_CloudAdd" xml:space="preserve">
+    <value>Añadir cuenta</value>
+  </data>
+  <data name="Opt_CloudRemove" xml:space="preserve">
+    <value>Quitar cuenta</value>
+  </data>
+  <data name="Opt_CloudMakeDefault" xml:space="preserve">
+    <value>Establecer como predeterminada</value>
+  </data>
+  <data name="Opt_CloudDefault" xml:space="preserve">
+    <value>Predeterminada</value>
+  </data>
+  <data name="Opt_CloudNew" xml:space="preserve">
+    <value>Cuenta nueva</value>
+  </data>
+  <data name="Opt_CloudIncomplete" xml:space="preserve">
+    <value>Necesita el ID de cuenta, el ID de cliente y el secreto</value>
+  </data>
+  <data name="Opt_CloudRemoveAsk" xml:space="preserve">
+    <value>¿Quitar la cuenta de Trados Cloud {0}? Su secreto de cliente y su token de inicio de sesión se eliminan de este equipo al hacer clic en Aceptar.</value>
+  </data>
+  <data name="Opt_CloudName" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Opt_CloudNameHint" xml:space="preserve">
+    <value>Su nombre para la cuenta, por ejemplo "ACME producción". Probar la conexión le da el nombre que usa Trados Cloud si no tiene ninguno.</value>
+  </data>
+  <data name="Opt_CloudRegion" xml:space="preserve">
+    <value>Región</value>
+  </data>
+  <data name="Opt_CloudRegionHint" xml:space="preserve">
+    <value>Dónde se guarda la cuenta. La lista procede del servicio de regiones de Trados Cloud.</value>
+  </data>
+  <data name="Opt_CloudTenant" xml:space="preserve">
+    <value>ID de cuenta</value>
+  </data>
+  <data name="Opt_CloudTenantHint" xml:space="preserve">
+    <value>En Trados Cloud: Manage Account › Account Information › Trados Account ID.</value>
+  </data>
+  <data name="Opt_CloudClientId" xml:space="preserve">
+    <value>ID de cliente</value>
+  </data>
+  <data name="Opt_CloudSecret" xml:space="preserve">
+    <value>Secreto de cliente</value>
+  </data>
+  <data name="Opt_CloudSecretSaved" xml:space="preserve">
+    <value>Hay un secreto guardado para esta cuenta.</value>
+  </data>
+  <data name="Opt_CloudSecretNone" xml:space="preserve">
+    <value>No hay ningún secreto guardado para esta cuenta.</value>
+  </data>
+  <data name="Opt_CloudRemoveSecret" xml:space="preserve">
+    <value>Quitar secreto</value>
+  </data>
+  <data name="Opt_CloudSecretHint" xml:space="preserve">
+    <value>El secreto y el token de inicio de sesión se guardan cifrados para su cuenta de Windows y no se vuelven a mostrar. El token se reutiliza durante un día: Trados Cloud permite 16 inicios de sesión al día por aplicación.</value>
+  </data>
+  <data name="Opt_CloudTest" xml:space="preserve">
+    <value>Probar la conexión</value>
+  </data>
+  <data name="Opt_CloudTesting" xml:space="preserve">
+    <value>Iniciando sesión en Trados Cloud…</value>
+  </data>
+  <data name="Opt_CloudTestOk" xml:space="preserve">
+    <value>Conectado a {0} como {1}. Puede ver {2} bases de datos terminológicas y {3} proyectos.</value>
+  </data>
+  <data name="Opt_CloudTimedOut" xml:space="preserve">
+    <value>Trados Cloud no respondió a tiempo. Vuelva a intentarlo más tarde.</value>
+  </data>
+  <data name="Cloud_ErrNotSetUp" xml:space="preserve">
+    <value>Esta cuenta de Trados Cloud necesita el ID de cuenta, el ID de cliente y el secreto de cliente (Configuración › Trados Cloud).</value>
+  </data>
+  <data name="Cloud_ErrSignInUnreachable" xml:space="preserve">
+    <value>No se pudo acceder al servicio de inicio de sesión de Trados Cloud ({0}): {1}</value>
+  </data>
+  <data name="Cloud_ErrSignInRefused" xml:space="preserve">
+    <value>Trados Cloud no aceptó el ID de cliente y el secreto ({0}). Compruébelos en la pestaña API Access de la aplicación en Trados Cloud.</value>
+  </data>
+  <data name="Cloud_ErrSignInFailed" xml:space="preserve">
+    <value>No se pudo iniciar sesión en Trados Cloud: HTTP {0} {1}</value>
+  </data>
+  <data name="Cloud_ErrNoToken" xml:space="preserve">
+    <value>El servicio de inicio de sesión de Trados Cloud no devolvió ningún token.</value>
+  </data>
+  <data name="Cloud_ErrUnreachable" xml:space="preserve">
+    <value>No se pudo acceder a Trados Cloud ({0}): {1}</value>
+  </data>
+  <data name="Cloud_ErrWrongAccount" xml:space="preserve">
+    <value>Trados Cloud aceptó el ID de cliente y el secreto, pero rechazó la solicitud ({0}). Compruebe el ID de cuenta.</value>
+  </data>
+  <data name="Cloud_ErrNotAllowed" xml:space="preserve">
+    <value>Trados Cloud lo rechazó ({0}): el usuario de servicio de la aplicación no tiene permiso para hacerlo. Sus grupos deciden qué puede ver y cambiar.</value>
+  </data>
+  <data name="Cloud_ErrRateLimited" xml:space="preserve">
+    <value>Se alcanzó el límite de solicitudes de Trados Cloud ({0}). Vuelva a intentarlo más tarde.</value>
+  </data>
+  <data name="Cloud_ErrNotFound" xml:space="preserve">
+    <value>Trados Cloud no lo encontró ({0}).</value>
+  </data>
+  <data name="Cloud_ErrRefused" xml:space="preserve">
+    <value>Trados Cloud lo rechazó: HTTP {0} {1}</value>
+  </data>
+  <data name="Cloud_ErrBadAnswer" xml:space="preserve">
+    <value>No se pudo leer la respuesta de Trados Cloud: {0}</value>
+  </data>
+  <data name="Cloud_TraceId" xml:space="preserve">
+    <value>ID de seguimiento {0}.</value>
+  </data>
+  <data name="Cl_Account" xml:space="preserve">
+    <value>Cuenta de Trados Cloud</value>
+  </data>
+  <data name="Cl_AllFilter" xml:space="preserve">
+    <value>Todos los archivos</value>
+  </data>
+  <data name="Cl_Browse" xml:space="preserve">
+    <value>Examinar…</value>
+  </data>
+  <data name="Cl_Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Cl_ConvertXdt" xml:space="preserve">
+    <value>Convertir .xdt…</value>
+  </data>
+  <data name="Cl_ConvertXdtTip" xml:space="preserve">
+    <value>Crear una plantilla a partir de una definición de base de datos terminológica de MultiTerm (.xdt)</value>
+  </data>
+  <data name="Cl_Copyright" xml:space="preserve">
+    <value>Copyright: {0}</value>
+  </data>
+  <data name="Cl_CopyrightLabel" xml:space="preserve">
+    <value>Copyright</value>
+  </data>
+  <data name="Cl_DescriptionLabel" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="Cl_Details" xml:space="preserve">
+    <value>Detalles de la base de datos terminológica</value>
+  </data>
+  <data name="Cl_DetailsEmptyText" xml:space="preserve">
+    <value>Elija una base de datos terminológica en el panel Bases de datos terminológicas para ver sus idiomas y campos, descargarla o importar en ella.</value>
+  </data>
+  <data name="Cl_DetailsEmptyTitle" xml:space="preserve">
+    <value>No hay ninguna base de datos terminológica elegida</value>
+  </data>
+  <data name="Cl_Download" xml:space="preserve">
+    <value>Descargar como .ttb…</value>
+  </data>
+  <data name="Cl_DownloadNumbersAsText" xml:space="preserve">
+    <value>Los campos numéricos con decimales pasaron a ser campos de texto: {0}.</value>
+  </data>
+  <data name="Cl_DownloadOpen" xml:space="preserve">
+    <value>Esa base de datos terminológica está abierta en vocabula. Ciérrela primero o elija otro archivo.</value>
+  </data>
+  <data name="Cl_DownloadOpenAsk" xml:space="preserve">
+    <value>¿Abrir {0} ahora?</value>
+  </data>
+  <data name="Cl_DownloadRenamed" xml:space="preserve">
+    <value>Campos con otro nombre porque un mismo nombre tenía dos tipos: {0}.</value>
+  </data>
+  <data name="Cl_DownloadTitle" xml:space="preserve">
+    <value>Descargar como .ttb</value>
+  </data>
+  <data name="Cl_Downloaded" xml:space="preserve">
+    <value>Se descargaron {0} entradas en {1}.</value>
+  </data>
+  <data name="Cl_DupHeading" xml:space="preserve">
+    <value>Entradas que ya están en la base de datos terminológica</value>
+  </data>
+  <data name="Cl_DupHint" xml:space="preserve">
+    <value>Trados Cloud reconoce una entrada por su número de entrada o por el ID de un archivo exportado de Trados Cloud.</value>
+  </data>
+  <data name="Cl_DupIgnore" xml:space="preserve">
+    <value>Dejarlas como están</value>
+  </data>
+  <data name="Cl_DupMerge" xml:space="preserve">
+    <value>Combinar con ellas la entrada del archivo</value>
+  </data>
+  <data name="Cl_DupOverwrite" xml:space="preserve">
+    <value>Reemplazarlas por la entrada del archivo</value>
+  </data>
+  <data name="Cl_Export" xml:space="preserve">
+    <value>Exportar…</value>
+  </data>
+  <data name="Cl_ExportTitle" xml:space="preserve">
+    <value>Exportar desde Trados Cloud</value>
+  </data>
+  <data name="Cl_Exported" xml:space="preserve">
+    <value>Exportado a {0}.</value>
+  </data>
+  <data name="Cl_Failed" xml:space="preserve">
+    <value>No se pudo hacer: {0}</value>
+  </data>
+  <data name="Cl_Folder" xml:space="preserve">
+    <value>Carpeta</value>
+  </data>
+  <data name="Cl_Import" xml:space="preserve">
+    <value>Importar archivo…</value>
+  </data>
+  <data name="Cl_ImportButton" xml:space="preserve">
+    <value>Importar</value>
+  </data>
+  <data name="Cl_ImportChecked" xml:space="preserve">
+    <value>Se comprobó el archivo.</value>
+  </data>
+  <data name="Cl_ImportClean" xml:space="preserve">
+    <value>{0} entradas. Todos los idiomas y campos del archivo están en la base de datos terminológica.</value>
+  </data>
+  <data name="Cl_ImportFilter" xml:space="preserve">
+    <value>XML de MultiTerm y TBX</value>
+  </data>
+  <data name="Cl_ImportInto" xml:space="preserve">
+    <value>Importar {0} en {1}.</value>
+  </data>
+  <data name="Cl_ImportLoses" xml:space="preserve">
+    <value>{0} entradas. Trados Cloud omite sin avisar lo que la base de datos terminológica no tiene:</value>
+  </data>
+  <data name="Cl_ImportLosesField" xml:space="preserve">
+    <value>el campo {0} en el nivel de {1}, en {2} entradas</value>
+  </data>
+  <data name="Cl_ImportLosesLanguage" xml:space="preserve">
+    <value>el idioma {0}, en {1} entradas</value>
+  </data>
+  <data name="Cl_ImportTbxUnchecked" xml:space="preserve">
+    <value>Los archivos TBX no se comprueban: Trados Cloud omite los idiomas o campos que la base de datos terminológica no tiene.</value>
+  </data>
+  <data name="Cl_ImportTitle" xml:space="preserve">
+    <value>Importar en Trados Cloud</value>
+  </data>
+  <data name="Cl_Imported" xml:space="preserve">
+    <value>Se importó {0}: {1} entradas antes, {2} ahora.</value>
+  </data>
+  <data name="Cl_InFolder" xml:space="preserve">
+    <value>Carpeta: {0}</value>
+  </data>
+  <data name="Cl_JobDone" xml:space="preserve">
+    <value>terminado</value>
+  </data>
+  <data name="Cl_JobProcessing" xml:space="preserve">
+    <value>en curso</value>
+  </data>
+  <data name="Cl_JobQueued" xml:space="preserve">
+    <value>esperando para empezar</value>
+  </data>
+  <data name="Cl_LevelEntry" xml:space="preserve">
+    <value>entrada</value>
+  </data>
+  <data name="Cl_LevelLanguage" xml:space="preserve">
+    <value>idioma</value>
+  </data>
+  <data name="Cl_LevelTerm" xml:space="preserve">
+    <value>término</value>
+  </data>
+  <data name="Cl_Loading" xml:space="preserve">
+    <value>Leyendo las bases de datos terminológicas…</value>
+  </data>
+  <data name="Cl_LoadingFolders" xml:space="preserve">
+    <value>Leyendo las carpetas de la cuenta…</value>
+  </data>
+  <data name="Cl_NameNeeded" xml:space="preserve">
+    <value>Escriba un nombre.</value>
+  </data>
+  <data name="Cl_NoAccount" xml:space="preserve">
+    <value>No hay ninguna cuenta de Trados Cloud configurada. Añada una en Configuración › Trados Cloud con el ID de cliente y el secreto de una aplicación de Trados Cloud.</value>
+  </data>
+  <data name="Cl_NoAccountAsk" xml:space="preserve">
+    <value>No hay ninguna cuenta de Trados Cloud configurada. ¿Abrir Configuración › Trados Cloud?</value>
+  </data>
+  <data name="Cl_NoTermbases" xml:space="preserve">
+    <value>Esta cuenta no ve ninguna base de datos terminológica.</value>
+  </data>
+  <data name="Cl_NoneFound" xml:space="preserve">
+    <value>Ninguna base de datos terminológica tiene eso en su nombre.</value>
+  </data>
+  <data name="Cl_Progress" xml:space="preserve">
+    <value>Progreso</value>
+  </data>
+  <data name="Cl_Refresh" xml:space="preserve">
+    <value>Volver a leer las bases de datos terminológicas</value>
+  </data>
+  <data name="Cl_RootFolder" xml:space="preserve">
+    <value>Carpeta raíz</value>
+  </data>
+  <data name="Cl_RowCaption" xml:space="preserve">
+    <value>{0} idiomas · {1}</value>
+  </data>
+  <data name="Cl_Saving" xml:space="preserve">
+    <value>Guardando…</value>
+  </data>
+  <data name="Cl_Search" xml:space="preserve">
+    <value>Buscar en los nombres de las bases de datos terminológicas</value>
+  </data>
+  <data name="Cl_SetUp" xml:space="preserve">
+    <value>Configurar una cuenta</value>
+  </data>
+  <data name="Cl_StageCounting" xml:space="preserve">
+    <value>Contando las entradas…</value>
+  </data>
+  <data name="Cl_StageCreating" xml:space="preserve">
+    <value>Creando la base de datos terminológica en Trados Cloud…</value>
+  </data>
+  <data name="Cl_StageExporting" xml:space="preserve">
+    <value>Exportando desde Trados Cloud: {0}</value>
+  </data>
+  <data name="Cl_StageImporting" xml:space="preserve">
+    <value>Importando en Trados Cloud: {0}</value>
+  </data>
+  <data name="Cl_StagePreparing" xml:space="preserve">
+    <value>Preparando entradas: {0} de {1}</value>
+  </data>
+  <data name="Cl_StageReading" xml:space="preserve">
+    <value>Leyendo el archivo…</value>
+  </data>
+  <data name="Cl_StageWriting" xml:space="preserve">
+    <value>Escribiendo entradas: {0} de {1}</value>
+  </data>
+  <data name="Cl_Stats" xml:space="preserve">
+    <value>{0} entradas · {1} idiomas · {2} campos</value>
+  </data>
+  <data name="Cl_StatsCounting" xml:space="preserve">
+    <value>Contando entradas… · {0} idiomas · {1} campos</value>
+  </data>
+  <data name="Cl_Stop" xml:space="preserve">
+    <value>Detener</value>
+  </data>
+  <data name="Cl_Stopped" xml:space="preserve">
+    <value>Detenido.</value>
+  </data>
+  <data name="Cl_TbxFilter" xml:space="preserve">
+    <value>TBX</value>
+  </data>
+  <data name="Cl_TemplateCaption" xml:space="preserve">
+    <value>{0} · {1} campos</value>
+  </data>
+  <data name="Cl_TemplateIntro" xml:space="preserve">
+    <value>Trados Cloud obtuvo estos idiomas y campos del .xdt. Guárdelos como plantilla de base de datos terminológica en la cuenta.</value>
+  </data>
+  <data name="Cl_TemplateName" xml:space="preserve">
+    <value>Nombre de la plantilla</value>
+  </data>
+  <data name="Cl_TemplateNoFields" xml:space="preserve">
+    <value>Sin campos.</value>
+  </data>
+  <data name="Cl_TemplateOwn" xml:space="preserve">
+    <value>Propia de la cuenta</value>
+  </data>
+  <data name="Cl_TemplateSave" xml:space="preserve">
+    <value>Guardar plantilla</value>
+  </data>
+  <data name="Cl_TemplateSaved" xml:space="preserve">
+    <value>Plantilla {0} guardada en Trados Cloud.</value>
+  </data>
+  <data name="Cl_TemplateSystem" xml:space="preserve">
+    <value>De Trados Cloud</value>
+  </data>
+  <data name="Cl_TemplateTitle" xml:space="preserve">
+    <value>Guardar como plantilla</value>
+  </data>
+  <data name="Cl_Templates" xml:space="preserve">
+    <value>Plantillas</value>
+  </data>
+  <data name="Cl_Termbases" xml:space="preserve">
+    <value>Bases de datos terminológicas</value>
+  </data>
+  <data name="Cl_TtbFilter" xml:space="preserve">
+    <value>Bases de datos terminológicas (.ttb)</value>
+  </data>
+  <data name="Cl_Upload" xml:space="preserve">
+    <value>Subir una base de datos terminológica</value>
+  </data>
+  <data name="Cl_UploadButton" xml:space="preserve">
+    <value>Subir</value>
+  </data>
+  <data name="Cl_UploadFits" xml:space="preserve">
+    <value>Todo lo de esta base de datos terminológica cabe en Trados Cloud.</value>
+  </data>
+  <data name="Cl_UploadFlattened" xml:space="preserve">
+    <value>Los campos dentro de otros campos pasan a ser campos propios en el mismo nivel: {0} ({1} entradas).</value>
+  </data>
+  <data name="Cl_UploadIntro" xml:space="preserve">
+    <value>La base de datos terminológica pasa a ser una nueva en la cuenta {0}, con sus entradas.</value>
+  </data>
+  <data name="Cl_UploadLinks" xml:space="preserve">
+    <value>Se omiten los vínculos a otras entradas: {0}.</value>
+  </data>
+  <data name="Cl_UploadMenu" xml:space="preserve">
+    <value>Subir a Trados Cloud…</value>
+  </data>
+  <data name="Cl_UploadMultimedia" xml:space="preserve">
+    <value>Se omiten los campos multimedia: {0} ({1} valores).</value>
+  </data>
+  <data name="Cl_UploadName" xml:space="preserve">
+    <value>Nombre en Trados Cloud</value>
+  </data>
+  <data name="Cl_UploadNoLanguages" xml:space="preserve">
+    <value>Ninguno de los idiomas de la base de datos terminológica puede pasarse a Trados Cloud.</value>
+  </data>
+  <data name="Cl_UploadReady" xml:space="preserve">
+    <value>Listo: {0} entradas, {1} idiomas, {2} campos.</value>
+  </data>
+  <data name="Cl_UploadSource" xml:space="preserve">
+    <value>Base de datos terminológica</value>
+  </data>
+  <data name="Cl_UploadTitle" xml:space="preserve">
+    <value>Subir a Trados Cloud</value>
+  </data>
+  <data name="Cl_UploadUnknownLanguages" xml:space="preserve">
+    <value>Se omiten los idiomas que Windows no conoce: {0}.</value>
+  </data>
+  <data name="Cl_UploadWontFit" xml:space="preserve">
+    <value>No todo cabe en una base de datos terminológica de Trados Cloud:</value>
+  </data>
+  <data name="Cl_Uploaded" xml:space="preserve">
+    <value>{0} está en Trados Cloud con {1} de {2} entradas.</value>
+  </data>
+  <data name="Cl_XdtConverted" xml:space="preserve">
+    <value>{0} convertido.</value>
+  </data>
+  <data name="Cl_XdtFilter" xml:space="preserve">
+    <value>Definiciones de bases de datos terminológicas de MultiTerm (.xdt)</value>
+  </data>
+  <data name="Cl_XdtTitle" xml:space="preserve">
+    <value>Convertir una definición de base de datos terminológica</value>
+  </data>
+  <data name="Cl_XmlFilter" xml:space="preserve">
+    <value>XML de MultiTerm</value>
+  </data>
+  <data name="Cloud_ErrJobFailed" xml:space="preserve">
+    <value>La tarea en Trados Cloud terminó sin completarse: {0}</value>
+  </data>
+  <data name="Cloud_ErrJobTooLong" xml:space="preserve">
+    <value>La tarea en Trados Cloud no terminó en {0} minutos.</value>
+  </data>
+  <data name="Tb_CloudPlace" xml:space="preserve">
+    <value>Trados Cloud › {0} › {1}</value>
+  </data>
+  <data name="Cl_Open" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="Cl_StageSaving" xml:space="preserve">
+    <value>Enviando entradas a Trados Cloud: {0} de {1}</value>
+  </data>
+  <data name="Cl_Opened" xml:space="preserve">
+    <value>{0} está abierta en el área de trabajo Bases de datos terminológicas: {1} entradas.</value>
+  </data>
+  <data name="Tb_CloudDefinition" xml:space="preserve">
+    <value>Los idiomas y campos de esta base de datos terminológica son los de la de Trados Cloud. Cámbielos en Trados Cloud y, después, ciérrela aquí y vuelva a abrirla desde el área de trabajo Cloud.</value>
+  </data>
+  <data name="Tb_CloudConflictsAsk" xml:space="preserve">
+    <value>{0} entradas se cambiaron en Trados Cloud desde que se leyeron y {1} se eliminaron allí (entradas {2}). ¿Escribir las suyas encima?</value>
+  </data>
+  <data name="Tb_CloudSaved" xml:space="preserve">
+    <value>{0}: {1} entradas añadidas, {2} cambiadas y {3} eliminadas en Trados Cloud.</value>
+  </data>
+  <data name="Tb_CloudHeld" xml:space="preserve">
+    <value>Se retuvieron {0} entradas: también cambiaron en Trados Cloud.</value>
+  </data>
+  <data name="Tb_CloudLeftOut" xml:space="preserve">
+    <value>Se omitieron {0} valores o vínculos para los que Trados Cloud no tiene sitio.</value>
+  </data>
+  <data name="Tb_CloudRefused" xml:space="preserve">
+    <value>Trados Cloud rechazó {0} entradas, que siguen sin guardar aquí.</value>
+  </data>
+  <data name="Tb_CloudRefusedList" xml:space="preserve">
+    <value>Trados Cloud rechazó estas entradas. Siguen sin guardar aquí; corríjalas y vuelva a guardar.</value>
+  </data>
+  <data name="Tb_CloudRefusedEntry" xml:space="preserve">
+    <value>Entrada {0}: {1}</value>
+  </data>
+  <data name="Tb_CloudRefreshed" xml:space="preserve">
+    <value>{0}: {1} entradas añadidas, {2} cambiadas y {3} eliminadas desde Trados Cloud.</value>
+  </data>
+  <data name="Tb_CloudKept" xml:space="preserve">
+    <value>{0} entradas cambiadas aquí y en Trados Cloud se mantuvieron como están aquí (entradas {1}).</value>
+  </data>
+  <data name="Tb_CloudFailedShort" xml:space="preserve">
+    <value>Trados Cloud no lo hizo.</value>
+  </data>
+  <data name="Tb_CloudNote" xml:space="preserve">
+    <value>vocabula trabaja con una copia de esta base de datos terminológica de Trados Cloud. Sus cambios quedan en la copia hasta que los guarde en Trados Cloud; Actualizar trae los cambios hechos allí.</value>
+  </data>
+  <data name="Tb_CloudRead" xml:space="preserve">
+    <value>Leída de Trados Cloud: {0}</value>
+  </data>
+  <data name="Tb_CloudUnsaved" xml:space="preserve">
+    <value>Esta copia tiene cambios que aún no se han guardado en Trados Cloud.</value>
+  </data>
+  <data name="Tb_SaveToCloud" xml:space="preserve">
+    <value>Guardar en Trados Cloud</value>
+  </data>
+  <data name="Tb_RefreshFromCloud" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="Cloud_ErrStructureChanged" xml:space="preserve">
+    <value>Los idiomas o campos de {0} han cambiado en Trados Cloud desde que vocabula la leyó. Ciérrela y vuelva a abrirla desde el área de trabajo Cloud; los cambios no guardados se pierden al cerrarla.</value>
+  </data>
+  <data name="Asst_Tool_ListCloudTermbases" xml:space="preserve">
+    <value>Enumerar bases de datos terminológicas de Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_GetCloudTermbase" xml:space="preserve">
+    <value>Leer los detalles de una base de datos terminológica de Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_SearchCloudTermbase" xml:space="preserve">
+    <value>Buscar en una base de datos terminológica de Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_OpenCloudTermbase" xml:space="preserve">
+    <value>Abrir una base de datos terminológica de Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_SaveToCloud" xml:space="preserve">
+    <value>Guardar cambios en Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_RefreshFromCloud" xml:space="preserve">
+    <value>Actualizar desde Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_UploadToCloud" xml:space="preserve">
+    <value>Subir una base de datos terminológica a Trados Cloud</value>
+  </data>
+  <data name="Asst_CloudTermbasesFound" xml:space="preserve">
+    <value>{0} bases de datos terminológicas en {1}</value>
+  </data>
+  <data name="Asst_CloudHits" xml:space="preserve">
+    <value>{0} términos encontrados en {1}</value>
+  </data>
+  <data name="Asst_CloudOpened" xml:space="preserve">
+    <value>{0} abierta desde Trados Cloud: {1} entradas</value>
+  </data>
+  <data name="Asst_Desc_SaveToCloud" xml:space="preserve">
+    <value>Guardar {0} en Trados Cloud: {1} entradas añadidas, {2} cambiadas y {3} eliminadas. Las demás personas que la usan verán los cambios, y no se pueden revertir desde aquí.</value>
+  </data>
+  <data name="Asst_Desc_SaveToCloudOverwrite" xml:space="preserve">
+    <value>Se sobrescriben las entradas cambiadas o eliminadas en Trados Cloud desde que se leyeron.</value>
+  </data>
+  <data name="Asst_Chg_SavedToCloud" xml:space="preserve">
+    <value>{0} guardada en Trados Cloud: {1} añadidas, {2} cambiadas, {3} eliminadas.</value>
+  </data>
+  <data name="Asst_Chg_SavedToCloudRefused" xml:space="preserve">
+    <value>{0} rechazadas por Trados Cloud.</value>
+  </data>
+  <data name="Asst_Desc_RefreshFromCloud" xml:space="preserve">
+    <value>Traer a {0} los cambios hechos en Trados Cloud.</value>
+  </data>
+  <data name="Asst_Chg_RefreshedFromCloud" xml:space="preserve">
+    <value>{0} actualizada desde Trados Cloud: {1} añadidas, {2} cambiadas, {3} eliminadas.</value>
+  </data>
+  <data name="Asst_Desc_UploadToCloud" xml:space="preserve">
+    <value>Subir {0} a Trados Cloud como nueva base de datos terminológica, {1}, en la cuenta {2}, con sus {3} entradas.</value>
+  </data>
+  <data name="Asst_Desc_UploadToCloudLoses" xml:space="preserve">
+    <value>Los campos dentro de campos pasan a ser campos propios, y se omiten los campos multimedia, los vínculos y los idiomas que Windows no conoce.</value>
+  </data>
+  <data name="Asst_Chg_UploadedToCloud" xml:space="preserve">
+    <value>{0} subida a Trados Cloud ({2}) con {1} entradas.</value>
+  </data>
+  <data name="Ex_CloudProjects" xml:space="preserve">
+    <value>Proyectos de Trados Cloud</value>
+  </data>
+  <data name="Ex_CloudProjectsHint" xml:space="preserve">
+    <value>De una cuenta de Trados Cloud. Marque proyectos y añádalos: sus archivos se descargan una vez y se conservan hasta que haya una versión más reciente.</value>
+  </data>
+  <data name="Ex_FilesAndFolders" xml:space="preserve">
+    <value>Archivos y carpetas</value>
+  </data>
+  <data name="Ex_FilesHint" xml:space="preserve">
+    <value>Proyectos y paquetes de Studio, SDLXLIFF, TMX y documentos. En una carpeta se buscan proyectos de Studio.</value>
+  </data>
+  <data name="Ex_CloudRefresh" xml:space="preserve">
+    <value>Volver a leer los proyectos</value>
+  </data>
+  <data name="Ex_SearchCloudProjects" xml:space="preserve">
+    <value>Buscar en los nombres de los proyectos</value>
+  </data>
+  <data name="Ex_CloudLoading" xml:space="preserve">
+    <value>Leyendo los proyectos…</value>
+  </data>
+  <data name="Ex_NoCloudProjects" xml:space="preserve">
+    <value>Esta cuenta no ve ningún proyecto.</value>
+  </data>
+  <data name="Ex_StatusCreated" xml:space="preserve">
+    <value>Creado</value>
+  </data>
+  <data name="Ex_StatusInProgress" xml:space="preserve">
+    <value>En curso</value>
+  </data>
+  <data name="Ex_StatusCompleted" xml:space="preserve">
+    <value>Completado</value>
+  </data>
+  <data name="Ex_StatusArchived" xml:space="preserve">
+    <value>Archivado</value>
+  </data>
+  <data name="Ex_CloudFetching" xml:space="preserve">
+    <value>Obteniendo {0}: {1} de {2} archivos</value>
+  </data>
+  <data name="Ex_CloudFetched" xml:space="preserve">
+    <value>{0}: {1} archivos descargados, {2} conservados de antes.</value>
+  </data>
+  <data name="Ex_CloudNoFiles" xml:space="preserve">
+    <value>{0} todavía no tiene archivos que leer.</value>
+  </data>
+  <data name="Ex_KindCloudProject" xml:space="preserve">
+    <value>Proyecto de Trados Cloud</value>
+  </data>
+  <data name="TbErr_ImportUnreadable" xml:space="preserve">
+    <value>No se puede leer {0}: {1}</value>
+  </data>
+  <data name="TbErr_ImportNotMultiTermXml" xml:space="preserve">
+    <value>{0} no es un archivo MultiTerm XML.</value>
+  </data>
+  <data name="Def_StartFile" xml:space="preserve">
+    <value>Cargar una definición</value>
+  </data>
+  <data name="Def_StartFileText" xml:space="preserve">
+    <value>Los idiomas y campos de un archivo de definición (.xdt), como lo guarda MultiTerm.</value>
+  </data>
+  <data name="Def_StartFileTitle" xml:space="preserve">
+    <value>Cargar la definición de una base de datos terminológica</value>
+  </data>
+  <data name="Def_StartFileFilter" xml:space="preserve">
+    <value>Definiciones (*.xdt)|*.xdt|Todos los archivos (*.*)|*.*</value>
+  </data>
+  <data name="Imp_Menu" xml:space="preserve">
+    <value>Importar…</value>
+  </data>
+  <data name="Imp_Title" xml:space="preserve">
+    <value>Importar en {0}</value>
+  </data>
+  <data name="Imp_Heading" xml:space="preserve">
+    <value>Importar entradas de un archivo</value>
+  </data>
+  <data name="Imp_File" xml:space="preserve">
+    <value>Archivo</value>
+  </data>
+  <data name="Imp_Choose" xml:space="preserve">
+    <value>Elegir…</value>
+  </data>
+  <data name="Imp_ChooseTitle" xml:space="preserve">
+    <value>Elegir un archivo para importar</value>
+  </data>
+  <data name="Imp_FileFilter" xml:space="preserve">
+    <value>Archivos de terminología (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods|MultiTerm XML (*.xml)|*.xml|Hojas de cálculo (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|Texto (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|Todos los archivos (*.*)|*.*</value>
+  </data>
+  <data name="Imp_MatchLabel" xml:space="preserve">
+    <value>Entradas del archivo</value>
+  </data>
+  <data name="Imp_MatchNone" xml:space="preserve">
+    <value>Añadir cada una como entrada nueva</value>
+  </data>
+  <data name="Imp_MatchNumber" xml:space="preserve">
+    <value>Hacer coincidir las entradas con el mismo número de entrada</value>
+  </data>
+  <data name="Imp_MatchTerm" xml:space="preserve">
+    <value>Hacer coincidir las entradas que comparten un término en</value>
+  </data>
+  <data name="Imp_TermLanguage" xml:space="preserve">
+    <value>Idioma en el que se comparan los términos</value>
+  </data>
+  <data name="Imp_MatchedLabel" xml:space="preserve">
+    <value>Cuando una entrada coincide</value>
+  </data>
+  <data name="Imp_Merge" xml:space="preserve">
+    <value>Combinar: añadir los términos y valores de campo que le faltan</value>
+  </data>
+  <data name="Imp_Overwrite" xml:space="preserve">
+    <value>Sobrescribirla con la entrada del archivo</value>
+  </data>
+  <data name="Imp_Leave" xml:space="preserve">
+    <value>Dejarla como está</value>
+  </data>
+  <data name="Imp_UnmatchedLabel" xml:space="preserve">
+    <value>Cuando ninguna entrada coincide</value>
+  </data>
+  <data name="Imp_Add" xml:space="preserve">
+    <value>Añadirla como entrada nueva</value>
+  </data>
+  <data name="Imp_Skip" xml:space="preserve">
+    <value>Omitirla</value>
+  </data>
+  <data name="Imp_ChooseFile" xml:space="preserve">
+    <value>Elija un archivo para ver lo que hará la importación.</value>
+  </data>
+  <data name="Imp_NoFile" xml:space="preserve">
+    <value>No se encontró {0}.</value>
+  </data>
+  <data name="Imp_Reading" xml:space="preserve">
+    <value>Leyendo el archivo…</value>
+  </data>
+  <data name="Imp_ReadingCount" xml:space="preserve">
+    <value>Leyendo el archivo: {0} entradas hasta ahora…</value>
+  </data>
+  <data name="Imp_NoEntries" xml:space="preserve">
+    <value>El archivo no contiene entradas.</value>
+  </data>
+  <data name="Imp_SummaryNew" xml:space="preserve">
+    <value>{0} entradas en el archivo; se añadirán {1} como entradas nuevas.</value>
+  </data>
+  <data name="Imp_Summary" xml:space="preserve">
+    <value>{0} entradas en el archivo: {1} nuevas, {2} cambiadas, {3} iguales que en la base de datos terminológica.</value>
+  </data>
+  <data name="Imp_Ambiguous" xml:space="preserve">
+    <value>{0} comparten un término con más de una entrada y se omiten.</value>
+  </data>
+  <data name="Imp_OnlyInTermbase" xml:space="preserve">
+    <value>{0} entradas de la base de datos terminológica no están en el archivo; se quedan como están.</value>
+  </data>
+  <data name="Imp_Empty" xml:space="preserve">
+    <value>{0} no tienen términos en los idiomas de esta base de datos terminológica y se omiten.</value>
+  </data>
+  <data name="Imp_LeftOutLanguages" xml:space="preserve">
+    <value>Se omiten los idiomas que esta base de datos terminológica no tiene: {0}.</value>
+  </data>
+  <data name="Imp_LeftOutFields" xml:space="preserve">
+    <value>Se omiten los campos que esta base de datos terminológica no tiene: {0}.</value>
+  </data>
+  <data name="Imp_LeftOutItem" xml:space="preserve">
+    <value>{0} (entradas: {1})</value>
+  </data>
+  <data name="Imp_MissingFiles" xml:space="preserve">
+    <value>{0} archivos multimedia no están en la carpeta {1}; esos campos conservan solo el nombre del archivo.</value>
+  </data>
+  <data name="Imp_Import" xml:space="preserve">
+    <value>Importar</value>
+  </data>
+  <data name="Imp_Importing" xml:space="preserve">
+    <value>Importando…</value>
+  </data>
+  <data name="Imp_Stop" xml:space="preserve">
+    <value>Detener</value>
+  </data>
+  <data name="Imp_Stopped" xml:space="preserve">
+    <value>Detenido. No se importó nada.</value>
+  </data>
+  <data name="Imp_Done" xml:space="preserve">
+    <value>Importado en {0}: {1} entradas añadidas, {2} combinadas, {3} sobrescritas, {4} sin cambios.</value>
+  </data>
+  <data name="Imp_ChangedSince" xml:space="preserve">
+    <value>La entrada {0} cambió después de comparar el archivo, por lo que no se importó nada. El archivo se compara de nuevo; revise el resumen e importe otra vez.</value>
+  </data>
+  <data name="Imp_FileUnreadable" xml:space="preserve">
+    <value>No se puede leer {0}: {1}</value>
+  </data>
+  <data name="Exp_Menu" xml:space="preserve">
+    <value>Exportar…</value>
+  </data>
+  <data name="Exp_Title" xml:space="preserve">
+    <value>Exportar {0}</value>
+  </data>
+  <data name="Exp_Heading" xml:space="preserve">
+    <value>Exportar entradas a un archivo</value>
+  </data>
+  <data name="Exp_ChooseTitle" xml:space="preserve">
+    <value>Exportar a un archivo</value>
+  </data>
+  <data name="Exp_Entries" xml:space="preserve">
+    <value>Entradas</value>
+  </data>
+  <data name="Exp_All" xml:space="preserve">
+    <value>Todas las entradas ({0})</value>
+  </data>
+  <data name="Exp_Filter" xml:space="preserve">
+    <value>Las entradas del filtro {0}</value>
+  </data>
+  <data name="Exp_Definition" xml:space="preserve">
+    <value>Guardar también la definición de la base de datos terminológica (.xdt) junto al archivo</value>
+  </data>
+  <data name="Exp_Media" xml:space="preserve">
+    <value>Los archivos multimedia van en una carpeta junto al archivo, como esperan Trados Studio y MultiTerm.</value>
+  </data>
+  <data name="Exp_Export" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
+  <data name="Exp_Exporting" xml:space="preserve">
+    <value>Exportando…</value>
+  </data>
+  <data name="Exp_Stopped" xml:space="preserve">
+    <value>Detenido. No se exportó nada.</value>
+  </data>
+  <data name="Exp_Replace" xml:space="preserve">
+    <value>{0} ya existe. ¿Desea reemplazarlo?</value>
+  </data>
+  <data name="Exp_Done" xml:space="preserve">
+    <value>{0} entradas de {1} exportadas a {2}.</value>
+  </data>
+  <data name="Exp_DoneFiles" xml:space="preserve">
+    <value>{0} archivos multimedia están en {1}.</value>
+  </data>
+  <data name="Exp_Failed" xml:space="preserve">
+    <value>No se puede escribir {0}: {1}</value>
+  </data>
+  <data name="Imp_Columns" xml:space="preserve">
+    <value>Columnas</value>
+  </data>
+  <data name="Imp_ColumnsNote" xml:space="preserve">
+    <value>Adónde va cada columna de la primera hoja. Se conserva para archivos con las mismas columnas.</value>
+  </data>
+  <data name="Imp_ColHeader" xml:space="preserve">
+    <value>Columna</value>
+  </data>
+  <data name="Imp_ColExample" xml:space="preserve">
+    <value>Ejemplo</value>
+  </data>
+  <data name="Imp_ColTarget" xml:space="preserve">
+    <value>Destino</value>
+  </data>
+  <data name="Imp_ColTargetOf" xml:space="preserve">
+    <value>Destino de {0}</value>
+  </data>
+  <data name="Imp_ColLeaveOut" xml:space="preserve">
+    <value>Omitir</value>
+  </data>
+  <data name="Imp_ColEntryNumber" xml:space="preserve">
+    <value>Número de entrada</value>
+  </data>
+  <data name="Imp_ColTerms" xml:space="preserve">
+    <value>Términos en {0}</value>
+  </data>
+  <data name="Imp_ColEntryField" xml:space="preserve">
+    <value>Campo de entrada: {0}</value>
+  </data>
+  <data name="Imp_ColLanguageField" xml:space="preserve">
+    <value>Campo de idioma: {0} ({1})</value>
+  </data>
+  <data name="Imp_ColTermField" xml:space="preserve">
+    <value>Campo de término: {0} ({1})</value>
+  </data>
+  <data name="Imp_ColSubField" xml:space="preserve">
+    <value>Campo dentro de un campo: {0}</value>
+  </data>
+  <data name="Imp_ColCreatedBy" xml:space="preserve">
+    <value>Creado por</value>
+  </data>
+  <data name="Imp_ColCreatedOn" xml:space="preserve">
+    <value>Creado el</value>
+  </data>
+  <data name="Imp_ColChangedBy" xml:space="preserve">
+    <value>Modificado por última vez por</value>
+  </data>
+  <data name="Imp_ColChangedOn" xml:space="preserve">
+    <value>Modificado por última vez el</value>
+  </data>
+  <data name="Imp_ColMissing" xml:space="preserve">
+    <value>{0} (no está en esta base de datos terminológica; se omite)</value>
+  </data>
+  <data name="Imp_Separator" xml:space="preserve">
+    <value>Entre sinónimos y valores en una celda:</value>
+  </data>
+  <data name="Exp_Format" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="Exp_FormatXml" xml:space="preserve">
+    <value>MultiTerm XML (*.xml)</value>
+  </data>
+  <data name="Exp_FormatExcel" xml:space="preserve">
+    <value>Libro de Excel (*.xlsx)</value>
+  </data>
+  <data name="Exp_FormatCsv" xml:space="preserve">
+    <value>Valores separados por comas (*.csv)</value>
+  </data>
+  <data name="Exp_FormatTxt" xml:space="preserve">
+    <value>Texto separado por tabulaciones (*.txt)</value>
+  </data>
+  <data name="Exp_Languages" xml:space="preserve">
+    <value>Idiomas</value>
+  </data>
+  <data name="Exp_RowPerSynonym" xml:space="preserve">
+    <value>Cada sinónimo en su propia fila</value>
+  </data>
+  <data name="Exp_HistoryColumns" xml:space="preserve">
+    <value>Columnas de historial: creación y última modificación, quién y cuándo</value>
+  </data>
+  <data name="Exp_Group" xml:space="preserve">
+    <value>Agrupar las columnas de campos para poder contraerlas</value>
+  </data>
+  <data name="Exp_MediaSheet" xml:space="preserve">
+    <value>Los campos multimedia solo incluyen el nombre del archivo.</value>
+  </data>
+  <data name="Exp_NoLanguages" xml:space="preserve">
+    <value>Elija al menos un idioma para exportar.</value>
+  </data>
+  <data name="Ex_NoTermbasePrompt" xml:space="preserve">
+    <value>Elija la base de datos terminológica para estos términos. El idioma de un documento se toma de ella, y los términos aceptados se añaden a ella.</value>
+  </data>
+  <data name="Ex_OpenTermbase" xml:space="preserve">
+    <value>Abrir base de datos terminológica…</value>
+  </data>
+  <data name="Ex_NewTermbase" xml:space="preserve">
+    <value>Nueva base de datos terminológica…</value>
+  </data>
+</root>

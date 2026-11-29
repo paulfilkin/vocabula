@@ -1,0 +1,17 @@
+<DrawingGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ClipGeometry="M0,0H640V480H0Z">
+<GeometryDrawing Geometry="M0,0H640V480H0Z" Brush="#00000000"/>
+<DrawingGroup Transform="0.9375,0,0,0.9375,84.9,0">
+<DrawingGroup>
+<DrawingGroup.ClipGeometry><GeometryGroup FillRule="Nonzero"><PathGeometry FillRule="Nonzero" Figures="M-90.5 0H592v512H-90.5Z"/></GeometryGroup></DrawingGroup.ClipGeometry>
+<GeometryDrawing Geometry="F0 m-178 0l428.8 256L-178 512Zm857.6 0L250.8 256l428.8 256Z" Brush="#FF18B637"/>
+<GeometryDrawing Geometry="F0 m-178 0l428.8 256L679.6 0Zm0 512l428.8 -256 428.8 256Z" Brush="#FFCF0921"/>
+<GeometryDrawing Geometry="F0 M679.6 0h-79.9L-178 464.3V512h79.9L679.6 47.7Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M398.9 256a148 148 0 1 1 -296.1 0 148 148 0 0 1 296 0Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-178 0v47.7L599.7 512h79.9v-47.7L-98.1 0Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 m280 200.2l-19.3 .3 -10 16.4 -9.9 -16.4 -19.2 -.4 9.3 -16.9 -9.2 -16.8 19.2 -.4 10 -16.4 9.9 16.5 19.2 .4 -9.3 16.8Zm-64.6 111.6l-19.2 .3 -10 16.4 -9.9 -16.4 -19.2 -.4 9.3 -16.9 -9.2 -16.8 19.2 -.4 10 -16.4 9.9 16.5 19.2 .4 -9.3 16.8Zm130.6 0l-19.2 .3 -10 16.4 -10 -16.4 -19.1 -.4 9.3 -16.9 -9.3 -16.8 19.2 -.4 10 -16.4 10 16.5 19.2 .4 -9.4 16.8Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FFCF0921"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="3.9" MiterLimit="8" Brush="#FF18B637"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+</DrawingGroup>
+</DrawingGroup>

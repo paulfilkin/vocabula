@@ -1,0 +1,77 @@
+# Importing and exporting
+
+vocabula imports and exports MultiTerm XML, the format Trados Studio and MultiTerm use to move entries between termbases, and spreadsheets: Excel (`.xlsx`), CSV and tab-separated text, and OpenDocument (`.ods`, import only).  A termbase definition file (`.xdt`) can go with an export, so that a new termbase has the same languages and fields.
+
+## Importing
+
+Select **Import…** in Termbase details, or right-click a termbase in the Termbases panel.  The Import window opens beside the main window.
+
+1. Choose the **file**.  vocabula reads it straight away and compares it with the termbase; nothing is written yet.  For a spreadsheet, check where its columns go (below).
+2. Choose what to do with the **entries in the file**:
+   - **Add each one as a new entry**.  Each gets a new number.
+   - **Match entries with the same entry number**: for a file exported from this termbase and changed elsewhere.
+   - **Match entries that share a term in** a language you choose: for a file from somewhere else.
+3. When matching, choose what happens **when an entry matches**:
+   - **Merge** adds the terms, languages and field values the entry doesn't have yet.  Where a field allows only one value and the two differ, the termbase's value stays.
+   - **Overwrite** replaces the entry with the file's.
+   - **Leave it as it is**.
+4. And **when no entry matches**: **Add it as a new entry**, or **Leave it out**.
+5. Select **Import**.
+
+The summary says what the import will do, such as "120 entries in the file: 12 new, 30 changed, 78 the same as in the termbase", and anything that won't go in:
+
+- Entries whose terms match more than one entry are left out, since it isn't clear which they belong to.
+- Languages and fields the termbase doesn't have are left out, with how many entries use each.  Add them to the [termbase definition](termbase-definition.md) first if you want them.
+- Entries with no terms in the termbase's languages are left out.
+- Entries in the termbase that aren't in the file stay as they are.
+
+Entries keep the history the file gives them: who made and last changed them, and when.  An entry with no history gets yours.
+
+The import is written in one go, so stopping it leaves the termbase as it was.  If an entry it would change has been changed in the meantime, nothing is written; the file is compared again so you can check the summary and import again.  Afterwards the status bar offers **Undo**, which takes the whole import back until the termbase next changes (see [Batch changes](batch-changes.md#running-and-undoing)).
+
+### Spreadsheets
+
+A spreadsheet's first sheet is read.  Its first row names the columns, and each row below is an entry.  Under **Columns**, each column is listed with an example of what it holds and where it goes:
+
+- **Terms in** a language.  A column named after a language, by code or by name (`en-GB`, `de`, `German`, `Deutsch`), goes there.
+- **Entry number**, for matching (a column called `entry number`).
+- An **entry field**, a **language field** or a **term field** of this termbase.  A column named after a field goes where the termbase places that field, with the language of the terms column before it.
+- **Made by**, **Made on**, **Last changed by** and **Last changed on**: the entry's history.
+- **Leave out**.
+
+A column whose language or field the termbase doesn't have is marked "not in this termbase" and left out.  Columns from files vocabula exported are tagged, so they go back where they came from.  Change any of them and the file is compared again.  vocabula keeps your choices for files with the same columns.
+
+Several synonyms, or several values of a field, can share a cell, separated by the character under the columns (`|` to start with).  When a term field has as many values as there are terms, each term gets its own.  Rows with the same entry number become one entry, so a file with a row for each synonym reads back whole.
+
+Dates become the termbase's dates, and yes, true, 1 or x in a yes/no field ticks it.
+
+To keep a spreadsheet in step with a termbase, export it with its entry numbers, edit it, and import it with **Match entries with the same entry number**.
+
+### Multimedia files
+
+A MultiTerm XML file names each multimedia file in its field.  The files themselves are in a folder beside it called `media_` followed by the file's name, such as `media_Glossary` for `Glossary.xml`.  vocabula takes them from there.  If a file isn't there, the field keeps its name only, and the summary says how many are missing.
+
+## Exporting
+
+Select **Export…** in Termbase details, or right-click a termbase in the Termbases panel.
+
+- The **format**: MultiTerm XML, an Excel workbook, comma-separated values or tab-separated text.
+- The **file** starts beside the termbase, named after it.  Choose another with **Choose…**.
+- **Entries**: all of them, or the entries of one of the termbase's [filters](filters.md).
+- **Also save the termbase definition (.xdt) beside the file** is ticked to start with.  With it, MultiTerm or vocabula can make a termbase with the same languages and fields before importing.
+
+For MultiTerm XML, multimedia files go in the `media_` folder beside the file, as Trados Studio and MultiTerm expect.  The status bar says how many entries and files were exported.
+
+A spreadsheet has an `entry number` column, then the entry fields, then for each language its terms, its fields and its terms' fields.  Choose:
+
+- The **languages**, in the order shown (the Terms panel's source and target first).
+- The character **between synonyms and values in one cell**.
+- **Each synonym on a row of its own**: each row holds one term and its fields, with the entry's number.  Without it, a term field gives each term's first value.
+- **History columns**: who made and last changed each entry, and when.
+- For Excel, **Group the field columns** so they can be folded away and only the terms shown.
+
+Multimedia fields give their file names only.  The header row stays in view in Excel.
+
+## A new termbase from a definition file
+
+In the New termbase window, choose **Load a definition** and the `.xdt` file.  The termbase gets its languages and fields; then import the entries into it.  See [New termbases and termbase definitions](termbase-definition.md).

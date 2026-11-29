@@ -1,0 +1,10 @@
+<DrawingGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ClipGeometry="M0,0H640V480H0Z">
+<GeometryDrawing Geometry="M0,0H640V480H0Z" Brush="#00000000"/>
+<GeometryDrawing Geometry="F0 M.5 .5h638.9v478.9H.5Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FFFFFFFF"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.1" MiterLimit="8" Brush="#FFADB5BD"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+<GeometryDrawing Geometry="F1 m.5 .5l639 479m0 -479l-639 479">
+<GeometryDrawing.Pen><Pen Thickness="1.1" MiterLimit="8" Brush="#FFADB5BD"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>

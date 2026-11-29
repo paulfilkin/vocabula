@@ -1,0 +1,50 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- High contrast (TDD 6.4, #29): used whenever Windows has a contrast theme on, whatever theme is chosen in
+         Settings.  Every key of Light.xaml and Dark.xaml is here, taken from Windows' own system colours, so the
+         person's contrast theme decides every colour: text in window text, panels in window colour, the brand and
+         selections in the highlight, links in the hot-track colour.  No greys and no tints, which contrast themes
+         avoid.  Read again whenever the contrast theme changes (ThemeManager). -->
+    <SolidColorBrush x:Key="Brand" Color="{x:Static SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="BrandHover" Color="{x:Static SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="BrandPressed" Color="{x:Static SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="BrandSoft" Color="{x:Static SystemColors.WindowColor}" />
+    <SolidColorBrush x:Key="BrandAccent" Color="{x:Static SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="OnBrand" Color="{x:Static SystemColors.HighlightTextColor}" />
+    <SolidColorBrush x:Key="SelectedEdge" Color="{x:Static SystemColors.HighlightColor}" />
+
+    <SolidColorBrush x:Key="TopBar" Color="{x:Static SystemColors.WindowColor}" />
+    <SolidColorBrush x:Key="TopBarText" Color="{x:Static SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="TopBarMuted" Color="{x:Static SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="TopBarHover" Color="{x:Static SystemColors.WindowColor}" />
+    <SolidColorBrush x:Key="TopBarDivider" Color="{x:Static SystemColors.WindowTextColor}" />
+
+    <SolidColorBrush x:Key="Ink" Color="{x:Static SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="Muted" Color="{x:Static SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="Subtle" Color="{x:Static SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="AppBackground" Color="{x:Static SystemColors.WindowColor}" />
+    <SolidColorBrush x:Key="Surface" Color="{x:Static SystemColors.WindowColor}" />
+    <SolidColorBrush x:Key="SurfaceAlt" Color="{x:Static SystemColors.WindowColor}" />
+    <SolidColorBrush x:Key="Hover" Color="{x:Static SystemColors.WindowColor}" />
+    <SolidColorBrush x:Key="Border" Color="{x:Static SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="BorderStrong" Color="{x:Static SystemColors.WindowTextColor}" />
+
+    <SolidColorBrush x:Key="Warning" Color="{x:Static SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="WarningSoft" Color="{x:Static SystemColors.WindowColor}" />
+    <SolidColorBrush x:Key="Danger" Color="{x:Static SystemColors.WindowTextColor}" />
+
+    <!-- Fluent's accent keys, from the highlight too. -->
+    <x:Static x:Key="SystemAccentColor" Member="SystemColors.HighlightColor" />
+    <x:Static x:Key="SystemAccentColorLight1" Member="SystemColors.HighlightColor" />
+    <x:Static x:Key="SystemAccentColorLight2" Member="SystemColors.HighlightColor" />
+    <x:Static x:Key="SystemAccentColorLight3" Member="SystemColors.HighlightColor" />
+    <x:Static x:Key="SystemAccentColorDark1" Member="SystemColors.HighlightColor" />
+    <x:Static x:Key="SystemAccentColorDark2" Member="SystemColors.HighlightColor" />
+    <x:Static x:Key="SystemAccentColorDark3" Member="SystemColors.HighlightColor" />
+    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="{x:Static SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="{x:Static SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="{x:Static SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="{x:Static SystemColors.HotTrackColor}" />
+
+</ResourceDictionary>

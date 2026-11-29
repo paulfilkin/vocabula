@@ -1,0 +1,22 @@
+<DrawingGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ClipGeometry="M0,0H640V480H0Z">
+<GeometryDrawing Geometry="M0,0H640V480H0Z" Brush="#00000000"/>
+<GeometryDrawing Geometry="F1 M0 0h640v480H0Z" Brush="#FF20603D"/>
+<GeometryDrawing Geometry="F1 M0 0h640v360H0Z" Brush="#FFFAD201"/>
+<GeometryDrawing Geometry="F1 M0 0h640v240H0Z" Brush="#FF00A1DE"/>
+<DrawingGroup Transform="0.66667,0,0,0.66667,511,125.4">
+<GeometryDrawing Geometry="F1 M116.1 0L35.7 4.7l76.4 25.4 -78.8 -16.3L100.6 58l-72 -36.2L82 82.1 21.9 28.6l36.2 72 -44.3 -67.3L30 112 4.7 35.7 0 116.1 -1 -1Z" Brush="#FFE5BE01"/>
+<DrawingGroup Transform="1,0,0,-1,0,0">
+<GeometryDrawing Geometry="F1 M116.1 0L35.7 4.7l76.4 25.4 -78.8 -16.3L100.6 58l-72 -36.2L82 82.1 21.9 28.6l36.2 72 -44.3 -67.3L30 112 4.7 35.7 0 116.1 -1 -1Z" Brush="#FFE5BE01"/>
+</DrawingGroup>
+<DrawingGroup Transform="-1,0,0,1,0,0">
+<GeometryDrawing Geometry="F1 M116.1 0L35.7 4.7l76.4 25.4 -78.8 -16.3L100.6 58l-72 -36.2L82 82.1 21.9 28.6l36.2 72 -44.3 -67.3L30 112 4.7 35.7 0 116.1 -1 -1Z" Brush="#FFE5BE01"/>
+<DrawingGroup Transform="1,0,0,-1,0,0">
+<GeometryDrawing Geometry="F1 M116.1 0L35.7 4.7l76.4 25.4 -78.8 -16.3L100.6 58l-72 -36.2L82 82.1 21.9 28.6l36.2 72 -44.3 -67.3L30 112 4.7 35.7 0 116.1 -1 -1Z" Brush="#FFE5BE01"/>
+</DrawingGroup>
+</DrawingGroup>
+<GeometryDrawing Geometry="F1 M-34.3 0A34.3 34.3 0 1 0 34.3 0 34.3 34.3 0 1 0 -34.3 0Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FFE5BE01"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="3.4" MiterLimit="8" Brush="#FF00A1DE"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+</DrawingGroup>

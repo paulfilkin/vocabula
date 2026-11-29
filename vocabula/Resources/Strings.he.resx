@@ -1,0 +1,4555 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Every user-visible string (TDD 6).  Keys are Component_Purpose.  English only for now; translations go in
+       Strings.<culture>.resx beside this file. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Application -->
+  <data name="App_Name" xml:space="preserve">
+    <value>vocabula</value>
+  </data>
+  <data name="App_Description" xml:space="preserve">
+    <value>vocabula יוצר, עורך, ממיר ומשתף מאגרי מונחים.</value>
+  </data>
+  <data name="Ws_Termbases" xml:space="preserve">
+    <value>מאגרי מונחים</value>
+  </data>
+  <data name="Ws_Termbases_Text" xml:space="preserve">
+    <value>פתיחה, יצירה וניהול של מאגרי מונחים מסוג .ttb ו-.sdltb.  עדיין לא זמין.</value>
+  </data>
+  <data name="Ws_Convert" xml:space="preserve">
+    <value>המרה</value>
+  </data>
+  <data name="Ws_Convert_Text" xml:space="preserve">
+    <value>המרת מילונים ומאגרי מונחים בין Excel, CSV, TBX, UTX, TMX ו-MultiTerm XML.  עדיין לא זמין.</value>
+  </data>
+  <data name="Ws_Extract" xml:space="preserve">
+    <value>חילוץ</value>
+  </data>
+  <data name="Ws_Extract_Text" xml:space="preserve">
+    <value>איתור מונחים מועמדים במסמכים ובקבצים דו-לשוניים.  עדיין לא זמין.</value>
+  </data>
+  <data name="Ws_Cloud" xml:space="preserve">
+    <value>ענן</value>
+  </data>
+  <data name="Ws_Cloud_Text" xml:space="preserve">
+    <value>עבודה עם מאגרי המונחים בחשבון Trados Cloud.  עדיין לא זמין.</value>
+  </data>
+  <data name="Tb_Open" xml:space="preserve">
+    <value>פתיחת מאגר מונחים</value>
+  </data>
+  <data name="Tb_OpenTitle" xml:space="preserve">
+    <value>פתיחת מאגר מונחים</value>
+  </data>
+  <data name="Tb_Filter" xml:space="preserve">
+    <value>מאגרי מונחים (*.ttb;*.sdltb)|*.ttb;*.sdltb|כל הקבצים (*.*)|*.*</value>
+  </data>
+  <data name="Tb_Recent" xml:space="preserve">
+    <value>אחרונים</value>
+  </data>
+  <data name="Tb_NoRecent" xml:space="preserve">
+    <value>מאגרי מונחים שנפתחו יופיעו כאן.</value>
+  </data>
+  <data name="Tb_ForgetRecent" xml:space="preserve">
+    <value>הסרה מרשימה זו</value>
+  </data>
+  <data name="Tb_EmptyTitle" xml:space="preserve">
+    <value>אין מאגר מונחים פתוח</value>
+  </data>
+  <data name="Tb_EmptyText" xml:space="preserve">
+    <value>יש לפתוח מאגר מונחים מסוג .ttb או .sdltb בלחצן שלמעלה.  מאגרי מונחים אחרונים מופיעים למטה.</value>
+  </data>
+  <data name="Tb_OpenList" xml:space="preserve">
+    <value>מאגרי מונחים פתוחים</value>
+  </data>
+  <data name="Tb_OpenCount" xml:space="preserve">
+    <value>מאגרי מונחים: {0}</value>
+  </data>
+  <data name="Tb_EntryCount" xml:space="preserve">
+    <value>ערכים: {0:N0}</value>
+  </data>
+  <data name="Tb_UnsavedShort" xml:space="preserve">
+    <value>לא נשמר</value>
+  </data>
+  <data name="Tb_Converting" xml:space="preserve">
+    <value>המרת {0}… {1:P0}</value>
+  </data>
+  <data name="Tb_KeepChanges" xml:space="preserve">
+    <value>{0} שונה על ידי תוכנה אחרת מאז ש-vocabula פתחה אותו, ובעותק של vocabula יש שינויים שלא נשמרו.
+
+להשאיר את העותק של vocabula עם השינויים שלך?  בחירה ב"לא" פותחת את הקובץ כפי שהוא עכשיו, והשינויים שלך יאבדו.</value>
+  </data>
+  <data name="Tb_CloseUnsaved" xml:space="preserve">
+    <value>ב-{0} יש שינויים שלא נשמרו בקובץ.  לסגור ולאבד אותם?</value>
+  </data>
+  <data name="Tb_SdltbNote" xml:space="preserve">
+    <value>נפתח מקובץ .sdltb.  vocabula עובדת על עותק: השינויים נשארים בעותק, ונפתחים איתו שוב, עד לשמירתם כ-.ttb או כ-.sdltb.</value>
+  </data>
+  <data name="Tb_SdltbUnsaved" xml:space="preserve">
+    <value>יש שינויים שלא נשמרו בקובץ.</value>
+  </data>
+  <data name="Tb_SaveAsTtb" xml:space="preserve">
+    <value>שמירה כ-.ttb…</value>
+  </data>
+  <data name="Tb_SaveAsSdltb" xml:space="preserve">
+    <value>שמירה כ-.sdltb…</value>
+  </data>
+  <data name="Tb_SaveTtbTitle" xml:space="preserve">
+    <value>שמירה כ-.ttb</value>
+  </data>
+  <data name="Tb_SaveSdltbTitle" xml:space="preserve">
+    <value>שמירה כ-.sdltb</value>
+  </data>
+  <data name="Tb_TtbFilter" xml:space="preserve">
+    <value>מאגרי מונחים (*.ttb)|*.ttb</value>
+  </data>
+  <data name="Tb_SdltbFilter" xml:space="preserve">
+    <value>מאגרי מונחים (*.sdltb)|*.sdltb</value>
+  </data>
+  <data name="Tb_Saving" xml:space="preserve">
+    <value>שמירת {0}…</value>
+  </data>
+  <data name="Tb_SavingProgress" xml:space="preserve">
+    <value>שמירת {0}… {1:P0}</value>
+  </data>
+  <data name="Tb_Saved" xml:space="preserve">
+    <value>{0} נשמר</value>
+  </data>
+  <data name="Tb_SaveFailed" xml:space="preserve">
+    <value>לא ניתן היה לשמור את {0}.
+
+{1}</value>
+  </data>
+  <data name="Tb_SaveFailedShort" xml:space="preserve">
+    <value>לא ניתן היה לשמור את {0}</value>
+  </data>
+  <data name="Tb_SaveTargetOpen" xml:space="preserve">
+    <value>{0} פתוח ב-vocabula.  יש לסגור אותו קודם, או לשמור בשם אחר.</value>
+  </data>
+  <data name="Tb_SourceChanged" xml:space="preserve">
+    <value>{0} שונה על ידי תוכנה אחרת מאז ש-vocabula פתחה אותו.  השמירה תחליף את השינויים האלה במאגר המונחים כפי שהוא ב-vocabula.
+
+לשמור בכל זאת?</value>
+  </data>
+  <data name="TbErr_JetHelperMissing" xml:space="preserve">
+    <value>{0}, שקורא וכותב קובצי .sdltb, חסר.  יש להתקין את vocabula מחדש כדי לשחזר אותו.</value>
+  </data>
+  <data name="TbErr_SdltbUnreadable" xml:space="preserve">
+    <value>לא ניתן לקרוא את {0} כמאגר מונחים מסוג .sdltb: {1}</value>
+  </data>
+  <data name="TbErr_SdltbNotWritten" xml:space="preserve">
+    <value>לא ניתן היה לכתוב את {0}: {1}</value>
+  </data>
+  <data name="Tb_Stats" xml:space="preserve">
+    <value>ערכים: {0:N0} · שפות: {1} · שדות: {2}</value>
+  </data>
+  <data name="Tb_Languages" xml:space="preserve">
+    <value>שפות</value>
+  </data>
+  <data name="Tb_Fields" xml:space="preserve">
+    <value>שדות</value>
+  </data>
+  <data name="Tb_Terms" xml:space="preserve">
+    <value>מונחים: {0:N0}</value>
+  </data>
+  <data name="Tb_Close" xml:space="preserve">
+    <value>סגירת מאגר מונחים זה</value>
+  </data>
+  <data name="Tb_Opening" xml:space="preserve">
+    <value>פתיחת {0}…</value>
+  </data>
+  <data name="Tb_Opened" xml:space="preserve">
+    <value>{0} נפתח</value>
+  </data>
+  <data name="Tb_Closed" xml:space="preserve">
+    <value>{0} נסגר</value>
+  </data>
+  <data name="Tb_Missing" xml:space="preserve">
+    <value>{0} כבר לא נמצא במקומו הקודם.</value>
+  </data>
+  <data name="Tb_OpenFailed" xml:space="preserve">
+    <value>לא ניתן לפתוח את {0}.
+
+{1}</value>
+  </data>
+  <data name="Tb_OpenFailedShort" xml:space="preserve">
+    <value>לא ניתן לפתוח את {0}</value>
+  </data>
+  <data name="Br_AllTermbases" xml:space="preserve">
+    <value>כל מאגרי המונחים הפתוחים</value>
+  </data>
+  <data name="Br_AllHint" xml:space="preserve">
+    <value>יש להקליד מונח וללחוץ על Enter כדי לחפש בכל מאגרי המונחים הפתוחים.</value>
+  </data>
+  <data name="Br_Source" xml:space="preserve">
+    <value>שפת מקור</value>
+  </data>
+  <data name="Br_Target" xml:space="preserve">
+    <value>שפת יעד</value>
+  </data>
+  <data name="Br_NoTarget" xml:space="preserve">
+    <value>(ללא)</value>
+  </data>
+  <data name="Br_Swap" xml:space="preserve">
+    <value>החלפה בין שפת המקור לשפת היעד</value>
+  </data>
+  <data name="Br_SearchBox" xml:space="preserve">
+    <value>חיפוש</value>
+  </data>
+  <data name="Br_SearchTip" xml:space="preserve">
+    <value>יש להקליד כדי לחפש: התוצאות מתעדכנות תוך כדי הקלדה, ו-Enter מחפש מיד.  Esc חוזר לרשימה האלפביתית.</value>
+  </data>
+  <data name="Br_Mode" xml:space="preserve">
+    <value>סוג חיפוש</value>
+  </data>
+  <data name="Br_ModeNormal" xml:space="preserve">
+    <value>מתחיל ב-</value>
+  </data>
+  <data name="Br_ModeExact" xml:space="preserve">
+    <value>מדויק</value>
+  </data>
+  <data name="Br_ModeFuzzy" xml:space="preserve">
+    <value>חיפוש מקורב</value>
+  </data>
+  <data name="Br_ModeFullText" xml:space="preserve">
+    <value>חיפוש טקסט מלא</value>
+  </data>
+  <data name="Br_ModeBest" xml:space="preserve">
+    <value>התאמה מיטבית</value>
+  </data>
+  <data name="Br_ModeLinguistic" xml:space="preserve">
+    <value>לשוני</value>
+  </data>
+  <data name="Br_ModePattern" xml:space="preserve">
+    <value>תבנית</value>
+  </data>
+  <data name="Br_SearchOptions" xml:space="preserve">
+    <value>אפשרויות חיפוש</value>
+  </data>
+  <data name="Br_SearchIn" xml:space="preserve">
+    <value>חיפוש ב</value>
+  </data>
+  <data name="Br_SearchInSource" xml:space="preserve">
+    <value>שפת המקור</value>
+  </data>
+  <data name="Br_SearchInAll" xml:space="preserve">
+    <value>כל השפות</value>
+  </data>
+  <data name="Br_MatchAccents" xml:space="preserve">
+    <value>התאמת סימנים דיאקריטיים</value>
+  </data>
+  <data name="Br_MatchAccentsTip" xml:space="preserve">
+    <value>סימנים דיאקריטיים נחשבים בחיפוש התאמה מיטבית, בחיפוש לשוני ובחיפוש מקורב: é לא מוצא e.</value>
+  </data>
+  <data name="Br_MatchExact" xml:space="preserve">
+    <value>מדויק</value>
+  </data>
+  <data name="Br_MatchWordForm" xml:space="preserve">
+    <value>צורת מילה</value>
+  </data>
+  <data name="Br_MatchStartsWith" xml:space="preserve">
+    <value>מתחיל ב-</value>
+  </data>
+  <data name="Br_MatchWords" xml:space="preserve">
+    <value>מילים</value>
+  </data>
+  <data name="Br_MatchContains" xml:space="preserve">
+    <value>מכיל</value>
+  </data>
+  <data name="Br_MatchSimilar" xml:space="preserve">
+    <value>דומה {0}%</value>
+  </data>
+  <data name="Br_MatchScore" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Br_PatternError" xml:space="preserve">
+    <value>יש שגיאה בתבנית בתו {0}.</value>
+  </data>
+  <data name="Br_List" xml:space="preserve">
+    <value>מונחים</value>
+  </data>
+  <data name="Br_IndexCount" xml:space="preserve">
+    <value>מונחים ({1}): {0:N0}, בסדר אלפביתי</value>
+  </data>
+  <data name="Br_Hits" xml:space="preserve">
+    <value>תוצאות: {0:N0}</value>
+  </data>
+  <data name="Br_HitsMax" xml:space="preserve">
+    <value>{0:N0} התוצאות הראשונות</value>
+  </data>
+  <data name="Br_NoHits" xml:space="preserve">
+    <value>אין תוצאות</value>
+  </data>
+  <data name="Br_SearchFailed" xml:space="preserve">
+    <value>לא ניתן להפעיל את החיפוש; הפרטים בקובץ היומן</value>
+  </data>
+  <data name="Br_Back" xml:space="preserve">
+    <value>אחורה</value>
+  </data>
+  <data name="Br_Forward" xml:space="preserve">
+    <value>קדימה</value>
+  </data>
+  <data name="Br_History" xml:space="preserve">
+    <value>היסטוריה</value>
+  </data>
+  <data name="Br_EmptyTitle" xml:space="preserve">
+    <value>אין מאגר מונחים פתוח</value>
+  </data>
+  <data name="Br_EmptyText" xml:space="preserve">
+    <value>יש לפתוח מאגר מונחים בחלונית מאגרי המונחים כדי לעיין בערכים שלו ולחפש בהם כאן.</value>
+  </data>
+  <data name="Br_ListHide" xml:space="preserve">
+    <value>הסתרת הרשימה</value>
+  </data>
+  <data name="Br_ListShow" xml:space="preserve">
+    <value>הצגת הרשימה</value>
+  </data>
+  <data name="Pn_Terms" xml:space="preserve">
+    <value>מונחים</value>
+  </data>
+  <data name="Pn_Details" xml:space="preserve">
+    <value>פרטי מאגר המונחים</value>
+  </data>
+  <data name="Pn_Show" xml:space="preserve">
+    <value>הצגת {0}</value>
+  </data>
+  <data name="Pn_Fold" xml:space="preserve">
+    <value>קיפול {0}</value>
+  </data>
+  <data name="Pn_Close" xml:space="preserve">
+    <value>סגירת {0}</value>
+  </data>
+  <data name="Pn_ShowDetails" xml:space="preserve">
+    <value>הצגת פרטי מאגר המונחים</value>
+  </data>
+  <data name="Tbd_EmptyTitle" xml:space="preserve">
+    <value>לא נבחר מאגר מונחים</value>
+  </data>
+  <data name="Tbd_EmptyText" xml:space="preserve">
+    <value>יש לבחור מאגר מונחים בחלונית מאגרי המונחים כדי לראות את השפות, השדות ושאר הפרטים שלו.</value>
+  </data>
+  <data name="Br_NoEntryTitle" xml:space="preserve">
+    <value>לא נבחר ערך</value>
+  </data>
+  <data name="Br_NoEntryText" xml:space="preserve">
+    <value>יש לבחור מונח ברשימה, או לחפש מונח.</value>
+  </data>
+  <data name="Br_LinkNotFound" xml:space="preserve">
+    <value>"{0}" לא נמצא במאגר מונחים זה</value>
+  </data>
+  <data name="Br_New" xml:space="preserve">
+    <value>חדש</value>
+  </data>
+  <data name="Br_NewTip" xml:space="preserve">
+    <value>ערך חדש</value>
+  </data>
+  <data name="Br_Edit" xml:space="preserve">
+    <value>עריכה</value>
+  </data>
+  <data name="Br_EditTip" xml:space="preserve">
+    <value>עריכת ערך זה</value>
+  </data>
+  <data name="Br_Duplicate" xml:space="preserve">
+    <value>שכפול</value>
+  </data>
+  <data name="Br_Delete" xml:space="preserve">
+    <value>מחיקה</value>
+  </data>
+  <data name="Br_DeleteTip" xml:space="preserve">
+    <value>מחיקת ערך זה</value>
+  </data>
+  <data name="Br_DeleteQuestion" xml:space="preserve">
+    <value>למחוק את ערך {0} ({1})?
+
+לא ניתן לבטל פעולה זו.</value>
+  </data>
+  <data name="Br_Deleted" xml:space="preserve">
+    <value>ערך {0} נמחק</value>
+  </data>
+  <data name="Br_Saved" xml:space="preserve">
+    <value>ערך {0} נשמר</value>
+  </data>
+  <data name="Ed_NewTitle" xml:space="preserve">
+    <value>ערך חדש</value>
+  </data>
+  <data name="Ed_EditTitle" xml:space="preserve">
+    <value>עריכת ערך {0}</value>
+  </data>
+  <data name="Ed_Save" xml:space="preserve">
+    <value>שמירה</value>
+  </data>
+  <data name="Ed_SaveTip" xml:space="preserve">
+    <value>שמירת הערך</value>
+  </data>
+  <data name="Ed_Cancel" xml:space="preserve">
+    <value>ביטול</value>
+  </data>
+  <data name="Ed_CancelTip" xml:space="preserve">
+    <value>יציאה ללא שמירה</value>
+  </data>
+  <data name="Ed_AddLanguage" xml:space="preserve">
+    <value>הוספת שפה</value>
+  </data>
+  <data name="Ed_AddTerm" xml:space="preserve">
+    <value>הוספת מונח</value>
+  </data>
+  <data name="Ed_AddField" xml:space="preserve">
+    <value>הוספת שדה</value>
+  </data>
+  <data name="Ed_RemoveLanguage" xml:space="preserve">
+    <value>הסרת {0} מערך זה</value>
+  </data>
+  <data name="Ed_RemoveTerm" xml:space="preserve">
+    <value>הסרת מונח זה</value>
+  </data>
+  <data name="Ed_RemoveField" xml:space="preserve">
+    <value>הסרת השדה {0}</value>
+  </data>
+  <data name="Ed_TermName" xml:space="preserve">
+    <value>מונח ({0})</value>
+  </data>
+  <data name="Ed_Yes" xml:space="preserve">
+    <value>כן</value>
+  </data>
+  <data name="Ed_FileField" xml:space="preserve">
+    <value>קובץ: {0}</value>
+  </data>
+  <data name="Ed_AddLink" xml:space="preserve">
+    <value>הוספת הפניה</value>
+  </data>
+  <data name="Ed_AddLinkTip" xml:space="preserve">
+    <value>יש לבחור טקסט בתיבה ולהוסיף ממנו הפניה למונח או לדף אינטרנט</value>
+  </data>
+  <data name="Ed_RemoveLink" xml:space="preserve">
+    <value>הסרת הפניה זו</value>
+  </data>
+  <data name="Ed_LinkSelectFirst" xml:space="preserve">
+    <value>יש לבחור תחילה את הטקסט שעליו תהיה ההפניה.</value>
+  </data>
+  <data name="Ed_LinkTextMissing" xml:space="preserve">
+    <value>טקסט זה כבר לא נמצא בשדה, ולכן ההפניה לא תישמר אלא אם הוא יוקלד מחדש.</value>
+  </data>
+  <data name="Ed_NoFile" xml:space="preserve">
+    <value>לא נבחר קובץ</value>
+  </data>
+  <data name="Ed_ChooseFile" xml:space="preserve">
+    <value>בחירת קובץ…</value>
+  </data>
+  <data name="Ed_ChooseFileTitle" xml:space="preserve">
+    <value>בחירת קובץ לשדה זה</value>
+  </data>
+  <data name="Ed_FileFilter" xml:space="preserve">
+    <value>תמונות (*.jpg;*.jpeg;*.png;*.gif;*.bmp;*.tif)|*.jpg;*.jpeg;*.png;*.gif;*.bmp;*.tif;*.tiff|כל הקבצים (*.*)|*.*</value>
+  </data>
+  <data name="Ed_FileTooBig" xml:space="preserve">
+    <value>{0} גדול מדי.  קבצים של מאגר מונחים יכולים להיות בגודל של עד {1} MB.</value>
+  </data>
+  <data name="Ed_ChangedElsewhere" xml:space="preserve">
+    <value>תוכנה אחרת שינתה ערך זה מאז שהתחלת לערוך אותו.
+
+לשמור את הגרסה שלך במקומו?  יש לבחור 'לא' כדי להמשיך לערוך; השינויים האחרים לא יאבדו עד לשמירה.</value>
+  </data>
+  <data name="Ed_DeletedElsewhere" xml:space="preserve">
+    <value>תוכנה אחרת מחקה ערך זה מאז שהתחלת לערוך אותו.
+
+לשמור את הגרסה שלך כערך חדש?</value>
+  </data>
+  <data name="Ln_Title" xml:space="preserve">
+    <value>הוספת הפניה</value>
+  </data>
+  <data name="Ln_Prompt" xml:space="preserve">
+    <value>לאן צריך להפנות "{0}"?</value>
+  </data>
+  <data name="Ln_ToTerm" xml:space="preserve">
+    <value>למונח במאגר מונחים זה</value>
+  </data>
+  <data name="Ln_ToWeb" xml:space="preserve">
+    <value>לדף אינטרנט</value>
+  </data>
+  <data name="Ln_Language" xml:space="preserve">
+    <value>שפה</value>
+  </data>
+  <data name="Ln_Term" xml:space="preserve">
+    <value>מונח</value>
+  </data>
+  <data name="Ln_Address" xml:space="preserve">
+    <value>כתובת אינטרנט</value>
+  </data>
+  <data name="Ln_Add" xml:space="preserve">
+    <value>הוספת הפניה</value>
+  </data>
+  <data name="Ln_BadAddress" xml:space="preserve">
+    <value>יש להקליד כתובת אינטרנט מלאה שמתחילה ב-https:// (או http://, או mailto:).</value>
+  </data>
+  <data name="Ln_NoSuchTerm" xml:space="preserve">
+    <value>"{0}" אינו מונח ({1}) במאגר מונחים זה.</value>
+  </data>
+  <data name="Ed_AtEntry" xml:space="preserve">
+    <value>הערך</value>
+  </data>
+  <data name="Ed_SaveFailed" xml:space="preserve">
+    <value>לא ניתן לשמור את הערך.
+
+{0}</value>
+  </data>
+  <data name="Ed_DiscardQuestion" xml:space="preserve">
+    <value>לצאת מערך זה בלי לשמור את השינויים?</value>
+  </data>
+  <data name="Ed_SaveQuestion" xml:space="preserve">
+    <value>לשמור את השינויים בערך שבעריכה?</value>
+  </data>
+  <data name="Pr_NoTerms" xml:space="preserve">
+    <value>הערך צריך לכלול מונח אחד לפחות.</value>
+  </data>
+  <data name="Pr_UnknownLanguage" xml:space="preserve">
+    <value>אין במאגר המונחים את השפה {0}.</value>
+  </data>
+  <data name="Pr_EmptyTerm" xml:space="preserve">
+    <value>מונח ({0}) ריק: יש להקליד אותו או להסיר אותו.</value>
+  </data>
+  <data name="Pr_MissingField" xml:space="preserve">
+    <value>השדה {0} הוא חובה עבור {1}.</value>
+  </data>
+  <data name="Pr_RepeatedField" xml:space="preserve">
+    <value>השדה {0} יכול להופיע רק פעם אחת עבור {1}.</value>
+  </data>
+  <data name="Pr_NotInPicklist" xml:space="preserve">
+    <value>"{1}" אינו אחת מהאפשרויות של {0}.</value>
+  </data>
+  <data name="Pr_NotANumber" xml:space="preserve">
+    <value>{0} חייב להיות מספר, ולא "{1}".</value>
+  </data>
+  <data name="Pr_NotADate" xml:space="preserve">
+    <value>{0} חייב להיות תאריך, ולא "{1}".</value>
+  </data>
+  <data name="Pr_EmptyField" xml:space="preserve">
+    <value>השדה {0} ריק: יש למלא אותו או להסיר אותו.</value>
+  </data>
+  <data name="Pr_FieldNotInStructure" xml:space="preserve">
+    <value>{0} אינו חלק מהמבנה של מאגר המונחים עבור {1}.  הוא נשמר כפי שהוא.</value>
+  </data>
+  <data name="Entry_Number" xml:space="preserve">
+    <value>ערך {0}</value>
+  </data>
+  <data name="Entry_Class" xml:space="preserve">
+    <value>סוג {0}</value>
+  </data>
+  <data name="Entry_LinkTip" xml:space="preserve">
+    <value>מעבר אל {0}</value>
+  </data>
+  <data name="Entry_Created" xml:space="preserve">
+    <value>נוצר על ידי {0}, {1}</value>
+  </data>
+  <data name="Entry_Modified" xml:space="preserve">
+    <value>שונה על ידי {0}, {1}</value>
+  </data>
+  <data name="FieldType_Text" xml:space="preserve">
+    <value>טקסט</value>
+  </data>
+  <data name="FieldType_Number" xml:space="preserve">
+    <value>מספר</value>
+  </data>
+  <data name="FieldType_Date" xml:space="preserve">
+    <value>תאריך</value>
+  </data>
+  <data name="FieldType_Boolean" xml:space="preserve">
+    <value>כן או לא</value>
+  </data>
+  <data name="FieldType_Multimedia" xml:space="preserve">
+    <value>מולטימדיה</value>
+  </data>
+  <data name="FieldType_PicklistCount" xml:space="preserve">
+    <value>רשימת בחירה ({0} אפשרויות)</value>
+  </data>
+  <data name="Assistant_Title" xml:space="preserve">
+    <value>עוזר</value>
+  </data>
+  <data name="Assistant_Toggle" xml:space="preserve">
+    <value>הצגה או הסתרה של העוזר</value>
+  </data>
+  <data name="Menu_Tooltip" xml:space="preserve">
+    <value>תפריט</value>
+  </data>
+  <data name="Opt_Theme" xml:space="preserve">
+    <value>ערכת נושא</value>
+  </data>
+  <data name="Opt_ThemeSystem" xml:space="preserve">
+    <value>בהתאם ל-Windows</value>
+  </data>
+  <data name="Opt_ThemeLight" xml:space="preserve">
+    <value>בהיר</value>
+  </data>
+  <data name="Opt_ThemeDark" xml:space="preserve">
+    <value>כהה</value>
+  </data>
+  <data name="Lang_Title" xml:space="preserve">
+    <value>שפה</value>
+  </data>
+  <data name="Lang_System" xml:space="preserve">
+    <value>בהתאם ל-Windows</value>
+  </data>
+  <data name="Lang_Restart" xml:space="preserve">
+    <value>שפת vocabula בהפעלה הבאה: {0}.  להפעיל מחדש עכשיו?</value>
+  </data>
+  <data name="Opt_UserName" xml:space="preserve">
+    <value>השם שיירשם בהיסטוריה של הערכים שיצרת ושינית:</value>
+  </data>
+  <data name="Common_OK" xml:space="preserve">
+    <value>אישור</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>כן</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>לא</value>
+  </data>
+  <data name="Menu_About" xml:space="preserve">
+    <value>אודות vocabula</value>
+  </data>
+  <data name="Menu_Exit" xml:space="preserve">
+    <value>יציאה</value>
+  </data>
+  <data name="Status_Ready" xml:space="preserve">
+    <value>מוכן</value>
+  </data>
+  <data name="Status_Version" xml:space="preserve">
+    <value>גרסה {0}</value>
+  </data>
+  <data name="Status_Termbase" xml:space="preserve">
+    <value>מאגר מונחים: {0}</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>אודות vocabula</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>גרסה {0}</value>
+  </data>
+  <data name="About_Copyright" xml:space="preserve">
+    <value>© {0} multifarious</value>
+  </data>
+  <data name="About_Support" xml:space="preserve">
+    <value>multifarious.filkin.com</value>
+  </data>
+  <data name="About_Close" xml:space="preserve">
+    <value>סגירה</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>משהו השתבש: {0}
+
+הפרטים בקובץ היומן.</value>
+  </data>
+  <data name="Menu_CheckUpdates" xml:space="preserve">
+    <value>בדיקת עדכונים…</value>
+  </data>
+  <data name="Menu_Panels" xml:space="preserve">
+    <value>חלוניות</value>
+  </data>
+  <data name="Opt_Title" xml:space="preserve">
+    <value>הגדרות</value>
+  </data>
+  <data name="Opt_General" xml:space="preserve">
+    <value>כללי</value>
+  </data>
+  <data name="Opt_Updates" xml:space="preserve">
+    <value>עדכונים</value>
+  </data>
+  <data name="Opt_WhenToCheck" xml:space="preserve">
+    <value>מתי לבדוק</value>
+  </data>
+  <data name="Opt_CheckAtStart" xml:space="preserve">
+    <value>בדיקת עדכונים בעת הפעלת vocabula</value>
+  </data>
+  <data name="Opt_CheckManually" xml:space="preserve">
+    <value>בדיקה רק לפי בקשה (תפריט › בדיקת עדכונים…)</value>
+  </data>
+  <data name="Opt_WhichReleases" xml:space="preserve">
+    <value>אילו גרסאות</value>
+  </data>
+  <data name="Opt_Stable" xml:space="preserve">
+    <value>גרסאות יציבות</value>
+  </data>
+  <data name="Opt_Beta" xml:space="preserve">
+    <value>גם גרסאות בטא (גרסאות מוקדמות שעשויות להכיל בעיות)</value>
+  </data>
+  <data name="Opt_CheckNow" xml:space="preserve">
+    <value>בדיקה עכשיו</value>
+  </data>
+  <data name="Opt_UpdatesStatus" xml:space="preserve">
+    <value>זהו vocabula {0}.  {1}  העדכונים מגיעים מ-multifarious.filkin.com, וכל עדכון נבדק מול החתימה של המפרסם לפני ההתקנה.</value>
+  </data>
+  <data name="Opt_LastChecked" xml:space="preserve">
+    <value>הבדיקה האחרונה: {0}.</value>
+  </data>
+  <data name="Opt_NotChecked" xml:space="preserve">
+    <value>עדיין לא נבדק.</value>
+  </data>
+  <data name="Opt_Pages" xml:space="preserve">
+    <value>דפי ההגדרות</value>
+  </data>
+  <data name="Opt_Zoom" xml:space="preserve">
+    <value>זום</value>
+  </data>
+  <data name="Zoom_Level" xml:space="preserve">
+    <value>זום {0:P0}</value>
+  </data>
+  <data name="Opt_ZoomLevel" xml:space="preserve">
+    <value>זום של כל מה שמתחת לסרגל העליון</value>
+  </data>
+  <data name="Opt_ZoomReset" xml:space="preserve">
+    <value>איפוס ל-100%</value>
+  </data>
+  <data name="Opt_ZoomNote" xml:space="preserve">
+    <value>בחלון הראשי: {0} ו-{1} מגדילים ומקטינים, {2} חוזר ל-100%, וגם Ctrl עם גלגלת העכבר משנה את הזום.</value>
+  </data>
+  <data name="Opt_Accessibility" xml:space="preserve">
+    <value>נגישות</value>
+  </data>
+  <data name="Opt_TextSize" xml:space="preserve">
+    <value>גודל טקסט</value>
+  </data>
+  <data name="Opt_FollowTextSize" xml:space="preserve">
+    <value>לפי גודל הטקסט של Windows</value>
+  </data>
+  <data name="Opt_TextSizeNote" xml:space="preserve">
+    <value>גודל הטקסט של Windows כעת {0:P0} (ב-Windows: הגדרות › נגישות › גודל טקסט). כשאפשרות זו מופעלת, הוא מוכפל בזום.</value>
+  </data>
+  <data name="Upd_Title" xml:space="preserve">
+    <value>עדכון תוכנה</value>
+  </data>
+  <data name="Upd_Notice" xml:space="preserve">
+    <value>עדכון זמין</value>
+  </data>
+  <data name="Upd_NoticeTip" xml:space="preserve">
+    <value>vocabula {0} זמין.  יש ללחוץ כדי להוריד ולהתקין אותו.</value>
+  </data>
+  <data name="Upd_NoticeRequiredTip" xml:space="preserve">
+    <value>נדרש vocabula {0}: גרסה זו אינה נתמכת עוד.  יש ללחוץ כדי להוריד ולהתקין אותו.</value>
+  </data>
+  <data name="Upd_Checking" xml:space="preserve">
+    <value>בדיקת עדכונים…</value>
+  </data>
+  <data name="Upd_UpToDate" xml:space="preserve">
+    <value>מותקנת אצלך הגרסה העדכנית ביותר של vocabula ({0}).</value>
+  </data>
+  <data name="Upd_CheckFailed" xml:space="preserve">
+    <value>vocabula לא הצליח לבדוק אם יש עדכונים: {0}</value>
+  </data>
+  <data name="Upd_Installing" xml:space="preserve">
+    <value>התקנת העדכון: vocabula ייסגר ויופעל מחדש.</value>
+  </data>
+  <data name="Upd_Cancelled" xml:space="preserve">
+    <value>העדכון בוטל.  ניתן לבדוק שוב אם יש עדכונים בכל עת.</value>
+  </data>
+  <data name="Upd_Heading" xml:space="preserve">
+    <value>גרסה {0} של vocabula</value>
+  </data>
+  <data name="Upd_HeadingRequired" xml:space="preserve">
+    <value>נדרשת גרסה {0} של vocabula</value>
+  </data>
+  <data name="Upd_AvailableText" xml:space="preserve">
+    <value>עדכון זמין להורדה ולהתקנה.  הגרסה הנוכחית שלך היא {0}.</value>
+  </data>
+  <data name="Upd_RequiredText" xml:space="preserve">
+    <value>הגרסה הנוכחית שלך היא {0}, והיא אינה נתמכת עוד.  יש להתקין גרסה זו כדי להמשיך להשתמש ב-vocabula.</value>
+  </data>
+  <data name="Upd_Published" xml:space="preserve">
+    <value>{0}  תאריך פרסום: {1}.</value>
+  </data>
+  <data name="Upd_Beta" xml:space="preserve">
+    <value>{0}  זוהי גרסת בטא: גרסה מוקדמת שעשויה להכיל בעיות.</value>
+  </data>
+  <data name="Upd_InstallNote" xml:space="preserve">
+    <value>'הורדה והתקנה' מוריד את העדכון ובודק שזו הגרסה המקורית.  אם יש בערך שינויים שלא נשמרו, תופיע שאלה לגביהם, כמו בסגירה, ואז vocabula ייסגר, יתעדכן ויופעל מחדש.</value>
+  </data>
+  <data name="Upd_Install" xml:space="preserve">
+    <value>הורדה והתקנה ({0})</value>
+  </data>
+  <data name="Upd_Later" xml:space="preserve">
+    <value>מאוחר יותר</value>
+  </data>
+  <data name="Upd_Cancel" xml:space="preserve">
+    <value>ביטול</value>
+  </data>
+  <data name="Upd_Megabytes" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="Upd_Downloading" xml:space="preserve">
+    <value>הורדה…</value>
+  </data>
+  <data name="Upd_DownloadingProgress" xml:space="preserve">
+    <value>הורדה… {0}% ({1} מתוך {2})</value>
+  </data>
+  <data name="Upd_Verifying" xml:space="preserve">
+    <value>בדיקה שזו הגרסה המקורית…</value>
+  </data>
+  <data name="Upd_Verified" xml:space="preserve">
+    <value>האימות הושלם.</value>
+  </data>
+  <data name="Upd_DownloadCancelled" xml:space="preserve">
+    <value>ההורדה בוטלה.</value>
+  </data>
+  <data name="Upd_CantInstall" xml:space="preserve">
+    <value>לא ניתן להתקין את העדכון: {0}  לא בוצע שום שינוי.</value>
+  </data>
+  <data name="Upd_WhatsNew" xml:space="preserve">
+    <value>מה חדש</value>
+  </data>
+  <data name="Upd_NoNotes" xml:space="preserve">
+    <value>לא פורסמו הערות גרסה עם גרסה זו.</value>
+  </data>
+  <data name="Upd_NotesLink" xml:space="preserve">
+    <value>הערות גרסה</value>
+  </data>
+  <data name="Upd_ErrInvalidVersion" xml:space="preserve">
+    <value>שרת העדכונים החזיר מספר גרסה לא חוקי.</value>
+  </data>
+  <data name="Upd_ErrNoAnswer" xml:space="preserve">
+    <value>שרת העדכונים לא הגיב בזמן.</value>
+  </data>
+  <data name="Upd_ErrConnection" xml:space="preserve">
+    <value>לא ניתן להתחבר לשרת העדכונים ({0}).</value>
+  </data>
+  <data name="Upd_ErrServerStatus" xml:space="preserve">
+    <value>שרת העדכונים השיב {0} {1}.</value>
+  </data>
+  <data name="Upd_ErrIncomplete" xml:space="preserve">
+    <value>התשובה של שרת העדכונים חלקית.</value>
+  </data>
+  <data name="Upd_ErrOtherProduct" xml:space="preserve">
+    <value>שרת העדכונים תיאר מוצר אחר ({0}).</value>
+  </data>
+  <data name="Upd_ErrDownloadNotOnServer" xml:space="preserve">
+    <value>כתובת ההורדה אינה בשרת העדכונים.</value>
+  </data>
+  <data name="Upd_ErrDownloadStatus" xml:space="preserve">
+    <value>ההורדה נכשלה: {0} {1}.</value>
+  </data>
+  <data name="Upd_ErrSizeWrong" xml:space="preserve">
+    <value>גודל הקובץ שגוי (צפויים {0} בתים, התקבלו {1}).</value>
+  </data>
+  <data name="Upd_ErrSizeTooLong" xml:space="preserve">
+    <value>גודל הקובץ שגוי (יותר מ-{0} הבתים הצפויים).</value>
+  </data>
+  <data name="Upd_ErrFileMissing" xml:space="preserve">
+    <value>הקובץ שהורד חסר.</value>
+  </data>
+  <data name="Upd_ErrHashMismatch" xml:space="preserve">
+    <value>ערך ה-SHA-256 של הקובץ אינו תואם לגרסה.</value>
+  </data>
+  <data name="Upd_ErrUnknownKey" xml:space="preserve">
+    <value>הגרסה חתומה במפתח שגרסה זו אינה מכירה ({0}).  יש להוריד את העדכון מ-multifarious.filkin.com במקום זאת.</value>
+  </data>
+  <data name="Upd_ErrSignatureNotBase64" xml:space="preserve">
+    <value>החתימה של הגרסה אינה Base64 חוקי.</value>
+  </data>
+  <data name="Upd_ErrSignatureBad" xml:space="preserve">
+    <value>אימות החתימה של הגרסה נכשל.</value>
+  </data>
+  <data name="Upd_ErrSignatureUnchecked" xml:space="preserve">
+    <value>לא ניתן לבדוק את החתימה של הגרסה ({0}).</value>
+  </data>
+  <data name="TbErr_NotFound" xml:space="preserve">
+    <value>{0} לא נמצא.</value>
+  </data>
+  <data name="TbErr_AlreadyExists" xml:space="preserve">
+    <value>כבר קיים קובץ בשם {0}.</value>
+  </data>
+  <data name="TbErr_NotATermbase" xml:space="preserve">
+    <value>{0} אינו מאגר מונחים ש-vocabula יכולה לפתוח ({1}).</value>
+  </data>
+  <data name="TbErr_MissingTables" xml:space="preserve">
+    <value>{0} אינו מאגר מונחים: חסרות בו טבלאות שיש בכל מאגר מונחים ({1}).</value>
+  </data>
+  <data name="TbErr_NoDefinition" xml:space="preserve">
+    <value>בקובץ {0} אין הגדרת מאגר מונחים.</value>
+  </data>
+  <data name="TbErr_DefinitionUnreadable" xml:space="preserve">
+    <value>בקובץ {0} יש הגדרת מאגר מונחים ש-vocabula אינה יכולה לקרוא ({1}).</value>
+  </data>
+  <data name="TbErr_DefinitionIncomplete" xml:space="preserve">
+    <value>בקובץ {0} יש הגדרת מאגר מונחים ש-vocabula אינה יכולה לקרוא: אין בה רכיב {1}.</value>
+  </data>
+  <data name="TbErr_EntryLocked" xml:space="preserve">
+    <value>ערך {0} נעול על ידי תוכנה אחרת.</value>
+  </data>
+  <data name="TbErr_EntryChanged" xml:space="preserve">
+    <value>תוכנה אחרת שינתה את ערך {0}.</value>
+  </data>
+  <data name="TbErr_EntryDeleted" xml:space="preserve">
+    <value>תוכנה אחרת מחקה את ערך {0}.</value>
+  </data>
+  <data name="TbErr_NoIndex" xml:space="preserve">
+    <value>אין במאגר המונחים אינדקס עבור {0} ({1}).</value>
+  </data>
+  <data name="TbWarn_NoSchema" xml:space="preserve">
+    <value>אין סכימה בהגדרת מאגר המונחים; ייתכן שתוכנות אחרות לא יפתחו את מאגר המונחים.</value>
+  </data>
+  <data name="TbWarn_LanguageWithoutIndex" xml:space="preserve">
+    <value>השפה {0} ({1}) מופיעה בהגדרת מאגר המונחים, אבל אין לה אינדקס.</value>
+  </data>
+  <data name="TbWarn_NoName" xml:space="preserve">
+    <value>אין שם למאגר המונחים; ייתכן שתוכנות אחרות יציגו אותו בלי שם.</value>
+  </data>
+  <data name="Br_View" xml:space="preserve">
+    <value>תצוגה</value>
+  </data>
+  <data name="Br_ViewTerms" xml:space="preserve">
+    <value>מונחים בלבד</value>
+  </data>
+  <data name="Br_ViewTermFields" xml:space="preserve">
+    <value>מונחים ושדות מונח</value>
+  </data>
+  <data name="Br_ViewFull" xml:space="preserve">
+    <value>הערך המלא</value>
+  </data>
+  <data name="Br_Layout" xml:space="preserve">
+    <value>פריסה</value>
+  </data>
+  <data name="Br_LayoutTip" xml:space="preserve">
+    <value>היכן נמצאים שדות הערך וכיצד השפות מסודרות</value>
+  </data>
+  <data name="Br_PlaceAbove" xml:space="preserve">
+    <value>מעל השפות</value>
+  </data>
+  <data name="Br_PlaceBelow" xml:space="preserve">
+    <value>מתחת לשפות</value>
+  </data>
+  <data name="Br_PlaceBeside" xml:space="preserve">
+    <value>לצד השפות</value>
+  </data>
+  <data name="Br_PlaceOff" xml:space="preserve">
+    <value>כבוי (מוצג לפי בקשה)</value>
+  </data>
+  <data name="Br_SideBySide" xml:space="preserve">
+    <value>שפת המקור ושפת היעד זו לצד זו</value>
+  </data>
+  <data name="Br_SourceTargetOnly" xml:space="preserve">
+    <value>שפות המקור והיעד בלבד</value>
+  </data>
+  <data name="Br_Compact" xml:space="preserve">
+    <value>מרווח צפוף</value>
+  </data>
+  <data name="Entry_Fields" xml:space="preserve">
+    <value>שדות הערך</value>
+  </data>
+  <data name="Entry_FieldCount" xml:space="preserve">
+    <value>שדות: {0}</value>
+  </data>
+  <data name="Entry_TermCount" xml:space="preserve">
+    <value>מונחים: {0}</value>
+  </data>
+  <data name="Entry_TermFields" xml:space="preserve">
+    <value>השדות של {0}</value>
+  </data>
+  <data name="Entry_FoldTip" xml:space="preserve">
+    <value>קיפול (Enter או רווח)</value>
+  </data>
+  <data name="Entry_UnfoldTip" xml:space="preserve">
+    <value>הצגה (Enter או רווח)</value>
+  </data>
+  <data name="Opt_EntryView" xml:space="preserve">
+    <value>תצוגת ערך</value>
+  </data>
+  <data name="Opt_EntryViewNote" xml:space="preserve">
+    <value>סרגל הכלים של הערך בחלונית המונחים מציע את אותן אפשרויות, ברשימת התצוגה ובתפריט הפריסה. מקטעים מקופלים נשמרים לפי שפה, לכל הערכים.</value>
+  </data>
+  <data name="Br_DeleteKey" xml:space="preserve">
+    <value>{0} ברשימה</value>
+  </data>
+  <data name="Key_Tip" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Key_Ctrl" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="Key_Shift" xml:space="preserve">
+    <value>Shift</value>
+  </data>
+  <data name="Key_Alt" xml:space="preserve">
+    <value>Alt</value>
+  </data>
+  <data name="Key_Del" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="Key_Ins" xml:space="preserve">
+    <value>Ins</value>
+  </data>
+  <data name="Key_Esc" xml:space="preserve">
+    <value>Esc</value>
+  </data>
+  <data name="Key_Left" xml:space="preserve">
+    <value>חץ שמאלה</value>
+  </data>
+  <data name="Key_Right" xml:space="preserve">
+    <value>חץ ימינה</value>
+  </data>
+  <data name="Key_Up" xml:space="preserve">
+    <value>חץ למעלה</value>
+  </data>
+  <data name="Key_Down" xml:space="preserve">
+    <value>חץ למטה</value>
+  </data>
+  <data name="Key_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Key_End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Key_PageUp" xml:space="preserve">
+    <value>Page Up</value>
+  </data>
+  <data name="Key_PageDown" xml:space="preserve">
+    <value>Page Down</value>
+  </data>
+  <data name="Key_Backspace" xml:space="preserve">
+    <value>Backspace</value>
+  </data>
+  <data name="Key_Plus" xml:space="preserve">
+    <value>פלוס</value>
+  </data>
+  <data name="Key_Minus" xml:space="preserve">
+    <value>מינוס</value>
+  </data>
+  <data name="Kb_Title" xml:space="preserve">
+    <value>מקשי קיצור</value>
+  </data>
+  <data name="Kb_Search" xml:space="preserve">
+    <value>חיפוש מקשי קיצור</value>
+  </data>
+  <data name="Kb_ResetAll" xml:space="preserve">
+    <value>איפוס הכול</value>
+  </data>
+  <data name="Kb_AllReset" xml:space="preserve">
+    <value>כל מקשי הקיצור חזרו לברירת המחדל. אישור שומר זאת.</value>
+  </data>
+  <data name="Kb_ScopeWindow" xml:space="preserve">
+    <value>בכל מקום</value>
+  </data>
+  <data name="Kb_ScopeTermbases" xml:space="preserve">
+    <value>סביבת העבודה של מאגרי המונחים</value>
+  </data>
+  <data name="Kb_ScopeTermsList" xml:space="preserve">
+    <value>רשימת המונחים</value>
+  </data>
+  <data name="Kb_ScopeEditor" xml:space="preserve">
+    <value>עורך הערכים</value>
+  </data>
+  <data name="Kb_Change" xml:space="preserve">
+    <value>שינוי</value>
+  </data>
+  <data name="Kb_ChangeFor" xml:space="preserve">
+    <value>שינוי מקש הקיצור של {0}</value>
+  </data>
+  <data name="Kb_Reset" xml:space="preserve">
+    <value>איפוס</value>
+  </data>
+  <data name="Kb_ResetFor" xml:space="preserve">
+    <value>איפוס מקש הקיצור של {0}</value>
+  </data>
+  <data name="Kb_Remove" xml:space="preserve">
+    <value>הסרה</value>
+  </data>
+  <data name="Kb_RemoveFor" xml:space="preserve">
+    <value>הסרת מקש הקיצור של {0}</value>
+  </data>
+  <data name="Kb_None" xml:space="preserve">
+    <value>ללא</value>
+  </data>
+  <data name="Kb_PressKeys" xml:space="preserve">
+    <value>יש ללחוץ על מקשים…</value>
+  </data>
+  <data name="Kb_Recording" xml:space="preserve">
+    <value>יש ללחוץ על מקש הקיצור החדש של {0}. ‏Esc או Tab עוצרים.</value>
+  </data>
+  <data name="Kb_NotChanged" xml:space="preserve">
+    <value>לא שונה.</value>
+  </data>
+  <data name="Kb_ProblemFixed" xml:space="preserve">
+    <value>לא ניתן להשתמש ב-{0}: ‏Windows, קוראי מסך או ההקלדה מסתמכים עליו.</value>
+  </data>
+  <data name="Kb_ProblemNeedsModifier" xml:space="preserve">
+    <value>{0} משמש להקלדה. יש להוסיף Ctrl או Alt.</value>
+  </data>
+  <data name="Kb_ConflictQuestion" xml:space="preserve">
+    <value>{0} כבר משמש כמקש הקיצור של {1}. להחליף ביניהם, כך ש-{2} יקבל את {0} ו-{1} יקבל את מקש הקיצור הקודם של {2}?</value>
+  </data>
+  <data name="Kb_Changed" xml:space="preserve">
+    <value>{0}: {1}. אישור שומר זאת.</value>
+  </data>
+  <data name="Kb_FixedNote" xml:space="preserve">
+    <value>מקשים קבועים שאי אפשר לשנות: Tab,‏ Enter,‏ Esc, רווח ומקשי החצים; Enter,‏ Esc וחץ למטה בתיבת החיפוש; Ctrl+Tab בהגדרות; Ctrl+A,‏ C,‏ V,‏ X,‏ Y ו-Z.</value>
+  </data>
+  <data name="Kb_Settings" xml:space="preserve">
+    <value>פתיחת ההגדרות</value>
+  </data>
+  <data name="Kb_Panels" xml:space="preserve">
+    <value>הצגת רשימת החלוניות</value>
+  </data>
+  <data name="Kb_NextPanel" xml:space="preserve">
+    <value>החלונית הבאה</value>
+  </data>
+  <data name="Kb_PreviousPanel" xml:space="preserve">
+    <value>החלונית הקודמת</value>
+  </data>
+  <data name="Kb_FoldPanel" xml:space="preserve">
+    <value>קיפול או פתיחה של החלונית</value>
+  </data>
+  <data name="Kb_ClosePanel" xml:space="preserve">
+    <value>סגירת החלונית</value>
+  </data>
+  <data name="Kb_ZoomIn" xml:space="preserve">
+    <value>הגדלה</value>
+  </data>
+  <data name="Kb_ZoomOut" xml:space="preserve">
+    <value>הקטנה</value>
+  </data>
+  <data name="Kb_ZoomReset" xml:space="preserve">
+    <value>זום ל-100%</value>
+  </data>
+  <data name="Kb_Open" xml:space="preserve">
+    <value>פתיחת מאגר מונחים</value>
+  </data>
+  <data name="Kb_FindTerms" xml:space="preserve">
+    <value>חיפוש מונחים</value>
+  </data>
+  <data name="Kb_New" xml:space="preserve">
+    <value>ערך חדש</value>
+  </data>
+  <data name="Kb_Edit" xml:space="preserve">
+    <value>עריכת הערך</value>
+  </data>
+  <data name="Kb_Back" xml:space="preserve">
+    <value>אחורה</value>
+  </data>
+  <data name="Kb_Forward" xml:space="preserve">
+    <value>קדימה</value>
+  </data>
+  <data name="Kb_ToggleList" xml:space="preserve">
+    <value>קיפול רשימת המונחים או החזרתה</value>
+  </data>
+  <data name="Kb_ViewTerms" xml:space="preserve">
+    <value>תצוגה: מונחים בלבד</value>
+  </data>
+  <data name="Kb_ViewTermFields" xml:space="preserve">
+    <value>תצוגה: מונחים ושדות מונח</value>
+  </data>
+  <data name="Kb_ViewFull" xml:space="preserve">
+    <value>תצוגה: הערך המלא</value>
+  </data>
+  <data name="Kb_History" xml:space="preserve">
+    <value>הצגה או הסתרה של ההיסטוריה</value>
+  </data>
+  <data name="Kb_Delete" xml:space="preserve">
+    <value>מחיקת הערך</value>
+  </data>
+  <data name="Kb_Save" xml:space="preserve">
+    <value>שמירת הערך</value>
+  </data>
+  <data name="Kb_Cancel" xml:space="preserve">
+    <value>יציאה ללא שמירה</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>העזרה של vocabula</value>
+  </data>
+  <data name="Menu_Help" xml:space="preserve">
+    <value>עזרה</value>
+  </data>
+  <data name="Help_Contents" xml:space="preserve">
+    <value>תוכן העניינים</value>
+  </data>
+  <data name="Help_Search" xml:space="preserve">
+    <value>חיפוש בעזרה</value>
+  </data>
+  <data name="Help_NoResults" xml:space="preserve">
+    <value>אין דף שמכיל את כל המילים.</value>
+  </data>
+  <data name="Help_Missing" xml:space="preserve">
+    <value>דף העזרה הזה חסר: {0}</value>
+  </data>
+  <data name="Help_Command" xml:space="preserve">
+    <value>פקודה</value>
+  </data>
+  <data name="Help_Shortcut" xml:space="preserve">
+    <value>מקש קיצור</value>
+  </data>
+  <data name="Help_Default" xml:space="preserve">
+    <value>ברירת מחדל</value>
+  </data>
+  <data name="Help_FixedKeys" xml:space="preserve">
+    <value>מקשים קבועים</value>
+  </data>
+  <data name="Kb_Help" xml:space="preserve">
+    <value>פתיחת העזרה</value>
+  </data>
+  <data name="Kb_ScopeHelp" xml:space="preserve">
+    <value>חלון העזרה</value>
+  </data>
+  <data name="Kb_HelpBack" xml:space="preserve">
+    <value>אחורה בעזרה</value>
+  </data>
+  <data name="Kb_HelpForward" xml:space="preserve">
+    <value>קדימה בעזרה</value>
+  </data>
+  <data name="Ft_Title" xml:space="preserve">
+    <value>קובצי מאגרי מונחים</value>
+  </data>
+  <data name="Ft_OpensWith" xml:space="preserve">
+    <value>קובצי {0} נפתחים באמצעות {1}.</value>
+  </data>
+  <data name="Ft_OpensWithVocabula" xml:space="preserve">
+    <value>קובצי {0} נפתחים באמצעות vocabula.</value>
+  </data>
+  <data name="Ft_OpensWithNothing" xml:space="preserve">
+    <value>אין עדיין תוכנית שפותחת קובצי {0}.</value>
+  </data>
+  <data name="Ft_Use" xml:space="preserve">
+    <value>שימוש ב-vocabula</value>
+  </data>
+  <data name="Ft_UseFor" xml:space="preserve">
+    <value>שימוש ב-vocabula עבור קובצי {0}</value>
+  </data>
+  <data name="Ft_Done" xml:space="preserve">
+    <value>vocabula פותחת עכשיו קובצי {0}.</value>
+  </data>
+  <data name="Ft_WindowsChoice" xml:space="preserve">
+    <value>Windows שומרת את התוכנית שבחרת עבור קובצי {0}. יש לבחור ב-vocabula בדף "אפליקציות ברירת מחדל" של Windows, שנפתח עכשיו.</value>
+  </data>
+  <data name="Ft_TypeName" xml:space="preserve">
+    <value>מאגר מונחים של vocabula</value>
+  </data>
+  <data name="Ft_RegisteredOnly" xml:space="preserve">
+    <value>קובצי {0} רשומים בשם "{1}", אך אין תוכנית שפותחת אותם.</value>
+  </data>
+  <data name="Def_NewTitle" xml:space="preserve">
+    <value>מאגר מונחים חדש</value>
+  </data>
+  <data name="Def_EditTitle" xml:space="preserve">
+    <value>הגדרת מאגר המונחים - {0}</value>
+  </data>
+  <data name="Def_NewMenu" xml:space="preserve">
+    <value>מאגר מונחים חדש…</value>
+  </data>
+  <data name="Def_NewTip" xml:space="preserve">
+    <value>מאגר מונחים חדש</value>
+  </data>
+  <data name="Def_Menu" xml:space="preserve">
+    <value>הגדרת מאגר המונחים…</value>
+  </data>
+  <data name="Def_Create" xml:space="preserve">
+    <value>יצירת מאגר המונחים</value>
+  </data>
+  <data name="Def_Save" xml:space="preserve">
+    <value>שמירה</value>
+  </data>
+  <data name="Def_Created" xml:space="preserve">
+    <value>{0} נוצר.</value>
+  </data>
+  <data name="Def_Saved" xml:space="preserve">
+    <value>ההגדרה של {0} נשמרה.</value>
+  </data>
+  <data name="Def_CreateFailed" xml:space="preserve">
+    <value>לא ניתן ליצור את {0}: {1}</value>
+  </data>
+  <data name="Def_SaveFailed" xml:space="preserve">
+    <value>לא ניתן לשמור את ההגדרה של {0}: {1}</value>
+  </data>
+  <data name="Def_FinishEditing" xml:space="preserve">
+    <value>יש לשמור או לבטל קודם את הערך שבעריכה. העורך פועל לפי ההגדרה הנוכחית של מאגר המונחים.</value>
+  </data>
+  <data name="Def_Discard" xml:space="preserve">
+    <value>לסגור בלי לשמור את השינויים האלה?</value>
+  </data>
+  <data name="Def_DefaultName" xml:space="preserve">
+    <value>מאגר מונחים חדש</value>
+  </data>
+  <data name="Def_CopyName" xml:space="preserve">
+    <value>{0} (עותק)</value>
+  </data>
+  <data name="Def_StartTitle" xml:space="preserve">
+    <value>נקודת התחלה</value>
+  </data>
+  <data name="Def_StartEmpty" xml:space="preserve">
+    <value>ריק</value>
+  </data>
+  <data name="Def_StartEmptyText" xml:space="preserve">
+    <value>שפה אחת וללא שדות. מוסיפים את מה שצריך.</value>
+  </data>
+  <data name="Def_StartGlossary" xml:space="preserve">
+    <value>מילון מונחים דו-לשוני</value>
+  </data>
+  <data name="Def_StartGlossaryText" xml:space="preserve">
+    <value>תחום והערה לכל ערך, ומצב לכל מונח.</value>
+  </data>
+  <data name="Def_StartMultilingual" xml:space="preserve">
+    <value>מאגר מונחים רב-לשוני</value>
+  </data>
+  <data name="Def_StartMultilingualText" xml:space="preserve">
+    <value>הגדרות ומקורות לכל שפה; מצב, חלק דיבר, הקשר והערות לכל מונח.</value>
+  </data>
+  <data name="Def_StartCopy" xml:space="preserve">
+    <value>העתקת מאגר מונחים</value>
+  </data>
+  <data name="Def_StartCopyText" xml:space="preserve">
+    <value>השפות והשדות של מאגר מונחים פתוח.</value>
+  </data>
+  <data name="Def_CopyFrom" xml:space="preserve">
+    <value>העתקה מ</value>
+  </data>
+  <data name="Def_ReplaceStart" xml:space="preserve">
+    <value>להתחיל מחדש מ"{0}"? השפות והשדות שנבחרו עד עכשיו יוחלפו.</value>
+  </data>
+  <data name="Def_GeneralTitle" xml:space="preserve">
+    <value>שם וקובץ</value>
+  </data>
+  <data name="Def_Name" xml:space="preserve">
+    <value>שם</value>
+  </data>
+  <data name="Def_Description" xml:space="preserve">
+    <value>תיאור</value>
+  </data>
+  <data name="Def_Copyright" xml:space="preserve">
+    <value>זכויות יוצרים</value>
+  </data>
+  <data name="Def_File" xml:space="preserve">
+    <value>קובץ</value>
+  </data>
+  <data name="Def_FileTitle" xml:space="preserve">
+    <value>שמירת מאגר המונחים החדש בשם</value>
+  </data>
+  <data name="Def_Browse" xml:space="preserve">
+    <value>עיון…</value>
+  </data>
+  <data name="Def_LanguagesTitle" xml:space="preserve">
+    <value>שפות</value>
+  </data>
+  <data name="Def_LanguagesCaption" xml:space="preserve">
+    <value>יש להקליד שם או קוד של שפה, כמו גרמנית או de-CH, ולהקיש Enter.</value>
+  </data>
+  <data name="Def_AddLanguage" xml:space="preserve">
+    <value>הוספת שפה</value>
+  </data>
+  <data name="Def_AddLanguageHint" xml:space="preserve">
+    <value>יש להקליד שם או קוד של שפה; החץ למטה בוחר מהרשימה.</value>
+  </data>
+  <data name="Def_LanguageMatches" xml:space="preserve">
+    <value>שפות מתאימות</value>
+  </data>
+  <data name="Def_NoLanguages" xml:space="preserve">
+    <value>אין עדיין שפות.</value>
+  </data>
+  <data name="Def_RemoveLanguage" xml:space="preserve">
+    <value>הסרת {0}</value>
+  </data>
+  <data name="Def_PathEmpty" xml:space="preserve">
+    <value>יש לבחור קובץ למאגר המונחים.</value>
+  </data>
+  <data name="Def_PathNotTtb" xml:space="preserve">
+    <value>שם הקובץ חייב להסתיים ב-.ttb.</value>
+  </data>
+  <data name="Def_PathExists" xml:space="preserve">
+    <value>{0} כבר קיים. יש לבחור שם אחר.</value>
+  </data>
+  <data name="Def_AndMore" xml:space="preserve">
+    <value>{0} (ועוד {1})</value>
+  </data>
+  <data name="Def_CloseElsewhere" xml:space="preserve">
+    <value>יש לסגור קודם את מאגר המונחים בתוכניות אחרות: הן שומרות את ההגדרה שלו כל עוד הוא פתוח.</value>
+  </data>
+  <data name="Def_FieldsTitle" xml:space="preserve">
+    <value>שדות</value>
+  </data>
+  <data name="Def_FieldsCaption" xml:space="preserve">
+    <value>יש להוסיף כל שדה במקום שאליו הוא שייך. פתיחת שדה מאפשרת לשנות את הסוג, הערכים והכללים שלו; כדי להזיז אותו, גוררים אותו או משתמשים בלחצנים שלו.</value>
+  </data>
+  <data name="Def_EntryLevel" xml:space="preserve">
+    <value>ערך</value>
+  </data>
+  <data name="Def_EntryLevelCaption" xml:space="preserve">
+    <value>פעם אחת לכל ערך, כמו תחום</value>
+  </data>
+  <data name="Def_LanguageLevel" xml:space="preserve">
+    <value>כל שפה</value>
+  </data>
+  <data name="Def_LanguageLevelCaption" xml:space="preserve">
+    <value>לכל שפה של ערך, כמו הגדרה</value>
+  </data>
+  <data name="Def_TermLevel" xml:space="preserve">
+    <value>כל מונח</value>
+  </data>
+  <data name="Def_TermLevelCaption" xml:space="preserve">
+    <value>לכל מונח, כמו המצב שלו</value>
+  </data>
+  <data name="Def_NoFieldsHere" xml:space="preserve">
+    <value>אין כאן שדות.</value>
+  </data>
+  <data name="Def_AddField" xml:space="preserve">
+    <value>הוספת שדה</value>
+  </data>
+  <data name="Def_AddSubField" xml:space="preserve">
+    <value>הוספת שדה משנה</value>
+  </data>
+  <data name="Def_NewField" xml:space="preserve">
+    <value>שדה חדש</value>
+  </data>
+  <data name="Def_ExistingField" xml:space="preserve">
+    <value>שדה של מאגר המונחים הזה</value>
+  </data>
+  <data name="Def_FieldName" xml:space="preserve">
+    <value>שדה {0}</value>
+  </data>
+  <data name="Def_DragTip" xml:space="preserve">
+    <value>גוררים כדי להזיז</value>
+  </data>
+  <data name="Def_MoveUp" xml:space="preserve">
+    <value>הזזת {0} למעלה</value>
+  </data>
+  <data name="Def_MoveDown" xml:space="preserve">
+    <value>הזזת {0} למטה</value>
+  </data>
+  <data name="Def_MoveTo" xml:space="preserve">
+    <value>הזזת {0} אל…</value>
+  </data>
+  <data name="Def_RemoveField" xml:space="preserve">
+    <value>הסרת {0}</value>
+  </data>
+  <data name="Def_FieldUsedHere" xml:space="preserve">
+    <value>בשימוש כאן ב-{0} ערכים, ולכן הוא נשאר.</value>
+  </data>
+  <data name="Def_Required" xml:space="preserve">
+    <value>חובה</value>
+  </data>
+  <data name="Def_CanRepeat" xml:space="preserve">
+    <value>ניתן לחזור עליו</value>
+  </data>
+  <data name="Def_SubFieldCount" xml:space="preserve">
+    <value>{0} שדות משנה</value>
+  </data>
+  <data name="Def_InEntries" xml:space="preserve">
+    <value>ב-{0} ערכים</value>
+  </data>
+  <data name="Def_OpenDetails" xml:space="preserve">
+    <value>הצגת פרטים</value>
+  </data>
+  <data name="Def_CloseDetails" xml:space="preserve">
+    <value>הסתרת פרטים</value>
+  </data>
+  <data name="Def_FieldNameLabel" xml:space="preserve">
+    <value>שם השדה</value>
+  </data>
+  <data name="Def_Type" xml:space="preserve">
+    <value>סוג</value>
+  </data>
+  <data name="Def_TypeFixed" xml:space="preserve">
+    <value>ערכים משתמשים בשדה הזה, ולכן הסוג שלו נשאר.</value>
+  </data>
+  <data name="Def_TypePicklist" xml:space="preserve">
+    <value>רשימת בחירה</value>
+  </data>
+  <data name="Def_Values" xml:space="preserve">
+    <value>ערכים</value>
+  </data>
+  <data name="Def_NewValue" xml:space="preserve">
+    <value>ערך חדש</value>
+  </data>
+  <data name="Def_NewValueTip" xml:space="preserve">
+    <value>יש להקליד ערך ולהקיש Enter.</value>
+  </data>
+  <data name="Def_AddValue" xml:space="preserve">
+    <value>הוספה</value>
+  </data>
+  <data name="Def_RemoveValue" xml:space="preserve">
+    <value>הסרת {0}</value>
+  </data>
+  <data name="Def_AlsoAt" xml:space="preserve">
+    <value>נמצא גם ב: {0}. הסוג והערכים משותפים.</value>
+  </data>
+  <data name="Def_RequiredLong" xml:space="preserve">
+    <value>חובה: כל ערך צריך אותו כאן</value>
+  </data>
+  <data name="Def_CanRepeatLong" xml:space="preserve">
+    <value>ניתן לחזור עליו: כאן מותר יותר מאחד</value>
+  </data>
+  <data name="Def_History" xml:space="preserve">
+    <value>שמירת ההיסטוריה שלו</value>
+  </data>
+  <data name="Def_FieldDescription" xml:space="preserve">
+    <value>תיאור</value>
+  </data>
+  <data name="Def_SubFields" xml:space="preserve">
+    <value>שדות משנה</value>
+  </data>
+  <data name="Def_Preview" xml:space="preserve">
+    <value>תצוגה מקדימה</value>
+  </data>
+  <data name="Def_PreviewEntry" xml:space="preserve">
+    <value>ערך</value>
+  </data>
+  <data name="Def_PreviewEditor" xml:space="preserve">
+    <value>עורך</value>
+  </data>
+  <data name="Def_PreviewCaption" xml:space="preserve">
+    <value>ערך לדוגמה, מוצג כפי שיוצגו הערכים.</value>
+  </data>
+  <data name="Def_PreviewEmptyTitle" xml:space="preserve">
+    <value>אין עדיין מה להציג</value>
+  </data>
+  <data name="Def_PreviewEmptyText" xml:space="preserve">
+    <value>יש להוסיף שפה כדי לראות ערך לדוגמה.</value>
+  </data>
+  <data name="Def_PreviewEditorIncomplete" xml:space="preserve">
+    <value>העורך יוצג כשההגדרה תהיה שלמה.</value>
+  </data>
+  <data name="Def_SampleTerm" xml:space="preserve">
+    <value>מונח לדוגמה</value>
+  </data>
+  <data name="Def_SampleValue" xml:space="preserve">
+    <value>דוגמה ל{0}</value>
+  </data>
+  <data name="Def_SampleFile" xml:space="preserve">
+    <value>picture.png</value>
+  </data>
+  <data name="Kb_NewTermbase" xml:space="preserve">
+    <value>מאגר מונחים חדש</value>
+  </data>
+  <data name="Dp_NoName" xml:space="preserve">
+    <value>יש לתת שם למאגר המונחים.</value>
+  </data>
+  <data name="Dp_NoLanguages" xml:space="preserve">
+    <value>יש להוסיף שפה אחת לפחות.</value>
+  </data>
+  <data name="Dp_LanguageTwice" xml:space="preserve">
+    <value>{0} מופיעה פעמיים.</value>
+  </data>
+  <data name="Dp_FieldNoName" xml:space="preserve">
+    <value>לאחד השדות אין שם.</value>
+  </data>
+  <data name="Dp_FieldTwice" xml:space="preserve">
+    <value>יש שני שדות בשם {0}.</value>
+  </data>
+  <data name="Dp_PicklistEmpty" xml:space="preserve">
+    <value>ברשימת הבחירה {0} אין ערכים.</value>
+  </data>
+  <data name="Dp_PicklistValueTwice" xml:space="preserve">
+    <value>ב-{0} הערך {1} מופיע פעמיים.</value>
+  </data>
+  <data name="Dp_NameCharacter" xml:space="preserve">
+    <value>{0} מכיל | או ', ומאגרי מונחים לא יכולים לשמור אותם בשמות.</value>
+  </data>
+  <data name="Dp_PlacedTwice" xml:space="preserve">
+    <value>{0} מופיע פעמיים באותו מקום.</value>
+  </data>
+  <data name="Dp_PlacedNotDefined" xml:space="preserve">
+    <value>{0} ממוקם אך אינו מוגדר.</value>
+  </data>
+  <data name="TbErr_LanguageInUse" xml:space="preserve">
+    <value>לא ניתן להסיר את {0}: יש בה {1} מונחים.</value>
+  </data>
+  <data name="TbErr_FieldInUse" xml:space="preserve">
+    <value>לא ניתן להסיר את השדה {0}: {1} ערכים משתמשים בו.</value>
+  </data>
+  <data name="TbErr_FieldTypeInUse" xml:space="preserve">
+    <value>לא ניתן לשנות את הסוג של השדה {0}: ערכים משתמשים בו.</value>
+  </data>
+  <data name="TbErr_PicklistValueInUse" xml:space="preserve">
+    <value>לא ניתן להסיר את הערך {1} מ-{0}: ערכים משתמשים בו.</value>
+  </data>
+  <data name="TbErr_FieldPlaceInUse" xml:space="preserve">
+    <value>לא ניתן להזיז או להסיר את השדה {0}: {1} ערכים משתמשים בו במקומו.</value>
+  </data>
+  <data name="TbErr_DefinitionInvalid" xml:space="preserve">
+    <value>הגדרת מאגר המונחים אינה שלמה ({0}).</value>
+  </data>
+  <data name="Tpl_Subject" xml:space="preserve">
+    <value>תחום</value>
+  </data>
+  <data name="Tpl_Note" xml:space="preserve">
+    <value>הערה</value>
+  </data>
+  <data name="Tpl_Status" xml:space="preserve">
+    <value>מצב</value>
+  </data>
+  <data name="Tpl_Preferred" xml:space="preserve">
+    <value>מועדף</value>
+  </data>
+  <data name="Tpl_Admitted" xml:space="preserve">
+    <value>מותר</value>
+  </data>
+  <data name="Tpl_Forbidden" xml:space="preserve">
+    <value>אסור</value>
+  </data>
+  <data name="Tpl_Definition" xml:space="preserve">
+    <value>הגדרה</value>
+  </data>
+  <data name="Tpl_Source" xml:space="preserve">
+    <value>מקור</value>
+  </data>
+  <data name="Tpl_PartOfSpeech" xml:space="preserve">
+    <value>חלק דיבר</value>
+  </data>
+  <data name="Tpl_Noun" xml:space="preserve">
+    <value>שם עצם</value>
+  </data>
+  <data name="Tpl_Verb" xml:space="preserve">
+    <value>פועל</value>
+  </data>
+  <data name="Tpl_Adjective" xml:space="preserve">
+    <value>שם תואר</value>
+  </data>
+  <data name="Tpl_Adverb" xml:space="preserve">
+    <value>תואר הפועל</value>
+  </data>
+  <data name="Tpl_Other" xml:space="preserve">
+    <value>אחר</value>
+  </data>
+  <data name="Tpl_Context" xml:space="preserve">
+    <value>הקשר</value>
+  </data>
+  <data name="Tpl_Image" xml:space="preserve">
+    <value>תמונה</value>
+  </data>
+  <data name="Opt_Languages" xml:space="preserve">
+    <value>שפות</value>
+  </data>
+  <data name="Opt_ShowFlags" xml:space="preserve">
+    <value>הצגת דגלים ליד השפות</value>
+  </data>
+  <data name="Opt_ShowFlagsNote" xml:space="preserve">
+    <value>הדגל של שפה הוא דגל המדינה שלה, או דגל מקובל לשפה בלי מדינה (בריטניה לאנגלית). כשאין דגל מתאים (ערבית, אספרנטו, לטינית), מוצג במקומו קוד השפה. השם והקוד מוצגים תמיד לידו.</value>
+  </data>
+  <data name="About_Flags" xml:space="preserve">
+    <value>דגלים: {0}, {1}, ברישיון MIT.</value>
+  </data>
+  <data name="About_Notices" xml:space="preserve">
+    <value>הודעות צד שלישי</value>
+  </data>
+  <data name="Def_EffectsTitle" xml:space="preserve">
+    <value>שינויים בערכים</value>
+  </data>
+  <data name="Def_EffectsCaption" xml:space="preserve">
+    <value>מתבצעים בשמירה, כולם יחד: אם משהו משתבש, דבר אינו משתנה. כל ערך שמשתנה מקבל את שמך בהיסטוריה שלו.</value>
+  </data>
+  <data name="Def_EditLanguage" xml:space="preserve">
+    <value>שינוי {0}</value>
+  </data>
+  <data name="Def_LanguageEntriesFollow" xml:space="preserve">
+    <value>שינוי השם או הקוד: {0} המונחים שלה יתעדכנו בשמירה.</value>
+  </data>
+  <data name="Def_LanguageTermsGo" xml:space="preserve">
+    <value>הסרה: {0} המונחים שלה יוסרו מהערכים בשמירה.</value>
+  </data>
+  <data name="Def_LanguageNameLabel" xml:space="preserve">
+    <value>שם</value>
+  </data>
+  <data name="Def_LanguageCodeLabel" xml:space="preserve">
+    <value>קוד</value>
+  </data>
+  <data name="Def_ChangeLanguage" xml:space="preserve">
+    <value>שינוי</value>
+  </data>
+  <data name="Def_FieldRemovedFrom" xml:space="preserve">
+    <value>הסרה: {0} ערכים יאבדו אותו בשמירה.</value>
+  </data>
+  <data name="Def_NameFollows" xml:space="preserve">
+    <value>{0} ערכים משתמשים בשדה הזה: הם יקבלו את השם החדש בשמירה.</value>
+  </data>
+  <data name="Def_RenameValue" xml:space="preserve">
+    <value>שינוי השם של {0}</value>
+  </data>
+  <data name="Def_ValueEntriesAsked" xml:space="preserve">
+    <value>ערכים משתמשים בערך הזה: בהסרתו תישאל מה הם יקבלו במקומו.</value>
+  </data>
+  <data name="Def_ValueReplaceTitle" xml:space="preserve">
+    <value>ערכים עם {0} יקבלו:</value>
+  </data>
+  <data name="Def_ValueNothing" xml:space="preserve">
+    <value>ללא ערך (השדה יוסר מהם)</value>
+  </data>
+  <data name="Def_ConfirmChanges" xml:space="preserve">
+    <value>לשמור את ההגדרה ולשנות את הערכים?
+
+{0}
+
+לא ניתן לבטל פעולה זו.</value>
+  </data>
+  <data name="Eff_RenameLanguage" xml:space="preserve">
+    <value>שינוי שם השפה {0} ל-{1}: {2} ערכים</value>
+  </data>
+  <data name="Eff_RemoveLanguage" xml:space="preserve">
+    <value>הסרת השפה {0}: המונחים שלה יוסרו מ-{1} ערכים</value>
+  </data>
+  <data name="Eff_EntriesDeleted" xml:space="preserve">
+    <value>מחיקת {0} ערכים שכל המונחים שלהם בשפות שהוסרו</value>
+  </data>
+  <data name="Eff_RenameField" xml:space="preserve">
+    <value>שינוי שם השדה {0} ל-{1}: {2} ערכים</value>
+  </data>
+  <data name="Eff_RemoveField" xml:space="preserve">
+    <value>הסרת השדה {0}: {1} ערכים יאבדו אותו</value>
+  </data>
+  <data name="Eff_RemoveFieldAt" xml:space="preserve">
+    <value>הסרת השדה {0} מ{1}: {2} ערכים יאבדו אותו</value>
+  </data>
+  <data name="Eff_ChangeValue" xml:space="preserve">
+    <value>שינוי {0} מ-{1} ל-{2}: {3} ערכים</value>
+  </data>
+  <data name="Eff_ClearValue" xml:space="preserve">
+    <value>הסרת {1} מ-{0}: {2} ערכים יאבדו את השדה</value>
+  </data>
+  <data name="Eff_PlaceEntry" xml:space="preserve">
+    <value>כל ערך</value>
+  </data>
+  <data name="Eff_PlaceLanguage" xml:space="preserve">
+    <value>כל שפה</value>
+  </data>
+  <data name="Eff_PlaceTerm" xml:space="preserve">
+    <value>כל מונח</value>
+  </data>
+  <data name="Eff_PlaceSubField" xml:space="preserve">
+    <value>שדות אחרים</value>
+  </data>
+  <data name="Def_BooleanOnce" xml:space="preserve">
+    <value>שדה כן/לא מופיע פעם אחת.</value>
+  </data>
+  <data name="Br_Batch" xml:space="preserve">
+    <value>אצווה…</value>
+  </data>
+  <data name="Br_BatchTip" xml:space="preserve">
+    <value>שינוי או מחיקה של ערכים רבים בבת אחת</value>
+  </data>
+  <data name="Kb_Batch" xml:space="preserve">
+    <value>שינויים באצווה</value>
+  </data>
+  <data name="Ev_Copy" xml:space="preserve">
+    <value>העתקה</value>
+  </data>
+  <data name="Ev_ChangeEverywhere" xml:space="preserve">
+    <value>שינוי בכל מקום…</value>
+  </data>
+  <data name="Batch_Title" xml:space="preserve">
+    <value>שינויים באצווה - {0}</value>
+  </data>
+  <data name="Batch_Heading" xml:space="preserve">
+    <value>מה לשנות</value>
+  </data>
+  <data name="Batch_Caption" xml:space="preserve">
+    <value>בחר במשפט מה לעשות. התצוגה המקדימה למטה מראה כל ערך שישתנה, לפני ואחרי.</value>
+  </data>
+  <data name="Batch_SlotScope" xml:space="preserve">
+    <value>אילו ערכים</value>
+  </data>
+  <data name="Batch_SlotVerb" xml:space="preserve">
+    <value>מה לעשות</value>
+  </data>
+  <data name="Batch_SlotWhich" xml:space="preserve">
+    <value>כל הערכים או חלקם</value>
+  </data>
+  <data name="Batch_SlotTarget" xml:space="preserve">
+    <value>מונחים או שדה</value>
+  </data>
+  <data name="Batch_SlotPlace" xml:space="preserve">
+    <value>מיקום השדה</value>
+  </data>
+  <data name="Batch_SlotLanguage" xml:space="preserve">
+    <value>שפה</value>
+  </data>
+  <data name="Batch_SlotMatch" xml:space="preserve">
+    <value>אופן ההתאמה</value>
+  </data>
+  <data name="Batch_SlotText" xml:space="preserve">
+    <value>טקסט להתאמה</value>
+  </data>
+  <data name="Batch_SlotValue" xml:space="preserve">
+    <value>ערך חדש</value>
+  </data>
+  <data name="Batch_MatchCase" xml:space="preserve">
+    <value>התאמת רישיות</value>
+  </data>
+  <data name="Batch_ScopeHits" xml:space="preserve">
+    <value>{0} תוצאות החיפוש</value>
+  </data>
+  <data name="Batch_ScopeSelected" xml:space="preserve">
+    <value>{0} הערכים שנבחרו</value>
+  </data>
+  <data name="Batch_ScopeAll" xml:space="preserve">
+    <value>כל הערכים ({0})</value>
+  </data>
+  <data name="Batch_VerbChange" xml:space="preserve">
+    <value>שנה</value>
+  </data>
+  <data name="Batch_VerbSet" xml:space="preserve">
+    <value>קבע</value>
+  </data>
+  <data name="Batch_VerbAdd" xml:space="preserve">
+    <value>הוסף</value>
+  </data>
+  <data name="Batch_VerbRemove" xml:space="preserve">
+    <value>הסר</value>
+  </data>
+  <data name="Batch_VerbDelete" xml:space="preserve">
+    <value>מחק</value>
+  </data>
+  <data name="Batch_WhichAll" xml:space="preserve">
+    <value>את כולם</value>
+  </data>
+  <data name="Batch_WhichWhere" xml:space="preserve">
+    <value>את הערכים שבהם</value>
+  </data>
+  <data name="Batch_MatchAny" xml:space="preserve">
+    <value>בעל ערך כלשהו</value>
+  </data>
+  <data name="Batch_MatchContains" xml:space="preserve">
+    <value>מכיל</value>
+  </data>
+  <data name="Batch_MatchExactly" xml:space="preserve">
+    <value>הוא בדיוק</value>
+  </data>
+  <data name="Batch_MatchStartsWith" xml:space="preserve">
+    <value>מתחיל ב</value>
+  </data>
+  <data name="Batch_MatchWildcard" xml:space="preserve">
+    <value>תואם לתו הכללי</value>
+  </data>
+  <data name="Batch_MatchPattern" xml:space="preserve">
+    <value>תואם לתבנית</value>
+  </data>
+  <data name="Batch_TargetTerms" xml:space="preserve">
+    <value>מונחים</value>
+  </data>
+  <data name="Batch_PlaceAll" xml:space="preserve">
+    <value>בכל מקום</value>
+  </data>
+  <data name="Batch_PlaceEntry" xml:space="preserve">
+    <value>ברשומה</value>
+  </data>
+  <data name="Batch_PlaceLanguage" xml:space="preserve">
+    <value>בכל שפה</value>
+  </data>
+  <data name="Batch_PlaceTerm" xml:space="preserve">
+    <value>בכל מונח</value>
+  </data>
+  <data name="Batch_AnyLanguage" xml:space="preserve">
+    <value>בכל שפה</value>
+  </data>
+  <data name="Batch_InLanguage" xml:space="preserve">
+    <value>ב-{0}</value>
+  </data>
+  <data name="Batch_SentenceChange" xml:space="preserve">
+    <value>ב{scope}, {verb} {target} {place} {language} כאשר הוא {match} {text} ל-{value} .</value>
+  </data>
+  <data name="Batch_SentenceSet" xml:space="preserve">
+    <value>ב{scope}, {verb} את {target} {place} {language} ל-{value} .</value>
+  </data>
+  <data name="Batch_SentenceAdd" xml:space="preserve">
+    <value>ב{scope}, {verb} {target} {place} {language} עם הערך {value} .</value>
+  </data>
+  <data name="Batch_SentenceRemove" xml:space="preserve">
+    <value>ב{scope}, {verb} את {target} {place} {language} כאשר הוא {match} {text} .</value>
+  </data>
+  <data name="Batch_SentenceDelete" xml:space="preserve">
+    <value>ב{scope}, {verb} {which} {target} {language} {match} {text} .</value>
+  </data>
+  <data name="Batch_SentenceDeleteAll" xml:space="preserve">
+    <value>ב{scope}, {verb} {which} .</value>
+  </data>
+  <data name="Batch_PatternInvalid" xml:space="preserve">
+    <value>התבנית אינה תקינה בתו {0}.</value>
+  </data>
+  <data name="Batch_PatternHint" xml:space="preserve">
+    <value>בערך החדש, $1 מכניס את מה שהקבוצה הראשונה בסוגריים התאימה, $2 את השנייה, וכן הלאה.</value>
+  </data>
+  <data name="Batch_WildcardHint" xml:space="preserve">
+    <value>* מייצג כל טקסט ו-? תו אחד; כל הערך חייב להתאים.</value>
+  </data>
+  <data name="Batch_PreviewTitle" xml:space="preserve">
+    <value>תצוגה מקדימה</value>
+  </data>
+  <data name="Batch_PreviewIncomplete" xml:space="preserve">
+    <value>השלם את המשפט כדי לראות מה ישתנה.</value>
+  </data>
+  <data name="Batch_PreviewLooking" xml:space="preserve">
+    <value>סורק את הערכים…</value>
+  </data>
+  <data name="Batch_PreviewFailed" xml:space="preserve">
+    <value>לא ניתן ליצור תצוגה מקדימה; הסיבה ביומן.</value>
+  </data>
+  <data name="Batch_PreviewNone" xml:space="preserve">
+    <value>אף ערך לא ישתנה.</value>
+  </data>
+  <data name="Batch_PreviewChange" xml:space="preserve">
+    <value>{0} ערכים ישתנו; {1} יישארו כפי שהם.</value>
+  </data>
+  <data name="Batch_PreviewDelete" xml:space="preserve">
+    <value>{0} ערכים יימחקו; {1} יישארו.</value>
+  </data>
+  <data name="Batch_PreviewSkipped" xml:space="preserve">
+    <value>{0} לא נכללים: השינוי היה הופך אותם ללא תקינים.</value>
+  </data>
+  <data name="Batch_PreviewFirst" xml:space="preserve">
+    <value>מוצגים {0} הראשונים.</value>
+  </data>
+  <data name="Batch_SkipsTitle" xml:space="preserve">
+    <value>לא נכללו</value>
+  </data>
+  <data name="Batch_SkipsTitleCount" xml:space="preserve">
+    <value>לא נכללו ({0})</value>
+  </data>
+  <data name="Batch_SkipRow" xml:space="preserve">
+    <value>ערך {0}, {1}: {2}</value>
+  </data>
+  <data name="Batch_SkipTimedOut" xml:space="preserve">
+    <value>התבנית נמשכה זמן רב מדי בערך זה</value>
+  </data>
+  <data name="Batch_SampleEntry" xml:space="preserve">
+    <value>ערך {0}</value>
+  </data>
+  <data name="Batch_SampleDeleted" xml:space="preserve">
+    <value>נמחק</value>
+  </data>
+  <data name="Batch_Term" xml:space="preserve">
+    <value>מונח</value>
+  </data>
+  <data name="Batch_SpokenAdded" xml:space="preserve">
+    <value>{0} נוסף: {1}</value>
+  </data>
+  <data name="Batch_SpokenRemoved" xml:space="preserve">
+    <value>{0} הוסר: {1}</value>
+  </data>
+  <data name="Batch_SpokenChanged" xml:space="preserve">
+    <value>{0}: {1} ל-{2}</value>
+  </data>
+  <data name="Batch_RunNothing" xml:space="preserve">
+    <value>אין מה לשנות</value>
+  </data>
+  <data name="Batch_RunChange" xml:space="preserve">
+    <value>שנה {0} ערכים</value>
+  </data>
+  <data name="Batch_RunSet" xml:space="preserve">
+    <value>קבע ב-{0} ערכים</value>
+  </data>
+  <data name="Batch_RunAdd" xml:space="preserve">
+    <value>הוסף ל-{0} ערכים</value>
+  </data>
+  <data name="Batch_RunRemove" xml:space="preserve">
+    <value>הסר מ-{0} ערכים</value>
+  </data>
+  <data name="Batch_RunDelete" xml:space="preserve">
+    <value>מחק {0} ערכים</value>
+  </data>
+  <data name="Batch_Close" xml:space="preserve">
+    <value>סגירה</value>
+  </data>
+  <data name="Batch_Cancel" xml:space="preserve">
+    <value>ביטול</value>
+  </data>
+  <data name="Batch_Running" xml:space="preserve">
+    <value>משנה {0} ערכים…</value>
+  </data>
+  <data name="Batch_Cancelled" xml:space="preserve">
+    <value>בוטל; דבר לא השתנה.</value>
+  </data>
+  <data name="Batch_Failed" xml:space="preserve">
+    <value>דבר לא השתנה: {0}</value>
+  </data>
+  <data name="Batch_DeleteQuestion" xml:space="preserve">
+    <value>למחוק {0} ערכים? אפשר לבטל משורת המצב עד שמאגר המונחים ישתנה שוב.</value>
+  </data>
+  <data name="Batch_DoneChange" xml:space="preserve">
+    <value>{0} ערכים שונו.</value>
+  </data>
+  <data name="Batch_DoneDelete" xml:space="preserve">
+    <value>{0} ערכים נמחקו.</value>
+  </data>
+  <data name="Batch_DoneSkipped" xml:space="preserve">
+    <value>{0} לא נכללו.</value>
+  </data>
+  <data name="Batch_Undo" xml:space="preserve">
+    <value>ביטול פעולה</value>
+  </data>
+  <data name="Batch_UndoName" xml:space="preserve">
+    <value>ביטול השינוי באצווה</value>
+  </data>
+  <data name="Batch_Undone" xml:space="preserve">
+    <value>{0} ערכים הוחזרו.</value>
+  </data>
+  <data name="Batch_UndoFailed" xml:space="preserve">
+    <value>לא ניתן לבטל: {0}</value>
+  </data>
+  <data name="TbErr_BatchChangedSince" xml:space="preserve">
+    <value>לא ניתן לבטל את השינוי באצווה: ערך {0} השתנה מאז.</value>
+  </data>
+  <data name="Dup_Menu" xml:space="preserve">
+    <value>חיפוש כפילויות…</value>
+  </data>
+  <data name="Dup_Title" xml:space="preserve">
+    <value>כפילויות - {0}</value>
+  </data>
+  <data name="Dup_Heading" xml:space="preserve">
+    <value>ערכים כפולים</value>
+  </data>
+  <data name="Dup_Sentence" xml:space="preserve">
+    <value>ערכים שחולקים מונח</value>
+  </data>
+  <data name="Dup_SlotMatch" xml:space="preserve">
+    <value>אופן השוואת המונחים</value>
+  </data>
+  <data name="Dup_Exactly" xml:space="preserve">
+    <value>בדיוק</value>
+  </data>
+  <data name="Dup_IgnoringCase" xml:space="preserve">
+    <value>בהתעלמות מרישיות</value>
+  </data>
+  <data name="Dup_IgnoringAccents" xml:space="preserve">
+    <value>בהתעלמות מרישיות ומסימנים</value>
+  </data>
+  <data name="Dup_Groups" xml:space="preserve">
+    <value>קבוצות של ערכים כפולים</value>
+  </data>
+  <data name="Dup_Looking" xml:space="preserve">
+    <value>מחפש כפילויות…</value>
+  </data>
+  <data name="Dup_Failed" xml:space="preserve">
+    <value>לא ניתן לחפש כפילויות; הסיבה ביומן.</value>
+  </data>
+  <data name="Dup_None" xml:space="preserve">
+    <value>אין כפילויות.</value>
+  </data>
+  <data name="Dup_Found" xml:space="preserve">
+    <value>{0} קבוצות, {1} ערכים בסך הכול.</value>
+  </data>
+  <data name="Dup_NoneTitle" xml:space="preserve">
+    <value>אין כפילויות</value>
+  </data>
+  <data name="Dup_NoneText" xml:space="preserve">
+    <value>אין שני ערכים שחולקים מונח, לפי ההשוואה שנבחרה למעלה.</value>
+  </data>
+  <data name="Dup_GroupDetail" xml:space="preserve">
+    <value>{0}, {1} ערכים</value>
+  </data>
+  <data name="Dup_Merge" xml:space="preserve">
+    <value>מיזוג הערכים האלה…</value>
+  </data>
+  <data name="Dup_Open" xml:space="preserve">
+    <value>פתיחה</value>
+  </data>
+  <data name="Dup_OpenName" xml:space="preserve">
+    <value>פתיחת ערך {0}</value>
+  </data>
+  <data name="Dup_DeleteName" xml:space="preserve">
+    <value>מחיקת ערך {0}</value>
+  </data>
+  <data name="Dup_DeleteQuestion" xml:space="preserve">
+    <value>למחוק את ערך {0}? אפשר לבטל משורת המצב עד שמאגר המונחים ישתנה שוב.</value>
+  </data>
+  <data name="Dup_Deleted" xml:space="preserve">
+    <value>ערך {0} נמחק.</value>
+  </data>
+  <data name="Dup_MergeTitle" xml:space="preserve">
+    <value>מיזוג {0} ערכים לערך {1}</value>
+  </data>
+  <data name="Dup_MergeCaption" xml:space="preserve">
+    <value>המונחים והשדות משולבים. כאשר לשדה שמופיע פעם אחת יש ערכים שונים, בחר את הערך שיישאר.</value>
+  </data>
+  <data name="Dup_NoDifferences" xml:space="preserve">
+    <value>אין מה לבחור: הערכים אינם סותרים.</value>
+  </data>
+  <data name="Dup_Option" xml:space="preserve">
+    <value>{0} (ערך {1})</value>
+  </data>
+  <data name="Dup_MergeProblem" xml:space="preserve">
+    <value>עדיין לא ניתן לשמור את הערך הממוזג: {0}</value>
+  </data>
+  <data name="Dup_Save" xml:space="preserve">
+    <value>מיזוג לערך {0}</value>
+  </data>
+  <data name="Dup_Back" xml:space="preserve">
+    <value>חזרה</value>
+  </data>
+  <data name="Dup_MergedEntry" xml:space="preserve">
+    <value>הערך הממוזג</value>
+  </data>
+  <data name="Dup_Merged" xml:space="preserve">
+    <value>{0} ערכים מוזגו לערך {1}.</value>
+  </data>
+  <data name="Dup_ChangedMeanwhile" xml:space="preserve">
+    <value>אחד מהערכים האלה שונה או נמחק בינתיים; דבר לא השתנה.</value>
+  </data>
+  <data name="Cmp_Menu" xml:space="preserve">
+    <value>דחיסה…</value>
+  </data>
+  <data name="Cmp_Sdltb" xml:space="preserve">
+    <value>קובץ .sdltb נכתב מחדש בצורה דחוסה בכל שמירה.</value>
+  </data>
+  <data name="Cmp_Nothing" xml:space="preserve">
+    <value>{0} בגודל {1} ואין בו שטח פנוי להחזיר.</value>
+  </data>
+  <data name="Cmp_Question" xml:space="preserve">
+    <value>{0} בגודל {1}, מתוכם {2} שטח פנוי. לדחוס עכשיו? סגור אותו קודם בתוכניות אחרות.</value>
+  </data>
+  <data name="Cmp_Done" xml:space="preserve">
+    <value>{0} נדחס: מ-{1} ל-{2}.</value>
+  </data>
+  <data name="Cmp_Size" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="TbErr_CompactBusy" xml:space="preserve">
+    <value>לא ניתן לדחוס את {0} בזמן שתוכנית אחרת משתמשת בו.</value>
+  </data>
+  <data name="Batch_ScopeFilter" xml:space="preserve">
+    <value>{0} הערכים של המסנן {1}</value>
+  </data>
+  <data name="Br_Filter" xml:space="preserve">
+    <value>מסנן</value>
+  </data>
+  <data name="Br_FilterTip" xml:space="preserve">
+    <value>הצגת הערכים של מסנן בלבד</value>
+  </data>
+  <data name="Br_FilterNone" xml:space="preserve">
+    <value>כל הערכים</value>
+  </data>
+  <data name="Br_FilterNew" xml:space="preserve">
+    <value>מסנן חדש…</value>
+  </data>
+  <data name="Br_FilterEdit" xml:space="preserve">
+    <value>עריכת מסנן זה…</value>
+  </data>
+  <data name="Br_FilterCantRun" xml:space="preserve">
+    <value>נוצר בתוכנה אחרת; vocabula אינה יכולה לקרוא את התנאים שלו.</value>
+  </data>
+  <data name="Br_FilterOneTermbase" xml:space="preserve">
+    <value>מסננים פועלים על מאגר מונחים אחד בכל פעם.</value>
+  </data>
+  <data name="Br_FilterFailed" xml:space="preserve">
+    <value>לא ניתן להחיל את המסנן; מוצגים כל הערכים.</value>
+  </data>
+  <data name="Br_InFilter" xml:space="preserve">
+    <value>(מסנן: {0})</value>
+  </data>
+  <data name="Br_IndexCountFiltered" xml:space="preserve">
+    <value>{0:N0} מונחים ב-{1} במסנן {2}</value>
+  </data>
+  <data name="Dup_AmongAll" xml:space="preserve">
+    <value>מבין כל הערכים</value>
+  </data>
+  <data name="Dup_AmongFilter" xml:space="preserve">
+    <value>מבין הערכים של {0}</value>
+  </data>
+  <data name="Dup_SlotAmong" xml:space="preserve">
+    <value>אילו ערכים</value>
+  </data>
+  <data name="Filter_Title" xml:space="preserve">
+    <value>מסנן - {0}</value>
+  </data>
+  <data name="Filter_HeadingNew" xml:space="preserve">
+    <value>מסנן חדש</value>
+  </data>
+  <data name="Filter_HeadingEdit" xml:space="preserve">
+    <value>עריכת מסנן</value>
+  </data>
+  <data name="Filter_Caption" xml:space="preserve">
+    <value>הצגת הערכים העומדים בתנאים אלה בלבד. תנאים המחוברים ב"וגם" נלקחים יחד לפני תנאים המחוברים ב"או".</value>
+  </data>
+  <data name="Filter_Name" xml:space="preserve">
+    <value>שם</value>
+  </data>
+  <data name="Filter_Description" xml:space="preserve">
+    <value>תיאור</value>
+  </data>
+  <data name="Filter_Conditions" xml:space="preserve">
+    <value>תנאים</value>
+  </data>
+  <data name="Filter_AddCondition" xml:space="preserve">
+    <value>הוספת תנאי</value>
+  </data>
+  <data name="Filter_RemoveCondition" xml:space="preserve">
+    <value>הסרת תנאי זה</value>
+  </data>
+  <data name="Filter_ConditionName" xml:space="preserve">
+    <value>תנאי {0}</value>
+  </data>
+  <data name="Filter_RowFirst" xml:space="preserve">
+    <value>ערכים שבהם {subject} {language} {operator} {value}</value>
+  </data>
+  <data name="Filter_Row" xml:space="preserve">
+    <value>{join} {subject} {language} {operator} {value}</value>
+  </data>
+  <data name="Filter_RowBetween" xml:space="preserve">
+    <value>{value} ו-{second}</value>
+  </data>
+  <data name="Filter_JoinAnd" xml:space="preserve">
+    <value>וגם</value>
+  </data>
+  <data name="Filter_JoinOr" xml:space="preserve">
+    <value>או</value>
+  </data>
+  <data name="Filter_SlotJoin" xml:space="preserve">
+    <value>אופן החיבור לתנאי הקודם</value>
+  </data>
+  <data name="Filter_SlotSubject" xml:space="preserve">
+    <value>מה נבדק</value>
+  </data>
+  <data name="Filter_SlotOperator" xml:space="preserve">
+    <value>אופן ההשוואה</value>
+  </data>
+  <data name="Filter_SlotValue" xml:space="preserve">
+    <value>ערך</value>
+  </data>
+  <data name="Filter_SlotValue2" xml:space="preserve">
+    <value>ערך שני</value>
+  </data>
+  <data name="Filter_SourceLanguage" xml:space="preserve">
+    <value>בשפת המקור</value>
+  </data>
+  <data name="Filter_TargetLanguage" xml:space="preserve">
+    <value>בשפת היעד</value>
+  </data>
+  <data name="Filter_SubjectTerm" xml:space="preserve">
+    <value>מונח</value>
+  </data>
+  <data name="Filter_SubjectFirstTerm" xml:space="preserve">
+    <value>המונח הראשון</value>
+  </data>
+  <data name="Filter_FieldAt" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Filter_SubjectCreatedOn" xml:space="preserve">
+    <value>תאריך היצירה</value>
+  </data>
+  <data name="Filter_SubjectChangedOn" xml:space="preserve">
+    <value>תאריך השינוי האחרון</value>
+  </data>
+  <data name="Filter_SubjectCreatedBy" xml:space="preserve">
+    <value>מי שיצר אותו</value>
+  </data>
+  <data name="Filter_SubjectChangedBy" xml:space="preserve">
+    <value>מי ששינה אותו לאחרונה</value>
+  </data>
+  <data name="Filter_SubjectEntryNumber" xml:space="preserve">
+    <value>מספר הערך</value>
+  </data>
+  <data name="Filter_OpIs" xml:space="preserve">
+    <value>הוא</value>
+  </data>
+  <data name="Filter_OpIsNot" xml:space="preserve">
+    <value>אינו</value>
+  </data>
+  <data name="Filter_OpStartsWith" xml:space="preserve">
+    <value>מתחיל ב-</value>
+  </data>
+  <data name="Filter_OpNotStartsWith" xml:space="preserve">
+    <value>אינו מתחיל ב-</value>
+  </data>
+  <data name="Filter_OpContains" xml:space="preserve">
+    <value>מכיל</value>
+  </data>
+  <data name="Filter_OpNotContains" xml:space="preserve">
+    <value>אינו מכיל</value>
+  </data>
+  <data name="Filter_OpEndsWith" xml:space="preserve">
+    <value>מסתיים ב-</value>
+  </data>
+  <data name="Filter_OpExists" xml:space="preserve">
+    <value>קיים</value>
+  </data>
+  <data name="Filter_OpMissing" xml:space="preserve">
+    <value>חסר</value>
+  </data>
+  <data name="Filter_OpSynonyms" xml:space="preserve">
+    <value>יש לו מילים נרדפות</value>
+  </data>
+  <data name="Filter_OpNoSynonyms" xml:space="preserve">
+    <value>אין לו מילים נרדפות</value>
+  </data>
+  <data name="Filter_OpHasLink" xml:space="preserve">
+    <value>יש לו הפניה</value>
+  </data>
+  <data name="Filter_OpLinksTo" xml:space="preserve">
+    <value>יש לו הפניה אל</value>
+  </data>
+  <data name="Filter_OpMore" xml:space="preserve">
+    <value>גדול מ-</value>
+  </data>
+  <data name="Filter_OpLess" xml:space="preserve">
+    <value>קטן מ-</value>
+  </data>
+  <data name="Filter_OpBetween" xml:space="preserve">
+    <value>בין</value>
+  </data>
+  <data name="Filter_OpOn" xml:space="preserve">
+    <value>ב-</value>
+  </data>
+  <data name="Filter_OpNotOn" xml:space="preserve">
+    <value>אינו ב-</value>
+  </data>
+  <data name="Filter_OpAfter" xml:space="preserve">
+    <value>אחרי</value>
+  </data>
+  <data name="Filter_OpBefore" xml:space="preserve">
+    <value>לפני</value>
+  </data>
+  <data name="Filter_OpTicked" xml:space="preserve">
+    <value>מסומן</value>
+  </data>
+  <data name="Filter_OpNotTicked" xml:space="preserve">
+    <value>אינו מסומן</value>
+  </data>
+  <data name="Filter_DateHint" xml:space="preserve">
+    <value>תאריכים נכתבים כ-2026-11-28.</value>
+  </data>
+  <data name="Filter_LanguagesNote" xml:space="preserve">
+    <value>שפות המקור והיעד הן אלה שנבחרו בחלונית המונחים, כעת {0} ו-{1}.</value>
+  </data>
+  <data name="Filter_Incomplete" xml:space="preserve">
+    <value>השלם את התנאים כדי לראות כמה ערכים תואמים.</value>
+  </data>
+  <data name="Filter_Counting" xml:space="preserve">
+    <value>סופר…</value>
+  </data>
+  <data name="Filter_Count" xml:space="preserve">
+    <value>{0} מתוך {1} ערכים תואמים.</value>
+  </data>
+  <data name="Filter_CountFailed" xml:space="preserve">
+    <value>לא ניתן לספור את הערכים.</value>
+  </data>
+  <data name="Filter_Save" xml:space="preserve">
+    <value>שמירת מסנן</value>
+  </data>
+  <data name="Filter_Cancel" xml:space="preserve">
+    <value>ביטול</value>
+  </data>
+  <data name="Filter_Delete" xml:space="preserve">
+    <value>מחיקת מסנן</value>
+  </data>
+  <data name="Filter_DeleteQuestion" xml:space="preserve">
+    <value>למחוק את המסנן {0}? לא ניתן לבטל פעולה זו.</value>
+  </data>
+  <data name="Filter_Saved" xml:space="preserve">
+    <value>המסנן {0} נשמר.</value>
+  </data>
+  <data name="Filter_Deleted" xml:space="preserve">
+    <value>המסנן {0} נמחק.</value>
+  </data>
+  <data name="Filter_ExampleName" xml:space="preserve">
+    <value>מאושר, ללא מונח יעד</value>
+  </data>
+  <data name="Filter_StarterSynonyms" xml:space="preserve">
+    <value>למקור יש מילים נרדפות</value>
+  </data>
+  <data name="Filter_StarterSynonymsText" xml:space="preserve">
+    <value>ערכים עם יותר ממונח אחד בשפת המקור.</value>
+  </data>
+  <data name="Filter_StarterNoTarget" xml:space="preserve">
+    <value>ללא מונח יעד</value>
+  </data>
+  <data name="Filter_StarterNoTargetText" xml:space="preserve">
+    <value>ערכים ללא מונח בשפת היעד.</value>
+  </data>
+  <data name="TbErr_FilterNameTaken" xml:space="preserve">
+    <value>כבר קיים מסנן בשם {0}.</value>
+  </data>
+  <data name="Br_InputModel" xml:space="preserve">
+    <value>מודל קלט</value>
+  </data>
+  <data name="Br_InputModelTip" xml:space="preserve">
+    <value>ערכים חדשים מתחילים בשדות ובערכים של מודל הקלט שנבחר כאן</value>
+  </data>
+  <data name="Br_InputModelNone" xml:space="preserve">
+    <value>ללא מודל קלט</value>
+  </data>
+  <data name="Br_InputModelNew" xml:space="preserve">
+    <value>מודל קלט חדש…</value>
+  </data>
+  <data name="Br_InputModelEdit" xml:space="preserve">
+    <value>עריכת מודל הקלט הזה…</value>
+  </data>
+  <data name="Br_InputModelOneTermbase" xml:space="preserve">
+    <value>מודלי קלט חלים על מאגר מונחים אחד בכל פעם.</value>
+  </data>
+  <data name="InputModel_Title" xml:space="preserve">
+    <value>מודל קלט: {0}</value>
+  </data>
+  <data name="InputModel_HeadingNew" xml:space="preserve">
+    <value>מודל קלט חדש</value>
+  </data>
+  <data name="InputModel_HeadingEdit" xml:space="preserve">
+    <value>מודל קלט</value>
+  </data>
+  <data name="InputModel_Caption" xml:space="preserve">
+    <value>ערכים חדשים מתחילים בשדות המסומנים כאן, ממולאים בערכיהם.  מודל הקלט נשמר במאגר המונחים, כך שתוכנות אחרות שקוראות אותו יכולות להתחיל ערכים חדשים באותו אופן.</value>
+  </data>
+  <data name="InputModel_Name" xml:space="preserve">
+    <value>שם</value>
+  </data>
+  <data name="InputModel_Description" xml:space="preserve">
+    <value>תיאור</value>
+  </data>
+  <data name="InputModel_IncludeName" xml:space="preserve">
+    <value>ערכים חדשים מתחילים ב-{0}</value>
+  </data>
+  <data name="InputModel_ValueName" xml:space="preserve">
+    <value>הערך שבו {0} מתחיל</value>
+  </data>
+  <data name="InputModel_NoValue" xml:space="preserve">
+    <value>(ללא)</value>
+  </data>
+  <data name="InputModel_Required" xml:space="preserve">
+    <value>חובה</value>
+  </data>
+  <data name="InputModel_RequiredName" xml:space="preserve">
+    <value>יש למלא את {0}</value>
+  </data>
+  <data name="InputModel_RequiredByDefinition" xml:space="preserve">
+    <value>הגדרת מאגר המונחים כבר הופכת שדה זה לחובה.</value>
+  </data>
+  <data name="InputModel_ReadOnly" xml:space="preserve">
+    <value>קריאה בלבד</value>
+  </data>
+  <data name="InputModel_ReadOnlyName" xml:space="preserve">
+    <value>לא ניתן לשנות את {0}</value>
+  </data>
+  <data name="InputModel_ReadOnlyTip" xml:space="preserve">
+    <value>לא ניתן לשנות או להסיר בעורך שדה לקריאה בלבד שיש לו ערך.</value>
+  </data>
+  <data name="InputModel_NoFields" xml:space="preserve">
+    <value>אין כאן שדות.</value>
+  </data>
+  <data name="InputModel_NoFieldsAtAll" xml:space="preserve">
+    <value>במאגר המונחים עדיין אין שדות; יש להוסיף אותם קודם בהגדרת מאגר המונחים…</value>
+  </data>
+  <data name="InputModel_ChooseField" xml:space="preserve">
+    <value>יש לסמן שדה אחד לפחות.</value>
+  </data>
+  <data name="InputModel_Save" xml:space="preserve">
+    <value>שמירת מודל הקלט</value>
+  </data>
+  <data name="InputModel_Cancel" xml:space="preserve">
+    <value>ביטול</value>
+  </data>
+  <data name="InputModel_Delete" xml:space="preserve">
+    <value>מחיקת מודל הקלט</value>
+  </data>
+  <data name="InputModel_DeleteQuestion" xml:space="preserve">
+    <value>למחוק את מודל הקלט {0}?</value>
+  </data>
+  <data name="InputModel_Saved" xml:space="preserve">
+    <value>מודל הקלט {0} נשמר.</value>
+  </data>
+  <data name="InputModel_Deleted" xml:space="preserve">
+    <value>מודל הקלט {0} נמחק.</value>
+  </data>
+  <data name="InputModel_ExampleName" xml:space="preserve">
+    <value>מתרגם</value>
+  </data>
+  <data name="Ed_ReadOnlyField" xml:space="preserve">
+    <value>מודל הקלט הופך שדה זה לקריאה בלבד.</value>
+  </data>
+  <data name="TbErr_InputModelNameTaken" xml:space="preserve">
+    <value>כבר קיים מודל קלט בשם {0}.</value>
+  </data>
+  <!-- Assistant (TDD 12, #18) -->
+  <data name="Asst_AddKeyFirst" xml:space="preserve">
+    <value>הוסף מפתח API עבור {0} בהגדרות › עוזר, ואז שאל שוב.</value>
+  </data>
+  <data name="Asst_AiService" xml:space="preserve">
+    <value>שירות בינה מלאכותית</value>
+  </data>
+  <data name="Asst_LocalAiService" xml:space="preserve">
+    <value>שירות בינה מלאכותית במחשב זה</value>
+  </data>
+  <data name="Asst_Allow" xml:space="preserve">
+    <value>אפשר</value>
+  </data>
+  <data name="Asst_AllowThis" xml:space="preserve">
+    <value>לאפשר זאת?</value>
+  </data>
+  <data name="Asst_Allowed" xml:space="preserve">
+    <value>אופשר</value>
+  </data>
+  <data name="Asst_AllowedAlways" xml:space="preserve">
+    <value>אופשר (תמיד עבור כלי זה)</value>
+  </data>
+  <data name="Asst_AlwaysAllow" xml:space="preserve">
+    <value>אפשר תמיד</value>
+  </data>
+  <data name="Asst_AlwaysAllowTip" xml:space="preserve">
+    <value>אפשר כלי זה מעכשיו בלי לשאול (ניתן לשנות בהגדרות › עוזר)</value>
+  </data>
+  <data name="Asst_ApiKey" xml:space="preserve">
+    <value>מפתח API</value>
+  </data>
+  <data name="Asst_Arguments" xml:space="preserve">
+    <value>נשלח</value>
+  </data>
+  <data name="Asst_Result" xml:space="preserve">
+    <value>הוחזר</value>
+  </data>
+  <data name="Asst_Asked" xml:space="preserve">
+    <value>נשאל</value>
+  </data>
+  <data name="Asst_ChangesMade" xml:space="preserve">
+    <value>מה השתנה בבקשה זו</value>
+  </data>
+  <data name="Asst_ChooseModel" xml:space="preserve">
+    <value>לא נבחר מודל. בחר מודל בהגדרות › עוזר.</value>
+  </data>
+  <data name="Asst_ClearPrompt" xml:space="preserve">
+    <value>להתחיל שיחה חדשה? העוזר ישכח את השיחה הזו, ולא ניתן יהיה לשחזר אותה.</value>
+  </data>
+  <data name="Asst_Cleared" xml:space="preserve">
+    <value>נפתחה שיחה חדשה עם העוזר.</value>
+  </data>
+  <data name="Asst_Conversation" xml:space="preserve">
+    <value>שיחה עם העוזר</value>
+  </data>
+  <data name="Asst_Copied" xml:space="preserve">
+    <value>הועתק</value>
+  </data>
+  <data name="Asst_Copy" xml:space="preserve">
+    <value>העתק</value>
+  </data>
+  <data name="Asst_CopyConversation" xml:space="preserve">
+    <value>העתק את השיחה</value>
+  </data>
+  <data name="Asst_CopyTip" xml:space="preserve">
+    <value>העתק תשובה זו</value>
+  </data>
+  <data name="Asst_CutShort" xml:space="preserve">
+    <value>התשובה נקטעה בגלל הגדרת התשובה הארוכה ביותר ({0:N0} אסימונים; מודלי חשיבה סופרים בה גם את החשיבה). הגדל אותה בהגדרות › עוזר.</value>
+  </data>
+  <data name="Asst_Decline" xml:space="preserve">
+    <value>דחה</value>
+  </data>
+  <data name="Asst_Declined" xml:space="preserve">
+    <value>נדחה</value>
+  </data>
+  <data name="Asst_Done" xml:space="preserve">
+    <value>בוצע</value>
+  </data>
+  <data name="Asst_EmptyHeading" xml:space="preserve">
+    <value>שאל על מאגרי המונחים שלך</value>
+  </data>
+  <data name="Asst_EmptyText" xml:space="preserve">
+    <value>העוזר מחפש וקורא במאגרי המונחים הפתוחים, ומוסיף ומשנה ערכים. השינויים ממתינים לאישורך, ואפשר לבטל את השינויים של כל בקשה.</value>
+  </data>
+  <data name="Asst_Endpoint" xml:space="preserve">
+    <value>כתובת</value>
+  </data>
+  <data name="Asst_EndpointHint" xml:space="preserve">
+    <value>כתובת הבסיס של השירות. בחר כתובת מהרשימה או הקלד אחרת, כמו הכתובת של משאב Azure OpenAI שלך.</value>
+  </data>
+  <data name="Asst_EntriesRead" xml:space="preserve">
+    <value>ערכים שנקראו: {0}</value>
+  </data>
+  <data name="Asst_EntryShown" xml:space="preserve">
+    <value>הוצג ערך {0}</value>
+  </data>
+  <data name="Asst_Failed" xml:space="preserve">
+    <value>נכשל</value>
+  </data>
+  <data name="Asst_HelpContents" xml:space="preserve">
+    <value>תוכן העניינים</value>
+  </data>
+  <data name="Asst_HideDetails" xml:space="preserve">
+    <value>הסתר פרטים</value>
+  </data>
+  <data name="Asst_ShowDetails" xml:space="preserve">
+    <value>הצג פרטים</value>
+  </data>
+  <data name="Asst_HitsFound" xml:space="preserve">
+    <value>תוצאות: {0:N0}</value>
+  </data>
+  <data name="Asst_HitsHeading" xml:space="preserve">
+    <value>{0:N0} תוצאות עבור {1}</value>
+  </data>
+  <data name="Asst_InputName" xml:space="preserve">
+    <value>הודעה לעוזר</value>
+  </data>
+  <data name="Asst_InputTip" xml:space="preserve">
+    <value>Enter שולח, Shift+Enter מתחיל שורה חדשה, Esc עוצר בקשה. /clear מתחיל שיחה חדשה.</value>
+  </data>
+  <data name="Asst_Instructions" xml:space="preserve">
+    <value>ההוראות שלך</value>
+  </data>
+  <data name="Asst_InstructionsHint" xml:space="preserve">
+    <value>מתווספות לכל שיחה, למשל איזה סטטוס מקבלים ערכים חדשים.</value>
+  </data>
+  <data name="Asst_KeyNone" xml:space="preserve">
+    <value>עדיין לא נשמר מפתח.</value>
+  </data>
+  <data name="Asst_KeySaved" xml:space="preserve">
+    <value>נשמר מפתח עבור שירות זה.</value>
+  </data>
+  <data name="Asst_LanguagePair" xml:space="preserve">
+    <value>{0} ← {1}</value>
+  </data>
+  <data name="Asst_LeftOut" xml:space="preserve">
+    <value>חלקים מוקדמים של השיחה הושמטו מבקשה זו כדי להתאים לגודל ההקשר שהוגדר עבור Ollama ({0:N0} אסימונים).</value>
+  </data>
+  <data name="Asst_ListModels" xml:space="preserve">
+    <value>הצג את המודלים של השירות</value>
+  </data>
+  <data name="Asst_LoadingModels" xml:space="preserve">
+    <value>שואל את השירות על המודלים שלו…</value>
+  </data>
+  <data name="Asst_MaxSteps" xml:space="preserve">
+    <value>צעדים לבקשה</value>
+  </data>
+  <data name="Asst_MaxStepsHint" xml:space="preserve">
+    <value>המספר המרבי של פעמים שהעוזר חוזר אל המודל בבקשה אחת, מ-1 עד 100.</value>
+  </data>
+  <data name="Asst_MaxTokens" xml:space="preserve">
+    <value>התשובה הארוכה ביותר (אסימונים)</value>
+  </data>
+  <data name="Asst_MaxTokensHint" xml:space="preserve">
+    <value>מ-256 עד 64,000. מודלי חשיבה סופרים בו גם את החשיבה.</value>
+  </data>
+  <data name="Asst_Model" xml:space="preserve">
+    <value>מודל</value>
+  </data>
+  <data name="Asst_ModelHint" xml:space="preserve">
+    <value>הקלד שם של מודל, או הצג את המודלים שהשירות מציע.</value>
+  </data>
+  <data name="Asst_ModelMissing" xml:space="preserve">
+    <value>המודל {0} אינו מותקן ב-Ollama, שבו יש: {1}. בחר מודל בהגדרות › עוזר.</value>
+  </data>
+  <data name="Asst_ModelMissingNone" xml:space="preserve">
+    <value>המודל {0} אינו מותקן ב-Ollama, שעדיין אין בו מודלים.</value>
+  </data>
+  <data name="Asst_ModelNotOnService" xml:space="preserve">
+    <value>השירות אינו מציע את {0}; בחר אחד מהמודלים שלו.</value>
+  </data>
+  <data name="Asst_ModelsAfterConnect" xml:space="preserve">
+    <value>לא ניתן היה להגיע לשירות: הוסף את המפתח שלו, או הפעל אותו אם הוא פועל במחשב זה.</value>
+  </data>
+  <data name="Asst_ModelsFound" xml:space="preserve">
+    <value>השירות מציע {0:N0} מודלים.</value>
+  </data>
+  <data name="Asst_NewConversationTip" xml:space="preserve">
+    <value>שיחה חדשה (העוזר ישכח את זו)</value>
+  </data>
+  <data name="Asst_NoAnswer" xml:space="preserve">
+    <value>המודל לא ענה. שאל שוב, אולי במילים אחרות.</value>
+  </data>
+  <data name="Asst_NoChangesMade" xml:space="preserve">
+    <value>לא בוצעו שינויים בבקשה זו, מה שלא תאמר התשובה למעלה.</value>
+  </data>
+  <data name="Asst_NoModels" xml:space="preserve">
+    <value>השירות אינו מציע מודלים.</value>
+  </data>
+  <data name="Asst_NotPossible" xml:space="preserve">
+    <value>לא אפשרי</value>
+  </data>
+  <data name="Asst_OllamaAutoStart" xml:space="preserve">
+    <value>הפעל את Ollama כשהעוזר צריך אותו</value>
+  </data>
+  <data name="Asst_OllamaChecking" xml:space="preserve">
+    <value>בודק אם Ollama פועל…</value>
+  </data>
+  <data name="Asst_OllamaContext" xml:space="preserve">
+    <value>גודל ההקשר (אסימונים)</value>
+  </data>
+  <data name="Asst_OllamaContextHint" xml:space="preserve">
+    <value>כמה מהשיחה המודל רואה בבת אחת, מ-2,048 עד 131,072. גודל גדול יותר דורש יותר זיכרון וידאו.</value>
+  </data>
+  <data name="Asst_OllamaDidNotStart" xml:space="preserve">
+    <value>Ollama לא הופעל: {0}</value>
+  </data>
+  <data name="Asst_OllamaExited" xml:space="preserve">
+    <value>Ollama נעצר מיד (קוד יציאה {0}).</value>
+  </data>
+  <data name="Asst_OllamaMissing" xml:space="preserve">
+    <value>Ollama אינו מותקן במחשב זה.</value>
+  </data>
+  <data name="Asst_OllamaNoAnswer" xml:space="preserve">
+    <value>Ollama לא ענה בתוך 30 שניות.</value>
+  </data>
+  <data name="Asst_OllamaNotRunning" xml:space="preserve">
+    <value>Ollama אינו פועל. הפעל אותו בהגדרות › עוזר, או אפשר ל-vocabula להפעיל אותו כשצריך.</value>
+  </data>
+  <data name="Asst_OllamaRunning" xml:space="preserve">
+    <value>Ollama פועל.</value>
+  </data>
+  <data name="Asst_OllamaRunningHere" xml:space="preserve">
+    <value>Ollama פועל, הופעל על ידי vocabula.</value>
+  </data>
+  <data name="Asst_OllamaStart" xml:space="preserve">
+    <value>הפעל או עצור את Ollama</value>
+  </data>
+  <data name="Asst_OllamaStopped" xml:space="preserve">
+    <value>Ollama אינו פועל.</value>
+  </data>
+  <data name="Asst_OllamaStopsHint" xml:space="preserve">
+    <value>Ollama פועל ללא חלון. אם vocabula הפעילה אותו, הוא נעצר כש-vocabula נסגרת; Ollama שהופעל בדרך אחרת ממשיך לפעול.</value>
+  </data>
+  <data name="Asst_OllamaThink" xml:space="preserve">
+    <value>אפשר למודל לחשוב לפני שהוא עונה (איטי יותר, ומנצל יותר מההקשר)</value>
+  </data>
+  <data name="Asst_Open" xml:space="preserve">
+    <value>פתיחה</value>
+  </data>
+  <data name="Asst_OpenName" xml:space="preserve">
+    <value>פתח את {0}</value>
+  </data>
+  <data name="Asst_OpenTip" xml:space="preserve">
+    <value>הצג ערך זה בחלונית המונחים</value>
+  </data>
+  <data name="Asst_PolicyAllow" xml:space="preserve">
+    <value>אפשר</value>
+  </data>
+  <data name="Asst_PolicyAlwaysAsk" xml:space="preserve">
+    <value>שאל תמיד</value>
+  </data>
+  <data name="Asst_PolicyAsk" xml:space="preserve">
+    <value>שאל קודם</value>
+  </data>
+  <data name="Asst_PolicyOff" xml:space="preserve">
+    <value>כבוי</value>
+  </data>
+  <data name="Asst_ProgramAsked" xml:space="preserve">
+    <value>{0} שאל</value>
+  </data>
+  <data name="Asst_ProgramAsks" xml:space="preserve">
+    <value>{0} שואל: לאפשר זאת?</value>
+  </data>
+  <data name="Asst_Provider" xml:space="preserve">
+    <value>שירות</value>
+  </data>
+  <data name="Asst_ProviderCompatible" xml:space="preserve">
+    <value>תואם OpenAI (Azure OpenAI, Gemini, Mistral, DeepSeek, Ollama, LM Studio…)</value>
+  </data>
+  <data name="Asst_ProviderError" xml:space="preserve">
+    <value>{0} השיב {1}: {2}</value>
+  </data>
+  <data name="Asst_ProviderErrorKey" xml:space="preserve">
+    <value>{0} השיב {1}: {2} בדוק את מפתח ה-API בהגדרות › עוזר.</value>
+  </data>
+  <data name="Asst_ProviderNoAnswer" xml:space="preserve">
+    <value>{0} לא שלח תשובה.</value>
+  </data>
+  <data name="Asst_ProviderNotJson" xml:space="preserve">
+    <value>{0} שלח תשובה שאינה JSON.</value>
+  </data>
+  <data name="Asst_ProviderTimeout" xml:space="preserve">
+    <value>{0} לא ענה בתוך חמש דקות.</value>
+  </data>
+  <data name="Asst_ProviderUnreachable" xml:space="preserve">
+    <value>לא ניתן היה להגיע אל {0}: {1}</value>
+  </data>
+  <data name="Asst_RemoveKey" xml:space="preserve">
+    <value>הסר מפתח</value>
+  </data>
+  <data name="Asst_ReplyReady" xml:space="preserve">
+    <value>העוזר ענה.</value>
+  </data>
+  <data name="Asst_Revert" xml:space="preserve">
+    <value>בטל</value>
+  </data>
+  <data name="Asst_RevertFailed" xml:space="preserve">
+    <value>לא בוטל: {0}</value>
+  </data>
+  <data name="Asst_RevertTip" xml:space="preserve">
+    <value>החזר את מה שבקשה זו שינתה</value>
+  </data>
+  <data name="Asst_Reverted" xml:space="preserve">
+    <value>בוטל.</value>
+  </data>
+  <data name="Asst_Running" xml:space="preserve">
+    <value>פועל…</value>
+  </data>
+  <data name="Asst_Send" xml:space="preserve">
+    <value>שלח</value>
+  </data>
+  <data name="Asst_SendTip" xml:space="preserve">
+    <value>שלח (Enter)</value>
+  </data>
+  <data name="Asst_SetUpBanner" xml:space="preserve">
+    <value>בחר מודל בינה מלאכותית והוסף את מפתח ה-API שלו בהגדרות לפני שתשאל.</value>
+  </data>
+  <data name="Asst_ShowAll" xml:space="preserve">
+    <value>הצג את כל {0:N0}</value>
+  </data>
+  <data name="Asst_SkipApprovals" xml:space="preserve">
+    <value>אל תשאל לפני הפעלת כלים. מחיקה ומיזוג של ערכים עדיין שואלים.</value>
+  </data>
+  <data name="Asst_StartingOllama" xml:space="preserve">
+    <value>מפעיל את Ollama…</value>
+  </data>
+  <data name="Asst_Stop" xml:space="preserve">
+    <value>עצור</value>
+  </data>
+  <data name="Asst_StopTip" xml:space="preserve">
+    <value>עצור את הבקשה (Esc)</value>
+  </data>
+  <data name="Asst_Stopped" xml:space="preserve">
+    <value>נעצר.</value>
+  </data>
+  <data name="Asst_StoppedAfterSteps" xml:space="preserve">
+    <value>נעצר אחרי {0} צעדים (הגדרות › עוזר). בקש ממנו להמשיך אם צריך.</value>
+  </data>
+  <data name="Asst_TermbaseClosed" xml:space="preserve">
+    <value>{0} כבר אינו פתוח.</value>
+  </data>
+  <data name="Asst_TermbasesFound" xml:space="preserve">
+    <value>מאגרי מונחים: {0}</value>
+  </data>
+  <data name="Asst_TermsListed" xml:space="preserve">
+    <value>{0:N0} מתוך {1:N0} מונחים</value>
+  </data>
+  <data name="Asst_Test" xml:space="preserve">
+    <value>בדיקה</value>
+  </data>
+  <data name="Asst_TestOk" xml:space="preserve">
+    <value>{0} ענה: {1}</value>
+  </data>
+  <data name="Asst_TestTimedOut" xml:space="preserve">
+    <value>המודל לא ענה בתוך דקה.</value>
+  </data>
+  <data name="Asst_TestTip" xml:space="preserve">
+    <value>שלח הודעה קצרה אחת למודל עם הגדרות אלה</value>
+  </data>
+  <data name="Asst_Testing" xml:space="preserve">
+    <value>בודק…</value>
+  </data>
+  <data name="Asst_Thinking" xml:space="preserve">
+    <value>חושב…</value>
+  </data>
+  <data name="Asst_ThinkingResults" xml:space="preserve">
+    <value>חושב על התוצאות…</value>
+  </data>
+  <data name="Asst_TooLong" xml:space="preserve">
+    <value>ייתכן שהשיחה ארוכה מדי עכשיו עבור המודל. התחל שיחה חדשה, או הקלד /clear.</value>
+  </data>
+  <data name="Asst_TooLongOllama" xml:space="preserve">
+    <value>השיחה ארוכה מדי עבור גודל ההקשר שהוגדר ל-Ollama ({0:N0} אסימונים). התחל שיחה חדשה, או הגדל את גודל ההקשר בהגדרות › עוזר.</value>
+  </data>
+  <data name="Asst_ToolCount" xml:space="preserve">
+    <value>{0} כלים</value>
+  </data>
+  <data name="Asst_ToolDetailsTip" xml:space="preserve">
+    <value>הצג או הסתר את מה שנשלח ומה שחזר</value>
+  </data>
+  <data name="Asst_ToolsHeader" xml:space="preserve">
+    <value>כלים</value>
+  </data>
+  <data name="Asst_ToolsHint" xml:space="preserve">
+    <value>מה העוזר רשאי לעשות בעצמו. כלים שמשנים ערכים שואלים קודם כברירת מחדל; מחיקה ומיזוג של ערכים שואלים תמיד.</value>
+  </data>
+  <data name="Asst_ToolsInGroups" xml:space="preserve">
+    <value>נשלחים בקבוצות למודל במחשב זה</value>
+  </data>
+  <data name="Asst_UseTool" xml:space="preserve">
+    <value>שימוש ב{0}.</value>
+  </data>
+  <data name="Asst_WaitingForAnswer" xml:space="preserve">
+    <value>ממתין לתשובתך…</value>
+  </data>
+  <data name="Asst_WhatIsSent" xml:space="preserve">
+    <value>העוזר שולח את בקשותיך, עם המונחים והערכים שהוא קורא, לשירות הבינה המלאכותית שנבחר כאן. שירות במחשב זה, כמו Ollama, שומר הכול במחשב. המפתחות מוצפנים עבור חשבון Windows שלך.</value>
+  </data>
+  <data name="Asst_You" xml:space="preserve">
+    <value>אתה</value>
+  </data>
+  <data name="Asst_YouDeclined" xml:space="preserve">
+    <value>דחית זאת.</value>
+  </data>
+  <data name="Asst_Tool_GetContext" xml:space="preserve">
+    <value>בדוק מה מוצג</value>
+  </data>
+  <data name="Asst_Tool_GetEntry" xml:space="preserve">
+    <value>קרא ערכים</value>
+  </data>
+  <data name="Asst_Tool_GetTermbase" xml:space="preserve">
+    <value>קרא את ההגדרה של מאגר מונחים</value>
+  </data>
+  <data name="Asst_Tool_ListEntries" xml:space="preserve">
+    <value>הצג ערכים</value>
+  </data>
+  <data name="Asst_Tool_ListTermbases" xml:space="preserve">
+    <value>הצג מאגרי מונחים</value>
+  </data>
+  <data name="Asst_Tool_ReadHelp" xml:space="preserve">
+    <value>קרא את העזרה</value>
+  </data>
+  <data name="Asst_Tool_SearchTerms" xml:space="preserve">
+    <value>חפש מונחים</value>
+  </data>
+  <data name="Asst_Tool_ShowEntry" xml:space="preserve">
+    <value>הצג ערך</value>
+  </data>
+  <data name="Asst_Tool_UseTools" xml:space="preserve">
+    <value>קבל כלים נוספים</value>
+  </data>
+  <data name="Kb_Assistant" xml:space="preserve">
+    <value>הצג את העוזר</value>
+  </data>
+  <data name="Opt_OtherPrograms" xml:space="preserve">
+    <value>תוכניות אחרות</value>
+  </data>
+  <data name="Opt_ServerIntro" xml:space="preserve">
+    <value>תוכניות אחרות במחשב זה, כמו Claude Desktop או Claude Code, יכולות להשתמש בכלי העוזר על מאגרי המונחים הפתוחים ב-vocabula, באמצעות Model Context Protocol‏ (MCP). רק תוכניות במחשב זה שיש להן את האסימון יכולות להתחבר, ורק כל עוד vocabula פתוחה.</value>
+  </data>
+  <data name="Opt_ServerOn" xml:space="preserve">
+    <value>אפשר לתוכניות אחרות להשתמש בכלים של vocabula</value>
+  </data>
+  <data name="Opt_ServerPort" xml:space="preserve">
+    <value>יציאה</value>
+  </data>
+  <data name="Opt_ServerConnect" xml:space="preserve">
+    <value>חיבור תוכנית</value>
+  </data>
+  <data name="Opt_CopyDesktop" xml:space="preserve">
+    <value>העתק עבור Claude Desktop</value>
+  </data>
+  <data name="Opt_CopyDesktopTip" xml:space="preserve">
+    <value>העתק את הרשומה לקובץ התצורה של Claude Desktop, שמפעילה את הממסר של vocabula</value>
+  </data>
+  <data name="Opt_CopyCode" xml:space="preserve">
+    <value>העתק עבור Claude Code</value>
+  </data>
+  <data name="Opt_CopyCodeTip" xml:space="preserve">
+    <value>העתק את הפקודה שמוסיפה את vocabula ל-Claude Code, עם האסימון</value>
+  </data>
+  <data name="Opt_CopiedDesktop" xml:space="preserve">
+    <value>הועתק. הוסף אותו תחת mcpServers בתצורה של Claude Desktop, לחץ כאן על אישור והפעל מחדש את Claude Desktop.</value>
+  </data>
+  <data name="Opt_CopiedCode" xml:space="preserve">
+    <value>הועתק. לחץ כאן על אישור, ואז הרץ את הפקודה במסוף.</value>
+  </data>
+  <data name="Opt_NewToken" xml:space="preserve">
+    <value>אסימון חדש</value>
+  </data>
+  <data name="Opt_NewTokenTip" xml:space="preserve">
+    <value>צור אסימון חדש; יש לחבר מחדש תוכניות שמשתמשות בישן</value>
+  </data>
+  <data name="Opt_TokenRenewed" xml:space="preserve">
+    <value>נוצר אסימון חדש. לחץ על אישור כדי לשמור אותו, ואז חבר מחדש כל תוכנית.</value>
+  </data>
+  <data name="Opt_ServerApprovals" xml:space="preserve">
+    <value>כלי שמשנה ערכים שואל אותך קודם בחלונית העוזר של vocabula, לא משנה איזו תוכנית קוראת לו, ואפשר לבטל את השינוי שם.</value>
+  </data>
+  <!-- Assistant's editing and checking tools (TDD 12, #18) -->
+  <data name="Asst_AndMore" xml:space="preserve">
+    <value>{0} ועוד {1}</value>
+  </data>
+  <data name="Asst_AddedHeading" xml:space="preserve">
+    <value>נוספו {0:N0} ערכים</value>
+  </data>
+  <data name="Asst_BatchDone" xml:space="preserve">
+    <value>שונו: {0:N0}, נמחקו: {1:N0}</value>
+  </data>
+  <data name="Asst_BatchWouldChange" xml:space="preserve">
+    <value>ישתנו: {0:N0}</value>
+  </data>
+  <data name="Asst_Chg_Added" xml:space="preserve">
+    <value>{0}: ערכים שנוספו: {1}</value>
+  </data>
+  <data name="Asst_Chg_Updated" xml:space="preserve">
+    <value>{0}: ערכים ששונו: {1}</value>
+  </data>
+  <data name="Asst_Chg_Deleted" xml:space="preserve">
+    <value>{0}: ערכים שנמחקו: {1}</value>
+  </data>
+  <data name="Asst_Chg_Batch" xml:space="preserve">
+    <value>{0}: שינוי קבוצתי, שונו {1:N0} ערכים ונמחקו {2:N0}</value>
+  </data>
+  <data name="Asst_Chg_Merged" xml:space="preserve">
+    <value>{0}: הערכים {1} מוזגו לערך {2}</value>
+  </data>
+  <data name="Asst_Desc_AddEntries" xml:space="preserve">
+    <value>הוסף {0} ערכים אל {1}: {2}</value>
+  </data>
+  <data name="Asst_Desc_UpdateEntries" xml:space="preserve">
+    <value>שנה {0} ערכים ב-{1}: {2}</value>
+  </data>
+  <data name="Asst_Desc_DeleteEntries" xml:space="preserve">
+    <value>מחק {0} ערכים מ-{1}: {2}. ביטול בחלונית זו מחזיר אותם.</value>
+  </data>
+  <data name="Asst_Desc_Batch" xml:space="preserve">
+    <value>שנה {0:N0} ערכים ב-{1}, לדוגמה: {2}</value>
+  </data>
+  <data name="Asst_Desc_BatchDelete" xml:space="preserve">
+    <value>מחק {0:N0} ערכים מ-{1}, לדוגמה: {2}</value>
+  </data>
+  <data name="Asst_Desc_Merge" xml:space="preserve">
+    <value>מזג {0} ערכים של {1} לערך {2}: {3}. השאר יימחקו.</value>
+  </data>
+  <data name="Asst_Desc_MergeChoices" xml:space="preserve">
+    <value>היכן שהערכים שונים: {0}</value>
+  </data>
+  <data name="Asst_DuplicateDetail" xml:space="preserve">
+    <value>{0}, ערכים {1}</value>
+  </data>
+  <data name="Asst_DuplicateGroups" xml:space="preserve">
+    <value>קבוצות: {0:N0}</value>
+  </data>
+  <data name="Asst_DuplicatesHeading" xml:space="preserve">
+    <value>{0:N0} קבוצות של ערכים עם מונח משותף</value>
+  </data>
+  <data name="Asst_EntriesAdded" xml:space="preserve">
+    <value>ערכים שנוספו: {0}</value>
+  </data>
+  <data name="Asst_EntriesChanged" xml:space="preserve">
+    <value>ערכים ששונו: {0}</value>
+  </data>
+  <data name="Asst_EntriesDeleted" xml:space="preserve">
+    <value>ערכים שנמחקו: {0}</value>
+  </data>
+  <data name="Asst_EntriesFound" xml:space="preserve">
+    <value>ערכים: {0:N0}</value>
+  </data>
+  <data name="Asst_FilterHeading" xml:space="preserve">
+    <value>{0:N0} ערכים במסנן {1}</value>
+  </data>
+  <data name="Asst_InconsistenciesFound" xml:space="preserve">
+    <value>מקרים: {0:N0}</value>
+  </data>
+  <data name="Asst_InconsistenciesHeading" xml:space="preserve">
+    <value>{0:N0} מונחים ({1}) שתורגמו ל-{2} באופן שונה</value>
+  </data>
+  <data name="Asst_Merged" xml:space="preserve">
+    <value>{0} ערכים מוזגו לערך {1}</value>
+  </data>
+  <data name="Asst_MissingHeading" xml:space="preserve">
+    <value>{0:N0} ערכים ללא {1}</value>
+  </data>
+  <data name="Asst_Op_Add" xml:space="preserve">
+    <value>נוסף {0}: {1}</value>
+  </data>
+  <data name="Asst_Op_AddTerm" xml:space="preserve">
+    <value>נוסף המונח {0} ב-{1}</value>
+  </data>
+  <data name="Asst_Op_ChangeTerm" xml:space="preserve">
+    <value>{0} שונה ל-{1}</value>
+  </data>
+  <data name="Asst_Op_Remove" xml:space="preserve">
+    <value>הוסר {0}</value>
+  </data>
+  <data name="Asst_Op_RemoveLanguage" xml:space="preserve">
+    <value>{0} הוסרה עם המונחים שלה</value>
+  </data>
+  <data name="Asst_Op_RemoveTerm" xml:space="preserve">
+    <value>הוסר המונח {0} מ-{1}</value>
+  </data>
+  <data name="Asst_Op_Set" xml:space="preserve">
+    <value>{0} הוגדר ל-{1}</value>
+  </data>
+  <data name="Asst_ProblemsHeading" xml:space="preserve">
+    <value>{0:N0} ערכים עם בעיות</value>
+  </data>
+  <data name="Asst_Tool_AddEntries" xml:space="preserve">
+    <value>הוסף ערכים</value>
+  </data>
+  <data name="Asst_Tool_UpdateEntries" xml:space="preserve">
+    <value>שנה ערכים</value>
+  </data>
+  <data name="Asst_Tool_DeleteEntries" xml:space="preserve">
+    <value>מחק ערכים</value>
+  </data>
+  <data name="Asst_Tool_PreviewBatch" xml:space="preserve">
+    <value>תצוגה מקדימה של שינוי קבוצתי</value>
+  </data>
+  <data name="Asst_Tool_RunBatch" xml:space="preserve">
+    <value>הפעל שינוי קבוצתי</value>
+  </data>
+  <data name="Asst_Tool_FindDuplicates" xml:space="preserve">
+    <value>חפש כפילויות</value>
+  </data>
+  <data name="Asst_Tool_MergeEntries" xml:space="preserve">
+    <value>מזג ערכים</value>
+  </data>
+  <data name="Asst_Tool_RunFilter" xml:space="preserve">
+    <value>הפעל מסנן</value>
+  </data>
+  <data name="Asst_Tool_FindMissing" xml:space="preserve">
+    <value>חפש מונחים או שדות חסרים</value>
+  </data>
+  <data name="Asst_Tool_CheckEntries" xml:space="preserve">
+    <value>בדוק ערכים</value>
+  </data>
+  <data name="Asst_Tool_FindInconsistencies" xml:space="preserve">
+    <value>חפש תרגומים לא עקביים</value>
+  </data>
+  <!-- The MCP server (TDD 12, #18) -->
+  <data name="Asst_ServerPortTaken" xml:space="preserve">
+    <value>תוכניות אחרות אינן יכולות להגיע אל vocabula: היציאה {0} בשימוש. בחר יציאה אחרת בהגדרות › תוכניות אחרות.</value>
+  </data>
+  <!-- Costs: prices per model, the Assistant's conversation and term extraction (#16) -->
+  <data name="Cost_Amount" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Cost_Tokens" xml:space="preserve">
+    <value>{0:N0} אסימוני קלט, {1:N0} פלט</value>
+  </data>
+  <data name="Cost_Line" xml:space="preserve">
+    <value>{0} · כ-{1}</value>
+  </data>
+  <data name="Cost_LineAtLeast" xml:space="preserve">
+    <value>{0} · לפחות {1}</value>
+  </data>
+  <data name="Asst_ConversationCost" xml:space="preserve">
+    <value>השיחה הזו: {0}</value>
+  </data>
+  <data name="Asst_CostHeader" xml:space="preserve">
+    <value>עלויות</value>
+  </data>
+  <data name="Asst_CostHint" xml:space="preserve">
+    <value>השירותים מדווחים על האסימונים שכל בקשה משתמשת בהם, אך לא על עלותה. הזינו את מה שאתם משלמים על המודל שנבחר למיליון אסימונים, לפי מחירון השירות, ו-vocabula יציג תוך כדי עבודה את עלות השיחות וחילוץ המונחים.</value>
+  </data>
+  <data name="Asst_PriceFor" xml:space="preserve">
+    <value>מחירים עבור {0}, למיליון אסימונים</value>
+  </data>
+  <data name="Asst_PriceInput" xml:space="preserve">
+    <value>קלט</value>
+  </data>
+  <data name="Asst_PriceOutput" xml:space="preserve">
+    <value>פלט</value>
+  </data>
+  <data name="Asst_PriceCached" xml:space="preserve">
+    <value>קלט מהמטמון (אופציונלי)</value>
+  </data>
+  <data name="Asst_PriceLocal" xml:space="preserve">
+    <value>מודלים במחשב זה אינם עולים דבר.</value>
+  </data>
+  <data name="Asst_Currency" xml:space="preserve">
+    <value>מטבע</value>
+  </data>
+  <data name="Asst_CurrencyHint" xml:space="preserve">
+    <value>כפי שהוא מוצג אחרי סכומים: GBP, EUR, $…</value>
+  </data>
+  <data name="Asst_ExtractionLimit" xml:space="preserve">
+    <value>מגבלת הוצאה להרצת חילוץ מונחים</value>
+  </data>
+  <data name="Asst_ExtractionLimitHint" xml:space="preserve">
+    <value>הרצה שההערכה שלה חורגת מהמגבלה שואלת קודם, והרצה שמגיעה אליה נעצרת ושומרת את מה שמצאה. השאירו ריק כדי לא להגביל.</value>
+  </data>
+  <!-- The Extract workspace (#16) -->
+  <data name="Ex_Sources" xml:space="preserve">
+    <value>מקורות</value>
+  </data>
+  <data name="Ex_Candidates" xml:space="preserve">
+    <value>מועמדים</value>
+  </data>
+  <data name="Ex_Context" xml:space="preserve">
+    <value>הקשר</value>
+  </data>
+  <data name="Ex_StudioProjects" xml:space="preserve">
+    <value>פרויקטים של Trados Studio</value>
+  </data>
+  <data name="Ex_StudioProjectsHint" xml:space="preserve">
+    <value>מרשימת הפרויקטים של כל גרסת Trados Studio במחשב זה. סמנו פרויקטים ואז הוסיפו אותם.</value>
+  </data>
+  <data name="Ex_SearchProjects" xml:space="preserve">
+    <value>חיפוש פרויקטים</value>
+  </data>
+  <data name="Ex_NoStudio" xml:space="preserve">
+    <value>לא נמצאו במחשב זה פרויקטים של Trados Studio.</value>
+  </data>
+  <data name="Ex_NoProjectsMatch" xml:space="preserve">
+    <value>אין פרויקט תואם.</value>
+  </data>
+  <data name="Ex_AddProjects" xml:space="preserve">
+    <value>הוספת הפרויקטים המסומנים</value>
+  </data>
+  <data name="Ex_AddFiles" xml:space="preserve">
+    <value>הוספת קבצים…</value>
+  </data>
+  <data name="Ex_AddFolder" xml:space="preserve">
+    <value>הוספת תיקייה…</value>
+  </data>
+  <data name="Ex_FileFilter" xml:space="preserve">
+    <value>מקורות|*.sdlproj;*.sdlppx;*.sdlrpx;*.sdlxliff;*.tmx;*.txt;*.docx;*.xlsx;*.pptx;*.htm;*.html;*.xml|פרויקטים וחבילות של Studio|*.sdlproj;*.sdlppx;*.sdlrpx|SDLXLIFF|*.sdlxliff|TMX|*.tmx|מסמכים|*.txt;*.docx;*.xlsx;*.pptx;*.htm;*.html;*.xml|כל הקבצים|*.*</value>
+  </data>
+  <data name="Ex_FolderTitle" xml:space="preserve">
+    <value>בחרו תיקייה לחיפוש פרויקטים של Studio</value>
+  </data>
+  <data name="Ex_NoProjectsInFolder" xml:space="preserve">
+    <value>לא נמצאו פרויקטים של Studio ב-{0}.</value>
+  </data>
+  <data name="Ex_ChosenSources" xml:space="preserve">
+    <value>המקורות שנבחרו</value>
+  </data>
+  <data name="Ex_NoSources" xml:space="preserve">
+    <value>הוסיפו פרויקטים של Studio, קבצים או תיקייה.</value>
+  </data>
+  <data name="Ex_Remove" xml:space="preserve">
+    <value>הסרת {0}</value>
+  </data>
+  <data name="Ex_KindProject" xml:space="preserve">
+    <value>פרויקט Studio</value>
+  </data>
+  <data name="Ex_KindPackage" xml:space="preserve">
+    <value>חבילת Studio</value>
+  </data>
+  <data name="Ex_KindDocument" xml:space="preserve">
+    <value>מסמך</value>
+  </data>
+  <data name="Ex_SourceLanguage" xml:space="preserve">
+    <value>שפת מקור</value>
+  </data>
+  <data name="Ex_TargetLanguage" xml:space="preserve">
+    <value>שפת יעד</value>
+  </data>
+  <data name="Ex_NoTarget" xml:space="preserve">
+    <value>ללא: שפה אחת בלבד</value>
+  </data>
+  <data name="Ex_Termbase" xml:space="preserve">
+    <value>מאגר מונחים</value>
+  </data>
+  <data name="Ex_NoTermbase" xml:space="preserve">
+    <value>ללא</value>
+  </data>
+  <data name="Ex_TermbaseHint" xml:space="preserve">
+    <value>מונחים שכבר נמצאים בו מסומנים, ומונחים שהתקבלו נוספים אליו.</value>
+  </data>
+  <data name="Ex_Options" xml:space="preserve">
+    <value>אפשרויות</value>
+  </data>
+  <data name="Ex_MinFrequency" xml:space="preserve">
+    <value>מספר מופעים מזערי</value>
+  </data>
+  <data name="Ex_MaxWords" xml:space="preserve">
+    <value>מספר המילים המרבי במונח</value>
+  </data>
+  <data name="Ex_SegmentsCount" xml:space="preserve">
+    <value>מקטעים המשמשים לתרגומים</value>
+  </data>
+  <data name="Ex_SegmentsTranslated" xml:space="preserve">
+    <value>מתורגמים, מאושרים, חתומים או נעולים</value>
+  </data>
+  <data name="Ex_SegmentsApproved" xml:space="preserve">
+    <value>מאושרים וחתומים בלבד</value>
+  </data>
+  <data name="Ex_Model" xml:space="preserve">
+    <value>מודל בינה מלאכותית</value>
+  </data>
+  <data name="Ex_ModelCandidates" xml:space="preserve">
+    <value>מציאת מועמדים בעזרת מודל הבינה המלאכותית</value>
+  </data>
+  <data name="Ex_ModelTargets" xml:space="preserve">
+    <value>מציאת תרגומים בעזרת מודל הבינה המלאכותית</value>
+  </data>
+  <data name="Ex_ModelBaseForms" xml:space="preserve">
+    <value>מציאת צורות בסיס בעזרת מודל הבינה המלאכותית</value>
+  </data>
+  <data name="Ex_ModelSegments" xml:space="preserve">
+    <value>מקטעים שמודל הבינה המלאכותית קורא</value>
+  </data>
+  <data name="Ex_ModelTerms" xml:space="preserve">
+    <value>מונחים שנשלחים לתרגומים ולצורות בסיס</value>
+  </data>
+  <data name="Ex_NoModel" xml:space="preserve">
+    <value>לא הוגדר מודל בינה מלאכותית, ולכן החילוץ משתמש בסטטיסטיקה בלבד. התוצאות משתפרות עם מודל.</value>
+  </data>
+  <data name="Ex_Estimate" xml:space="preserve">
+    <value>הערכה: {0:N0} בקשות, כ-{1:N0} אסימוני קלט ו-{2:N0} פלט</value>
+  </data>
+  <data name="Ex_EstimateCost" xml:space="preserve">
+    <value>כ-{0}</value>
+  </data>
+  <data name="Ex_EstimateLocal" xml:space="preserve">
+    <value>במחשב זה</value>
+  </data>
+  <data name="Ex_EstimateNone" xml:space="preserve">
+    <value>סטטיסטיקה בלבד: אין בקשות למודל בינה מלאכותית.</value>
+  </data>
+  <data name="Ex_Estimating" xml:space="preserve">
+    <value>קורא את המקורות לצורך ההערכה…</value>
+  </data>
+  <data name="Ex_Run" xml:space="preserve">
+    <value>הפעלה</value>
+  </data>
+  <data name="Ex_RunTip" xml:space="preserve">
+    <value>מציאת מונחים מועמדים במקורות</value>
+  </data>
+  <data name="Ex_Stop" xml:space="preserve">
+    <value>עצירה</value>
+  </data>
+  <data name="Ex_StageReading" xml:space="preserve">
+    <value>קורא את המקורות…</value>
+  </data>
+  <data name="Ex_StageCandidates" xml:space="preserve">
+    <value>מחפש מועמדים בסטטיסטיקה…</value>
+  </data>
+  <data name="Ex_StageModelCandidates" xml:space="preserve">
+    <value>מודל הבינה המלאכותית: מחפש מועמדים, {0} מתוך {1} בקשות</value>
+  </data>
+  <data name="Ex_StagePairing" xml:space="preserve">
+    <value>מצמיד מונחים לתרגומים שלהם…</value>
+  </data>
+  <data name="Ex_StageModelTargets" xml:space="preserve">
+    <value>מודל הבינה המלאכותית: מחפש תרגומים, {0} מתוך {1} בקשות</value>
+  </data>
+  <data name="Ex_StageModelBaseForms" xml:space="preserve">
+    <value>מודל הבינה המלאכותית: מחפש צורות בסיס, {0} מתוך {1} בקשות</value>
+  </data>
+  <data name="Ex_StageDefinitions" xml:space="preserve">
+    <value>מודל הבינה המלאכותית: מנסח הגדרות, {0} מתוך {1} בקשות</value>
+  </data>
+  <data name="Ex_RunCost" xml:space="preserve">
+    <value>הרצה זו: {0}</value>
+  </data>
+  <data name="Ex_Done" xml:space="preserve">
+    <value>נמצאו {0:N0} מועמדים ב-{1:N0} מקטעים.</value>
+  </data>
+  <data name="Ex_Stopped" xml:space="preserve">
+    <value>נעצר.</value>
+  </data>
+  <data name="Ex_LimitReached" xml:space="preserve">
+    <value>הגעתם למגבלת ההוצאה של {0}: מודל הבינה המלאכותית נעצר שם, ומה שמצא נשמר.</value>
+  </data>
+  <data name="Ex_OverLimitAsk" xml:space="preserve">
+    <value>ההערכה, כ-{0}, חורגת ממגבלת ההוצאה שלכם, {1}. להמשיך בכל זאת?</value>
+  </data>
+  <data name="Ex_StepCandidates" xml:space="preserve">
+    <value>מועמדים</value>
+  </data>
+  <data name="Ex_StepTargets" xml:space="preserve">
+    <value>תרגומים</value>
+  </data>
+  <data name="Ex_StepBaseForms" xml:space="preserve">
+    <value>צורות בסיס</value>
+  </data>
+  <data name="Ex_StepDefinitions" xml:space="preserve">
+    <value>הגדרות</value>
+  </data>
+  <data name="Ex_Report" xml:space="preserve">
+    <value>{0}: {1} בקשות, {2} תשובות, {3} אינן בטקסט והושמטו.</value>
+  </data>
+  <data name="Ex_Accept" xml:space="preserve">
+    <value>קבלה</value>
+  </data>
+  <data name="Ex_AcceptTip" xml:space="preserve">
+    <value>קבלת המועמדים שנבחרו</value>
+  </data>
+  <data name="Ex_Reject" xml:space="preserve">
+    <value>דחייה</value>
+  </data>
+  <data name="Ex_RejectTip" xml:space="preserve">
+    <value>דחיית המועמדים שנבחרו</value>
+  </data>
+  <data name="Ex_Edit" xml:space="preserve">
+    <value>עריכה</value>
+  </data>
+  <data name="Ex_EditTip" xml:space="preserve">
+    <value>עריכת המונח והתרגום ברשימה</value>
+  </data>
+  <data name="Ex_Merge" xml:space="preserve">
+    <value>מיזוג</value>
+  </data>
+  <data name="Ex_MergeTip" xml:space="preserve">
+    <value>הפיכת המועמדים שנבחרו לערך אחד, והשאר כמילים נרדפות</value>
+  </data>
+  <data name="Ex_AskModel" xml:space="preserve">
+    <value>שאילת מודל הבינה המלאכותית</value>
+  </data>
+  <data name="Ex_AskModelTip" xml:space="preserve">
+    <value>מציאת תרגומים וצורות בסיס למועמדים שנבחרו בעזרת מודל הבינה המלאכותית</value>
+  </data>
+  <data name="Ex_Definitions" xml:space="preserve">
+    <value>ניסוח הגדרות</value>
+  </data>
+  <data name="Ex_DefinitionsTip" xml:space="preserve">
+    <value>ניסוח הגדרות למועמדים שנבחרו בעזרת מודל הבינה המלאכותית</value>
+  </data>
+  <data name="Ex_AddAccepted" xml:space="preserve">
+    <value>הוספת המועמדים שהתקבלו למאגר המונחים…</value>
+  </data>
+  <data name="Ex_AddAcceptedTip" xml:space="preserve">
+    <value>הוספת המועמדים שהתקבלו למאגר המונחים כערכים חדשים</value>
+  </data>
+  <data name="Ex_Filter" xml:space="preserve">
+    <value>סינון מועמדים</value>
+  </data>
+  <data name="Ex_View" xml:space="preserve">
+    <value>הצגה</value>
+  </data>
+  <data name="Ex_ViewAll" xml:space="preserve">
+    <value>כל המועמדים</value>
+  </data>
+  <data name="Ex_ViewNone" xml:space="preserve">
+    <value>שלא נבדקו</value>
+  </data>
+  <data name="Ex_ViewAccepted" xml:space="preserve">
+    <value>שהתקבלו</value>
+  </data>
+  <data name="Ex_ViewRejected" xml:space="preserve">
+    <value>שנדחו</value>
+  </data>
+  <data name="Ex_ShowKnown" xml:space="preserve">
+    <value>מונחים במאגר המונחים</value>
+  </data>
+  <data name="Ex_Count" xml:space="preserve">
+    <value>מוצגים {0:N0} מתוך {1:N0} מועמדים, {2:N0} התקבלו</value>
+  </data>
+  <data name="Ex_NoRun" xml:space="preserve">
+    <value>הוסיפו מקורות ובחרו 'הפעלה' כדי למצוא מונחים מועמדים.</value>
+  </data>
+  <data name="Ex_SortBy" xml:space="preserve">
+    <value>מיון לפי {0}</value>
+  </data>
+  <data name="Ex_ColState" xml:space="preserve">
+    <value>בדיקה</value>
+  </data>
+  <data name="Ex_ColTerm" xml:space="preserve">
+    <value>מונח</value>
+  </data>
+  <data name="Ex_ColTarget" xml:space="preserve">
+    <value>תרגום</value>
+  </data>
+  <data name="Ex_ColFrequency" xml:space="preserve">
+    <value>מופעים</value>
+  </data>
+  <data name="Ex_ColDocuments" xml:space="preserve">
+    <value>מסמכים</value>
+  </data>
+  <data name="Ex_ColScore" xml:space="preserve">
+    <value>ציון</value>
+  </data>
+  <data name="Ex_ColFoundBy" xml:space="preserve">
+    <value>נמצא על ידי</value>
+  </data>
+  <data name="Ex_ColNotes" xml:space="preserve">
+    <value>הערות</value>
+  </data>
+  <data name="Ex_StateAccepted" xml:space="preserve">
+    <value>התקבל</value>
+  </data>
+  <data name="Ex_StateRejected" xml:space="preserve">
+    <value>נדחה</value>
+  </data>
+  <data name="Ex_StateAdded" xml:space="preserve">
+    <value>נוסף</value>
+  </data>
+  <data name="Ex_FoundStatistics" xml:space="preserve">
+    <value>סטטיסטיקה</value>
+  </data>
+  <data name="Ex_FoundModel" xml:space="preserve">
+    <value>מודל בינה מלאכותית</value>
+  </data>
+  <data name="Ex_FoundBoth" xml:space="preserve">
+    <value>שניהם</value>
+  </data>
+  <data name="Ex_FlagKnown" xml:space="preserve">
+    <value>במאגר המונחים</value>
+  </data>
+  <data name="Ex_FlagVariants" xml:space="preserve">
+    <value>מתורגם ביותר מדרך אחת</value>
+  </data>
+  <data name="Ex_FlagDifferent" xml:space="preserve">
+    <value>תרגום שונה?</value>
+  </data>
+  <data name="Ex_MergeNeedsTwo" xml:space="preserve">
+    <value>בחרו שני מועמדים או יותר למיזוג.</value>
+  </data>
+  <data name="Ex_Merged" xml:space="preserve">
+    <value>{0} מועמדים מוזגו לתוך {1}.</value>
+  </data>
+  <data name="Ex_SelectFirst" xml:space="preserve">
+    <value>בחרו קודם מועמד אחד או יותר.</value>
+  </data>
+  <data name="Ex_AskConfirm" xml:space="preserve">
+    <value>{0}
+
+להמשיך?</value>
+  </data>
+  <data name="Ex_NoTermbaseToAdd" xml:space="preserve">
+    <value>בחרו קודם מאגר מונחים תחת 'מקורות'.</value>
+  </data>
+  <data name="Ex_NoSourceIndex" xml:space="preserve">
+    <value>ב-{0} אין שפה עבור {1}.</value>
+  </data>
+  <data name="Ex_NothingAccepted" xml:space="preserve">
+    <value>קבלו קודם את המועמדים שיש להוסיף.</value>
+  </data>
+  <data name="Ex_Added" xml:space="preserve">
+    <value>{0:N0} ערכים נוספו ל-{1}.</value>
+  </data>
+  <data name="Ex_AddTitle" xml:space="preserve">
+    <value>הוספה למאגר המונחים</value>
+  </data>
+  <data name="Ex_AddIntro" xml:space="preserve">
+    <value>{0:N0} מועמדים שהתקבלו יהפכו לערכים חדשים ב-{1}. {2:N0} שכבר נמצאים בו יושמטו.</value>
+  </data>
+  <data name="Ex_AddContextField" xml:space="preserve">
+    <value>משפט ההקשר אל</value>
+  </data>
+  <data name="Ex_AddDefinitionField" xml:space="preserve">
+    <value>טיוטת ההגדרה אל</value>
+  </data>
+  <data name="Ex_AddStatusField" xml:space="preserve">
+    <value>הסטטוס אל</value>
+  </data>
+  <data name="Ex_AddStatusValue" xml:space="preserve">
+    <value>ערך הסטטוס</value>
+  </data>
+  <data name="Ex_FieldNone" xml:space="preserve">
+    <value>ללא</value>
+  </data>
+  <data name="Ex_AddButton" xml:space="preserve">
+    <value>הוספה</value>
+  </data>
+  <data name="Ex_ContextEmpty" xml:space="preserve">
+    <value>בחרו מועמד כדי לראות את הצורות, התרגומים והמקטעים שלו.</value>
+  </data>
+  <data name="Ex_BaseForm" xml:space="preserve">
+    <value>צורת בסיס ממודל הבינה המלאכותית.</value>
+  </data>
+  <data name="Ex_Synonyms" xml:space="preserve">
+    <value>מוזגו: {0}</value>
+  </data>
+  <data name="Ex_Forms" xml:space="preserve">
+    <value>צורות בטקסט</value>
+  </data>
+  <data name="Ex_FormLine" xml:space="preserve">
+    <value>{0} ({1:N0})</value>
+  </data>
+  <data name="Ex_Translations" xml:space="preserve">
+    <value>תרגומים</value>
+  </data>
+  <data name="Ex_NoTranslations" xml:space="preserve">
+    <value>לא נמצא תרגום.</value>
+  </data>
+  <data name="Ex_TranslationLine" xml:space="preserve">
+    <value>{0} · logDice {1:N1} · {2:N0} מקטעים · {3}</value>
+  </data>
+  <data name="Ex_TranslationLineModel" xml:space="preserve">
+    <value>{0} · {1:N0} מקטעים · {2}</value>
+  </data>
+  <data name="Ex_UseTranslation" xml:space="preserve">
+    <value>שימוש</value>
+  </data>
+  <data name="Ex_UseTranslationName" xml:space="preserve">
+    <value>שימוש ב-{0} כתרגום</value>
+  </data>
+  <data name="Ex_Unmatched" xml:space="preserve">
+    <value>{0:N0} מקטעים ללא אף אחד מאלה.</value>
+  </data>
+  <data name="Ex_Known" xml:space="preserve">
+    <value>במאגר המונחים</value>
+  </data>
+  <data name="Ex_KnownTargets" xml:space="preserve">
+    <value>התרגומים שלו שם: {0}</value>
+  </data>
+  <data name="Ex_Definition" xml:space="preserve">
+    <value>טיוטת הגדרה</value>
+  </data>
+  <data name="Ex_DefinitionFromSource" xml:space="preserve">
+    <value>מבוסס על המקור: {0}</value>
+  </data>
+  <data name="Ex_DefinitionFromModel" xml:space="preserve">
+    <value>מהידע של מודל הבינה המלאכותית עצמו, לא מהמקור.</value>
+  </data>
+  <data name="Ex_Segments" xml:space="preserve">
+    <value>מקטעים ({0:N0})</value>
+  </data>
+  <data name="Ex_SegmentPlace" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Ex_MoreSegments" xml:space="preserve">
+    <value>ועוד {0:N0}.</value>
+  </data>
+  <data name="Kb_ScopeExtract" xml:space="preserve">
+    <value>סביבת העבודה 'חילוץ'</value>
+  </data>
+  <data name="Kb_ExtractRun" xml:space="preserve">
+    <value>הפעלת החילוץ</value>
+  </data>
+  <data name="Kb_ExtractAccept" xml:space="preserve">
+    <value>קבלת מועמדים</value>
+  </data>
+  <data name="Kb_ExtractReject" xml:space="preserve">
+    <value>דחיית מועמדים</value>
+  </data>
+  <data name="Kb_ExtractEdit" xml:space="preserve">
+    <value>עריכת מועמד</value>
+  </data>
+  <data name="Kb_ExtractMerge" xml:space="preserve">
+    <value>מיזוג מועמדים</value>
+  </data>
+  <data name="Kb_ExtractFilter" xml:space="preserve">
+    <value>סינון מועמדים</value>
+  </data>
+  <data name="Kb_ExtractAskModel" xml:space="preserve">
+    <value>שאילת מודל הבינה המלאכותית על מועמדים</value>
+  </data>
+  <data name="Kb_ExtractDefinitions" xml:space="preserve">
+    <value>ניסוח הגדרות</value>
+  </data>
+  <data name="Kb_ExtractAdd" xml:space="preserve">
+    <value>הוספת המועמדים שהתקבלו למאגר המונחים</value>
+  </data>
+  <data name="SrcErr_NotFound" xml:space="preserve">
+    <value>{0} לא נמצא.</value>
+  </data>
+  <data name="SrcErr_Unreadable" xml:space="preserve">
+    <value>לא ניתן לקרוא את {0}: {1}</value>
+  </data>
+  <data name="SrcErr_NoProjectInPackage" xml:space="preserve">
+    <value>{0} אינו מכיל פרויקט Studio.</value>
+  </data>
+  <data name="SrcErr_NotASource" xml:space="preserve">
+    <value>{0} אינו סוג קובץ שחילוץ המונחים קורא.</value>
+  </data>
+  <!-- The Assistant's tools for term extraction (#16) -->
+  <data name="Asst_Tool_GetExtraction" xml:space="preserve">
+    <value>הצגת החילוץ</value>
+  </data>
+  <data name="Asst_Tool_AddSources" xml:space="preserve">
+    <value>הוספת מקורות לחילוץ</value>
+  </data>
+  <data name="Asst_Tool_SetExtraction" xml:space="preserve">
+    <value>הגדרת החילוץ</value>
+  </data>
+  <data name="Asst_Tool_RunExtraction" xml:space="preserve">
+    <value>הפעלת החילוץ</value>
+  </data>
+  <data name="Asst_Tool_ListCandidates" xml:space="preserve">
+    <value>רשימת מועמדים</value>
+  </data>
+  <data name="Asst_Tool_GetCandidate" xml:space="preserve">
+    <value>קריאת מועמד</value>
+  </data>
+  <data name="Asst_Tool_ReviewCandidates" xml:space="preserve">
+    <value>בדיקת מועמדים</value>
+  </data>
+  <data name="Asst_Tool_AskModel" xml:space="preserve">
+    <value>שאילת מודל הבינה המלאכותית על מועמדים</value>
+  </data>
+  <data name="Asst_Tool_AddAccepted" xml:space="preserve">
+    <value>הוספת המועמדים שהתקבלו למאגר מונחים</value>
+  </data>
+  <data name="Asst_CandidatesListed" xml:space="preserve">
+    <value>{0:N0} מתוך {1:N0} מועמדים</value>
+  </data>
+  <data name="Asst_SourcesAdded" xml:space="preserve">
+    <value>נוספו {0:N0} מקורות; {1:N0} בסך הכול</value>
+  </data>
+  <data name="Asst_ExtractionSet" xml:space="preserve">
+    <value>החילוץ הוגדר</value>
+  </data>
+  <data name="Asst_Desc_RunExtraction" xml:space="preserve">
+    <value>הפעלת חילוץ מונחים על {0} מקורות.</value>
+  </data>
+  <data name="Asst_Desc_OverLimit" xml:space="preserve">
+    <value>זה חורג ממגבלת ההוצאה שלכם, {0}.</value>
+  </data>
+  <data name="Asst_Desc_AskTranslations" xml:space="preserve">
+    <value>בקשה ממודל הבינה המלאכותית לתרגומים ולצורות בסיס של {0} מועמדים.</value>
+  </data>
+  <data name="Asst_Desc_AskDefinitions" xml:space="preserve">
+    <value>ניסוח הגדרות ל-{0} מועמדים בעזרת מודל הבינה המלאכותית.</value>
+  </data>
+  <data name="Asst_Desc_AddAccepted" xml:space="preserve">
+    <value>הוספת {0} מועמדים שהתקבלו ל-{1} כערכים חדשים.</value>
+  </data>
+  <data name="Asst_Chg_Reviewed" xml:space="preserve">
+    <value>נבדקו {0} מועמדים בסביבת העבודה 'חילוץ'.</value>
+  </data>
+  <data name="Asst_Chg_AddedFromExtraction" xml:space="preserve">
+    <value>נוספו {0} ערכים ל-{1} מסביבת העבודה 'חילוץ'.</value>
+  </data>
+  <data name="Opt_Cloud" xml:space="preserve">
+    <value>Trados Cloud</value>
+  </data>
+  <data name="Opt_CloudIntro" xml:space="preserve">
+    <value>vocabula פועלת ב-Trados Cloud כיישום של Trados Cloud. מנהל יוצר אותו תחת Integrations › Applications עבור משתמש שירות, שהקבוצות שלו קובעות מה היישום יכול לראות ולשנות. הכרטיסייה API Access של היישום מציגה את מזהה הלקוח ואת הסוד.</value>
+  </data>
+  <data name="Opt_CloudAccounts" xml:space="preserve">
+    <value>חשבונות</value>
+  </data>
+  <data name="Opt_CloudAdd" xml:space="preserve">
+    <value>הוספת חשבון</value>
+  </data>
+  <data name="Opt_CloudRemove" xml:space="preserve">
+    <value>הסרת החשבון</value>
+  </data>
+  <data name="Opt_CloudMakeDefault" xml:space="preserve">
+    <value>הגדרה כברירת מחדל</value>
+  </data>
+  <data name="Opt_CloudDefault" xml:space="preserve">
+    <value>ברירת מחדל</value>
+  </data>
+  <data name="Opt_CloudNew" xml:space="preserve">
+    <value>חשבון חדש</value>
+  </data>
+  <data name="Opt_CloudIncomplete" xml:space="preserve">
+    <value>נדרשים מזהה חשבון, מזהה לקוח וסוד</value>
+  </data>
+  <data name="Opt_CloudRemoveAsk" xml:space="preserve">
+    <value>להסיר את חשבון Trados Cloud {0}? סוד הלקוח ואסימון הכניסה שלו יימחקו מהמחשב הזה כשתלחצו על אישור.</value>
+  </data>
+  <data name="Opt_CloudName" xml:space="preserve">
+    <value>שם</value>
+  </data>
+  <data name="Opt_CloudNameHint" xml:space="preserve">
+    <value>השם שלכם לחשבון, למשל "ACME ייצור". אם אין לו שם, בדיקת החיבור נותנת לו את השם שבו Trados Cloud משתמשת.</value>
+  </data>
+  <data name="Opt_CloudRegion" xml:space="preserve">
+    <value>אזור</value>
+  </data>
+  <data name="Opt_CloudRegionHint" xml:space="preserve">
+    <value>המקום שבו החשבון נשמר. הרשימה מגיעה משירות האזורים של Trados Cloud.</value>
+  </data>
+  <data name="Opt_CloudTenant" xml:space="preserve">
+    <value>מזהה חשבון</value>
+  </data>
+  <data name="Opt_CloudTenantHint" xml:space="preserve">
+    <value>ב-Trados Cloud: ‏Manage Account › Account Information › Trados Account ID.</value>
+  </data>
+  <data name="Opt_CloudClientId" xml:space="preserve">
+    <value>מזהה לקוח</value>
+  </data>
+  <data name="Opt_CloudSecret" xml:space="preserve">
+    <value>סוד לקוח</value>
+  </data>
+  <data name="Opt_CloudSecretSaved" xml:space="preserve">
+    <value>נשמר סוד לחשבון הזה.</value>
+  </data>
+  <data name="Opt_CloudSecretNone" xml:space="preserve">
+    <value>לא נשמר סוד לחשבון הזה.</value>
+  </data>
+  <data name="Opt_CloudRemoveSecret" xml:space="preserve">
+    <value>הסרת הסוד</value>
+  </data>
+  <data name="Opt_CloudSecretHint" xml:space="preserve">
+    <value>הסוד ואסימון הכניסה נשמרים מוצפנים עבור חשבון Windows שלכם ולא מוצגים שוב. האסימון משמש שוב במשך יום: Trados Cloud מאפשרת 16 כניסות ביום לכל יישום.</value>
+  </data>
+  <data name="Opt_CloudTest" xml:space="preserve">
+    <value>בדיקת החיבור</value>
+  </data>
+  <data name="Opt_CloudTesting" xml:space="preserve">
+    <value>מתבצעת כניסה ל-Trados Cloud…</value>
+  </data>
+  <data name="Opt_CloudTestOk" xml:space="preserve">
+    <value>מחובר ל-{0} בתור {1}. גלויים {2} מאגרי מונחים ו-{3} פרויקטים.</value>
+  </data>
+  <data name="Opt_CloudTimedOut" xml:space="preserve">
+    <value>Trados Cloud לא ענתה בזמן. נסו שוב מאוחר יותר.</value>
+  </data>
+  <data name="Cloud_ErrNotSetUp" xml:space="preserve">
+    <value>חשבון Trados Cloud הזה צריך מזהה חשבון, מזהה לקוח וסוד לקוח (הגדרות › Trados Cloud).</value>
+  </data>
+  <data name="Cloud_ErrSignInUnreachable" xml:space="preserve">
+    <value>לא ניתן היה להגיע לשירות הכניסה של Trados Cloud ‏({0}): {1}</value>
+  </data>
+  <data name="Cloud_ErrSignInRefused" xml:space="preserve">
+    <value>Trados Cloud לא קיבלה את מזהה הלקוח והסוד ({0}). בדקו אותם בכרטיסייה API Access של היישום ב-Trados Cloud.</value>
+  </data>
+  <data name="Cloud_ErrSignInFailed" xml:space="preserve">
+    <value>הכניסה ל-Trados Cloud נכשלה: ‏HTTP {0} {1}</value>
+  </data>
+  <data name="Cloud_ErrNoToken" xml:space="preserve">
+    <value>שירות הכניסה של Trados Cloud לא החזיר אסימון.</value>
+  </data>
+  <data name="Cloud_ErrUnreachable" xml:space="preserve">
+    <value>לא ניתן היה להגיע ל-Trados Cloud ‏({0}): {1}</value>
+  </data>
+  <data name="Cloud_ErrWrongAccount" xml:space="preserve">
+    <value>Trados Cloud קיבלה את מזהה הלקוח והסוד אך דחתה את הבקשה ({0}). בדקו את מזהה החשבון.</value>
+  </data>
+  <data name="Cloud_ErrNotAllowed" xml:space="preserve">
+    <value>Trados Cloud סירבה ({0}): משתמש השירות של היישום אינו מורשה לעשות זאת. הקבוצות שלו קובעות מה הוא יכול לראות ולשנות.</value>
+  </data>
+  <data name="Cloud_ErrRateLimited" xml:space="preserve">
+    <value>הגעתם למגבלת הבקשות של Trados Cloud ‏({0}). נסו שוב מאוחר יותר.</value>
+  </data>
+  <data name="Cloud_ErrNotFound" xml:space="preserve">
+    <value>Trados Cloud לא מצאה את זה ({0}).</value>
+  </data>
+  <data name="Cloud_ErrRefused" xml:space="preserve">
+    <value>Trados Cloud סירבה: ‏HTTP {0} {1}</value>
+  </data>
+  <data name="Cloud_ErrBadAnswer" xml:space="preserve">
+    <value>לא ניתן היה לקרוא את התשובה של Trados Cloud: {0}</value>
+  </data>
+  <data name="Cloud_TraceId" xml:space="preserve">
+    <value>מזהה מעקב {0}.</value>
+  </data>
+  <data name="Cl_Account" xml:space="preserve">
+    <value>חשבון Trados Cloud</value>
+  </data>
+  <data name="Cl_AllFilter" xml:space="preserve">
+    <value>כל הקבצים</value>
+  </data>
+  <data name="Cl_Browse" xml:space="preserve">
+    <value>עיון…</value>
+  </data>
+  <data name="Cl_Close" xml:space="preserve">
+    <value>סגירה</value>
+  </data>
+  <data name="Cl_ConvertXdt" xml:space="preserve">
+    <value>המרת ‎.xdt…</value>
+  </data>
+  <data name="Cl_ConvertXdtTip" xml:space="preserve">
+    <value>יצירת תבנית מהגדרת מאגר מונחים של MultiTerm ‏(.xdt)</value>
+  </data>
+  <data name="Cl_Copyright" xml:space="preserve">
+    <value>זכויות יוצרים: {0}</value>
+  </data>
+  <data name="Cl_CopyrightLabel" xml:space="preserve">
+    <value>זכויות יוצרים</value>
+  </data>
+  <data name="Cl_DescriptionLabel" xml:space="preserve">
+    <value>תיאור</value>
+  </data>
+  <data name="Cl_Details" xml:space="preserve">
+    <value>פרטי מאגר המונחים</value>
+  </data>
+  <data name="Cl_DetailsEmptyText" xml:space="preserve">
+    <value>בחרו מאגר מונחים בחלונית מאגרי המונחים כדי לראות את השפות והשדות שלו, להוריד אותו או לייבא אליו.</value>
+  </data>
+  <data name="Cl_DetailsEmptyTitle" xml:space="preserve">
+    <value>לא נבחר מאגר מונחים</value>
+  </data>
+  <data name="Cl_Download" xml:space="preserve">
+    <value>הורדה כ-‎.ttb…</value>
+  </data>
+  <data name="Cl_DownloadNumbersAsText" xml:space="preserve">
+    <value>שדות מספר עם שברים הפכו לשדות טקסט: {0}.</value>
+  </data>
+  <data name="Cl_DownloadOpen" xml:space="preserve">
+    <value>מאגר המונחים הזה פתוח ב-vocabula. סגרו אותו קודם או בחרו קובץ אחר.</value>
+  </data>
+  <data name="Cl_DownloadOpenAsk" xml:space="preserve">
+    <value>לפתוח את {0} עכשיו?</value>
+  </data>
+  <data name="Cl_DownloadRenamed" xml:space="preserve">
+    <value>שדות ששמם שונה כי לשם אחד היו שני סוגים: {0}.</value>
+  </data>
+  <data name="Cl_DownloadTitle" xml:space="preserve">
+    <value>הורדה כ-‎.ttb</value>
+  </data>
+  <data name="Cl_Downloaded" xml:space="preserve">
+    <value>הורדו {0} ערכים אל {1}.</value>
+  </data>
+  <data name="Cl_DupHeading" xml:space="preserve">
+    <value>ערכים שכבר נמצאים במאגר המונחים</value>
+  </data>
+  <data name="Cl_DupHint" xml:space="preserve">
+    <value>Trados Cloud מזהה ערך לפי מספר הערך או לפי המזהה בקובץ שיוצא מ-Trados Cloud.</value>
+  </data>
+  <data name="Cl_DupIgnore" xml:space="preserve">
+    <value>להשאיר אותם כפי שהם</value>
+  </data>
+  <data name="Cl_DupMerge" xml:space="preserve">
+    <value>למזג לתוכם את הערך מהקובץ</value>
+  </data>
+  <data name="Cl_DupOverwrite" xml:space="preserve">
+    <value>להחליף אותם בערך מהקובץ</value>
+  </data>
+  <data name="Cl_Export" xml:space="preserve">
+    <value>ייצוא…</value>
+  </data>
+  <data name="Cl_ExportTitle" xml:space="preserve">
+    <value>ייצוא מ-Trados Cloud</value>
+  </data>
+  <data name="Cl_Exported" xml:space="preserve">
+    <value>יוצא אל {0}.</value>
+  </data>
+  <data name="Cl_Failed" xml:space="preserve">
+    <value>לא ניתן היה לבצע: {0}</value>
+  </data>
+  <data name="Cl_Folder" xml:space="preserve">
+    <value>תיקייה</value>
+  </data>
+  <data name="Cl_Import" xml:space="preserve">
+    <value>ייבוא קובץ…</value>
+  </data>
+  <data name="Cl_ImportButton" xml:space="preserve">
+    <value>ייבוא</value>
+  </data>
+  <data name="Cl_ImportChecked" xml:space="preserve">
+    <value>הקובץ נבדק.</value>
+  </data>
+  <data name="Cl_ImportClean" xml:space="preserve">
+    <value>{0} ערכים. כל השפות והשדות שבקובץ נמצאים במאגר המונחים.</value>
+  </data>
+  <data name="Cl_ImportFilter" xml:space="preserve">
+    <value>MultiTerm XML ו-TBX</value>
+  </data>
+  <data name="Cl_ImportInto" xml:space="preserve">
+    <value>ייבוא {0} אל {1}.</value>
+  </data>
+  <data name="Cl_ImportLoses" xml:space="preserve">
+    <value>{0} ערכים. Trados Cloud משמיטה בלי להודיע את מה שאין במאגר המונחים:</value>
+  </data>
+  <data name="Cl_ImportLosesField" xml:space="preserve">
+    <value>השדה {0} ברמת {1}, ב-{2} ערכים</value>
+  </data>
+  <data name="Cl_ImportLosesLanguage" xml:space="preserve">
+    <value>השפה {0}, ב-{1} ערכים</value>
+  </data>
+  <data name="Cl_ImportTbxUnchecked" xml:space="preserve">
+    <value>קובצי TBX אינם נבדקים: Trados Cloud משמיטה כל שפה או שדה שאין במאגר המונחים.</value>
+  </data>
+  <data name="Cl_ImportTitle" xml:space="preserve">
+    <value>ייבוא אל Trados Cloud</value>
+  </data>
+  <data name="Cl_Imported" xml:space="preserve">
+    <value>{0} יובא: {1} ערכים לפני כן, {2} עכשיו.</value>
+  </data>
+  <data name="Cl_InFolder" xml:space="preserve">
+    <value>תיקייה: {0}</value>
+  </data>
+  <data name="Cl_JobDone" xml:space="preserve">
+    <value>הסתיים</value>
+  </data>
+  <data name="Cl_JobProcessing" xml:space="preserve">
+    <value>בתהליך</value>
+  </data>
+  <data name="Cl_JobQueued" xml:space="preserve">
+    <value>ממתין להתחלה</value>
+  </data>
+  <data name="Cl_LevelEntry" xml:space="preserve">
+    <value>ערך</value>
+  </data>
+  <data name="Cl_LevelLanguage" xml:space="preserve">
+    <value>שפה</value>
+  </data>
+  <data name="Cl_LevelTerm" xml:space="preserve">
+    <value>מונח</value>
+  </data>
+  <data name="Cl_Loading" xml:space="preserve">
+    <value>קריאת מאגרי המונחים…</value>
+  </data>
+  <data name="Cl_LoadingFolders" xml:space="preserve">
+    <value>קריאת התיקיות של החשבון…</value>
+  </data>
+  <data name="Cl_NameNeeded" xml:space="preserve">
+    <value>הזינו שם.</value>
+  </data>
+  <data name="Cl_NoAccount" xml:space="preserve">
+    <value>לא הוגדר חשבון Trados Cloud. הוסיפו חשבון בהגדרות › Trados Cloud עם מזהה הלקוח והסוד של יישום Trados Cloud.</value>
+  </data>
+  <data name="Cl_NoAccountAsk" xml:space="preserve">
+    <value>לא הוגדר חשבון Trados Cloud. לפתוח את הגדרות › Trados Cloud?</value>
+  </data>
+  <data name="Cl_NoTermbases" xml:space="preserve">
+    <value>החשבון הזה לא רואה אף מאגר מונחים.</value>
+  </data>
+  <data name="Cl_NoneFound" xml:space="preserve">
+    <value>אין מאגר מונחים שזה מופיע בשמו.</value>
+  </data>
+  <data name="Cl_Progress" xml:space="preserve">
+    <value>התקדמות</value>
+  </data>
+  <data name="Cl_Refresh" xml:space="preserve">
+    <value>קריאה מחדש של מאגרי המונחים</value>
+  </data>
+  <data name="Cl_RootFolder" xml:space="preserve">
+    <value>תיקיית הבסיס</value>
+  </data>
+  <data name="Cl_RowCaption" xml:space="preserve">
+    <value>{0} שפות · {1}</value>
+  </data>
+  <data name="Cl_Saving" xml:space="preserve">
+    <value>שמירה…</value>
+  </data>
+  <data name="Cl_Search" xml:space="preserve">
+    <value>חיפוש בשמות מאגרי המונחים</value>
+  </data>
+  <data name="Cl_SetUp" xml:space="preserve">
+    <value>הגדרת חשבון</value>
+  </data>
+  <data name="Cl_StageCounting" xml:space="preserve">
+    <value>ספירת הערכים…</value>
+  </data>
+  <data name="Cl_StageCreating" xml:space="preserve">
+    <value>יצירת מאגר המונחים ב-Trados Cloud…</value>
+  </data>
+  <data name="Cl_StageExporting" xml:space="preserve">
+    <value>ייצוא מ-Trados Cloud: {0}</value>
+  </data>
+  <data name="Cl_StageImporting" xml:space="preserve">
+    <value>ייבוא אל Trados Cloud: {0}</value>
+  </data>
+  <data name="Cl_StagePreparing" xml:space="preserve">
+    <value>הכנת ערכים: {0} מתוך {1}</value>
+  </data>
+  <data name="Cl_StageReading" xml:space="preserve">
+    <value>קריאת הקובץ…</value>
+  </data>
+  <data name="Cl_StageWriting" xml:space="preserve">
+    <value>כתיבת ערכים: {0} מתוך {1}</value>
+  </data>
+  <data name="Cl_Stats" xml:space="preserve">
+    <value>{0} ערכים · {1} שפות · {2} שדות</value>
+  </data>
+  <data name="Cl_StatsCounting" xml:space="preserve">
+    <value>ספירת ערכים… · {0} שפות · {1} שדות</value>
+  </data>
+  <data name="Cl_Stop" xml:space="preserve">
+    <value>עצירה</value>
+  </data>
+  <data name="Cl_Stopped" xml:space="preserve">
+    <value>נעצר.</value>
+  </data>
+  <data name="Cl_TbxFilter" xml:space="preserve">
+    <value>TBX</value>
+  </data>
+  <data name="Cl_TemplateCaption" xml:space="preserve">
+    <value>{0} · {1} שדות</value>
+  </data>
+  <data name="Cl_TemplateIntro" xml:space="preserve">
+    <value>Trados Cloud יצרה מקובץ ה-‎.xdt את השפות והשדות האלה. שמרו אותם כתבנית מאגר מונחים בחשבון.</value>
+  </data>
+  <data name="Cl_TemplateName" xml:space="preserve">
+    <value>שם התבנית</value>
+  </data>
+  <data name="Cl_TemplateNoFields" xml:space="preserve">
+    <value>אין שדות.</value>
+  </data>
+  <data name="Cl_TemplateOwn" xml:space="preserve">
+    <value>של החשבון</value>
+  </data>
+  <data name="Cl_TemplateSave" xml:space="preserve">
+    <value>שמירת התבנית</value>
+  </data>
+  <data name="Cl_TemplateSaved" xml:space="preserve">
+    <value>התבנית {0} נשמרה ב-Trados Cloud.</value>
+  </data>
+  <data name="Cl_TemplateSystem" xml:space="preserve">
+    <value>של Trados Cloud</value>
+  </data>
+  <data name="Cl_TemplateTitle" xml:space="preserve">
+    <value>שמירה כתבנית</value>
+  </data>
+  <data name="Cl_Templates" xml:space="preserve">
+    <value>תבניות</value>
+  </data>
+  <data name="Cl_Termbases" xml:space="preserve">
+    <value>מאגרי מונחים</value>
+  </data>
+  <data name="Cl_TtbFilter" xml:space="preserve">
+    <value>מאגרי מונחים (‎.ttb)</value>
+  </data>
+  <data name="Cl_Upload" xml:space="preserve">
+    <value>העלאת מאגר מונחים</value>
+  </data>
+  <data name="Cl_UploadButton" xml:space="preserve">
+    <value>העלאה</value>
+  </data>
+  <data name="Cl_UploadFits" xml:space="preserve">
+    <value>כל מה שבמאגר המונחים הזה מתאים ל-Trados Cloud.</value>
+  </data>
+  <data name="Cl_UploadFlattened" xml:space="preserve">
+    <value>שדות שבתוך שדות אחרים הופכים לשדות עצמאיים באותה רמה: {0} ({1} ערכים).</value>
+  </data>
+  <data name="Cl_UploadIntro" xml:space="preserve">
+    <value>מאגר המונחים יהפוך, עם הערכים שלו, למאגר מונחים חדש בחשבון {0}.</value>
+  </data>
+  <data name="Cl_UploadLinks" xml:space="preserve">
+    <value>קישורים לערכים אחרים מושמטים: {0}.</value>
+  </data>
+  <data name="Cl_UploadMenu" xml:space="preserve">
+    <value>העלאה ל-Trados Cloud…</value>
+  </data>
+  <data name="Cl_UploadMultimedia" xml:space="preserve">
+    <value>שדות מולטימדיה מושמטים: {0} ({1} ערכים).</value>
+  </data>
+  <data name="Cl_UploadName" xml:space="preserve">
+    <value>השם ב-Trados Cloud</value>
+  </data>
+  <data name="Cl_UploadNoLanguages" xml:space="preserve">
+    <value>אף אחת מהשפות של מאגר המונחים לא ניתנת להעברה ל-Trados Cloud.</value>
+  </data>
+  <data name="Cl_UploadReady" xml:space="preserve">
+    <value>מוכן: {0} ערכים, {1} שפות, {2} שדות.</value>
+  </data>
+  <data name="Cl_UploadSource" xml:space="preserve">
+    <value>מאגר מונחים</value>
+  </data>
+  <data name="Cl_UploadTitle" xml:space="preserve">
+    <value>העלאה ל-Trados Cloud</value>
+  </data>
+  <data name="Cl_UploadUnknownLanguages" xml:space="preserve">
+    <value>שפות ש-Windows לא מכירה מושמטות: {0}.</value>
+  </data>
+  <data name="Cl_UploadWontFit" xml:space="preserve">
+    <value>לא הכול מתאים למאגר מונחים של Trados Cloud:</value>
+  </data>
+  <data name="Cl_Uploaded" xml:space="preserve">
+    <value>{0} נמצא ב-Trados Cloud עם {1} ערכים מתוך {2}.</value>
+  </data>
+  <data name="Cl_XdtConverted" xml:space="preserve">
+    <value>{0} הומר.</value>
+  </data>
+  <data name="Cl_XdtFilter" xml:space="preserve">
+    <value>הגדרות מאגרי מונחים של MultiTerm ‏(‎.xdt)</value>
+  </data>
+  <data name="Cl_XdtTitle" xml:space="preserve">
+    <value>המרת הגדרת מאגר מונחים</value>
+  </data>
+  <data name="Cl_XmlFilter" xml:space="preserve">
+    <value>MultiTerm XML</value>
+  </data>
+  <data name="Cloud_ErrJobFailed" xml:space="preserve">
+    <value>המשימה ב-Trados Cloud הסתיימה בלי להשלים: {0}</value>
+  </data>
+  <data name="Cloud_ErrJobTooLong" xml:space="preserve">
+    <value>המשימה ב-Trados Cloud לא הסתיימה תוך {0} דקות.</value>
+  </data>
+  <data name="Tb_CloudPlace" xml:space="preserve">
+    <value>Trados Cloud › {0} › {1}</value>
+  </data>
+  <data name="Cl_Open" xml:space="preserve">
+    <value>פתיחה</value>
+  </data>
+  <data name="Cl_StageSaving" xml:space="preserve">
+    <value>שליחת ערכים ל-Trados Cloud: {0} מתוך {1}</value>
+  </data>
+  <data name="Cl_Opened" xml:space="preserve">
+    <value>{0} פתוח בסביבת העבודה של מאגרי המונחים: {1} ערכים.</value>
+  </data>
+  <data name="Tb_CloudDefinition" xml:space="preserve">
+    <value>השפות והשדות של מאגר המונחים הזה הם אלה של מאגר המונחים ב-Trados Cloud. שנו אותם ב-Trados Cloud, ואז סגרו אותו כאן ופתחו אותו מחדש מסביבת העבודה של הענן.</value>
+  </data>
+  <data name="Tb_CloudConflictsAsk" xml:space="preserve">
+    <value>{0} ערכים שונו ב-Trados Cloud מאז שנקראו, ו-{1} נמחקו שם (ערכים {2}). לכתוב את שלכם מעליהם?</value>
+  </data>
+  <data name="Tb_CloudSaved" xml:space="preserve">
+    <value>{0}: נוספו {1} ערכים, שונו {2} ונמחקו {3} ב-Trados Cloud.</value>
+  </data>
+  <data name="Tb_CloudHeld" xml:space="preserve">
+    <value>{0} ערכים לא נשלחו: הם שונו גם ב-Trados Cloud.</value>
+  </data>
+  <data name="Tb_CloudLeftOut" xml:space="preserve">
+    <value>הושמטו {0} ערכים או קישורים שאין להם מקום ב-Trados Cloud.</value>
+  </data>
+  <data name="Tb_CloudRefused" xml:space="preserve">
+    <value>Trados Cloud סירבה ל-{0} ערכים, והם נשארים כאן לא שמורים.</value>
+  </data>
+  <data name="Tb_CloudRefusedList" xml:space="preserve">
+    <value>Trados Cloud סירבה לערכים האלה. הם נשארים כאן לא שמורים; יש לתקן אותם ולשמור שוב.</value>
+  </data>
+  <data name="Tb_CloudRefusedEntry" xml:space="preserve">
+    <value>ערך {0}: {1}</value>
+  </data>
+  <data name="Tb_CloudRefreshed" xml:space="preserve">
+    <value>{0}: נוספו {1} ערכים, שונו {2} ונמחקו {3} מ-Trados Cloud.</value>
+  </data>
+  <data name="Tb_CloudKept" xml:space="preserve">
+    <value>{0} ערכים ששונו גם כאן וגם ב-Trados Cloud נשארו כמו שהם כאן (ערכים {1}).</value>
+  </data>
+  <data name="Tb_CloudFailedShort" xml:space="preserve">
+    <value>Trados Cloud לא ביצעה זאת.</value>
+  </data>
+  <data name="Tb_CloudNote" xml:space="preserve">
+    <value>vocabula עובדת על עותק של מאגר המונחים הזה ב-Trados Cloud. השינויים שלכם נשארים בעותק עד שתשמרו אותם ב-Trados Cloud; רענון מביא שינויים שנעשו שם.</value>
+  </data>
+  <data name="Tb_CloudRead" xml:space="preserve">
+    <value>נקרא מ-Trados Cloud: ‏{0}</value>
+  </data>
+  <data name="Tb_CloudUnsaved" xml:space="preserve">
+    <value>בעותק הזה יש שינויים שעדיין לא נשמרו ב-Trados Cloud.</value>
+  </data>
+  <data name="Tb_SaveToCloud" xml:space="preserve">
+    <value>שמירה ב-Trados Cloud</value>
+  </data>
+  <data name="Tb_RefreshFromCloud" xml:space="preserve">
+    <value>רענון</value>
+  </data>
+  <data name="Cloud_ErrStructureChanged" xml:space="preserve">
+    <value>השפות או השדות של {0} השתנו ב-Trados Cloud מאז ש-vocabula קראה אותו. סגרו אותו ופתחו אותו מחדש מסביבת העבודה של הענן; שינויים שלא נשמרו אובדים בסגירה.</value>
+  </data>
+  <data name="Asst_Tool_ListCloudTermbases" xml:space="preserve">
+    <value>רשימת מאגרי המונחים ב-Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_GetCloudTermbase" xml:space="preserve">
+    <value>קריאת פרטי מאגר מונחים ב-Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_SearchCloudTermbase" xml:space="preserve">
+    <value>חיפוש במאגר מונחים ב-Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_OpenCloudTermbase" xml:space="preserve">
+    <value>פתיחת מאגר מונחים מ-Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_SaveToCloud" xml:space="preserve">
+    <value>שמירת השינויים ב-Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_RefreshFromCloud" xml:space="preserve">
+    <value>רענון מ-Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_UploadToCloud" xml:space="preserve">
+    <value>העלאת מאגר מונחים ל-Trados Cloud</value>
+  </data>
+  <data name="Asst_CloudTermbasesFound" xml:space="preserve">
+    <value>{0} מאגרי מונחים ב-{1}</value>
+  </data>
+  <data name="Asst_CloudHits" xml:space="preserve">
+    <value>נמצאו {0} מונחים ב-{1}</value>
+  </data>
+  <data name="Asst_CloudOpened" xml:space="preserve">
+    <value>{0} נפתח מ-Trados Cloud: {1} ערכים</value>
+  </data>
+  <data name="Asst_Desc_SaveToCloud" xml:space="preserve">
+    <value>שמירת {0} ב-Trados Cloud: נוספו {1} ערכים, שונו {2} ונמחקו {3}. אחרים שמשתמשים בו יראו את השינויים, ואי אפשר לבטל אותם מכאן.</value>
+  </data>
+  <data name="Asst_Desc_SaveToCloudOverwrite" xml:space="preserve">
+    <value>ערכים ששונו או נמחקו ב-Trados Cloud מאז שנקראו נכתבים מחדש.</value>
+  </data>
+  <data name="Asst_Chg_SavedToCloud" xml:space="preserve">
+    <value>{0} נשמר ב-Trados Cloud: נוספו {1}, שונו {2}, נמחקו {3}.</value>
+  </data>
+  <data name="Asst_Chg_SavedToCloudRefused" xml:space="preserve">
+    <value>Trados Cloud סירבה ל-{0}.</value>
+  </data>
+  <data name="Asst_Desc_RefreshFromCloud" xml:space="preserve">
+    <value>הבאת השינויים שנעשו ב-Trados Cloud אל {0}.</value>
+  </data>
+  <data name="Asst_Chg_RefreshedFromCloud" xml:space="preserve">
+    <value>{0} רוענן מ-Trados Cloud: נוספו {1}, שונו {2}, נמחקו {3}.</value>
+  </data>
+  <data name="Asst_Desc_UploadToCloud" xml:space="preserve">
+    <value>העלאת {0} ל-Trados Cloud כמאגר מונחים חדש, {1}, בחשבון {2}, עם {3} הערכים שלו.</value>
+  </data>
+  <data name="Asst_Desc_UploadToCloudLoses" xml:space="preserve">
+    <value>שדות שבתוך שדות הופכים לשדות עצמאיים; שדות מולטימדיה, קישורים ושפות ש-Windows לא מכירה מושמטים.</value>
+  </data>
+  <data name="Asst_Chg_UploadedToCloud" xml:space="preserve">
+    <value>{0} הועלה ל-Trados Cloud ‏({2}) עם {1} ערכים.</value>
+  </data>
+  <data name="Ex_CloudProjects" xml:space="preserve">
+    <value>פרויקטים ב-Trados Cloud</value>
+  </data>
+  <data name="Ex_CloudProjectsHint" xml:space="preserve">
+    <value>מחשבון Trados Cloud. סמנו פרויקטים והוסיפו אותם: הקבצים שלהם יורדים פעם אחת ונשמרים עד שנוצרת גרסה חדשה יותר.</value>
+  </data>
+  <data name="Ex_FilesAndFolders" xml:space="preserve">
+    <value>קבצים ותיקיות</value>
+  </data>
+  <data name="Ex_FilesHint" xml:space="preserve">
+    <value>פרויקטים וחבילות של Studio, ‏SDLXLIFF, ‏TMX ומסמכים. בתיקייה מחפשים פרויקטים של Studio.</value>
+  </data>
+  <data name="Ex_CloudRefresh" xml:space="preserve">
+    <value>קריאה מחדש של הפרויקטים</value>
+  </data>
+  <data name="Ex_SearchCloudProjects" xml:space="preserve">
+    <value>חיפוש בשמות הפרויקטים</value>
+  </data>
+  <data name="Ex_CloudLoading" xml:space="preserve">
+    <value>קריאת הפרויקטים…</value>
+  </data>
+  <data name="Ex_NoCloudProjects" xml:space="preserve">
+    <value>החשבון הזה לא רואה אף פרויקט.</value>
+  </data>
+  <data name="Ex_StatusCreated" xml:space="preserve">
+    <value>נוצר</value>
+  </data>
+  <data name="Ex_StatusInProgress" xml:space="preserve">
+    <value>בתהליך</value>
+  </data>
+  <data name="Ex_StatusCompleted" xml:space="preserve">
+    <value>הושלם</value>
+  </data>
+  <data name="Ex_StatusArchived" xml:space="preserve">
+    <value>בארכיון</value>
+  </data>
+  <data name="Ex_CloudFetching" xml:space="preserve">
+    <value>מביא את {0}: {1} מתוך {2} קבצים</value>
+  </data>
+  <data name="Ex_CloudFetched" xml:space="preserve">
+    <value>{0}: הורדו {1} קבצים, {2} נשמרו מקודם.</value>
+  </data>
+  <data name="Ex_CloudNoFiles" xml:space="preserve">
+    <value>ב-{0} עדיין אין קבצים לקריאה.</value>
+  </data>
+  <data name="Ex_KindCloudProject" xml:space="preserve">
+    <value>פרויקט ב-Trados Cloud</value>
+  </data>
+  <data name="TbErr_ImportUnreadable" xml:space="preserve">
+    <value>לא ניתן לקרוא את {0}: {1}</value>
+  </data>
+  <data name="TbErr_ImportNotMultiTermXml" xml:space="preserve">
+    <value>{0} אינו קובץ MultiTerm XML.</value>
+  </data>
+  <data name="Def_StartFile" xml:space="preserve">
+    <value>טעינת הגדרה</value>
+  </data>
+  <data name="Def_StartFileText" xml:space="preserve">
+    <value>השפות והשדות של קובץ הגדרה (.xdt), כפי ש-MultiTerm שומר אותו.</value>
+  </data>
+  <data name="Def_StartFileTitle" xml:space="preserve">
+    <value>טעינת הגדרה של מאגר מונחים</value>
+  </data>
+  <data name="Def_StartFileFilter" xml:space="preserve">
+    <value>קובצי הגדרה (*.xdt)|*.xdt|כל הקבצים (*.*)|*.*</value>
+  </data>
+  <data name="Imp_Menu" xml:space="preserve">
+    <value>ייבוא…</value>
+  </data>
+  <data name="Imp_Title" xml:space="preserve">
+    <value>ייבוא אל {0}</value>
+  </data>
+  <data name="Imp_Heading" xml:space="preserve">
+    <value>ייבוא ערכים מקובץ</value>
+  </data>
+  <data name="Imp_File" xml:space="preserve">
+    <value>קובץ</value>
+  </data>
+  <data name="Imp_Choose" xml:space="preserve">
+    <value>בחירה…</value>
+  </data>
+  <data name="Imp_ChooseTitle" xml:space="preserve">
+    <value>בחירת קובץ לייבוא</value>
+  </data>
+  <data name="Imp_FileFilter" xml:space="preserve">
+    <value>קובצי מונחים (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods|MultiTerm XML (*.xml)|*.xml|גיליונות אלקטרוניים (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|טקסט (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|כל הקבצים (*.*)|*.*</value>
+  </data>
+  <data name="Imp_MatchLabel" xml:space="preserve">
+    <value>הערכים בקובץ</value>
+  </data>
+  <data name="Imp_MatchNone" xml:space="preserve">
+    <value>הוספת כל אחד כערך חדש</value>
+  </data>
+  <data name="Imp_MatchNumber" xml:space="preserve">
+    <value>התאמת ערכים עם אותו מספר ערך</value>
+  </data>
+  <data name="Imp_MatchTerm" xml:space="preserve">
+    <value>התאמת ערכים שיש להם מונח משותף בשפה</value>
+  </data>
+  <data name="Imp_TermLanguage" xml:space="preserve">
+    <value>השפה שבה מותאמים המונחים</value>
+  </data>
+  <data name="Imp_MatchedLabel" xml:space="preserve">
+    <value>כאשר ערך תואם</value>
+  </data>
+  <data name="Imp_Merge" xml:space="preserve">
+    <value>מיזוג: הוספת המונחים וערכי השדות החסרים</value>
+  </data>
+  <data name="Imp_Overwrite" xml:space="preserve">
+    <value>החלפה בערך מהקובץ</value>
+  </data>
+  <data name="Imp_Leave" xml:space="preserve">
+    <value>השארה כמו שהוא</value>
+  </data>
+  <data name="Imp_UnmatchedLabel" xml:space="preserve">
+    <value>כאשר אין ערך תואם</value>
+  </data>
+  <data name="Imp_Add" xml:space="preserve">
+    <value>הוספה כערך חדש</value>
+  </data>
+  <data name="Imp_Skip" xml:space="preserve">
+    <value>דילוג</value>
+  </data>
+  <data name="Imp_ChooseFile" xml:space="preserve">
+    <value>בחרו קובץ כדי לראות מה הייבוא יעשה.</value>
+  </data>
+  <data name="Imp_NoFile" xml:space="preserve">
+    <value>{0} לא נמצא.</value>
+  </data>
+  <data name="Imp_Reading" xml:space="preserve">
+    <value>קורא את הקובץ…</value>
+  </data>
+  <data name="Imp_ReadingCount" xml:space="preserve">
+    <value>קורא את הקובץ: {0} ערכים עד כה…</value>
+  </data>
+  <data name="Imp_NoEntries" xml:space="preserve">
+    <value>אין ערכים בקובץ.</value>
+  </data>
+  <data name="Imp_SummaryNew" xml:space="preserve">
+    <value>{0} ערכים בקובץ; {1} יתווספו כערכים חדשים.</value>
+  </data>
+  <data name="Imp_Summary" xml:space="preserve">
+    <value>{0} ערכים בקובץ: {1} חדשים, {2} ששונו, {3} זהים למאגר המונחים.</value>
+  </data>
+  <data name="Imp_Ambiguous" xml:space="preserve">
+    <value>ל-{0} יש מונח משותף עם יותר מערך אחד, והם מדולגים.</value>
+  </data>
+  <data name="Imp_OnlyInTermbase" xml:space="preserve">
+    <value>{0} ערכים במאגר המונחים אינם בקובץ; הם נשארים כמו שהם.</value>
+  </data>
+  <data name="Imp_Empty" xml:space="preserve">
+    <value>ל-{0} אין מונחים בשפות של מאגר מונחים זה, והם מדולגים.</value>
+  </data>
+  <data name="Imp_LeftOutLanguages" xml:space="preserve">
+    <value>שפות שאינן במאגר מונחים זה מדולגות: {0}.</value>
+  </data>
+  <data name="Imp_LeftOutFields" xml:space="preserve">
+    <value>שדות שאינם במאגר מונחים זה מדולגים: {0}.</value>
+  </data>
+  <data name="Imp_LeftOutItem" xml:space="preserve">
+    <value>{0} (ערכים: {1})</value>
+  </data>
+  <data name="Imp_MissingFiles" xml:space="preserve">
+    <value>{0} קובצי מולטימדיה אינם בתיקייה {1}; בשדות אלה נשאר רק שם הקובץ.</value>
+  </data>
+  <data name="Imp_Import" xml:space="preserve">
+    <value>ייבוא</value>
+  </data>
+  <data name="Imp_Importing" xml:space="preserve">
+    <value>מייבא…</value>
+  </data>
+  <data name="Imp_Stop" xml:space="preserve">
+    <value>עצירה</value>
+  </data>
+  <data name="Imp_Stopped" xml:space="preserve">
+    <value>נעצר. לא יובא דבר.</value>
+  </data>
+  <data name="Imp_Done" xml:space="preserve">
+    <value>יובא אל {0}: נוספו {1} ערכים, מוזגו {2}, הוחלפו {3}, {4} נשארו כמו שהיו.</value>
+  </data>
+  <data name="Imp_ChangedSince" xml:space="preserve">
+    <value>ערך {0} השתנה אחרי השוואת הקובץ, ולכן לא יובא דבר. הקובץ מושווה שוב; בדקו את הסיכום וייבאו שוב.</value>
+  </data>
+  <data name="Imp_FileUnreadable" xml:space="preserve">
+    <value>לא ניתן לקרוא את {0}: {1}</value>
+  </data>
+  <data name="Exp_Menu" xml:space="preserve">
+    <value>ייצוא…</value>
+  </data>
+  <data name="Exp_Title" xml:space="preserve">
+    <value>ייצוא {0}</value>
+  </data>
+  <data name="Exp_Heading" xml:space="preserve">
+    <value>ייצוא ערכים לקובץ</value>
+  </data>
+  <data name="Exp_ChooseTitle" xml:space="preserve">
+    <value>ייצוא לקובץ</value>
+  </data>
+  <data name="Exp_Entries" xml:space="preserve">
+    <value>ערכים</value>
+  </data>
+  <data name="Exp_All" xml:space="preserve">
+    <value>כל הערכים ({0})</value>
+  </data>
+  <data name="Exp_Filter" xml:space="preserve">
+    <value>הערכים של המסנן {0}</value>
+  </data>
+  <data name="Exp_Definition" xml:space="preserve">
+    <value>שמירת ההגדרה של מאגר המונחים (.xdt) גם ליד הקובץ</value>
+  </data>
+  <data name="Exp_Media" xml:space="preserve">
+    <value>קובצי מולטימדיה נשמרים בתיקייה ליד הקובץ, כפי ש-Trados Studio ו-MultiTerm מצפים.</value>
+  </data>
+  <data name="Exp_Export" xml:space="preserve">
+    <value>ייצוא</value>
+  </data>
+  <data name="Exp_Exporting" xml:space="preserve">
+    <value>מייצא…</value>
+  </data>
+  <data name="Exp_Stopped" xml:space="preserve">
+    <value>נעצר. לא יוצא דבר.</value>
+  </data>
+  <data name="Exp_Replace" xml:space="preserve">
+    <value>{0} כבר קיים. להחליף אותו?</value>
+  </data>
+  <data name="Exp_Done" xml:space="preserve">
+    <value>{0} ערכים של {1} יוצאו אל {2}.</value>
+  </data>
+  <data name="Exp_DoneFiles" xml:space="preserve">
+    <value>{0} קובצי מולטימדיה נמצאים ב-{1}.</value>
+  </data>
+  <data name="Exp_Failed" xml:space="preserve">
+    <value>לא ניתן לכתוב את {0}: {1}</value>
+  </data>
+  <data name="Imp_Columns" xml:space="preserve">
+    <value>עמודות</value>
+  </data>
+  <data name="Imp_ColumnsNote" xml:space="preserve">
+    <value>לאן הולכת כל עמודה בגיליון הראשון. ההגדרה נשמרת לקבצים עם אותן עמודות.</value>
+  </data>
+  <data name="Imp_ColHeader" xml:space="preserve">
+    <value>עמודה</value>
+  </data>
+  <data name="Imp_ColExample" xml:space="preserve">
+    <value>דוגמה</value>
+  </data>
+  <data name="Imp_ColTarget" xml:space="preserve">
+    <value>יעד</value>
+  </data>
+  <data name="Imp_ColTargetOf" xml:space="preserve">
+    <value>היעד של {0}</value>
+  </data>
+  <data name="Imp_ColLeaveOut" xml:space="preserve">
+    <value>דילוג</value>
+  </data>
+  <data name="Imp_ColEntryNumber" xml:space="preserve">
+    <value>מספר ערך</value>
+  </data>
+  <data name="Imp_ColTerms" xml:space="preserve">
+    <value>מונחים ב-{0}</value>
+  </data>
+  <data name="Imp_ColEntryField" xml:space="preserve">
+    <value>שדה ערך: {0}</value>
+  </data>
+  <data name="Imp_ColLanguageField" xml:space="preserve">
+    <value>שדה שפה: {0} ({1})</value>
+  </data>
+  <data name="Imp_ColTermField" xml:space="preserve">
+    <value>שדה מונח: {0} ({1})</value>
+  </data>
+  <data name="Imp_ColSubField" xml:space="preserve">
+    <value>שדה בתוך שדה: {0}</value>
+  </data>
+  <data name="Imp_ColCreatedBy" xml:space="preserve">
+    <value>נוצר על ידי</value>
+  </data>
+  <data name="Imp_ColCreatedOn" xml:space="preserve">
+    <value>תאריך יצירה</value>
+  </data>
+  <data name="Imp_ColChangedBy" xml:space="preserve">
+    <value>שונה לאחרונה על ידי</value>
+  </data>
+  <data name="Imp_ColChangedOn" xml:space="preserve">
+    <value>תאריך שינוי אחרון</value>
+  </data>
+  <data name="Imp_ColMissing" xml:space="preserve">
+    <value>{0} (לא קיים במאגר מונחים זה; מדולג)</value>
+  </data>
+  <data name="Imp_Separator" xml:space="preserve">
+    <value>בין מילים נרדפות וערכים בתא אחד:</value>
+  </data>
+  <data name="Exp_Format" xml:space="preserve">
+    <value>תבנית</value>
+  </data>
+  <data name="Exp_FormatXml" xml:space="preserve">
+    <value>MultiTerm XML (*.xml)</value>
+  </data>
+  <data name="Exp_FormatExcel" xml:space="preserve">
+    <value>חוברת עבודה של Excel ‏(*.xlsx)</value>
+  </data>
+  <data name="Exp_FormatCsv" xml:space="preserve">
+    <value>ערכים מופרדים בפסיקים ‏(*.csv)</value>
+  </data>
+  <data name="Exp_FormatTxt" xml:space="preserve">
+    <value>טקסט מופרד בטאבים ‏(*.txt)</value>
+  </data>
+  <data name="Exp_Languages" xml:space="preserve">
+    <value>שפות</value>
+  </data>
+  <data name="Exp_RowPerSynonym" xml:space="preserve">
+    <value>כל מילה נרדפת בשורה משלה</value>
+  </data>
+  <data name="Exp_HistoryColumns" xml:space="preserve">
+    <value>עמודות היסטוריה: יצירה ושינוי אחרון, על ידי מי ומתי</value>
+  </data>
+  <data name="Exp_Group" xml:space="preserve">
+    <value>קיבוץ עמודות השדות כדי שאפשר יהיה לקפל אותן</value>
+  </data>
+  <data name="Exp_MediaSheet" xml:space="preserve">
+    <value>שדות מולטימדיה מציגים רק את שמות הקבצים.</value>
+  </data>
+  <data name="Exp_NoLanguages" xml:space="preserve">
+    <value>בחרו לפחות שפה אחת לייצוא.</value>
+  </data>
+  <data name="Ex_NoTermbasePrompt" xml:space="preserve">
+    <value>בחרו את מאגר המונחים של המונחים האלה. שפת המסמך נלקחת ממנו, ומונחים שאושרו מתווספים אליו.</value>
+  </data>
+  <data name="Ex_OpenTermbase" xml:space="preserve">
+    <value>פתיחת מאגר מונחים…</value>
+  </data>
+  <data name="Ex_NewTermbase" xml:space="preserve">
+    <value>מאגר מונחים חדש…</value>
+  </data>
+</root>

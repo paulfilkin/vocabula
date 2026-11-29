@@ -1,0 +1,456 @@
+<DrawingGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ClipGeometry="M0,0H640V480H0Z">
+<GeometryDrawing Geometry="M0,0H640V480H0Z" Brush="#00000000"/>
+<DrawingGroup Transform="0.94,0,0,0.94,79.7,0">
+<DrawingGroup>
+<DrawingGroup.ClipGeometry><GeometryGroup FillRule="Nonzero"><PathGeometry FillRule="Nonzero" Figures="M-85 0h682.7v512H-85Z"/></GeometryGroup></DrawingGroup.ClipGeometry>
+<GeometryDrawing Geometry="F0 M-258.3 0H769.2v512H-258.3Z" Brush="#FF108C00"/>
+<GeometryDrawing Geometry="F0 M-260 178.2H772.6v50.1H-260Z" Brush="#FFFFD600"/>
+<GeometryDrawing Geometry="F0 M181 0h48.5v512h-48.4Z" Brush="#FFFFD600"/>
+<GeometryDrawing Geometry="F0 M227.8 0h48.4v512h-48.4Z" Brush="#FF000001"/>
+<GeometryDrawing Geometry="F0 M-260 226.6H772.6v50.2H-260Z" Brush="#FF000001"/>
+<GeometryDrawing Geometry="F0 M-260 276.8H772.6v50.1H-260Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M276.2 0h48.5v512h-48.5Z" Brush="#FFFFFFFF"/>
+<DrawingGroup Transform="-1,0,0,-1,0,0">
+<GeometryDrawing Geometry="F0 M-257.70000000000005 -393.9H-257.70000000000005A136.9 137.5 0 0 1 -120.80000000000001 -256.4V-256.4A136.9 137.5 0 0 1 -257.70000000000005 -118.89999999999998H-257.70000000000005A136.9 137.5 0 0 1 -394.6 -256.4V-256.4A136.9 137.5 0 0 1 -257.70000000000005 -393.9Z" Brush="#FFE72910"/>
+</DrawingGroup>
+<GeometryDrawing Geometry="F0 m250.5 137l5.6 -16 5.1 15.7s17.1 .5 17.1 .2 -13.5 10.3 -13.5 10.3l6.1 17.6c-.2 -.5 -14.8 -10.9 -14.8 -10.9s-14.8 10.4 -14.5 10.4 5.6 -17 5.6 -17l-13.3 -10.1 16.6 -.3Z" Brush="#FF000000"/>
+<GeometryDrawing Geometry="F0 M251.3 137.7L256 124l4.4 13.6s14.9 .4 14.9 .2 -11.7 9 -11.7 9l5.2 15.2c-.2 -.5 -12.8 -9.4 -12.8 -9.4s-12.8 9 -12.6 9 5 -14.8 5 -14.8l-11.6 -8.8 14.4 -.2Z" Brush="#FFFFE700"/>
+<GeometryDrawing Geometry="F0 m253.3 140l2.8 -8 2.6 7.9s8.5 .2 8.5 0 -6.7 5.2 -6.7 5.2l3 8.8c-.1 -.3 -7.4 -5.4 -7.4 -5.4l-7.2 5.2c.2 0 2.8 -8.5 2.8 -8.5l-6.6 -5Z" Brush="#FF108C00"/>
+<GeometryDrawing Geometry="F0 m356.9 211.8l5.6 -16 5 15.7s17.2 .6 17.2 .3 -13.5 10.3 -13.5 10.3l6 17.6c-.2 -.5 -14.7 -10.9 -14.7 -10.9s-14.8 10.4 -14.5 10.4 5.6 -17 5.6 -17L340.3 212l16.6 -.3Z" Brush="#FF000000"/>
+<GeometryDrawing Geometry="F0 m357.6 212.6l4.9 -13.9 4.4 13.7s14.8 .4 14.8 .2 -11.7 9 -11.7 9l5.3 15.1c-.2 -.4 -12.8 -9.4 -12.8 -9.4s-12.8 9 -12.6 9 4.9 -14.8 4.9 -14.8l-11.5 -8.7Z" Brush="#FFFFE700"/>
+<GeometryDrawing Geometry="F0 m359.7 214.9l2.8 -8 2.5 7.8 8.6 .2 -6.8 5.1s3.2 9 3 8.8c0 -.3 -7.3 -5.4 -7.3 -5.4l-7.3 5.1 2.8 -8.5 -6.6 -5Z" Brush="#FF108C00"/>
+<GeometryDrawing Geometry="F0 m325.9 330.6l5.6 -16 5 15.8s17.2 .5 17.2 .3 -13.5 10.3 -13.5 10.3l6 17.5c-.2 -.5 -14.7 -10.8 -14.7 -10.8S316.7 358 316.9 358s5.7 -17 5.7 -17l-13.3 -10Z" Brush="#FF000000"/>
+<GeometryDrawing Geometry="F0 m326.6 331.4l4.9 -13.8 4.4 13.6s14.8 .5 14.8 .2 -11.7 9 -11.7 9l5.3 15.2c-.2 -.5 -12.8 -9.4 -12.8 -9.4s-12.8 9 -12.6 9 4.9 -14.8 4.9 -14.8l-11.5 -8.7Z" Brush="#FFFFE700"/>
+<GeometryDrawing Geometry="F0 m328.7 333.7l2.8 -8 2.5 7.9s8.6 .3 8.6 .1 -6.8 5.2 -6.8 5.2l3 8.7c0 -.2 -7.3 -5.4 -7.3 -5.4l-7.3 5.2 2.8 -8.5 -6.6 -5Z" Brush="#FF108C00"/>
+<GeometryDrawing Geometry="F0 m177.2 330.6l5.6 -16 5 15.8s17.1 .5 17.1 .3 -13.5 10.3 -13.5 10.3l6.2 17.5c-.3 -.5 -14.8 -10.8 -14.8 -10.8S168 358 168.2 358s5.7 -17 5.7 -17l-13.3 -10Z" Brush="#FF000000"/>
+<GeometryDrawing Geometry="F0 m178 331.4l4.8 -13.8 4.4 13.6s14.8 .5 14.8 .2 -11.7 9 -11.7 9l5.3 15.2c-.2 -.5 -12.8 -9.4 -12.8 -9.4s-12.8 9 -12.6 9 4.9 -14.8 4.9 -14.8l-11.5 -8.7Z" Brush="#FFFFE700"/>
+<GeometryDrawing Geometry="F0 m180 333.7l2.8 -8 2.5 7.9s8.6 .3 8.6 .1 -6.8 5.2 -6.8 5.2l3 8.7c0 -.2 -7.3 -5.4 -7.3 -5.4l-7.3 5.2 2.8 -8.5 -6.6 -5Z" Brush="#FF108C00"/>
+<GeometryDrawing Geometry="F0 m150 208.7l5.6 -16 5.1 15.8s17.1 .5 17.1 .2 -13.5 10.4 -13.5 10.4l6.1 17.5c-.3 -.5 -14.8 -10.8 -14.8 -10.8S140.8 236 141.1 236s5.6 -17 5.6 -17l-13.3 -10Z" Brush="#FF000000"/>
+<GeometryDrawing Geometry="F0 m150.8 209.5l4.8 -13.8 4.5 13.6s14.7 .5 14.7 .2 -11.7 9 -11.7 9l5.3 15.2c-.2 -.5 -12.8 -9.4 -12.8 -9.4s-12.8 9 -12.5 9 4.8 -14.8 4.8 -14.8l-11.5 -8.7Z" Brush="#FFFFE700"/>
+<GeometryDrawing Geometry="F0 m152.8 211.8l2.8 -8 2.6 7.9 8.5 .1 -6.7 5.2 3 8.7c-.1 -.2 -7.4 -5.4 -7.4 -5.4l-7.2 5.2c.2 0 2.8 -8.5 2.8 -8.5l-6.6 -5Z" Brush="#FF108C00"/>
+<GeometryDrawing Geometry="F0 m324.6 174.1l-5.6 16 -5 -15.7s-17.2 -.5 -17.2 -.3 13.5 -10.3 13.5 -10.3l-6 -17.5c.2 .5 14.7 10.8 14.7 10.8s14.8 -10.3 14.5 -10.3 -5.6 17 -5.6 17l13.3 10Z" Brush="#FF000000"/>
+<GeometryDrawing Geometry="F0 M323.9 173.3c0 .3 -5 13.9 -5 13.9l-4.3 -13.6s-14.8 -.5 -14.8 -.3 11.7 -8.9 11.7 -8.9l-5.3 -15.2c.2 .5 12.8 9.4 12.8 9.4s12.8 -9 12.6 -9 -4.9 14.8 -4.9 14.8l11.5 8.7Z" Brush="#FFFFE700"/>
+<GeometryDrawing Geometry="F0 m321.8 171l-2.8 8 -2.5 -7.8s-8.6 -.3 -8.6 -.1 6.8 -5.2 6.8 -5.2l-3 -8.7c0 .2 7.3 5.4 7.3 5.4l7.3 -5.2c-.2 0 -2.9 8.5 -2.9 8.5l6.7 5 -8.3 .2Z" Brush="#FF108C00"/>
+<GeometryDrawing Geometry="F0 m367.3 290.3l-5.6 16 -5 -15.8s-17.2 -.5 -17.2 -.2S353 280 353 280l-6 -17.6c.2 .5 14.7 10.8 14.7 10.8s14.8 -10.3 14.5 -10.3 -5.6 17 -5.6 17L384 290Z" Brush="#FF000000"/>
+<GeometryDrawing Geometry="F0 m366.6 289.5l-4.9 13.8 -4.4 -13.6s-14.8 -.4 -14.8 -.2 11.7 -9 11.7 -9l-5.3 -15.2c.2 .5 12.8 9.4 12.8 9.4s12.8 -9 12.6 -9 -4.9 14.8 -4.9 14.8l11.5 8.8Z" Brush="#FFFFE700"/>
+<GeometryDrawing Geometry="F0 m364.5 287.2l-2.8 8 -2.5 -7.9s-8.6 -.2 -8.6 0 6.8 -5.2 6.8 -5.2l-3 -8.8c0 .3 7.3 5.4 7.3 5.4l7.3 -5.2c-.2 0 -2.9 8.6 -2.9 8.6l6.7 5Z" Brush="#FF108C00"/>
+<GeometryDrawing Geometry="F0 m261.4 375.3l-5.6 16 -5 -15.8s-17.2 -.5 -17.2 -.3 13.5 -10.3 13.5 -10.3l-6 -17.5c.2 .5 14.7 10.8 14.7 10.8s14.8 -10.3 14.5 -10.3 -5.6 17 -5.6 17L278 375Z" Brush="#FF000000"/>
+<GeometryDrawing Geometry="F0 m260.7 374.4l-4.9 14 -4.4 -13.7s-14.8 -.5 -14.8 -.2 11.7 -9 11.7 -9l-5.3 -15.2c.2 .5 12.8 9.4 12.8 9.4s12.8 -9 12.6 -9 -4.9 14.8 -4.9 14.8l11.5 8.7 -14.3 .3Z" Brush="#FFFFE700"/>
+<GeometryDrawing Geometry="F0 m258.6 372.2l-2.8 8 -2.5 -7.9s-8.6 -.3 -8.6 -.1 6.8 -5.2 6.8 -5.2l-3 -8.7c0 .2 7.3 5.4 7.3 5.4l7.3 -5.2 -2.8 8.5 6.6 5Z" Brush="#FF108C00"/>
+<GeometryDrawing Geometry="F0 m162 290.3l-5.7 16 -5 -15.8s-17.2 -.5 -17.2 -.2 13.5 -10.3 13.5 -10.3l-6 -17.6c.2 .5 14.7 10.8 14.7 10.8L171 263l-5.7 17 13.3 10.1 -16.6 .3Z" Brush="#FF000000"/>
+<GeometryDrawing Geometry="F0 m161.2 289.5l-4.9 13.8 -4.4 -13.6s-14.8 -.4 -14.8 -.2 11.7 -9 11.7 -9l-5.3 -15.2c.2 .5 12.8 9.4 12.8 9.4s12.8 -9 12.6 -9 -4.9 14.8 -4.9 14.8l11.5 8.8Z" Brush="#FFFFE700"/>
+<GeometryDrawing Geometry="F0 m159.1 287.2l-2.8 8 -2.5 -7.9s-8.6 -.2 -8.6 0 6.8 -5.2 6.8 -5.2l-3 -8.8c0 .3 7.3 5.4 7.3 5.4l7.3 -5.2 -2.8 8.6 6.6 5Z" Brush="#FF108C00"/>
+<GeometryDrawing Geometry="F0 m198.7 175.8l-5.6 16 -5.2 -15.7s-17 -.5 -17 -.3 13.5 -10.3 13.5 -10.3l-6.1 -17.5c.2 .5 14.7 10.8 14.7 10.8s14.8 -10.3 14.6 -10.3 -5.6 17 -5.6 17l13.2 10Z" Brush="#FF000000"/>
+<GeometryDrawing Geometry="F0 m197.9 175l-4.9 14 -4.4 -13.7s-14.8 -.5 -14.8 -.2 11.7 -9 11.7 -9l-5.3 -15.2c.2 .5 12.8 9.4 12.8 9.4s12.8 -9 12.6 -9 -4.8 14.8 -4.8 14.8l11.4 8.7 -14.3 .3Z" Brush="#FFFFE700"/>
+<GeometryDrawing Geometry="F0 m195.8 172.8l-2.8 8 -2.5 -7.9s-8.5 -.3 -8.5 -.1 6.7 -5.2 6.7 -5.2l-3 -8.7c0 .2 7.3 5.4 7.3 5.4l7.3 -5.2 -2.8 8.5 6.6 5Z" Brush="#FF108C00"/>
+<DrawingGroup Transform="1.04,0,0,1.04,-250.6,359.4">
+<DrawingGroup Transform="0.16,-0.02,0,0.18,429.8,-215.6">
+<DrawingGroup Transform="1.4,0,0,1,-534.3,263.7">
+<GeometryDrawing Geometry="F0 M649.4000000000001 586.1A30.8 189.8 0 1 0 711 586.1 30.8 189.8 0 1 0 649.4000000000001 586.1Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="1.5,0,0,1,-547.2,267">
+<GeometryDrawing Geometry="F0 M649.4000000000001 586.1A30.8 189.8 0 1 0 711 586.1 30.8 189.8 0 1 0 649.4000000000001 586.1Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="1.2,0,0,1.1,-365,214.1">
+<GeometryDrawing Geometry="F0 M649.4000000000001 586.1A30.8 189.8 0 1 0 711 586.1 30.8 189.8 0 1 0 649.4000000000001 586.1Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,72.9,-9.8">
+<GeometryDrawing Geometry="F0 M388.5 -53c6 -.3 3.4 -3.3 6.4 -5 3 -1.6 7.3 -.6 8.6 1.4s.3 4 2 4 47 -2.5 48.6 -.9 2 5 .3 6.3c-1.6 1.4 -58.9 3 -60.9 1.6s-5 -7 -5 -7.4Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FFA95600"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="0.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+<DrawingGroup Transform="0.15,0,0,0.1,340.4,-81.7">
+<GeometryDrawing Geometry="F0 M529.6 405.5c0 40 45.6 27.8 46.8 61.2 -.7 35.4 -76.7 3.5 -78.6 -61.2 1.9 -64.8 75 -98 76.7 -61 1.2 30.6 -45 21 -45 61Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FFFFFF00"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="3.9" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.15,0,0,0.1,344.4,-81.6">
+<GeometryDrawing Geometry="F0 M529.6 405.5c0 40 45.6 27.8 46.8 61.2 -.7 35.4 -76.7 3.5 -78.6 -61.2 1.9 -64.8 75 -98 76.7 -61 1.2 30.6 -45 21 -45 61Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FFFFFF00"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="3.9" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.15,0,0,0.1,348.7,-81.8">
+<GeometryDrawing Geometry="F0 M529.6 405.5c0 40 45.6 27.8 46.8 61.2 -.7 35.4 -76.7 3.5 -78.6 -61.2 1.9 -64.8 75 -98 76.7 -61 1.2 30.6 -45 21 -45 61Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FFFFFF00"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="3.9" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.15,0,0,0.1,352.7,-81.8">
+<GeometryDrawing Geometry="F0 M529.6 405.5c0 40 45.6 27.8 46.8 61.2 -.7 35.4 -76.7 3.5 -78.6 -61.2 1.9 -64.8 75 -98 76.7 -61 1.2 30.6 -45 21 -45 61Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FFFFFF00"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="3.9" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="1.1,0.02,-0.02,1.15,-75.6,4.7">
+<GeometryDrawing Geometry="F0 M474.9 -41.1A3.5 3.4 0 1 0 481.9 -41.1 3.5 3.4 0 1 0 474.9 -41.1Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FFA95600"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="0.4" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+</DrawingGroup>
+<DrawingGroup Transform="0.994881,-0.101056,0.101056,0.994881,66.704517,66.366574">
+<DrawingGroup Transform="0.17,0,0,0.32,369.8,-361.6">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.17,0,0,0.32,364,-362.7">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.17,0,0,0.32,360.6,-370.6">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.16,0,0,0.35,369.3,-399.4">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.16,0,0,0.33,377.4,-379">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.16,0,0,0.33,373.2,-382.2">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.16,0,0,0.33,368,-386.7">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.16,0,0,0.33,363,-389.5">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+</DrawingGroup>
+<GeometryDrawing Geometry="F0 M482.6 -141s-11.7 10 -10.1 36.9c1.8 27 26.5 39.5 26.5 39.5s6.2 -7.7 5.2 -29.5c-2 -31.8 -13.8 -45.7 -13.8 -45.7l-7.8 -1.3Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF804BFF"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="0.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+<DrawingGroup Transform="0.996917,0.078459,-0.078459,0.996917,60.96362,-11.827752">
+<DrawingGroup Transform="0.17,0,0,0.32,369.8,-361.6">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.17,0,0,0.32,364,-362.7">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.17,0,0,0.32,360.6,-370.6">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.16,0,0,0.35,369.3,-399.4">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.16,0,0,0.33,377.4,-379">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.16,0,0,0.33,373.2,-382.2">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.16,0,0,0.33,368,-386.7">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.16,0,0,0.33,363,-389.5">
+<GeometryDrawing Geometry="F0 M406.3 905A20.8 24.1 0 1 0 447.90000000000003 905 20.8 24.1 0 1 0 406.3 905Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+</DrawingGroup>
+<DrawingGroup Transform="0.16,-0.06,0.06,0.15,369.6,-145">
+<GeometryDrawing Geometry="F0 M566.1 606.1A58.3 186.5 0 1 0 682.6999999999999 606.1 58.3 186.5 0 1 0 566.1 606.1Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FFC90000"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.333" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.999848,0.017452,-0.017452,0.999848,-34.131403,-4.528646">
+<DrawingGroup Transform="0.4,0,0,0.3,445,-230.5">
+<GeometryDrawing Geometry="F0 M207.29999999999998 356.8A10.8 12.9 0 1 0 228.9 356.8 10.8 12.9 0 1 0 207.29999999999998 356.8Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.35,0,0,0.3,457.2,-236">
+<GeometryDrawing Geometry="F0 M207.29999999999998 356.8A10.8 12.9 0 1 0 228.9 356.8 10.8 12.9 0 1 0 207.29999999999998 356.8Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.6" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.35,0,0,0.3,452,-236">
+<GeometryDrawing Geometry="F0 M207.29999999999998 356.8A10.8 12.9 0 1 0 228.9 356.8 10.8 12.9 0 1 0 207.29999999999998 356.8Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.6" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.37,0,0,0.27,449.5,-233.5">
+<GeometryDrawing Geometry="F0 M207.29999999999998 356.8A10.8 12.9 0 1 0 228.9 356.8 10.8 12.9 0 1 0 207.29999999999998 356.8Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.6" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.37,0,0,0.27,449,-238">
+<GeometryDrawing Geometry="F0 M207.29999999999998 356.8A10.8 12.9 0 1 0 228.9 356.8 10.8 12.9 0 1 0 207.29999999999998 356.8Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.6" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.35,0,0,0.3,447,-238.8">
+<GeometryDrawing Geometry="F0 M207.29999999999998 356.8A10.8 12.9 0 1 0 228.9 356.8 10.8 12.9 0 1 0 207.29999999999998 356.8Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.6" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.35,0,0,0.3,448,-241.6">
+<GeometryDrawing Geometry="F0 M207.29999999999998 356.8A10.8 12.9 0 1 0 228.9 356.8 10.8 12.9 0 1 0 207.29999999999998 356.8Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.6" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.4,0,0,0.3,432.8,-243.5">
+<GeometryDrawing Geometry="F0 M207.29999999999998 356.8A10.8 12.9 0 1 0 228.9 356.8 10.8 12.9 0 1 0 207.29999999999998 356.8Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.37,0,0,0.27,446,-243.5">
+<GeometryDrawing Geometry="F0 M207.29999999999998 356.8A10.8 12.9 0 1 0 228.9 356.8 10.8 12.9 0 1 0 207.29999999999998 356.8Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.6" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.35,0,0,0.3,444.2,-247">
+<GeometryDrawing Geometry="F0 M207.29999999999998 356.8A10.8 12.9 0 1 0 228.9 356.8 10.8 12.9 0 1 0 207.29999999999998 356.8Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.6" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.35,0,0,0.3,436.1,-243.2">
+<GeometryDrawing Geometry="F0 M207.29999999999998 356.8A10.8 12.9 0 1 0 228.9 356.8 10.8 12.9 0 1 0 207.29999999999998 356.8Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.6" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.35,0,0,0.3,437.4,-243.9">
+<GeometryDrawing Geometry="F0 M207.29999999999998 356.8A10.8 12.9 0 1 0 228.9 356.8 10.8 12.9 0 1 0 207.29999999999998 356.8Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.6" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.35,0,0,0.3,439,-247">
+<GeometryDrawing Geometry="F0 M207.29999999999998 356.8A10.8 12.9 0 1 0 228.9 356.8 10.8 12.9 0 1 0 207.29999999999998 356.8Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.6" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+</DrawingGroup>
+<DrawingGroup Transform="0.18,0,0,0.2,421,-216.8">
+<DrawingGroup Transform="0.98,-0.3,0.36,0.87,-245.8,324.4">
+<GeometryDrawing Geometry="F0 M461.30000000000007 564.5A67.4 205.6 0 1 0 596.1 564.5 67.4 205.6 0 1 0 461.30000000000007 564.5Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.917755,-0.397148,0.397148,0.917755,-210.619332,304.757713">
+<GeometryDrawing Geometry="F0 M515.4000000000001 646.1A13.3 40.8 0 1 0 542 646.1 13.3 40.8 0 1 0 515.4000000000001 646.1Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="1.88,-0.46,0.95,1.18,-352.3,-10">
+<GeometryDrawing Geometry="F0 M139.9 644c0 57.7 -18.8 86.2 -34.6 110.3 7.5 -32.5 13 -52.6 13 -110.3s29.5 -85.3 40.3 -102c-4.2 16.7 -18.7 44.3 -18.7 102Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="1.88,-0.46,0.95,1.18,-348.4,44">
+<GeometryDrawing Geometry="F0 M139.9 644c0 57.7 -18.8 86.2 -34.6 110.3 7.5 -32.5 13 -52.6 13 -110.3s29.5 -85.3 40.3 -102c-4.2 16.7 -18.7 44.3 -18.7 102Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="1.87,-0.5,0.98,1.16,-362,105.8">
+<GeometryDrawing Geometry="F0 M139.9 644c0 57.7 -18.8 86.2 -34.6 110.3 7.5 -32.5 13 -52.6 13 -110.3s29.5 -85.3 40.3 -102c-4.2 16.7 -18.7 44.3 -18.7 102Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="1.8,-0.4,0.7,1.64,-915.6,-221">
+<GeometryDrawing Geometry="F0 M515.4000000000001 646.1A13.3 40.8 0 1 0 542 646.1 13.3 40.8 0 1 0 515.4000000000001 646.1Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.4" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="1.63,-0.23,0.54,1.35,-739.5,-91.8">
+<GeometryDrawing Geometry="F0 M515.4000000000001 646.1A13.3 40.8 0 1 0 542 646.1 13.3 40.8 0 1 0 515.4000000000001 646.1Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.6" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="1.63,-0.2,0.5,1.36,-750.6,-91.8">
+<GeometryDrawing Geometry="F0 M515.4000000000001 646.1A13.3 40.8 0 1 0 542 646.1 13.3 40.8 0 1 0 515.4000000000001 646.1Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1.6" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="1.3,-0.2,0.47,1,-531,47.6">
+<GeometryDrawing Geometry="F0 M515.4000000000001 646.1A13.3 40.8 0 1 0 542 646.1 13.3 40.8 0 1 0 515.4000000000001 646.1Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.1" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="1.33,-0.13,0.4,1.03,-517.9,12.2">
+<GeometryDrawing Geometry="F0 M515.4000000000001 646.1A13.3 40.8 0 1 0 542 646.1 13.3 40.8 0 1 0 515.4000000000001 646.1Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.1" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="1.03,-0.5,0.46,1.18,12.8,-14.5">
+<GeometryDrawing Geometry="F0 M145.7 569.5c0 34 -6.7 61.6 -15 61.6s-15 -27.6 -15 -61.6">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.1" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="1.33,-0.13,0.4,1.03,-519.5,-34.4">
+<GeometryDrawing Geometry="F0 M515.4000000000001 646.1A13.3 40.8 0 1 0 542 646.1 13.3 40.8 0 1 0 515.4000000000001 646.1Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.1" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="1.33,-0.1,0.38,1.04,-534,-40.1">
+<GeometryDrawing Geometry="F0 M515.4000000000001 646.1A13.3 40.8 0 1 0 542 646.1 13.3 40.8 0 1 0 515.4000000000001 646.1Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.1" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.67,-0.47,0.46,0.8,39.5,143.3">
+<GeometryDrawing Geometry="F0 M145.7 569.5c0 34 -6.7 61.6 -15 61.6s-15 -27.6 -15 -61.6">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.9" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.67,-0.47,0.46,0.8,51.1,125.8">
+<GeometryDrawing Geometry="F0 M145.7 569.5c0 34 -6.7 61.6 -15 61.6s-15 -27.6 -15 -61.6">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.9" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.94,-0.64,0.64,1.1,-40.2,-10.7">
+<GeometryDrawing Geometry="F0 M145.7 569.5c0 34 -6.7 61.6 -15 61.6s-15 -27.6 -15 -61.6">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.1" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.67,-0.52,0.46,0.88,68.6,71.2">
+<GeometryDrawing Geometry="F0 M145.7 569.5c0 34 -6.7 61.6 -15 61.6s-15 -27.6 -15 -61.6">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF009200"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.7" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+</DrawingGroup>
+<DrawingGroup Transform="0.16,0,0,0.22,458,-214.3">
+<GeometryDrawing Geometry="F0 M276.3 345.4c-12.3 9.2 .4 25.2 12 30.7 13 7.7 86.6 58.2 136.3 12 -40.8 .8 -118.7 -63.2 -148.3 -42.7Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF804BFF"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.16,0,0,0.22,456.6,-220.2">
+<GeometryDrawing Geometry="F0 M276.3 345.4c-12.3 9.2 .4 25.2 12 30.7 13 7.7 86.6 58.2 136.3 12 -40.8 .8 -118.7 -63.2 -148.3 -42.7Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF804BFF"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.16,0,0,0.22,454.8,-225.8">
+<GeometryDrawing Geometry="F0 M276.3 345.4c-12.3 9.2 .4 25.2 12 30.7 13 7.7 86.6 58.2 136.3 12 -40.8 .8 -118.7 -63.2 -148.3 -42.7Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF804BFF"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.16,0,0,0.22,450.9,-232.2">
+<GeometryDrawing Geometry="F0 M276.3 345.4c-12.3 9.2 .4 25.2 12 30.7 13 7.7 86.6 58.2 136.3 12 -40.8 .8 -118.7 -63.2 -148.3 -42.7Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF804BFF"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.999848,0.017452,-0.017452,0.999848,11.805761,10.39375">
+<DrawingGroup Transform="0.2,-0.04,0.05,0.18,407.8,-213.6">
+<GeometryDrawing Geometry="F0 M211.2 247.3c21.7 -12 56.6 -9.8 79.7 11.2 19.4 17 45.3 75.2 70.3 92.8a58 58 0 0 1 -42.2 -15.2c-28.8 15.5 -38.1 16.7 -64 15.7 -35.8 -1.4 -62.4 -17.7 -68 -40.6 -6.3 -21.8 4.8 -52.5 24.2 -63.9Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF804BFF"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.25,0,0,0.13,401.8,-215.2">
+<GeometryDrawing Geometry="F0 M273 323A14.2 15 0 1 0 301.4 323 14.2 15 0 1 0 273 323Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FFFF0000"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.2,-0.08,0.07,0.17,398.7,-208">
+<GeometryDrawing Geometry="F0 M181.29999999999998 348.3A23.3 15.9 0 1 0 227.9 348.3 23.3 15.9 0 1 0 181.29999999999998 348.3Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FFFFFF00"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="2.5" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.2,0,0,0.2,411.3,-233.7">
+<GeometryDrawing Geometry="F0 M278.09999999999997 333.9A5.8 5.8 0 1 0 289.7 333.9 5.8 5.8 0 1 0 278.09999999999997 333.9Z" Brush="#FF000000"/>
+</DrawingGroup>
+<DrawingGroup Transform="0.1,0,0,0.08,417.9,-191.5">
+<GeometryDrawing Geometry="F0 M516.8 260.3c4.4 18 -6.7 43 -33.1 52.6 -26.8 13.2 -46.1 41.8 -55.7 88 -47.2 -103.2 -23 -148.3 20.6 -160.3 37.4 -14.4 60.4 -13.4 68.2 19.7Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FFFFFF00"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="6.6" MiterLimit="8" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+<DrawingGroup Transform="0.2,0,0,0.2,418.7,-235">
+<GeometryDrawing Geometry="F0 M194.3 362.4A4.7 4.7 0 1 0 203.7 362.4 4.7 4.7 0 1 0 194.3 362.4Z" Brush="#FF000000"/>
+</DrawingGroup>
+</DrawingGroup>
+</DrawingGroup>
+</DrawingGroup>
+</DrawingGroup>
+</DrawingGroup>

@@ -1,0 +1,21 @@
+<DrawingGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ClipGeometry="M0,0H640V480H0Z">
+<GeometryDrawing Geometry="M0,0H640V480H0Z" Brush="#00000000"/>
+<GeometryDrawing Geometry="F1 M0 0h640v480H0Z" Brush="#FFFECB00"/>
+<GeometryDrawing Geometry="F1 M0 160h640v320H0Z" Brush="#FF34B233"/>
+<GeometryDrawing Geometry="F1 M0 320h640v160H0Z" Brush="#FFEA2839"/>
+<DrawingGroup Transform="176.87999,0,0,176.87999,320,256.9">
+<GeometryDrawing Geometry="F1 m0 -1l.3 1h-.6Z" Brush="#FFFFFFFF"/>
+<DrawingGroup Transform="-0.809017,-0.587785,0.587785,-0.809017,0,0">
+<GeometryDrawing Geometry="F1 m0 -1l.3 1h-.6Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="0.309017,-0.951057,0.951057,0.309017,0,0">
+<GeometryDrawing Geometry="F1 m0 -1l.3 1h-.6Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="0.309017,0.951057,-0.951057,0.309017,0,0">
+<GeometryDrawing Geometry="F1 m0 -1l.3 1h-.6Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.809017,0.587785,-0.587785,-0.809017,0,0">
+<GeometryDrawing Geometry="F1 m0 -1l.3 1h-.6Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+</DrawingGroup>
+</DrawingGroup>

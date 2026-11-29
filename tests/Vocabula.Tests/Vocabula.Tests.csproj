@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tests for the terminology library.  Tests that need real termbases read them from the folder named by the
+       VOCABULA_TESTDATA environment variable (kept outside the repository) and are skipped when it isn't set. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <PlatformTarget>x64</PlatformTarget>
+    <!-- For WPF's key types, which the shortcut table uses (ShortcutTableTests). -->
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\terminology\Vocabula.Terminology.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The update client holds no interface text and needs nothing from WPF, so it is compiled in here as it is
+         rather than the tests referencing the application (UpdateClientTests). -->
+    <Compile Include="..\..\vocabula\Updates\UpdateClient.cs" Link="Linked\UpdateClient.cs" />
+    <!-- The Trados Cloud client holds none either (TDD 13, CloudClientTests). -->
+    <Compile Include="..\..\vocabula\Cloud\**\*.cs" Link="Linked\Cloud\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- The shortcut table holds no interface text either (TDD 4.4). -->
+    <Compile Include="..\..\vocabula\Ui\ShortcutTable.cs" Link="Linked\ShortcutTable.cs" />
+    <!-- So does the help pages' Markdown reader (TDD 11). -->
+    <Compile Include="..\..\vocabula\Ui\HelpMarkdown.cs" Link="Linked\HelpMarkdown.cs" />
+    <!-- And the one-vocabula-per-user hand-over (TDD 4, #55). -->
+    <Compile Include="..\..\vocabula\Core\SingleInstance.cs" Link="Linked\SingleInstance.cs" />
+    <!-- The Assistant (TDD 12): its session, providers, tools and MCP server need nothing from WPF, only the log, the
+         secret store and the interface strings, which come with it. -->
+    <Compile Include="..\..\vocabula\Ai\**\*.cs" Link="Linked\Ai\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\..\vocabula\Core\Log.cs" Link="Linked\Log.cs" />
+    <Compile Include="..\..\vocabula\Core\SecretStore.cs" Link="Linked\SecretStore.cs" />
+    <EmbeddedResource Include="..\..\vocabula\Resources\Strings.resx" Link="Linked\Strings.resx">
+      <LogicalName>Vocabula.Resources.Strings.resources</LogicalName>
+      <ManifestResourceName>Vocabula.Resources.Strings</ManifestResourceName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.Designer.cs</StronglyTypedFileName>
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>Vocabula.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Samples of Snowball's vocabularies and their stems, for the stemmers (StemmerTests, #64). -->
+    <None Include="Stemming\*.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <!-- UseWPF leaves System.IO out of the implicit usings. -->
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+</Project>

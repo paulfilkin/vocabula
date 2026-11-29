@@ -1,0 +1,32 @@
+<DrawingGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ClipGeometry="M0,0H640V480H0Z">
+<GeometryDrawing Geometry="M0,0H640V480H0Z" Brush="#00000000"/>
+<DrawingGroup Transform="0.9375,0,0,0.9375,89.8,0.4">
+<DrawingGroup>
+<DrawingGroup.ClipGeometry><GeometryGroup FillRule="Nonzero"><PathGeometry FillRule="Nonzero" Figures="M-95.8 -.4h682.7v512H-95.8Z"/></GeometryGroup></DrawingGroup.ClipGeometry>
+<GeometryDrawing Geometry="F0 M-95.8 -.4H587v512H-95.8Z" Brush="#FFFFFFFF"/>
+<DrawingGroup Transform="5.918342,-8.87418,8.87418,5.918342,245.245208,255.740351">
+<GeometryDrawing Geometry="F0 M-6 -26H6v2H-6Zm0 3H6v2H-6Zm0 3H6v2H-6Z" Brush="#FF000001"/>
+<DrawingGroup Transform="1,0,0,1,0,44">
+<GeometryDrawing Geometry="F0 M-6 -26H6v2H-6Zm0 3H6v2H-6Zm0 3H6v2H-6Z" Brush="#FF000001"/>
+</DrawingGroup>
+<GeometryDrawing Geometry="F0 M0 17v10">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF000000"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1" MiterLimit="8" Brush="#FFFFFFFF"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+<GeometryDrawing Geometry="F0 M0 -12a12 12 0 0 1 0 24Z" Brush="#FFCD2E3A"/>
+<GeometryDrawing Geometry="F0 M0 -12a12 12 0 0 0 0 24A6 6 0 0 0 0 0Z" Brush="#FF0047A0"/>
+<GeometryDrawing Geometry="F0 M-6 -6A6 6 0 1 0 6 -6 6 6 0 1 0 -6 -6Z" Brush="#FFCD2E3A"/>
+</DrawingGroup>
+<DrawingGroup Transform="-5.918342,-8.87418,8.87418,-5.918342,245.538708,255.780952">
+<GeometryDrawing Geometry="F0 M-6 -26H6v2H-6Zm0 3H6v2H-6Zm0 3H6v2H-6Z" Brush="#FF000001"/>
+<DrawingGroup Transform="1,0,0,1,0,44">
+<GeometryDrawing Geometry="F0 M-6 -26H6v2H-6Zm0 3H6v2H-6Zm0 3H6v2H-6Z" Brush="#FF000001"/>
+</DrawingGroup>
+<GeometryDrawing Geometry="F0 M0 -23.5v3M0 17v3.5m0 3v3">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF000000"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1" MiterLimit="8" Brush="#FFFFFFFF"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+</DrawingGroup>
+</DrawingGroup>
+</DrawingGroup>
+</DrawingGroup>

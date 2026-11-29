@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <!-- 64-bit only: .sdltb goes through a separate 32-bit helper (TDD 3). -->
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AssemblyName>Vocabula</AssemblyName>
+    <RootNamespace>Vocabula</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- The placeholder icon drawing in Ui/Theme.xaml at 16 to 256 pixels (tools/make-icon.ps1). -->
+    <ApplicationIcon>Resources\Vocabula.ico</ApplicationIcon>
+    <!-- The name as people see it (file properties, Task Manager): lowercase, as everywhere in the interface (#43). -->
+    <Product>vocabula</Product>
+    <AssemblyTitle>vocabula</AssemblyTitle>
+    <Company>multifarious</Company>
+    <Copyright>© multifarious</Copyright>
+    <Version>0.1.0</Version>
+    <!-- The informational version is the plain <Version> (no +commit hash), as the update check will compare it. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- The Fluent theme is still flagged as experimental in WPF. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="shots\**" />
+    <Compile Remove="shots\**" />
+    <Page Remove="shots\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\terminology\Vocabula.Terminology.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The help pages (TDD 11), copied beside the program, so publishing and the installer take them too. -->
+    <None Remove="Help\**" />
+    <Content Include="Help\**\*.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- The licences of what vocabula includes (the flag set, #54), beside the program and opened from About. -->
+    <Content Include="ThirdPartyNotices.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The flags beside languages (#54), WPF drawings made by tools/FlagConvert from the flag-icons set, read when
+         first shown (Ui/LanguageFlag.cs) rather than compiled as pages. -->
+    <Page Remove="Ui\Flags\*.xaml" />
+    <EmbeddedResource Include="Ui\Flags\*.xaml" LogicalName="Flags.%(Filename)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Every user-visible string (TDD 6).  The SDK writes the strongly typed Strings class at build time. -->
+    <EmbeddedResource Update="Resources\Strings.resx">
+      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.Designer.cs</StronglyTypedFileName>
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>Vocabula.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <!-- WPF compiles a temporary assembly for the XAML ({x:Static res:Strings...}) before the main compile, and that pass
+       skips resource generation, so it would not see the Strings class.  Generating it before every compile fixes that;
+       the step is incremental.  PrepareResourceNames (which includes SplitResourcesByCulture) gives each resource its
+       manifest name first; without it the translations (Strings.<culture>.resx) all resolve to the same empty name. -->
+  <Target Name="GenerateStringsBeforeCompile" BeforeTargets="CoreCompile" DependsOnTargets="PrepareResourceNames;CoreResGen" />
+
+</Project>
