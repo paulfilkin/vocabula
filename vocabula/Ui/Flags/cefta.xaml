@@ -1,0 +1,18 @@
+<DrawingGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ClipGeometry="M0,0H640V480H0Z">
+<GeometryDrawing Geometry="M0,0H640V480H0Z" Brush="#00000000"/>
+<GeometryDrawing Geometry="F1 M0 0h640v480H0Z" Brush="#FF003399"/>
+<GeometryDrawing Geometry="F1 M289.6 249.8A30.4 30.4 0 1 0 350.4 249.8 30.4 30.4 0 1 0 289.6 249.8Z">
+<GeometryDrawing.Pen><Pen Thickness="27.5" MiterLimit="8" Brush="#FFFFCC00"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+<GeometryDrawing Geometry="F1 M231.7 249.8A88.3 88.3 0 1 0 408.3 249.8 88.3 88.3 0 1 0 231.7 249.8Z">
+<GeometryDrawing.Pen><Pen Thickness="27.5" MiterLimit="8" Brush="#FFFFCC00"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+<GeometryDrawing Geometry="F1 m404.7 165.1l84.7 84.7 -84.7 84.7 -84.7 -84.7Z" Brush="#FF003399"/>
+<GeometryDrawing Geometry="F1 M175.7 236.1h59.2v27.5h-59.2Zm259.1 0h88.3v27.5h-88.3ZM363 187.4l38.8 -38.8 19.4 19.5 -38.7 38.7ZM306.3 48.6h27.5v107.1h-27.5Z" Brush="#FFFFCC00"/>
+<GeometryDrawing Geometry="F1 M211.4 159.6A13.7 13.7 0 1 0 238.79999999999998 159.6 13.7 13.7 0 1 0 211.4 159.6Z" Brush="#FFFFCC00"/>
+<GeometryDrawing Geometry="F1 M130.60000000000002 249.8A13.7 13.7 0 1 0 158 249.8 13.7 13.7 0 1 0 130.60000000000002 249.8Z" Brush="#FFFFCC00"/>
+<GeometryDrawing Geometry="F1 M306.3 381.4A13.7 13.7 0 1 0 333.7 381.4 13.7 13.7 0 1 0 306.3 381.4Z" Brush="#FFFFCC00"/>
+<GeometryDrawing Geometry="F1 M306.3 425.5A13.7 13.7 0 1 0 333.7 425.5 13.7 13.7 0 1 0 306.3 425.5Z" Brush="#FFFFCC00"/>
+<GeometryDrawing Geometry="F1 M394.6 249.8A13.7 13.7 0 1 0 422 249.8 13.7 13.7 0 1 0 394.6 249.8Z" Brush="#FFFFCC00"/>
+<GeometryDrawing Geometry="F1 m208.3 341.5l19.5 -19.4 19.4 19.4 -19.4 19.5Zm204.7 21l19.5 -19.5 19.5 19.5 -19.5 19.4Z" Brush="#FFFFCC00"/>
+</DrawingGroup>

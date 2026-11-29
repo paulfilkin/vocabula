@@ -1,0 +1,124 @@
+<Window x:Class="Vocabula.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:Vocabula.Resources"
+        Title="{x:Static res:Strings.App_Name}" Width="1440" Height="900" MinWidth="960" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBackground}"
+        FontFamily="{StaticResource UiFont}" FontSize="13"
+        Foreground="{DynamicResource Ink}"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Ideal">
+    <!-- No Icon: the window takes the program's own icon (Resources/Vocabula.ico). -->
+    <Grid x:Name="Root" Background="{DynamicResource AppBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="30" />
+        </Grid.RowDefinitions>
+
+        <!-- Top bar -->
+        <Border Grid.Row="0" Background="{DynamicResource TopBar}">
+            <Grid Margin="16,0,10,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- The mark is never mirrored, in a right-to-left interface either. -->
+                    <Image Source="{StaticResource IconImage}" Width="34" Height="34" FlowDirection="LeftToRight" />
+                    <TextBlock Text="vocabula" Foreground="{DynamicResource TopBarText}" FontFamily="{StaticResource DisplayFont}"
+                               FontSize="19" FontWeight="SemiBold" Margin="10,0,0,1" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <!-- The workspace tabs; each Tag is the workspace's name, as the command line and the settings use it. -->
+                <StackPanel x:Name="NavTabs" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <RadioButton x:Name="TabTermbases" Style="{StaticResource NavTab}" GroupName="ws" Tag="Termbases" Checked="OnTabChecked"
+                                 AutomationProperties.Name="{x:Static res:Strings.Ws_Termbases}">
+                        <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource I.Termbase}" Width="16" Height="16" /><TextBlock Text="{x:Static res:Strings.Ws_Termbases}" Margin="7,0,0,0" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="TabConvert" Style="{StaticResource NavTab}" GroupName="ws" Tag="Convert" Checked="OnTabChecked"
+                                 AutomationProperties.Name="{x:Static res:Strings.Ws_Convert}">
+                        <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource I.Convert}" Width="16" Height="16" /><TextBlock Text="{x:Static res:Strings.Ws_Convert}" Margin="7,0,0,0" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="TabExtract" Style="{StaticResource NavTab}" GroupName="ws" Tag="Extract" Checked="OnTabChecked"
+                                 AutomationProperties.Name="{x:Static res:Strings.Ws_Extract}">
+                        <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource I.Extract}" Width="16" Height="16" /><TextBlock Text="{x:Static res:Strings.Ws_Extract}" Margin="7,0,0,0" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="TabCloud" Style="{StaticResource NavTab}" GroupName="ws" Tag="Cloud" Checked="OnTabChecked"
+                                 AutomationProperties.Name="{x:Static res:Strings.Ws_Cloud}">
+                        <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource I.Cloud}" Width="16" Height="16" /><TextBlock Text="{x:Static res:Strings.Ws_Cloud}" Margin="7,0,0,0" /></StackPanel>
+                    </RadioButton>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- The update notice: hidden until a check finds a newer version (TDD 10). -->
+                    <Button x:Name="UpdateButton" Style="{StaticResource TopBarButton}" Click="OnUpdateNotice" Visibility="Collapsed" Margin="0,0,4,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource I.Update}" Stroke="{DynamicResource BrandAccent}" />
+                            <TextBlock x:Name="UpdateLabel" Text="{x:Static res:Strings.Upd_Notice}" Margin="6,0,2,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="AssistantButton" Style="{StaticResource TopBarButton}" ToolTip="{x:Static res:Strings.Assistant_Toggle}" Click="OnAssistantToggle"
+                            AutomationProperties.Name="{x:Static res:Strings.Assistant_Toggle}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource I.Assistant}" />
+                            <TextBlock x:Name="AssistantLabel" Text="{x:Static res:Strings.Assistant_Title}" Margin="6,0,2,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <!-- The interface language (TDD 6.1) and Settings (TDD 4.2). -->
+                    <Button x:Name="LanguageButton" Style="{StaticResource TopBarButton}" ToolTip="{x:Static res:Strings.Lang_Title}" Click="OnLanguage"
+                            AutomationProperties.Name="{x:Static res:Strings.Lang_Title}">
+                        <Path Style="{StaticResource Icon}" Data="{StaticResource I.Language}" />
+                    </Button>
+                    <Button x:Name="SettingsButton" Style="{StaticResource TopBarButton}" ToolTip="{x:Static res:Strings.Opt_Title}" Click="OnSettings"
+                            AutomationProperties.Name="{x:Static res:Strings.Opt_Title}" AutomationProperties.AcceleratorKey="Ctrl+,">
+                        <Path Style="{StaticResource Icon}" Data="{StaticResource I.Settings}" />
+                    </Button>
+                    <Border Width="1" Height="22" Background="{DynamicResource TopBarDivider}" Margin="6,0" />
+                    <Button x:Name="MenuButton" Style="{StaticResource TopBarButton}" ToolTip="{x:Static res:Strings.Menu_Tooltip}" Click="OnMenu"
+                            AutomationProperties.Name="{x:Static res:Strings.Menu_Tooltip}">
+                        <Path Style="{StaticResource Icon}" Data="{StaticResource I.Menu}" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Workspaces, and the Assistant on the right as a folding panel (hidden until opened) -->
+        <Grid x:Name="Body" Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition x:Name="AssistantColumn" Width="0" />
+            </Grid.ColumnDefinitions>
+            <ContentControl x:Name="WorkspaceHost" Grid.Column="0" Focusable="False" />
+            <!-- The drag handle lies over the workspace's own 12 px margin, so the gap matches the gaps between panels. -->
+            <Thumb x:Name="AssistantSplitter" Grid.Column="1" Width="12" Margin="-12,12,0,12" Cursor="SizeWE" Visibility="Collapsed"
+                   Panel.ZIndex="1" DragDelta="OnAssistantDrag" DragCompleted="OnAssistantDragDone">
+                <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                        <Border Background="Transparent" />
+                    </ControlTemplate>
+                </Thumb.Template>
+            </Thumb>
+            <ContentControl x:Name="AssistantHost" Grid.Column="2" Margin="0,12,12,12" Focusable="False" />
+        </Grid>
+
+        <!-- Status bar -->
+        <Border Grid.Row="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0">
+            <DockPanel Margin="16,0" VerticalAlignment="Center">
+                <!-- The running version, far right; left out of check pictures so they don't date. -->
+                <TextBlock x:Name="VersionText" DockPanel.Dock="Right" Style="{StaticResource Caption}" Margin="28,0,0,0" />
+                <!-- The termbase the Termbases workspace is working on, so it shows with the Termbases panel folded. -->
+                <TextBlock x:Name="TermbaseText" DockPanel.Dock="Right" Style="{StaticResource Caption}" Margin="28,0,0,0" TextTrimming="CharacterEllipsis" MaxWidth="420" Visibility="Collapsed" />
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="StatusLeft" Style="{StaticResource Caption}" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                    <!-- Undo for the last batch change (51), shown until its termbase changes again. -->
+                    <Button x:Name="StatusUndo" Style="{StaticResource GhostButton}" Visibility="Collapsed" Margin="10,0,0,0" Padding="8,1" VerticalAlignment="Center" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

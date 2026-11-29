@@ -1,0 +1,4546 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Every user-visible string (TDD 6).  Keys are Component_Purpose.  English only for now; translations go in
+       Strings.<culture>.resx beside this file. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Application -->
+  <data name="App_Name" xml:space="preserve">
+    <value>vocabula</value>
+  </data>
+  <data name="App_Description" xml:space="preserve">
+    <value>vocabula создаёт, изменяет и преобразует терминологические базы и открывает к ним общий доступ.</value>
+  </data>
+  <data name="Ws_Termbases" xml:space="preserve">
+    <value>Термбазы</value>
+  </data>
+  <data name="Ws_Termbases_Text" xml:space="preserve">
+    <value>Открытие, создание и управление терминологическими базами .ttb и .sdltb.  Пока недоступно.</value>
+  </data>
+  <data name="Ws_Convert" xml:space="preserve">
+    <value>Конвертация</value>
+  </data>
+  <data name="Ws_Convert_Text" xml:space="preserve">
+    <value>Преобразование глоссариев и терминологических баз между форматами Excel, CSV, TBX, UTX, TMX и MultiTerm XML.  Пока недоступно.</value>
+  </data>
+  <data name="Ws_Extract" xml:space="preserve">
+    <value>Извлечение</value>
+  </data>
+  <data name="Ws_Extract_Text" xml:space="preserve">
+    <value>Поиск кандидатов в термины в документах и двуязычных файлах.  Пока недоступно.</value>
+  </data>
+  <data name="Ws_Cloud" xml:space="preserve">
+    <value>Облако</value>
+  </data>
+  <data name="Ws_Cloud_Text" xml:space="preserve">
+    <value>Работа с терминологическими базами в учётной записи Trados Cloud.  Пока недоступно.</value>
+  </data>
+  <data name="Tb_Open" xml:space="preserve">
+    <value>Открыть терминологическую базу</value>
+  </data>
+  <data name="Tb_OpenTitle" xml:space="preserve">
+    <value>Открыть терминологическую базу</value>
+  </data>
+  <data name="Tb_Filter" xml:space="preserve">
+    <value>Терминологические базы (*.ttb;*.sdltb)|*.ttb;*.sdltb|Все файлы (*.*)|*.*</value>
+  </data>
+  <data name="Tb_Recent" xml:space="preserve">
+    <value>Недавние</value>
+  </data>
+  <data name="Tb_NoRecent" xml:space="preserve">
+    <value>Здесь будут показаны открытые вами терминологические базы.</value>
+  </data>
+  <data name="Tb_ForgetRecent" xml:space="preserve">
+    <value>Удалить из списка</value>
+  </data>
+  <data name="Tb_EmptyTitle" xml:space="preserve">
+    <value>Нет открытой терминологической базы</value>
+  </data>
+  <data name="Tb_EmptyText" xml:space="preserve">
+    <value>Откройте терминологическую базу .ttb или .sdltb кнопкой вверху.  Недавние терминологические базы показаны ниже.</value>
+  </data>
+  <data name="Tb_OpenList" xml:space="preserve">
+    <value>Открытые терминологические базы</value>
+  </data>
+  <data name="Tb_OpenCount" xml:space="preserve">
+    <value>Терминологических баз: {0}</value>
+  </data>
+  <data name="Tb_EntryCount" xml:space="preserve">
+    <value>Записей: {0:N0}</value>
+  </data>
+  <data name="Tb_UnsavedShort" xml:space="preserve">
+    <value>Не сохранена</value>
+  </data>
+  <data name="Tb_Converting" xml:space="preserve">
+    <value>Преобразование {0}… {1:P0}</value>
+  </data>
+  <data name="Tb_KeepChanges" xml:space="preserve">
+    <value>Файл {0} был изменён другой программой после открытия в vocabula, а в копии vocabula есть несохранённые изменения.
+
+Оставить копию vocabula с вашими изменениями?  При выборе «Нет» файл откроется в текущем виде, а ваши изменения будут потеряны.</value>
+  </data>
+  <data name="Tb_CloseUnsaved" xml:space="preserve">
+    <value>В {0} есть изменения, не сохранённые в файл.  Закрыть и потерять их?</value>
+  </data>
+  <data name="Tb_SdltbNote" xml:space="preserve">
+    <value>Открыта из файла .sdltb.  vocabula работает с копией: изменения остаются в копии и открываются вместе с ней, пока вы не сохраните их в формате .ttb или .sdltb.</value>
+  </data>
+  <data name="Tb_SdltbUnsaved" xml:space="preserve">
+    <value>Есть изменения, не сохранённые в файл.</value>
+  </data>
+  <data name="Tb_SaveAsTtb" xml:space="preserve">
+    <value>Сохранить как .ttb…</value>
+  </data>
+  <data name="Tb_SaveAsSdltb" xml:space="preserve">
+    <value>Сохранить как .sdltb…</value>
+  </data>
+  <data name="Tb_SaveTtbTitle" xml:space="preserve">
+    <value>Сохранить как .ttb</value>
+  </data>
+  <data name="Tb_SaveSdltbTitle" xml:space="preserve">
+    <value>Сохранить как .sdltb</value>
+  </data>
+  <data name="Tb_TtbFilter" xml:space="preserve">
+    <value>Терминологические базы (*.ttb)|*.ttb</value>
+  </data>
+  <data name="Tb_SdltbFilter" xml:space="preserve">
+    <value>Терминологические базы (*.sdltb)|*.sdltb</value>
+  </data>
+  <data name="Tb_Saving" xml:space="preserve">
+    <value>Сохранение {0}…</value>
+  </data>
+  <data name="Tb_SavingProgress" xml:space="preserve">
+    <value>Сохранение {0}… {1:P0}</value>
+  </data>
+  <data name="Tb_Saved" xml:space="preserve">
+    <value>Файл {0} сохранён</value>
+  </data>
+  <data name="Tb_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить {0}.
+
+{1}</value>
+  </data>
+  <data name="Tb_SaveFailedShort" xml:space="preserve">
+    <value>Не удалось сохранить {0}</value>
+  </data>
+  <data name="Tb_SaveTargetOpen" xml:space="preserve">
+    <value>Файл {0} открыт в vocabula.  Сначала закройте его или сохраните под другим именем.</value>
+  </data>
+  <data name="Tb_SourceChanged" xml:space="preserve">
+    <value>Файл {0} был изменён другой программой после открытия в vocabula.  При сохранении эти изменения будут заменены терминологической базой в том виде, в каком она находится в vocabula.
+
+Всё равно сохранить?</value>
+  </data>
+  <data name="TbErr_JetHelperMissing" xml:space="preserve">
+    <value>Отсутствует {0}, который читает и записывает файлы .sdltb.  Переустановите vocabula, чтобы восстановить его.</value>
+  </data>
+  <data name="TbErr_SdltbUnreadable" xml:space="preserve">
+    <value>Не удаётся прочитать {0} как терминологическую базу .sdltb: {1}</value>
+  </data>
+  <data name="TbErr_SdltbNotWritten" xml:space="preserve">
+    <value>Не удалось записать {0}: {1}</value>
+  </data>
+  <data name="Tb_Stats" xml:space="preserve">
+    <value>Записей: {0:N0} · языков: {1} · полей: {2}</value>
+  </data>
+  <data name="Tb_Languages" xml:space="preserve">
+    <value>Языки</value>
+  </data>
+  <data name="Tb_Fields" xml:space="preserve">
+    <value>Поля</value>
+  </data>
+  <data name="Tb_Terms" xml:space="preserve">
+    <value>Терминов: {0:N0}</value>
+  </data>
+  <data name="Tb_Close" xml:space="preserve">
+    <value>Закрыть эту терминологическую базу</value>
+  </data>
+  <data name="Tb_Opening" xml:space="preserve">
+    <value>Открытие {0}…</value>
+  </data>
+  <data name="Tb_Opened" xml:space="preserve">
+    <value>Открыто: {0}</value>
+  </data>
+  <data name="Tb_Closed" xml:space="preserve">
+    <value>Закрыто: {0}</value>
+  </data>
+  <data name="Tb_Missing" xml:space="preserve">
+    <value>Файл {0} больше не находится в прежнем расположении.</value>
+  </data>
+  <data name="Tb_OpenFailed" xml:space="preserve">
+    <value>Не удалось открыть {0}.
+
+{1}</value>
+  </data>
+  <data name="Tb_OpenFailedShort" xml:space="preserve">
+    <value>Не удалось открыть {0}</value>
+  </data>
+  <data name="Br_AllTermbases" xml:space="preserve">
+    <value>Все открытые терминологические базы</value>
+  </data>
+  <data name="Br_AllHint" xml:space="preserve">
+    <value>Введите термин и нажмите Enter, чтобы выполнить поиск во всех открытых терминологических базах.</value>
+  </data>
+  <data name="Br_Source" xml:space="preserve">
+    <value>Исходный язык</value>
+  </data>
+  <data name="Br_Target" xml:space="preserve">
+    <value>Целевой язык</value>
+  </data>
+  <data name="Br_NoTarget" xml:space="preserve">
+    <value>(нет)</value>
+  </data>
+  <data name="Br_Swap" xml:space="preserve">
+    <value>Поменять местами исходный и целевой языки</value>
+  </data>
+  <data name="Br_SearchBox" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+  <data name="Br_SearchTip" xml:space="preserve">
+    <value>Вводите текст для поиска: результаты обновляются по мере ввода, Enter ищет сразу.  Esc возвращает к алфавитному списку.</value>
+  </data>
+  <data name="Br_Mode" xml:space="preserve">
+    <value>Тип поиска</value>
+  </data>
+  <data name="Br_ModeNormal" xml:space="preserve">
+    <value>Начинается с</value>
+  </data>
+  <data name="Br_ModeExact" xml:space="preserve">
+    <value>Точный</value>
+  </data>
+  <data name="Br_ModeFuzzy" xml:space="preserve">
+    <value>Неточные совпадения</value>
+  </data>
+  <data name="Br_ModeFullText" xml:space="preserve">
+    <value>Полнотекстовый</value>
+  </data>
+  <data name="Br_ModeBest" xml:space="preserve">
+    <value>Наилучшее совпадение</value>
+  </data>
+  <data name="Br_ModeLinguistic" xml:space="preserve">
+    <value>Лингвистический</value>
+  </data>
+  <data name="Br_ModePattern" xml:space="preserve">
+    <value>Регулярное выражение</value>
+  </data>
+  <data name="Br_SearchOptions" xml:space="preserve">
+    <value>Параметры поиска</value>
+  </data>
+  <data name="Br_SearchIn" xml:space="preserve">
+    <value>Искать в</value>
+  </data>
+  <data name="Br_SearchInSource" xml:space="preserve">
+    <value>Исходном языке</value>
+  </data>
+  <data name="Br_SearchInAll" xml:space="preserve">
+    <value>Всех языках</value>
+  </data>
+  <data name="Br_MatchAccents" xml:space="preserve">
+    <value>Учитывать диакритику</value>
+  </data>
+  <data name="Br_MatchAccentsTip" xml:space="preserve">
+    <value>Диакритические знаки учитываются при поиске наилучшего совпадения, лингвистическом поиске и поиске неточных совпадений: é не находит e.</value>
+  </data>
+  <data name="Br_MatchExact" xml:space="preserve">
+    <value>точное</value>
+  </data>
+  <data name="Br_MatchWordForm" xml:space="preserve">
+    <value>форма слова</value>
+  </data>
+  <data name="Br_MatchStartsWith" xml:space="preserve">
+    <value>начинается с</value>
+  </data>
+  <data name="Br_MatchWords" xml:space="preserve">
+    <value>слова</value>
+  </data>
+  <data name="Br_MatchContains" xml:space="preserve">
+    <value>содержит</value>
+  </data>
+  <data name="Br_MatchSimilar" xml:space="preserve">
+    <value>похоже {0}%</value>
+  </data>
+  <data name="Br_MatchScore" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Br_PatternError" xml:space="preserve">
+    <value>В регулярном выражении ошибка в символе {0}.</value>
+  </data>
+  <data name="Br_List" xml:space="preserve">
+    <value>Термины</value>
+  </data>
+  <data name="Br_IndexCount" xml:space="preserve">
+    <value>Термины ({1}): {0:N0}, в алфавитном порядке</value>
+  </data>
+  <data name="Br_Hits" xml:space="preserve">
+    <value>Совпадений: {0:N0}</value>
+  </data>
+  <data name="Br_HitsMax" xml:space="preserve">
+    <value>Показаны первые совпадения: {0:N0}</value>
+  </data>
+  <data name="Br_NoHits" xml:space="preserve">
+    <value>Совпадений нет</value>
+  </data>
+  <data name="Br_SearchFailed" xml:space="preserve">
+    <value>Не удалось выполнить поиск; подробности в журнале</value>
+  </data>
+  <data name="Br_Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Br_Forward" xml:space="preserve">
+    <value>Вперёд</value>
+  </data>
+  <data name="Br_History" xml:space="preserve">
+    <value>История</value>
+  </data>
+  <data name="Br_EmptyTitle" xml:space="preserve">
+    <value>Нет открытой терминологической базы</value>
+  </data>
+  <data name="Br_EmptyText" xml:space="preserve">
+    <value>Откройте терминологическую базу на панели «Термбазы», чтобы просматривать её записи и искать в них.</value>
+  </data>
+  <data name="Br_ListHide" xml:space="preserve">
+    <value>Скрыть список</value>
+  </data>
+  <data name="Br_ListShow" xml:space="preserve">
+    <value>Показать список</value>
+  </data>
+  <data name="Pn_Terms" xml:space="preserve">
+    <value>Термины</value>
+  </data>
+  <data name="Pn_Details" xml:space="preserve">
+    <value>Сведения о терминологической базе</value>
+  </data>
+  <data name="Pn_Show" xml:space="preserve">
+    <value>Показать: {0}</value>
+  </data>
+  <data name="Pn_Fold" xml:space="preserve">
+    <value>Свернуть: {0}</value>
+  </data>
+  <data name="Pn_Close" xml:space="preserve">
+    <value>Закрыть: {0}</value>
+  </data>
+  <data name="Pn_ShowDetails" xml:space="preserve">
+    <value>Показать сведения о терминологической базе</value>
+  </data>
+  <data name="Tbd_EmptyTitle" xml:space="preserve">
+    <value>Терминологическая база не выбрана</value>
+  </data>
+  <data name="Tbd_EmptyText" xml:space="preserve">
+    <value>Выберите терминологическую базу на панели «Термбазы», чтобы увидеть её языки, поля и другие сведения.</value>
+  </data>
+  <data name="Br_NoEntryTitle" xml:space="preserve">
+    <value>Запись не выбрана</value>
+  </data>
+  <data name="Br_NoEntryText" xml:space="preserve">
+    <value>Выберите термин в списке или найдите его.</value>
+  </data>
+  <data name="Br_LinkNotFound" xml:space="preserve">
+    <value>«{0}» нет в этой терминологической базе</value>
+  </data>
+  <data name="Br_New" xml:space="preserve">
+    <value>Создать</value>
+  </data>
+  <data name="Br_NewTip" xml:space="preserve">
+    <value>Создать запись</value>
+  </data>
+  <data name="Br_Edit" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="Br_EditTip" xml:space="preserve">
+    <value>Изменить эту запись</value>
+  </data>
+  <data name="Br_Duplicate" xml:space="preserve">
+    <value>Дублировать</value>
+  </data>
+  <data name="Br_Delete" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Br_DeleteTip" xml:space="preserve">
+    <value>Удалить эту запись</value>
+  </data>
+  <data name="Br_DeleteQuestion" xml:space="preserve">
+    <value>Удалить запись {0} ({1})?
+
+Это действие нельзя отменить.</value>
+  </data>
+  <data name="Br_Deleted" xml:space="preserve">
+    <value>Запись {0} удалена</value>
+  </data>
+  <data name="Br_Saved" xml:space="preserve">
+    <value>Запись {0} сохранена</value>
+  </data>
+  <data name="Ed_NewTitle" xml:space="preserve">
+    <value>Новая запись</value>
+  </data>
+  <data name="Ed_EditTitle" xml:space="preserve">
+    <value>Изменение записи {0}</value>
+  </data>
+  <data name="Ed_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Ed_SaveTip" xml:space="preserve">
+    <value>Сохранить запись</value>
+  </data>
+  <data name="Ed_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Ed_CancelTip" xml:space="preserve">
+    <value>Выйти без сохранения</value>
+  </data>
+  <data name="Ed_AddLanguage" xml:space="preserve">
+    <value>Добавить язык</value>
+  </data>
+  <data name="Ed_AddTerm" xml:space="preserve">
+    <value>Добавить термин</value>
+  </data>
+  <data name="Ed_AddField" xml:space="preserve">
+    <value>Добавить поле</value>
+  </data>
+  <data name="Ed_RemoveLanguage" xml:space="preserve">
+    <value>Удалить язык {0} из этой записи</value>
+  </data>
+  <data name="Ed_RemoveTerm" xml:space="preserve">
+    <value>Удалить этот термин</value>
+  </data>
+  <data name="Ed_RemoveField" xml:space="preserve">
+    <value>Удалить поле {0}</value>
+  </data>
+  <data name="Ed_TermName" xml:space="preserve">
+    <value>Термин ({0})</value>
+  </data>
+  <data name="Ed_Yes" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="Ed_FileField" xml:space="preserve">
+    <value>Файл: {0}</value>
+  </data>
+  <data name="Ed_AddLink" xml:space="preserve">
+    <value>Добавить ссылку</value>
+  </data>
+  <data name="Ed_AddLinkTip" xml:space="preserve">
+    <value>Выделите текст в поле, а затем добавьте из него ссылку на термин или веб-страницу</value>
+  </data>
+  <data name="Ed_RemoveLink" xml:space="preserve">
+    <value>Удалить эту ссылку</value>
+  </data>
+  <data name="Ed_LinkSelectFirst" xml:space="preserve">
+    <value>Сначала выделите текст, на котором должна быть ссылка.</value>
+  </data>
+  <data name="Ed_LinkTextMissing" xml:space="preserve">
+    <value>Этого текста больше нет в поле, поэтому ссылка не будет сохранена, если его не ввести снова.</value>
+  </data>
+  <data name="Ed_NoFile" xml:space="preserve">
+    <value>Файл не выбран</value>
+  </data>
+  <data name="Ed_ChooseFile" xml:space="preserve">
+    <value>Выбрать файл…</value>
+  </data>
+  <data name="Ed_ChooseFileTitle" xml:space="preserve">
+    <value>Выбор файла для этого поля</value>
+  </data>
+  <data name="Ed_FileFilter" xml:space="preserve">
+    <value>Изображения (*.jpg;*.jpeg;*.png;*.gif;*.bmp;*.tif)|*.jpg;*.jpeg;*.png;*.gif;*.bmp;*.tif;*.tiff|Все файлы (*.*)|*.*</value>
+  </data>
+  <data name="Ed_FileTooBig" xml:space="preserve">
+    <value>Файл {0} слишком большой.  Размер файлов терминологической базы не может превышать {1} МБ.</value>
+  </data>
+  <data name="Ed_ChangedElsewhere" xml:space="preserve">
+    <value>Другая программа изменила эту запись после того, как вы начали её редактировать.
+
+Сохранить вашу версию поверх неё?  Нажмите «Нет», чтобы продолжить редактирование; другие изменения не будут потеряны, пока вы не сохраните запись.</value>
+  </data>
+  <data name="Ed_DeletedElsewhere" xml:space="preserve">
+    <value>Другая программа удалила эту запись после того, как вы начали её редактировать.
+
+Сохранить вашу версию как новую запись?</value>
+  </data>
+  <data name="Ln_Title" xml:space="preserve">
+    <value>Добавить ссылку</value>
+  </data>
+  <data name="Ln_Prompt" xml:space="preserve">
+    <value>Куда должна вести ссылка «{0}»?</value>
+  </data>
+  <data name="Ln_ToTerm" xml:space="preserve">
+    <value>На термин в этой терминологической базе</value>
+  </data>
+  <data name="Ln_ToWeb" xml:space="preserve">
+    <value>На веб-страницу</value>
+  </data>
+  <data name="Ln_Language" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Ln_Term" xml:space="preserve">
+    <value>Термин</value>
+  </data>
+  <data name="Ln_Address" xml:space="preserve">
+    <value>Веб-адрес</value>
+  </data>
+  <data name="Ln_Add" xml:space="preserve">
+    <value>Добавить ссылку</value>
+  </data>
+  <data name="Ln_BadAddress" xml:space="preserve">
+    <value>Введите полный веб-адрес, начинающийся с https:// (или http://, или mailto:).</value>
+  </data>
+  <data name="Ln_NoSuchTerm" xml:space="preserve">
+    <value>В этой терминологической базе нет термина «{0}» ({1}).</value>
+  </data>
+  <data name="Ed_AtEntry" xml:space="preserve">
+    <value>запись</value>
+  </data>
+  <data name="Ed_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить запись.
+
+{0}</value>
+  </data>
+  <data name="Ed_DiscardQuestion" xml:space="preserve">
+    <value>Закрыть запись, не сохраняя изменения?</value>
+  </data>
+  <data name="Ed_SaveQuestion" xml:space="preserve">
+    <value>Сохранить изменения в редактируемой записи?</value>
+  </data>
+  <data name="Pr_NoTerms" xml:space="preserve">
+    <value>В записи должен быть хотя бы один термин.</value>
+  </data>
+  <data name="Pr_UnknownLanguage" xml:space="preserve">
+    <value>В терминологической базе нет языка {0}.</value>
+  </data>
+  <data name="Pr_EmptyTerm" xml:space="preserve">
+    <value>Термин ({0}) пуст: введите его или удалите.</value>
+  </data>
+  <data name="Pr_MissingField" xml:space="preserve">
+    <value>Поле {0} обязательно ({1}).</value>
+  </data>
+  <data name="Pr_RepeatedField" xml:space="preserve">
+    <value>Поле {0} может встречаться только один раз ({1}).</value>
+  </data>
+  <data name="Pr_NotInPicklist" xml:space="preserve">
+    <value>«{1}» не входит в значения поля {0}.</value>
+  </data>
+  <data name="Pr_NotANumber" xml:space="preserve">
+    <value>Поле {0} должно содержать число, а не «{1}».</value>
+  </data>
+  <data name="Pr_NotADate" xml:space="preserve">
+    <value>Поле {0} должно содержать дату, а не «{1}».</value>
+  </data>
+  <data name="Pr_EmptyField" xml:space="preserve">
+    <value>Поле {0} пустое: заполните его или удалите.</value>
+  </data>
+  <data name="Pr_FieldNotInStructure" xml:space="preserve">
+    <value>Поле {0} не входит в структуру терминологической базы ({1}).  Оно сохранено без изменений.</value>
+  </data>
+  <data name="Entry_Number" xml:space="preserve">
+    <value>Запись {0}</value>
+  </data>
+  <data name="Entry_Class" xml:space="preserve">
+    <value>класс {0}</value>
+  </data>
+  <data name="Entry_LinkTip" xml:space="preserve">
+    <value>Перейти: {0}</value>
+  </data>
+  <data name="Entry_Created" xml:space="preserve">
+    <value>Создано: {0}, {1}</value>
+  </data>
+  <data name="Entry_Modified" xml:space="preserve">
+    <value>Изменено: {0}, {1}</value>
+  </data>
+  <data name="FieldType_Text" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="FieldType_Number" xml:space="preserve">
+    <value>Число</value>
+  </data>
+  <data name="FieldType_Date" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="FieldType_Boolean" xml:space="preserve">
+    <value>Да или нет</value>
+  </data>
+  <data name="FieldType_Multimedia" xml:space="preserve">
+    <value>Мультимедиа</value>
+  </data>
+  <data name="FieldType_PicklistCount" xml:space="preserve">
+    <value>Список выбора (значений: {0})</value>
+  </data>
+  <data name="Assistant_Title" xml:space="preserve">
+    <value>Ассистент</value>
+  </data>
+  <data name="Assistant_Toggle" xml:space="preserve">
+    <value>Показать или скрыть Ассистента</value>
+  </data>
+  <data name="Menu_Tooltip" xml:space="preserve">
+    <value>Меню</value>
+  </data>
+  <data name="Opt_Theme" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="Opt_ThemeSystem" xml:space="preserve">
+    <value>Как в Windows</value>
+  </data>
+  <data name="Opt_ThemeLight" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="Opt_ThemeDark" xml:space="preserve">
+    <value>Тёмная</value>
+  </data>
+  <data name="Lang_Title" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Lang_System" xml:space="preserve">
+    <value>Как в Windows</value>
+  </data>
+  <data name="Lang_Restart" xml:space="preserve">
+    <value>Язык vocabula при следующем запуске: {0}.  Перезапустить сейчас?</value>
+  </data>
+  <data name="Opt_UserName" xml:space="preserve">
+    <value>Имя, которое записывается в историю создаваемых и изменяемых вами записей:</value>
+  </data>
+  <data name="Common_OK" xml:space="preserve">
+    <value>ОК</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="Menu_About" xml:space="preserve">
+    <value>О программе vocabula</value>
+  </data>
+  <data name="Menu_Exit" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="Status_Ready" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Status_Version" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="Status_Termbase" xml:space="preserve">
+    <value>Терминологическая база: {0}</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>О программе vocabula</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="About_Copyright" xml:space="preserve">
+    <value>© {0} multifarious</value>
+  </data>
+  <data name="About_Support" xml:space="preserve">
+    <value>multifarious.filkin.com</value>
+  </data>
+  <data name="About_Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Произошла ошибка: {0}
+
+Подробности в журнале.</value>
+  </data>
+  <data name="Menu_CheckUpdates" xml:space="preserve">
+    <value>Проверить наличие обновлений…</value>
+  </data>
+  <data name="Menu_Panels" xml:space="preserve">
+    <value>Панели</value>
+  </data>
+  <data name="Opt_Title" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="Opt_General" xml:space="preserve">
+    <value>Общие</value>
+  </data>
+  <data name="Opt_Updates" xml:space="preserve">
+    <value>Обновления</value>
+  </data>
+  <data name="Opt_WhenToCheck" xml:space="preserve">
+    <value>Когда проверять</value>
+  </data>
+  <data name="Opt_CheckAtStart" xml:space="preserve">
+    <value>Проверять наличие обновлений при запуске vocabula</value>
+  </data>
+  <data name="Opt_CheckManually" xml:space="preserve">
+    <value>Проверять только по моему запросу (Меню › Проверить наличие обновлений…)</value>
+  </data>
+  <data name="Opt_WhichReleases" xml:space="preserve">
+    <value>Какие выпуски</value>
+  </data>
+  <data name="Opt_Stable" xml:space="preserve">
+    <value>Стабильные выпуски</value>
+  </data>
+  <data name="Opt_Beta" xml:space="preserve">
+    <value>Также бета-выпуски (ранние версии, в которых возможны проблемы)</value>
+  </data>
+  <data name="Opt_CheckNow" xml:space="preserve">
+    <value>Проверить сейчас</value>
+  </data>
+  <data name="Opt_UpdatesStatus" xml:space="preserve">
+    <value>Это vocabula {0}.  {1}  Обновления загружаются с сайта multifarious.filkin.com, и перед установкой каждое из них проверяется по подписи издателя.</value>
+  </data>
+  <data name="Opt_LastChecked" xml:space="preserve">
+    <value>Последняя проверка: {0}.</value>
+  </data>
+  <data name="Opt_NotChecked" xml:space="preserve">
+    <value>Проверка ещё не выполнялась.</value>
+  </data>
+  <data name="Opt_Pages" xml:space="preserve">
+    <value>Разделы параметров</value>
+  </data>
+  <data name="Opt_Zoom" xml:space="preserve">
+    <value>Масштаб</value>
+  </data>
+  <data name="Zoom_Level" xml:space="preserve">
+    <value>Масштаб {0:P0}</value>
+  </data>
+  <data name="Opt_ZoomLevel" xml:space="preserve">
+    <value>Масштаб всего, что находится под верхней панелью</value>
+  </data>
+  <data name="Opt_ZoomReset" xml:space="preserve">
+    <value>Сбросить до 100 %</value>
+  </data>
+  <data name="Opt_ZoomNote" xml:space="preserve">
+    <value>В главном окне: {0} и {1} увеличивают и уменьшают масштаб, {2} возвращает 100 %, а Ctrl с колёсиком мыши тоже меняет масштаб.</value>
+  </data>
+  <data name="Opt_Accessibility" xml:space="preserve">
+    <value>Специальные возможности</value>
+  </data>
+  <data name="Opt_TextSize" xml:space="preserve">
+    <value>Размер текста</value>
+  </data>
+  <data name="Opt_FollowTextSize" xml:space="preserve">
+    <value>Учитывать размер текста Windows</value>
+  </data>
+  <data name="Opt_TextSizeNote" xml:space="preserve">
+    <value>Размер текста Windows сейчас {0:P0} (в Windows: Параметры › Специальные возможности › Размер текста). Если параметр включён, он умножается на масштаб.</value>
+  </data>
+  <data name="Upd_Title" xml:space="preserve">
+    <value>Обновление программы</value>
+  </data>
+  <data name="Upd_Notice" xml:space="preserve">
+    <value>Доступно обновление</value>
+  </data>
+  <data name="Upd_NoticeTip" xml:space="preserve">
+    <value>Доступна версия vocabula {0}.  Нажмите, чтобы скачать и установить её.</value>
+  </data>
+  <data name="Upd_NoticeRequiredTip" xml:space="preserve">
+    <value>Требуется vocabula {0}: эта версия больше не поддерживается.  Нажмите, чтобы скачать и установить её.</value>
+  </data>
+  <data name="Upd_Checking" xml:space="preserve">
+    <value>Проверка наличия обновлений…</value>
+  </data>
+  <data name="Upd_UpToDate" xml:space="preserve">
+    <value>У вас установлена последняя версия vocabula ({0}).</value>
+  </data>
+  <data name="Upd_CheckFailed" xml:space="preserve">
+    <value>vocabula не удалось проверить наличие обновлений: {0}</value>
+  </data>
+  <data name="Upd_Installing" xml:space="preserve">
+    <value>Установка обновления: vocabula закроется и запустится снова.</value>
+  </data>
+  <data name="Upd_Cancelled" xml:space="preserve">
+    <value>Обновление отменено.  Проверьте наличие обновлений снова, когда будете готовы.</value>
+  </data>
+  <data name="Upd_Heading" xml:space="preserve">
+    <value>vocabula версии {0}</value>
+  </data>
+  <data name="Upd_HeadingRequired" xml:space="preserve">
+    <value>Требуется vocabula версии {0}</value>
+  </data>
+  <data name="Upd_AvailableText" xml:space="preserve">
+    <value>Доступно обновление для скачивания и установки.  Текущая версия: {0}.</value>
+  </data>
+  <data name="Upd_RequiredText" xml:space="preserve">
+    <value>Текущая версия {0} больше не поддерживается.  Установите эту версию, чтобы продолжить работу с vocabula.</value>
+  </data>
+  <data name="Upd_Published" xml:space="preserve">
+    <value>{0}  Дата публикации: {1}.</value>
+  </data>
+  <data name="Upd_Beta" xml:space="preserve">
+    <value>{0}  Это бета-выпуск: ранняя версия, в которой возможны проблемы.</value>
+  </data>
+  <data name="Upd_InstallNote" xml:space="preserve">
+    <value>Кнопка «Скачать и установить» загружает обновление и проверяет, что это подлинный выпуск.  Если в записи есть несохранённые изменения, вам будет предложено решить, что с ними делать, как при закрытии программы; затем vocabula закроется, обновится и запустится снова.</value>
+  </data>
+  <data name="Upd_Install" xml:space="preserve">
+    <value>Скачать и установить ({0})</value>
+  </data>
+  <data name="Upd_Later" xml:space="preserve">
+    <value>Позже</value>
+  </data>
+  <data name="Upd_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Upd_Megabytes" xml:space="preserve">
+    <value>{0} МБ</value>
+  </data>
+  <data name="Upd_Downloading" xml:space="preserve">
+    <value>Скачивание…</value>
+  </data>
+  <data name="Upd_DownloadingProgress" xml:space="preserve">
+    <value>Скачивание… {0}% ({1} из {2})</value>
+  </data>
+  <data name="Upd_Verifying" xml:space="preserve">
+    <value>Проверка подлинности выпуска…</value>
+  </data>
+  <data name="Upd_Verified" xml:space="preserve">
+    <value>Проверено.</value>
+  </data>
+  <data name="Upd_DownloadCancelled" xml:space="preserve">
+    <value>Скачивание отменено.</value>
+  </data>
+  <data name="Upd_CantInstall" xml:space="preserve">
+    <value>Не удалось установить обновление: {0}  Ничего не изменено.</value>
+  </data>
+  <data name="Upd_WhatsNew" xml:space="preserve">
+    <value>Что нового</value>
+  </data>
+  <data name="Upd_NoNotes" xml:space="preserve">
+    <value>Для этой версии не опубликованы заметки о выпуске.</value>
+  </data>
+  <data name="Upd_NotesLink" xml:space="preserve">
+    <value>Заметки о выпуске</value>
+  </data>
+  <data name="Upd_ErrInvalidVersion" xml:space="preserve">
+    <value>Сервер обновлений вернул недопустимый номер версии.</value>
+  </data>
+  <data name="Upd_ErrNoAnswer" xml:space="preserve">
+    <value>Сервер обновлений не ответил вовремя.</value>
+  </data>
+  <data name="Upd_ErrConnection" xml:space="preserve">
+    <value>Не удалось подключиться к серверу обновлений ({0}).</value>
+  </data>
+  <data name="Upd_ErrServerStatus" xml:space="preserve">
+    <value>Сервер обновлений ответил: {0} {1}.</value>
+  </data>
+  <data name="Upd_ErrIncomplete" xml:space="preserve">
+    <value>Ответ сервера обновлений неполный.</value>
+  </data>
+  <data name="Upd_ErrOtherProduct" xml:space="preserve">
+    <value>Сервер обновлений вернул сведения о другом продукте ({0}).</value>
+  </data>
+  <data name="Upd_ErrDownloadNotOnServer" xml:space="preserve">
+    <value>Адрес для скачивания не находится на сервере обновлений.</value>
+  </data>
+  <data name="Upd_ErrDownloadStatus" xml:space="preserve">
+    <value>Ошибка скачивания: {0} {1}.</value>
+  </data>
+  <data name="Upd_ErrSizeWrong" xml:space="preserve">
+    <value>Неверный размер файла (ожидалось байт: {0}, получено: {1}).</value>
+  </data>
+  <data name="Upd_ErrSizeTooLong" xml:space="preserve">
+    <value>Неверный размер файла (больше ожидаемого, байт: {0}).</value>
+  </data>
+  <data name="Upd_ErrFileMissing" xml:space="preserve">
+    <value>Скачанный файл отсутствует.</value>
+  </data>
+  <data name="Upd_ErrHashMismatch" xml:space="preserve">
+    <value>Хеш SHA-256 файла не совпадает с хешем выпуска.</value>
+  </data>
+  <data name="Upd_ErrUnknownKey" xml:space="preserve">
+    <value>Выпуск подписан ключом, неизвестным этой версии ({0}).  Скачайте обновление с сайта multifarious.filkin.com.</value>
+  </data>
+  <data name="Upd_ErrSignatureNotBase64" xml:space="preserve">
+    <value>Подпись выпуска не является допустимой строкой Base64.</value>
+  </data>
+  <data name="Upd_ErrSignatureBad" xml:space="preserve">
+    <value>Подпись выпуска не прошла проверку.</value>
+  </data>
+  <data name="Upd_ErrSignatureUnchecked" xml:space="preserve">
+    <value>Не удалось проверить подпись выпуска ({0}).</value>
+  </data>
+  <data name="TbErr_NotFound" xml:space="preserve">
+    <value>Файл {0} не найден.</value>
+  </data>
+  <data name="TbErr_AlreadyExists" xml:space="preserve">
+    <value>Файл с именем {0} уже существует.</value>
+  </data>
+  <data name="TbErr_NotATermbase" xml:space="preserve">
+    <value>Файл {0} не является терминологической базой, которую может открыть vocabula ({1}).</value>
+  </data>
+  <data name="TbErr_MissingTables" xml:space="preserve">
+    <value>Файл {0} не является терминологической базой: в нём нет таблиц, которые есть в любой терминологической базе ({1}).</value>
+  </data>
+  <data name="TbErr_NoDefinition" xml:space="preserve">
+    <value>В файле {0} нет определения терминологической базы.</value>
+  </data>
+  <data name="TbErr_DefinitionUnreadable" xml:space="preserve">
+    <value>В файле {0} есть определение терминологической базы, которое vocabula не может прочитать ({1}).</value>
+  </data>
+  <data name="TbErr_DefinitionIncomplete" xml:space="preserve">
+    <value>В файле {0} есть определение терминологической базы, которое vocabula не может прочитать: в нём нет элемента {1}.</value>
+  </data>
+  <data name="TbErr_EntryLocked" xml:space="preserve">
+    <value>Запись {0} заблокирована другой программой.</value>
+  </data>
+  <data name="TbErr_EntryChanged" xml:space="preserve">
+    <value>Запись {0} изменена другой программой.</value>
+  </data>
+  <data name="TbErr_EntryDeleted" xml:space="preserve">
+    <value>Запись {0} удалена другой программой.</value>
+  </data>
+  <data name="TbErr_NoIndex" xml:space="preserve">
+    <value>В терминологической базе нет индекса для языка {0} ({1}).</value>
+  </data>
+  <data name="TbWarn_NoSchema" xml:space="preserve">
+    <value>В определении терминологической базы нет схемы; другие программы могут не открыть эту терминологическую базу.</value>
+  </data>
+  <data name="TbWarn_LanguageWithoutIndex" xml:space="preserve">
+    <value>Язык {0} ({1}) указан в определении терминологической базы, но для него нет индекса.</value>
+  </data>
+  <data name="TbWarn_NoName" xml:space="preserve">
+    <value>У терминологической базы нет названия; другие программы могут показывать её без названия.</value>
+  </data>
+  <data name="Br_View" xml:space="preserve">
+    <value>Вид</value>
+  </data>
+  <data name="Br_ViewTerms" xml:space="preserve">
+    <value>Только термины</value>
+  </data>
+  <data name="Br_ViewTermFields" xml:space="preserve">
+    <value>Термины и поля терминов</value>
+  </data>
+  <data name="Br_ViewFull" xml:space="preserve">
+    <value>Вся запись</value>
+  </data>
+  <data name="Br_Layout" xml:space="preserve">
+    <value>Отображение</value>
+  </data>
+  <data name="Br_LayoutTip" xml:space="preserve">
+    <value>Где располагаются поля записи и как расположены языки</value>
+  </data>
+  <data name="Br_PlaceAbove" xml:space="preserve">
+    <value>Над языками</value>
+  </data>
+  <data name="Br_PlaceBelow" xml:space="preserve">
+    <value>Под языками</value>
+  </data>
+  <data name="Br_PlaceBeside" xml:space="preserve">
+    <value>Рядом с языками</value>
+  </data>
+  <data name="Br_PlaceOff" xml:space="preserve">
+    <value>Скрыты (показываются по запросу)</value>
+  </data>
+  <data name="Br_SideBySide" xml:space="preserve">
+    <value>Исходный и целевой язык рядом</value>
+  </data>
+  <data name="Br_SourceTargetOnly" xml:space="preserve">
+    <value>Только исходный и целевой языки</value>
+  </data>
+  <data name="Br_Compact" xml:space="preserve">
+    <value>Компактные отступы</value>
+  </data>
+  <data name="Entry_Fields" xml:space="preserve">
+    <value>Поля записи</value>
+  </data>
+  <data name="Entry_FieldCount" xml:space="preserve">
+    <value>Поля: {0}</value>
+  </data>
+  <data name="Entry_TermCount" xml:space="preserve">
+    <value>Термины: {0}</value>
+  </data>
+  <data name="Entry_TermFields" xml:space="preserve">
+    <value>Поля термина {0}</value>
+  </data>
+  <data name="Entry_FoldTip" xml:space="preserve">
+    <value>Свернуть (Enter или Пробел)</value>
+  </data>
+  <data name="Entry_UnfoldTip" xml:space="preserve">
+    <value>Показать (Enter или Пробел)</value>
+  </data>
+  <data name="Opt_EntryView" xml:space="preserve">
+    <value>Вид записи</value>
+  </data>
+  <data name="Opt_EntryViewNote" xml:space="preserve">
+    <value>Панель инструментов записи на панели «Термины» предлагает те же варианты в списке «Вид» и меню «Отображение». Свёрнутые разделы запоминаются по языку для всех записей.</value>
+  </data>
+  <data name="Br_DeleteKey" xml:space="preserve">
+    <value>{0} в списке</value>
+  </data>
+  <data name="Key_Tip" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Key_Ctrl" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="Key_Shift" xml:space="preserve">
+    <value>Shift</value>
+  </data>
+  <data name="Key_Alt" xml:space="preserve">
+    <value>Alt</value>
+  </data>
+  <data name="Key_Del" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="Key_Ins" xml:space="preserve">
+    <value>Ins</value>
+  </data>
+  <data name="Key_Esc" xml:space="preserve">
+    <value>Esc</value>
+  </data>
+  <data name="Key_Left" xml:space="preserve">
+    <value>Стрелка влево</value>
+  </data>
+  <data name="Key_Right" xml:space="preserve">
+    <value>Стрелка вправо</value>
+  </data>
+  <data name="Key_Up" xml:space="preserve">
+    <value>Стрелка вверх</value>
+  </data>
+  <data name="Key_Down" xml:space="preserve">
+    <value>Стрелка вниз</value>
+  </data>
+  <data name="Key_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Key_End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Key_PageUp" xml:space="preserve">
+    <value>Page Up</value>
+  </data>
+  <data name="Key_PageDown" xml:space="preserve">
+    <value>Page Down</value>
+  </data>
+  <data name="Key_Backspace" xml:space="preserve">
+    <value>Backspace</value>
+  </data>
+  <data name="Key_Plus" xml:space="preserve">
+    <value>Плюс</value>
+  </data>
+  <data name="Key_Minus" xml:space="preserve">
+    <value>Минус</value>
+  </data>
+  <data name="Kb_Title" xml:space="preserve">
+    <value>Сочетания клавиш</value>
+  </data>
+  <data name="Kb_Search" xml:space="preserve">
+    <value>Поиск сочетаний клавиш</value>
+  </data>
+  <data name="Kb_ResetAll" xml:space="preserve">
+    <value>Сбросить все</value>
+  </data>
+  <data name="Kb_AllReset" xml:space="preserve">
+    <value>Все сочетания клавиш возвращены к значениям по умолчанию. ОК сохранит это.</value>
+  </data>
+  <data name="Kb_ScopeWindow" xml:space="preserve">
+    <value>Везде</value>
+  </data>
+  <data name="Kb_ScopeTermbases" xml:space="preserve">
+    <value>Рабочая область «Терминологические базы»</value>
+  </data>
+  <data name="Kb_ScopeTermsList" xml:space="preserve">
+    <value>Список терминов</value>
+  </data>
+  <data name="Kb_ScopeEditor" xml:space="preserve">
+    <value>Редактор записей</value>
+  </data>
+  <data name="Kb_Change" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="Kb_ChangeFor" xml:space="preserve">
+    <value>Изменить сочетание клавиш для «{0}»</value>
+  </data>
+  <data name="Kb_Reset" xml:space="preserve">
+    <value>Сбросить</value>
+  </data>
+  <data name="Kb_ResetFor" xml:space="preserve">
+    <value>Сбросить сочетание клавиш для «{0}»</value>
+  </data>
+  <data name="Kb_Remove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Kb_RemoveFor" xml:space="preserve">
+    <value>Удалить сочетание клавиш для «{0}»</value>
+  </data>
+  <data name="Kb_None" xml:space="preserve">
+    <value>нет</value>
+  </data>
+  <data name="Kb_PressKeys" xml:space="preserve">
+    <value>Нажмите клавиши…</value>
+  </data>
+  <data name="Kb_Recording" xml:space="preserve">
+    <value>Нажмите новое сочетание клавиш для «{0}». Esc или Tab — отмена.</value>
+  </data>
+  <data name="Kb_NotChanged" xml:space="preserve">
+    <value>Без изменений.</value>
+  </data>
+  <data name="Kb_ProblemFixed" xml:space="preserve">
+    <value>{0} нельзя использовать: на это сочетание полагаются Windows, средства чтения с экрана или ввод текста.</value>
+  </data>
+  <data name="Kb_ProblemNeedsModifier" xml:space="preserve">
+    <value>{0} используется для ввода текста. Добавьте Ctrl или Alt.</value>
+  </data>
+  <data name="Kb_ConflictQuestion" xml:space="preserve">
+    <value>{0} уже назначено для «{1}». Поменять местами, чтобы «{2}» получило {0}, а «{1}» — прежнее сочетание «{2}»?</value>
+  </data>
+  <data name="Kb_Changed" xml:space="preserve">
+    <value>{0}: {1}. ОК сохранит это.</value>
+  </data>
+  <data name="Kb_FixedNote" xml:space="preserve">
+    <value>Постоянные клавиши, которые нельзя изменить: Tab, Enter, Esc, Пробел и клавиши со стрелками; Enter, Esc и Стрелка вниз в поле поиска; Ctrl+Tab в параметрах; Ctrl+A, C, V, X, Y и Z.</value>
+  </data>
+  <data name="Kb_Settings" xml:space="preserve">
+    <value>Открыть параметры</value>
+  </data>
+  <data name="Kb_Panels" xml:space="preserve">
+    <value>Показать список панелей</value>
+  </data>
+  <data name="Kb_NextPanel" xml:space="preserve">
+    <value>Следующая панель</value>
+  </data>
+  <data name="Kb_PreviousPanel" xml:space="preserve">
+    <value>Предыдущая панель</value>
+  </data>
+  <data name="Kb_FoldPanel" xml:space="preserve">
+    <value>Свернуть или открыть панель</value>
+  </data>
+  <data name="Kb_ClosePanel" xml:space="preserve">
+    <value>Закрыть панель</value>
+  </data>
+  <data name="Kb_ZoomIn" xml:space="preserve">
+    <value>Увеличить</value>
+  </data>
+  <data name="Kb_ZoomOut" xml:space="preserve">
+    <value>Уменьшить</value>
+  </data>
+  <data name="Kb_ZoomReset" xml:space="preserve">
+    <value>Масштаб 100 %</value>
+  </data>
+  <data name="Kb_Open" xml:space="preserve">
+    <value>Открыть терминологическую базу</value>
+  </data>
+  <data name="Kb_FindTerms" xml:space="preserve">
+    <value>Искать термины</value>
+  </data>
+  <data name="Kb_New" xml:space="preserve">
+    <value>Создать запись</value>
+  </data>
+  <data name="Kb_Edit" xml:space="preserve">
+    <value>Изменить запись</value>
+  </data>
+  <data name="Kb_Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Kb_Forward" xml:space="preserve">
+    <value>Вперёд</value>
+  </data>
+  <data name="Kb_ToggleList" xml:space="preserve">
+    <value>Свернуть или вернуть список терминов</value>
+  </data>
+  <data name="Kb_ViewTerms" xml:space="preserve">
+    <value>Вид: только термины</value>
+  </data>
+  <data name="Kb_ViewTermFields" xml:space="preserve">
+    <value>Вид: термины и поля терминов</value>
+  </data>
+  <data name="Kb_ViewFull" xml:space="preserve">
+    <value>Вид: вся запись</value>
+  </data>
+  <data name="Kb_History" xml:space="preserve">
+    <value>Показать или скрыть историю</value>
+  </data>
+  <data name="Kb_Delete" xml:space="preserve">
+    <value>Удалить запись</value>
+  </data>
+  <data name="Kb_Save" xml:space="preserve">
+    <value>Сохранить запись</value>
+  </data>
+  <data name="Kb_Cancel" xml:space="preserve">
+    <value>Выйти без сохранения</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>Справка vocabula</value>
+  </data>
+  <data name="Menu_Help" xml:space="preserve">
+    <value>Справка</value>
+  </data>
+  <data name="Help_Contents" xml:space="preserve">
+    <value>Содержание</value>
+  </data>
+  <data name="Help_Search" xml:space="preserve">
+    <value>Поиск в справке</value>
+  </data>
+  <data name="Help_NoResults" xml:space="preserve">
+    <value>Ни одна страница не содержит все слова.</value>
+  </data>
+  <data name="Help_Missing" xml:space="preserve">
+    <value>Эта страница справки отсутствует: {0}</value>
+  </data>
+  <data name="Help_Command" xml:space="preserve">
+    <value>Команда</value>
+  </data>
+  <data name="Help_Shortcut" xml:space="preserve">
+    <value>Сочетание клавиш</value>
+  </data>
+  <data name="Help_Default" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
+  <data name="Help_FixedKeys" xml:space="preserve">
+    <value>Постоянные клавиши</value>
+  </data>
+  <data name="Kb_Help" xml:space="preserve">
+    <value>Открыть справку</value>
+  </data>
+  <data name="Kb_ScopeHelp" xml:space="preserve">
+    <value>Окно справки</value>
+  </data>
+  <data name="Kb_HelpBack" xml:space="preserve">
+    <value>Назад в справке</value>
+  </data>
+  <data name="Kb_HelpForward" xml:space="preserve">
+    <value>Вперёд в справке</value>
+  </data>
+  <data name="Ft_Title" xml:space="preserve">
+    <value>Файлы терминологических баз</value>
+  </data>
+  <data name="Ft_OpensWith" xml:space="preserve">
+    <value>Файлы {0} открываются в {1}.</value>
+  </data>
+  <data name="Ft_OpensWithVocabula" xml:space="preserve">
+    <value>Файлы {0} открываются в vocabula.</value>
+  </data>
+  <data name="Ft_OpensWithNothing" xml:space="preserve">
+    <value>Файлы {0} пока не открывает ни одна программа.</value>
+  </data>
+  <data name="Ft_Use" xml:space="preserve">
+    <value>Использовать vocabula</value>
+  </data>
+  <data name="Ft_UseFor" xml:space="preserve">
+    <value>Использовать vocabula для файлов {0}</value>
+  </data>
+  <data name="Ft_Done" xml:space="preserve">
+    <value>Теперь файлы {0} открывает vocabula.</value>
+  </data>
+  <data name="Ft_WindowsChoice" xml:space="preserve">
+    <value>Windows сохраняет программу, выбранную вами для файлов {0}. Выберите vocabula на открытой странице Windows «Приложения по умолчанию».</value>
+  </data>
+  <data name="Ft_TypeName" xml:space="preserve">
+    <value>Терминологическая база vocabula</value>
+  </data>
+  <data name="Ft_RegisteredOnly" xml:space="preserve">
+    <value>Файлы {0} зарегистрированы как «{1}», но ни одна программа их не открывает.</value>
+  </data>
+  <data name="Def_NewTitle" xml:space="preserve">
+    <value>Новая терминологическая база</value>
+  </data>
+  <data name="Def_EditTitle" xml:space="preserve">
+    <value>Определение терминологической базы - {0}</value>
+  </data>
+  <data name="Def_NewMenu" xml:space="preserve">
+    <value>Новая терминологическая база…</value>
+  </data>
+  <data name="Def_NewTip" xml:space="preserve">
+    <value>Новая терминологическая база</value>
+  </data>
+  <data name="Def_Menu" xml:space="preserve">
+    <value>Определение терминологической базы…</value>
+  </data>
+  <data name="Def_Create" xml:space="preserve">
+    <value>Создать терминологическую базу</value>
+  </data>
+  <data name="Def_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Def_Created" xml:space="preserve">
+    <value>Создана база {0}.</value>
+  </data>
+  <data name="Def_Saved" xml:space="preserve">
+    <value>Определение базы {0} сохранено.</value>
+  </data>
+  <data name="Def_CreateFailed" xml:space="preserve">
+    <value>Не удалось создать {0}: {1}</value>
+  </data>
+  <data name="Def_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить определение базы {0}: {1}</value>
+  </data>
+  <data name="Def_FinishEditing" xml:space="preserve">
+    <value>Сначала сохраните или отмените редактируемую запись. Редактор работает с текущим определением терминологической базы.</value>
+  </data>
+  <data name="Def_Discard" xml:space="preserve">
+    <value>Закрыть, не сохраняя эти изменения?</value>
+  </data>
+  <data name="Def_DefaultName" xml:space="preserve">
+    <value>Новая терминологическая база</value>
+  </data>
+  <data name="Def_CopyName" xml:space="preserve">
+    <value>{0} (копия)</value>
+  </data>
+  <data name="Def_StartTitle" xml:space="preserve">
+    <value>С чего начать</value>
+  </data>
+  <data name="Def_StartEmpty" xml:space="preserve">
+    <value>Пустая</value>
+  </data>
+  <data name="Def_StartEmptyText" xml:space="preserve">
+    <value>Один язык и ни одного поля. Добавьте то, что нужно.</value>
+  </data>
+  <data name="Def_StartGlossary" xml:space="preserve">
+    <value>Двуязычный глоссарий</value>
+  </data>
+  <data name="Def_StartGlossaryText" xml:space="preserve">
+    <value>Предметная область и примечание для каждой записи, статус для каждого термина.</value>
+  </data>
+  <data name="Def_StartMultilingual" xml:space="preserve">
+    <value>Многоязычная терминологическая база</value>
+  </data>
+  <data name="Def_StartMultilingualText" xml:space="preserve">
+    <value>Определения и источники для каждого языка; статус, часть речи, контекст и примечания для каждого термина.</value>
+  </data>
+  <data name="Def_StartCopy" xml:space="preserve">
+    <value>Копия терминологической базы</value>
+  </data>
+  <data name="Def_StartCopyText" xml:space="preserve">
+    <value>Языки и поля открытой терминологической базы.</value>
+  </data>
+  <data name="Def_CopyFrom" xml:space="preserve">
+    <value>Копировать из</value>
+  </data>
+  <data name="Def_ReplaceStart" xml:space="preserve">
+    <value>Начать заново с варианта «{0}»? Выбранные языки и поля будут заменены.</value>
+  </data>
+  <data name="Def_GeneralTitle" xml:space="preserve">
+    <value>Имя и файл</value>
+  </data>
+  <data name="Def_Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Def_Description" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="Def_Copyright" xml:space="preserve">
+    <value>Авторские права</value>
+  </data>
+  <data name="Def_File" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="Def_FileTitle" xml:space="preserve">
+    <value>Сохранить новую терминологическую базу как</value>
+  </data>
+  <data name="Def_Browse" xml:space="preserve">
+    <value>Обзор…</value>
+  </data>
+  <data name="Def_LanguagesTitle" xml:space="preserve">
+    <value>Языки</value>
+  </data>
+  <data name="Def_LanguagesCaption" xml:space="preserve">
+    <value>Введите название или код языка, например немецкий или de-CH, и нажмите Enter.</value>
+  </data>
+  <data name="Def_AddLanguage" xml:space="preserve">
+    <value>Добавить язык</value>
+  </data>
+  <data name="Def_AddLanguageHint" xml:space="preserve">
+    <value>Введите название или код языка; стрелка вниз выбирает из списка.</value>
+  </data>
+  <data name="Def_LanguageMatches" xml:space="preserve">
+    <value>Подходящие языки</value>
+  </data>
+  <data name="Def_NoLanguages" xml:space="preserve">
+    <value>Языков пока нет.</value>
+  </data>
+  <data name="Def_RemoveLanguage" xml:space="preserve">
+    <value>Удалить {0}</value>
+  </data>
+  <data name="Def_PathEmpty" xml:space="preserve">
+    <value>Выберите файл для терминологической базы.</value>
+  </data>
+  <data name="Def_PathNotTtb" xml:space="preserve">
+    <value>Имя файла должно оканчиваться на .ttb.</value>
+  </data>
+  <data name="Def_PathExists" xml:space="preserve">
+    <value>{0} уже существует. Выберите другое имя.</value>
+  </data>
+  <data name="Def_AndMore" xml:space="preserve">
+    <value>{0} (и ещё {1})</value>
+  </data>
+  <data name="Def_CloseElsewhere" xml:space="preserve">
+    <value>Сначала закройте эту терминологическую базу в других программах: пока она открыта, они хранят её определение.</value>
+  </data>
+  <data name="Def_FieldsTitle" xml:space="preserve">
+    <value>Поля</value>
+  </data>
+  <data name="Def_FieldsCaption" xml:space="preserve">
+    <value>Добавляйте поле там, где оно нужно. Откройте поле, чтобы изменить его тип, значения и правила; чтобы переместить его, перетащите его или воспользуйтесь его кнопками.</value>
+  </data>
+  <data name="Def_EntryLevel" xml:space="preserve">
+    <value>Запись</value>
+  </data>
+  <data name="Def_EntryLevelCaption" xml:space="preserve">
+    <value>один раз для записи, например предметная область</value>
+  </data>
+  <data name="Def_LanguageLevel" xml:space="preserve">
+    <value>Каждый язык</value>
+  </data>
+  <data name="Def_LanguageLevelCaption" xml:space="preserve">
+    <value>для каждого языка записи, например определение</value>
+  </data>
+  <data name="Def_TermLevel" xml:space="preserve">
+    <value>Каждый термин</value>
+  </data>
+  <data name="Def_TermLevelCaption" xml:space="preserve">
+    <value>для каждого термина, например его статус</value>
+  </data>
+  <data name="Def_NoFieldsHere" xml:space="preserve">
+    <value>Здесь нет полей.</value>
+  </data>
+  <data name="Def_AddField" xml:space="preserve">
+    <value>Добавить поле</value>
+  </data>
+  <data name="Def_AddSubField" xml:space="preserve">
+    <value>Добавить подполе</value>
+  </data>
+  <data name="Def_NewField" xml:space="preserve">
+    <value>Новое поле</value>
+  </data>
+  <data name="Def_ExistingField" xml:space="preserve">
+    <value>Поле этой терминологической базы</value>
+  </data>
+  <data name="Def_FieldName" xml:space="preserve">
+    <value>Поле {0}</value>
+  </data>
+  <data name="Def_DragTip" xml:space="preserve">
+    <value>Перетащите, чтобы переместить</value>
+  </data>
+  <data name="Def_MoveUp" xml:space="preserve">
+    <value>Переместить {0} вверх</value>
+  </data>
+  <data name="Def_MoveDown" xml:space="preserve">
+    <value>Переместить {0} вниз</value>
+  </data>
+  <data name="Def_MoveTo" xml:space="preserve">
+    <value>Переместить {0} в…</value>
+  </data>
+  <data name="Def_RemoveField" xml:space="preserve">
+    <value>Удалить {0}</value>
+  </data>
+  <data name="Def_FieldUsedHere" xml:space="preserve">
+    <value>Используется здесь в записях: {0}, поэтому остаётся.</value>
+  </data>
+  <data name="Def_Required" xml:space="preserve">
+    <value>обязательное</value>
+  </data>
+  <data name="Def_CanRepeat" xml:space="preserve">
+    <value>может повторяться</value>
+  </data>
+  <data name="Def_SubFieldCount" xml:space="preserve">
+    <value>подполей: {0}</value>
+  </data>
+  <data name="Def_InEntries" xml:space="preserve">
+    <value>в записях: {0}</value>
+  </data>
+  <data name="Def_OpenDetails" xml:space="preserve">
+    <value>Показать подробности</value>
+  </data>
+  <data name="Def_CloseDetails" xml:space="preserve">
+    <value>Скрыть подробности</value>
+  </data>
+  <data name="Def_FieldNameLabel" xml:space="preserve">
+    <value>Имя поля</value>
+  </data>
+  <data name="Def_Type" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="Def_TypeFixed" xml:space="preserve">
+    <value>Это поле используется в записях, поэтому его тип не меняется.</value>
+  </data>
+  <data name="Def_TypePicklist" xml:space="preserve">
+    <value>Список выбора</value>
+  </data>
+  <data name="Def_Values" xml:space="preserve">
+    <value>Значения</value>
+  </data>
+  <data name="Def_NewValue" xml:space="preserve">
+    <value>Новое значение</value>
+  </data>
+  <data name="Def_NewValueTip" xml:space="preserve">
+    <value>Введите значение и нажмите Enter.</value>
+  </data>
+  <data name="Def_AddValue" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="Def_RemoveValue" xml:space="preserve">
+    <value>Удалить {0}</value>
+  </data>
+  <data name="Def_AlsoAt" xml:space="preserve">
+    <value>Также: {0}. Тип и значения общие.</value>
+  </data>
+  <data name="Def_RequiredLong" xml:space="preserve">
+    <value>Обязательное: нужно здесь в каждой записи</value>
+  </data>
+  <data name="Def_CanRepeatLong" xml:space="preserve">
+    <value>Может повторяться: здесь допускается несколько</value>
+  </data>
+  <data name="Def_History" xml:space="preserve">
+    <value>Хранить историю изменений</value>
+  </data>
+  <data name="Def_FieldDescription" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="Def_SubFields" xml:space="preserve">
+    <value>Подполя</value>
+  </data>
+  <data name="Def_Preview" xml:space="preserve">
+    <value>Предварительный просмотр</value>
+  </data>
+  <data name="Def_PreviewEntry" xml:space="preserve">
+    <value>Запись</value>
+  </data>
+  <data name="Def_PreviewEditor" xml:space="preserve">
+    <value>Редактор</value>
+  </data>
+  <data name="Def_PreviewCaption" xml:space="preserve">
+    <value>Пример записи в том виде, в каком будут показаны записи.</value>
+  </data>
+  <data name="Def_PreviewEmptyTitle" xml:space="preserve">
+    <value>Пока нечего показать</value>
+  </data>
+  <data name="Def_PreviewEmptyText" xml:space="preserve">
+    <value>Добавьте язык, чтобы увидеть пример записи.</value>
+  </data>
+  <data name="Def_PreviewEditorIncomplete" xml:space="preserve">
+    <value>Редактор появится, когда определение будет готово.</value>
+  </data>
+  <data name="Def_SampleTerm" xml:space="preserve">
+    <value>пример термина</value>
+  </data>
+  <data name="Def_SampleValue" xml:space="preserve">
+    <value>Пример: {0}</value>
+  </data>
+  <data name="Def_SampleFile" xml:space="preserve">
+    <value>picture.png</value>
+  </data>
+  <data name="Kb_NewTermbase" xml:space="preserve">
+    <value>Новая терминологическая база</value>
+  </data>
+  <data name="Dp_NoName" xml:space="preserve">
+    <value>Дайте терминологической базе имя.</value>
+  </data>
+  <data name="Dp_NoLanguages" xml:space="preserve">
+    <value>Добавьте хотя бы один язык.</value>
+  </data>
+  <data name="Dp_LanguageTwice" xml:space="preserve">
+    <value>{0} указан дважды.</value>
+  </data>
+  <data name="Dp_FieldNoName" xml:space="preserve">
+    <value>У одного из полей нет имени.</value>
+  </data>
+  <data name="Dp_FieldTwice" xml:space="preserve">
+    <value>Два поля называются {0}.</value>
+  </data>
+  <data name="Dp_PicklistEmpty" xml:space="preserve">
+    <value>В списке выбора {0} нет значений.</value>
+  </data>
+  <data name="Dp_PicklistValueTwice" xml:space="preserve">
+    <value>В {0} значение {1} указано дважды.</value>
+  </data>
+  <data name="Dp_NameCharacter" xml:space="preserve">
+    <value>{0} содержит | или ', а в именах терминологических баз они недопустимы.</value>
+  </data>
+  <data name="Dp_PlacedTwice" xml:space="preserve">
+    <value>{0} дважды находится в одном и том же месте.</value>
+  </data>
+  <data name="Dp_PlacedNotDefined" xml:space="preserve">
+    <value>{0} размещено, но не определено.</value>
+  </data>
+  <data name="TbErr_LanguageInUse" xml:space="preserve">
+    <value>Нельзя удалить {0}: терминов в нём: {1}.</value>
+  </data>
+  <data name="TbErr_FieldInUse" xml:space="preserve">
+    <value>Нельзя удалить поле {0}: оно используется в записях ({1}).</value>
+  </data>
+  <data name="TbErr_FieldTypeInUse" xml:space="preserve">
+    <value>Нельзя изменить тип поля {0}: оно используется в записях.</value>
+  </data>
+  <data name="TbErr_PicklistValueInUse" xml:space="preserve">
+    <value>Нельзя удалить значение {1} из {0}: оно используется в записях.</value>
+  </data>
+  <data name="TbErr_FieldPlaceInUse" xml:space="preserve">
+    <value>Нельзя переместить или удалить поле {0}: оно используется на этом месте в записях ({1}).</value>
+  </data>
+  <data name="TbErr_DefinitionInvalid" xml:space="preserve">
+    <value>Определение терминологической базы не завершено ({0}).</value>
+  </data>
+  <data name="Tpl_Subject" xml:space="preserve">
+    <value>Предметная область</value>
+  </data>
+  <data name="Tpl_Note" xml:space="preserve">
+    <value>Примечание</value>
+  </data>
+  <data name="Tpl_Status" xml:space="preserve">
+    <value>Статус</value>
+  </data>
+  <data name="Tpl_Preferred" xml:space="preserve">
+    <value>Предпочтительный</value>
+  </data>
+  <data name="Tpl_Admitted" xml:space="preserve">
+    <value>Допустимый</value>
+  </data>
+  <data name="Tpl_Forbidden" xml:space="preserve">
+    <value>Запрещённый</value>
+  </data>
+  <data name="Tpl_Definition" xml:space="preserve">
+    <value>Определение</value>
+  </data>
+  <data name="Tpl_Source" xml:space="preserve">
+    <value>Источник</value>
+  </data>
+  <data name="Tpl_PartOfSpeech" xml:space="preserve">
+    <value>Часть речи</value>
+  </data>
+  <data name="Tpl_Noun" xml:space="preserve">
+    <value>Существительное</value>
+  </data>
+  <data name="Tpl_Verb" xml:space="preserve">
+    <value>Глагол</value>
+  </data>
+  <data name="Tpl_Adjective" xml:space="preserve">
+    <value>Прилагательное</value>
+  </data>
+  <data name="Tpl_Adverb" xml:space="preserve">
+    <value>Наречие</value>
+  </data>
+  <data name="Tpl_Other" xml:space="preserve">
+    <value>Другое</value>
+  </data>
+  <data name="Tpl_Context" xml:space="preserve">
+    <value>Контекст</value>
+  </data>
+  <data name="Tpl_Image" xml:space="preserve">
+    <value>Изображение</value>
+  </data>
+  <data name="Opt_Languages" xml:space="preserve">
+    <value>Языки</value>
+  </data>
+  <data name="Opt_ShowFlags" xml:space="preserve">
+    <value>Показывать флаги рядом с языками</value>
+  </data>
+  <data name="Opt_ShowFlagsNote" xml:space="preserve">
+    <value>Флаг языка — флаг его страны, а для языка без страны — привычный (Великобритания для английского). Если ни один флаг не подходит (арабский, эсперанто, латынь), вместо него показывается код языка. Название и код всегда показываются рядом.</value>
+  </data>
+  <data name="About_Flags" xml:space="preserve">
+    <value>Флаги: {0}, {1}, по лицензии MIT.</value>
+  </data>
+  <data name="About_Notices" xml:space="preserve">
+    <value>Уведомления о сторонних компонентах</value>
+  </data>
+  <data name="Def_EffectsTitle" xml:space="preserve">
+    <value>Изменения записей</value>
+  </data>
+  <data name="Def_EffectsCaption" xml:space="preserve">
+    <value>Выполняются при сохранении, все сразу: если что-то пойдёт не так, ничего не изменится. В истории каждой изменённой записи появится ваше имя.</value>
+  </data>
+  <data name="Def_EditLanguage" xml:space="preserve">
+    <value>Изменить {0}</value>
+  </data>
+  <data name="Def_LanguageEntriesFollow" xml:space="preserve">
+    <value>Изменить название или код: его термины ({0}) последуют за ним при сохранении.</value>
+  </data>
+  <data name="Def_LanguageTermsGo" xml:space="preserve">
+    <value>Удалить: его термины ({0}) будут удалены из записей при сохранении.</value>
+  </data>
+  <data name="Def_LanguageNameLabel" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="Def_LanguageCodeLabel" xml:space="preserve">
+    <value>Код</value>
+  </data>
+  <data name="Def_ChangeLanguage" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="Def_FieldRemovedFrom" xml:space="preserve">
+    <value>Удалить: записи ({0}) потеряют его при сохранении.</value>
+  </data>
+  <data name="Def_NameFollows" xml:space="preserve">
+    <value>Это поле используется в записях ({0}): при сохранении они получат новое название.</value>
+  </data>
+  <data name="Def_RenameValue" xml:space="preserve">
+    <value>Переименовать {0}</value>
+  </data>
+  <data name="Def_ValueEntriesAsked" xml:space="preserve">
+    <value>Это значение используется в записях: при удалении будет предложено выбрать замену.</value>
+  </data>
+  <data name="Def_ValueReplaceTitle" xml:space="preserve">
+    <value>Записи со значением {0} получат:</value>
+  </data>
+  <data name="Def_ValueNothing" xml:space="preserve">
+    <value>Без значения (поле удаляется)</value>
+  </data>
+  <data name="Def_ConfirmChanges" xml:space="preserve">
+    <value>Сохранить определение и изменить записи?
+
+{0}
+
+Это действие нельзя отменить.</value>
+  </data>
+  <data name="Eff_RenameLanguage" xml:space="preserve">
+    <value>Переименовать язык {0} в {1}: записей {2}</value>
+  </data>
+  <data name="Eff_RemoveLanguage" xml:space="preserve">
+    <value>Удалить язык {0}: его термины удаляются из записей ({1})</value>
+  </data>
+  <data name="Eff_EntriesDeleted" xml:space="preserve">
+    <value>Удалить записи ({0}), все термины которых в удаляемых языках</value>
+  </data>
+  <data name="Eff_RenameField" xml:space="preserve">
+    <value>Переименовать поле {0} в {1}: записей {2}</value>
+  </data>
+  <data name="Eff_RemoveField" xml:space="preserve">
+    <value>Удалить поле {0}: записей, которые его потеряют: {1}</value>
+  </data>
+  <data name="Eff_RemoveFieldAt" xml:space="preserve">
+    <value>Удалить поле {0} из {1}: записей, которые его потеряют: {2}</value>
+  </data>
+  <data name="Eff_ChangeValue" xml:space="preserve">
+    <value>Изменить {0} с {1} на {2}: записей {3}</value>
+  </data>
+  <data name="Eff_ClearValue" xml:space="preserve">
+    <value>Удалить {1} из {0}: записей, которые потеряют поле: {2}</value>
+  </data>
+  <data name="Eff_PlaceEntry" xml:space="preserve">
+    <value>каждой записи</value>
+  </data>
+  <data name="Eff_PlaceLanguage" xml:space="preserve">
+    <value>каждого языка</value>
+  </data>
+  <data name="Eff_PlaceTerm" xml:space="preserve">
+    <value>каждого термина</value>
+  </data>
+  <data name="Eff_PlaceSubField" xml:space="preserve">
+    <value>других полей</value>
+  </data>
+  <data name="Def_BooleanOnce" xml:space="preserve">
+    <value>Поле «да/нет» встречается один раз.</value>
+  </data>
+  <data name="Br_Batch" xml:space="preserve">
+    <value>Пакетно…</value>
+  </data>
+  <data name="Br_BatchTip" xml:space="preserve">
+    <value>Изменить или удалить много записей сразу</value>
+  </data>
+  <data name="Kb_Batch" xml:space="preserve">
+    <value>Пакетные изменения</value>
+  </data>
+  <data name="Ev_Copy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="Ev_ChangeEverywhere" xml:space="preserve">
+    <value>Изменить везде…</value>
+  </data>
+  <data name="Batch_Title" xml:space="preserve">
+    <value>Пакетные изменения - {0}</value>
+  </data>
+  <data name="Batch_Heading" xml:space="preserve">
+    <value>Что изменить</value>
+  </data>
+  <data name="Batch_Caption" xml:space="preserve">
+    <value>Выберите в предложении, что сделать. Ниже показана каждая изменяемая запись до и после.</value>
+  </data>
+  <data name="Batch_SlotScope" xml:space="preserve">
+    <value>Какие записи</value>
+  </data>
+  <data name="Batch_SlotVerb" xml:space="preserve">
+    <value>Что сделать</value>
+  </data>
+  <data name="Batch_SlotWhich" xml:space="preserve">
+    <value>Все записи или некоторые</value>
+  </data>
+  <data name="Batch_SlotTarget" xml:space="preserve">
+    <value>Термины или поле</value>
+  </data>
+  <data name="Batch_SlotPlace" xml:space="preserve">
+    <value>Где находится поле</value>
+  </data>
+  <data name="Batch_SlotLanguage" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Batch_SlotMatch" xml:space="preserve">
+    <value>Как сравнивать</value>
+  </data>
+  <data name="Batch_SlotText" xml:space="preserve">
+    <value>Искомый текст</value>
+  </data>
+  <data name="Batch_SlotValue" xml:space="preserve">
+    <value>Новое значение</value>
+  </data>
+  <data name="Batch_MatchCase" xml:space="preserve">
+    <value>С учётом регистра</value>
+  </data>
+  <data name="Batch_ScopeHits" xml:space="preserve">
+    <value>{0} найденных записях</value>
+  </data>
+  <data name="Batch_ScopeSelected" xml:space="preserve">
+    <value>{0} выбранных записях</value>
+  </data>
+  <data name="Batch_ScopeAll" xml:space="preserve">
+    <value>всех записях ({0})</value>
+  </data>
+  <data name="Batch_VerbChange" xml:space="preserve">
+    <value>изменить</value>
+  </data>
+  <data name="Batch_VerbSet" xml:space="preserve">
+    <value>задать</value>
+  </data>
+  <data name="Batch_VerbAdd" xml:space="preserve">
+    <value>добавить</value>
+  </data>
+  <data name="Batch_VerbRemove" xml:space="preserve">
+    <value>удалить</value>
+  </data>
+  <data name="Batch_VerbDelete" xml:space="preserve">
+    <value>удалить</value>
+  </data>
+  <data name="Batch_WhichAll" xml:space="preserve">
+    <value>все</value>
+  </data>
+  <data name="Batch_WhichWhere" xml:space="preserve">
+    <value>записи, где</value>
+  </data>
+  <data name="Batch_MatchAny" xml:space="preserve">
+    <value>имеет любое значение</value>
+  </data>
+  <data name="Batch_MatchContains" xml:space="preserve">
+    <value>содержит</value>
+  </data>
+  <data name="Batch_MatchExactly" xml:space="preserve">
+    <value>в точности равно</value>
+  </data>
+  <data name="Batch_MatchStartsWith" xml:space="preserve">
+    <value>начинается с</value>
+  </data>
+  <data name="Batch_MatchWildcard" xml:space="preserve">
+    <value>соответствует шаблону</value>
+  </data>
+  <data name="Batch_MatchPattern" xml:space="preserve">
+    <value>соответствует регулярному выражению</value>
+  </data>
+  <data name="Batch_TargetTerms" xml:space="preserve">
+    <value>термины</value>
+  </data>
+  <data name="Batch_PlaceAll" xml:space="preserve">
+    <value>где бы ни было</value>
+  </data>
+  <data name="Batch_PlaceEntry" xml:space="preserve">
+    <value>в записи</value>
+  </data>
+  <data name="Batch_PlaceLanguage" xml:space="preserve">
+    <value>в каждом языке</value>
+  </data>
+  <data name="Batch_PlaceTerm" xml:space="preserve">
+    <value>в каждом термине</value>
+  </data>
+  <data name="Batch_AnyLanguage" xml:space="preserve">
+    <value>на любом языке</value>
+  </data>
+  <data name="Batch_InLanguage" xml:space="preserve">
+    <value>на {0}</value>
+  </data>
+  <data name="Batch_SentenceChange" xml:space="preserve">
+    <value>В {scope} {verb} {target} {place} {language} , где оно {match} {text} , на {value} .</value>
+  </data>
+  <data name="Batch_SentenceSet" xml:space="preserve">
+    <value>В {scope} {verb} {target} {place} {language} равным {value} .</value>
+  </data>
+  <data name="Batch_SentenceAdd" xml:space="preserve">
+    <value>В {scope} {verb} {target} {place} {language} со значением {value} .</value>
+  </data>
+  <data name="Batch_SentenceRemove" xml:space="preserve">
+    <value>В {scope} {verb} {target} {place} {language} , где оно {match} {text} .</value>
+  </data>
+  <data name="Batch_SentenceDelete" xml:space="preserve">
+    <value>В {scope} {verb} {which} {target} {language} {match} {text} .</value>
+  </data>
+  <data name="Batch_SentenceDeleteAll" xml:space="preserve">
+    <value>В {scope} {verb} {which} .</value>
+  </data>
+  <data name="Batch_PatternInvalid" xml:space="preserve">
+    <value>Регулярное выражение неверно в символе {0}.</value>
+  </data>
+  <data name="Batch_PatternHint" xml:space="preserve">
+    <value>В новом значении $1 подставляет то, что нашла первая группа в скобках, $2 — вторая и т. д.</value>
+  </data>
+  <data name="Batch_WildcardHint" xml:space="preserve">
+    <value>* означает любой текст, ? — один символ; совпадать должно всё значение.</value>
+  </data>
+  <data name="Batch_PreviewTitle" xml:space="preserve">
+    <value>Предварительный просмотр</value>
+  </data>
+  <data name="Batch_PreviewIncomplete" xml:space="preserve">
+    <value>Допишите предложение, чтобы увидеть изменения.</value>
+  </data>
+  <data name="Batch_PreviewLooking" xml:space="preserve">
+    <value>Просмотр записей…</value>
+  </data>
+  <data name="Batch_PreviewFailed" xml:space="preserve">
+    <value>Не удалось построить просмотр; причина записана в журнале.</value>
+  </data>
+  <data name="Batch_PreviewNone" xml:space="preserve">
+    <value>Ни одна запись не изменится.</value>
+  </data>
+  <data name="Batch_PreviewChange" xml:space="preserve">
+    <value>Изменится записей: {0}; без изменений: {1}.</value>
+  </data>
+  <data name="Batch_PreviewDelete" xml:space="preserve">
+    <value>Будет удалено записей: {0}; останется: {1}.</value>
+  </data>
+  <data name="Batch_PreviewSkipped" xml:space="preserve">
+    <value>Пропущено: {0} — изменение сделало бы их недопустимыми.</value>
+  </data>
+  <data name="Batch_PreviewFirst" xml:space="preserve">
+    <value>Показаны первые {0}.</value>
+  </data>
+  <data name="Batch_SkipsTitle" xml:space="preserve">
+    <value>Пропущены</value>
+  </data>
+  <data name="Batch_SkipsTitleCount" xml:space="preserve">
+    <value>Пропущены ({0})</value>
+  </data>
+  <data name="Batch_SkipRow" xml:space="preserve">
+    <value>Запись {0}, {1}: {2}</value>
+  </data>
+  <data name="Batch_SkipTimedOut" xml:space="preserve">
+    <value>регулярное выражение работало с этой записью слишком долго</value>
+  </data>
+  <data name="Batch_SampleEntry" xml:space="preserve">
+    <value>Запись {0}</value>
+  </data>
+  <data name="Batch_SampleDeleted" xml:space="preserve">
+    <value>Удалена</value>
+  </data>
+  <data name="Batch_Term" xml:space="preserve">
+    <value>Термин</value>
+  </data>
+  <data name="Batch_SpokenAdded" xml:space="preserve">
+    <value>{0} добавлено: {1}</value>
+  </data>
+  <data name="Batch_SpokenRemoved" xml:space="preserve">
+    <value>{0} удалено: {1}</value>
+  </data>
+  <data name="Batch_SpokenChanged" xml:space="preserve">
+    <value>{0}: {1} на {2}</value>
+  </data>
+  <data name="Batch_RunNothing" xml:space="preserve">
+    <value>Нечего менять</value>
+  </data>
+  <data name="Batch_RunChange" xml:space="preserve">
+    <value>Изменить записи: {0}</value>
+  </data>
+  <data name="Batch_RunSet" xml:space="preserve">
+    <value>Задать в записях: {0}</value>
+  </data>
+  <data name="Batch_RunAdd" xml:space="preserve">
+    <value>Добавить в записи: {0}</value>
+  </data>
+  <data name="Batch_RunRemove" xml:space="preserve">
+    <value>Удалить из записей: {0}</value>
+  </data>
+  <data name="Batch_RunDelete" xml:space="preserve">
+    <value>Удалить записи: {0}</value>
+  </data>
+  <data name="Batch_Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Batch_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Batch_Running" xml:space="preserve">
+    <value>Изменение записей: {0}…</value>
+  </data>
+  <data name="Batch_Cancelled" xml:space="preserve">
+    <value>Отменено; ничего не изменилось.</value>
+  </data>
+  <data name="Batch_Failed" xml:space="preserve">
+    <value>Ничего не изменилось: {0}</value>
+  </data>
+  <data name="Batch_DeleteQuestion" xml:space="preserve">
+    <value>Удалить записи ({0})? Это можно отменить в строке состояния, пока термбаза снова не изменится.</value>
+  </data>
+  <data name="Batch_DoneChange" xml:space="preserve">
+    <value>Изменено записей: {0}.</value>
+  </data>
+  <data name="Batch_DoneDelete" xml:space="preserve">
+    <value>Удалено записей: {0}.</value>
+  </data>
+  <data name="Batch_DoneSkipped" xml:space="preserve">
+    <value>Пропущено: {0}.</value>
+  </data>
+  <data name="Batch_Undo" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="Batch_UndoName" xml:space="preserve">
+    <value>Отменить пакетное изменение</value>
+  </data>
+  <data name="Batch_Undone" xml:space="preserve">
+    <value>Восстановлено записей: {0}.</value>
+  </data>
+  <data name="Batch_UndoFailed" xml:space="preserve">
+    <value>Не удалось отменить: {0}</value>
+  </data>
+  <data name="TbErr_BatchChangedSince" xml:space="preserve">
+    <value>Пакетное изменение нельзя отменить: запись {0} с тех пор изменилась.</value>
+  </data>
+  <data name="Dup_Menu" xml:space="preserve">
+    <value>Найти дубликаты…</value>
+  </data>
+  <data name="Dup_Title" xml:space="preserve">
+    <value>Дубликаты - {0}</value>
+  </data>
+  <data name="Dup_Heading" xml:space="preserve">
+    <value>Повторяющиеся записи</value>
+  </data>
+  <data name="Dup_Sentence" xml:space="preserve">
+    <value>Записи с общим термином</value>
+  </data>
+  <data name="Dup_SlotMatch" xml:space="preserve">
+    <value>Как сравнивать термины</value>
+  </data>
+  <data name="Dup_Exactly" xml:space="preserve">
+    <value>точно</value>
+  </data>
+  <data name="Dup_IgnoringCase" xml:space="preserve">
+    <value>без учёта регистра</value>
+  </data>
+  <data name="Dup_IgnoringAccents" xml:space="preserve">
+    <value>без учёта регистра и диакритики</value>
+  </data>
+  <data name="Dup_Groups" xml:space="preserve">
+    <value>Группы повторяющихся записей</value>
+  </data>
+  <data name="Dup_Looking" xml:space="preserve">
+    <value>Поиск дубликатов…</value>
+  </data>
+  <data name="Dup_Failed" xml:space="preserve">
+    <value>Не удалось найти дубликаты; причина записана в журнале.</value>
+  </data>
+  <data name="Dup_None" xml:space="preserve">
+    <value>Дубликатов нет.</value>
+  </data>
+  <data name="Dup_Found" xml:space="preserve">
+    <value>Групп: {0}, записей всего: {1}.</value>
+  </data>
+  <data name="Dup_NoneTitle" xml:space="preserve">
+    <value>Дубликатов нет</value>
+  </data>
+  <data name="Dup_NoneText" xml:space="preserve">
+    <value>При выбранном выше сравнении ни у каких двух записей нет общего термина.</value>
+  </data>
+  <data name="Dup_GroupDetail" xml:space="preserve">
+    <value>{0}, записей: {1}</value>
+  </data>
+  <data name="Dup_Merge" xml:space="preserve">
+    <value>Объединить эти записи…</value>
+  </data>
+  <data name="Dup_Open" xml:space="preserve">
+    <value>Открыть</value>
+  </data>
+  <data name="Dup_OpenName" xml:space="preserve">
+    <value>Открыть запись {0}</value>
+  </data>
+  <data name="Dup_DeleteName" xml:space="preserve">
+    <value>Удалить запись {0}</value>
+  </data>
+  <data name="Dup_DeleteQuestion" xml:space="preserve">
+    <value>Удалить запись {0}? Это можно отменить в строке состояния, пока термбаза снова не изменится.</value>
+  </data>
+  <data name="Dup_Deleted" xml:space="preserve">
+    <value>Запись {0} удалена.</value>
+  </data>
+  <data name="Dup_MergeTitle" xml:space="preserve">
+    <value>Объединить записи ({0}) в запись {1}</value>
+  </data>
+  <data name="Dup_MergeCaption" xml:space="preserve">
+    <value>Термины и поля объединяются. Если у поля, которое встречается один раз, разные значения, выберите, какое оставить.</value>
+  </data>
+  <data name="Dup_NoDifferences" xml:space="preserve">
+    <value>Выбирать нечего: записи не противоречат друг другу.</value>
+  </data>
+  <data name="Dup_Option" xml:space="preserve">
+    <value>{0} (запись {1})</value>
+  </data>
+  <data name="Dup_MergeProblem" xml:space="preserve">
+    <value>Объединённую запись пока нельзя сохранить: {0}</value>
+  </data>
+  <data name="Dup_Save" xml:space="preserve">
+    <value>Объединить в запись {0}</value>
+  </data>
+  <data name="Dup_Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Dup_MergedEntry" xml:space="preserve">
+    <value>Объединённая запись</value>
+  </data>
+  <data name="Dup_Merged" xml:space="preserve">
+    <value>Записи ({0}) объединены в запись {1}.</value>
+  </data>
+  <data name="Dup_ChangedMeanwhile" xml:space="preserve">
+    <value>Одна из этих записей тем временем изменена или удалена; ничего не изменилось.</value>
+  </data>
+  <data name="Cmp_Menu" xml:space="preserve">
+    <value>Сжать…</value>
+  </data>
+  <data name="Cmp_Sdltb" xml:space="preserve">
+    <value>Файл .sdltb при каждом сохранении записывается заново в сжатом виде.</value>
+  </data>
+  <data name="Cmp_Nothing" xml:space="preserve">
+    <value>{0} занимает {1}, свободного места для освобождения нет.</value>
+  </data>
+  <data name="Cmp_Question" xml:space="preserve">
+    <value>{0} занимает {1}, из них {2} свободно. Сжать сейчас? Сначала закройте его в других программах.</value>
+  </data>
+  <data name="Cmp_Done" xml:space="preserve">
+    <value>{0} сжат: с {1} до {2}.</value>
+  </data>
+  <data name="Cmp_Size" xml:space="preserve">
+    <value>{0} МБ</value>
+  </data>
+  <data name="TbErr_CompactBusy" xml:space="preserve">
+    <value>{0} нельзя сжать, пока его использует другая программа.</value>
+  </data>
+  <data name="Batch_ScopeFilter" xml:space="preserve">
+    <value>{0} записей фильтра {1}</value>
+  </data>
+  <data name="Br_Filter" xml:space="preserve">
+    <value>Фильтр</value>
+  </data>
+  <data name="Br_FilterTip" xml:space="preserve">
+    <value>Показывать только записи фильтра</value>
+  </data>
+  <data name="Br_FilterNone" xml:space="preserve">
+    <value>Все записи</value>
+  </data>
+  <data name="Br_FilterNew" xml:space="preserve">
+    <value>Новый фильтр…</value>
+  </data>
+  <data name="Br_FilterEdit" xml:space="preserve">
+    <value>Изменить этот фильтр…</value>
+  </data>
+  <data name="Br_FilterCantRun" xml:space="preserve">
+    <value>Создан в другой программе; vocabula не может прочитать его условия.</value>
+  </data>
+  <data name="Br_FilterOneTermbase" xml:space="preserve">
+    <value>Фильтры работают с одной терминологической базой за раз.</value>
+  </data>
+  <data name="Br_FilterFailed" xml:space="preserve">
+    <value>Не удаётся применить фильтр; показаны все записи.</value>
+  </data>
+  <data name="Br_InFilter" xml:space="preserve">
+    <value>(фильтр: {0})</value>
+  </data>
+  <data name="Br_IndexCountFiltered" xml:space="preserve">
+    <value>{0:N0} терминов ({1}) в фильтре {2}</value>
+  </data>
+  <data name="Dup_AmongAll" xml:space="preserve">
+    <value>среди всех записей</value>
+  </data>
+  <data name="Dup_AmongFilter" xml:space="preserve">
+    <value>среди записей фильтра {0}</value>
+  </data>
+  <data name="Dup_SlotAmong" xml:space="preserve">
+    <value>Какие записи</value>
+  </data>
+  <data name="Filter_Title" xml:space="preserve">
+    <value>Фильтр - {0}</value>
+  </data>
+  <data name="Filter_HeadingNew" xml:space="preserve">
+    <value>Новый фильтр</value>
+  </data>
+  <data name="Filter_HeadingEdit" xml:space="preserve">
+    <value>Изменение фильтра</value>
+  </data>
+  <data name="Filter_Caption" xml:space="preserve">
+    <value>Показывать только записи, удовлетворяющие этим условиям. Условия, соединённые "и", объединяются раньше условий, соединённых "или".</value>
+  </data>
+  <data name="Filter_Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Filter_Description" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="Filter_Conditions" xml:space="preserve">
+    <value>Условия</value>
+  </data>
+  <data name="Filter_AddCondition" xml:space="preserve">
+    <value>Добавить условие</value>
+  </data>
+  <data name="Filter_RemoveCondition" xml:space="preserve">
+    <value>Удалить это условие</value>
+  </data>
+  <data name="Filter_ConditionName" xml:space="preserve">
+    <value>Условие {0}</value>
+  </data>
+  <data name="Filter_RowFirst" xml:space="preserve">
+    <value>Записи, где {subject} {language} {operator} {value}</value>
+  </data>
+  <data name="Filter_Row" xml:space="preserve">
+    <value>{join} {subject} {language} {operator} {value}</value>
+  </data>
+  <data name="Filter_RowBetween" xml:space="preserve">
+    <value>{value} и {second}</value>
+  </data>
+  <data name="Filter_JoinAnd" xml:space="preserve">
+    <value>и</value>
+  </data>
+  <data name="Filter_JoinOr" xml:space="preserve">
+    <value>или</value>
+  </data>
+  <data name="Filter_SlotJoin" xml:space="preserve">
+    <value>Связь с предыдущим условием</value>
+  </data>
+  <data name="Filter_SlotSubject" xml:space="preserve">
+    <value>Что проверяется</value>
+  </data>
+  <data name="Filter_SlotOperator" xml:space="preserve">
+    <value>Способ сравнения</value>
+  </data>
+  <data name="Filter_SlotValue" xml:space="preserve">
+    <value>Значение</value>
+  </data>
+  <data name="Filter_SlotValue2" xml:space="preserve">
+    <value>Второе значение</value>
+  </data>
+  <data name="Filter_SourceLanguage" xml:space="preserve">
+    <value>на исходном языке</value>
+  </data>
+  <data name="Filter_TargetLanguage" xml:space="preserve">
+    <value>на целевом языке</value>
+  </data>
+  <data name="Filter_SubjectTerm" xml:space="preserve">
+    <value>термин</value>
+  </data>
+  <data name="Filter_SubjectFirstTerm" xml:space="preserve">
+    <value>первый термин</value>
+  </data>
+  <data name="Filter_FieldAt" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Filter_SubjectCreatedOn" xml:space="preserve">
+    <value>дата создания</value>
+  </data>
+  <data name="Filter_SubjectChangedOn" xml:space="preserve">
+    <value>дата последнего изменения</value>
+  </data>
+  <data name="Filter_SubjectCreatedBy" xml:space="preserve">
+    <value>автор записи</value>
+  </data>
+  <data name="Filter_SubjectChangedBy" xml:space="preserve">
+    <value>автор последнего изменения</value>
+  </data>
+  <data name="Filter_SubjectEntryNumber" xml:space="preserve">
+    <value>номер записи</value>
+  </data>
+  <data name="Filter_OpIs" xml:space="preserve">
+    <value>равно</value>
+  </data>
+  <data name="Filter_OpIsNot" xml:space="preserve">
+    <value>не равно</value>
+  </data>
+  <data name="Filter_OpStartsWith" xml:space="preserve">
+    <value>начинается с</value>
+  </data>
+  <data name="Filter_OpNotStartsWith" xml:space="preserve">
+    <value>не начинается с</value>
+  </data>
+  <data name="Filter_OpContains" xml:space="preserve">
+    <value>содержит</value>
+  </data>
+  <data name="Filter_OpNotContains" xml:space="preserve">
+    <value>не содержит</value>
+  </data>
+  <data name="Filter_OpEndsWith" xml:space="preserve">
+    <value>заканчивается на</value>
+  </data>
+  <data name="Filter_OpExists" xml:space="preserve">
+    <value>есть</value>
+  </data>
+  <data name="Filter_OpMissing" xml:space="preserve">
+    <value>отсутствует</value>
+  </data>
+  <data name="Filter_OpSynonyms" xml:space="preserve">
+    <value>имеет синонимы</value>
+  </data>
+  <data name="Filter_OpNoSynonyms" xml:space="preserve">
+    <value>не имеет синонимов</value>
+  </data>
+  <data name="Filter_OpHasLink" xml:space="preserve">
+    <value>имеет перекрёстную ссылку</value>
+  </data>
+  <data name="Filter_OpLinksTo" xml:space="preserve">
+    <value>имеет перекрёстную ссылку на</value>
+  </data>
+  <data name="Filter_OpMore" xml:space="preserve">
+    <value>больше</value>
+  </data>
+  <data name="Filter_OpLess" xml:space="preserve">
+    <value>меньше</value>
+  </data>
+  <data name="Filter_OpBetween" xml:space="preserve">
+    <value>между</value>
+  </data>
+  <data name="Filter_OpOn" xml:space="preserve">
+    <value>равна</value>
+  </data>
+  <data name="Filter_OpNotOn" xml:space="preserve">
+    <value>не равна</value>
+  </data>
+  <data name="Filter_OpAfter" xml:space="preserve">
+    <value>позже</value>
+  </data>
+  <data name="Filter_OpBefore" xml:space="preserve">
+    <value>раньше</value>
+  </data>
+  <data name="Filter_OpTicked" xml:space="preserve">
+    <value>отмечено</value>
+  </data>
+  <data name="Filter_OpNotTicked" xml:space="preserve">
+    <value>не отмечено</value>
+  </data>
+  <data name="Filter_DateHint" xml:space="preserve">
+    <value>Даты записываются как 2026-11-28.</value>
+  </data>
+  <data name="Filter_LanguagesNote" xml:space="preserve">
+    <value>Исходный и целевой языки - выбранные на панели терминов, сейчас {0} и {1}.</value>
+  </data>
+  <data name="Filter_Incomplete" xml:space="preserve">
+    <value>Заполните условия, чтобы увидеть, сколько записей им соответствует.</value>
+  </data>
+  <data name="Filter_Counting" xml:space="preserve">
+    <value>Подсчёт…</value>
+  </data>
+  <data name="Filter_Count" xml:space="preserve">
+    <value>Соответствует записей: {0} из {1}.</value>
+  </data>
+  <data name="Filter_CountFailed" xml:space="preserve">
+    <value>Не удаётся подсчитать записи.</value>
+  </data>
+  <data name="Filter_Save" xml:space="preserve">
+    <value>Сохранить фильтр</value>
+  </data>
+  <data name="Filter_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Filter_Delete" xml:space="preserve">
+    <value>Удалить фильтр</value>
+  </data>
+  <data name="Filter_DeleteQuestion" xml:space="preserve">
+    <value>Удалить фильтр {0}? Это действие нельзя отменить.</value>
+  </data>
+  <data name="Filter_Saved" xml:space="preserve">
+    <value>Фильтр {0} сохранён.</value>
+  </data>
+  <data name="Filter_Deleted" xml:space="preserve">
+    <value>Фильтр {0} удалён.</value>
+  </data>
+  <data name="Filter_ExampleName" xml:space="preserve">
+    <value>Утверждено, нет целевого термина</value>
+  </data>
+  <data name="Filter_StarterSynonyms" xml:space="preserve">
+    <value>В исходном языке есть синонимы</value>
+  </data>
+  <data name="Filter_StarterSynonymsText" xml:space="preserve">
+    <value>Записи с несколькими терминами на исходном языке.</value>
+  </data>
+  <data name="Filter_StarterNoTarget" xml:space="preserve">
+    <value>Нет целевого термина</value>
+  </data>
+  <data name="Filter_StarterNoTargetText" xml:space="preserve">
+    <value>Записи без термина на целевом языке.</value>
+  </data>
+  <data name="TbErr_FilterNameTaken" xml:space="preserve">
+    <value>Фильтр с именем {0} уже есть.</value>
+  </data>
+  <data name="Br_InputModel" xml:space="preserve">
+    <value>Модель ввода</value>
+  </data>
+  <data name="Br_InputModelTip" xml:space="preserve">
+    <value>Новые записи начинаются с полей и значений выбранной здесь модели ввода</value>
+  </data>
+  <data name="Br_InputModelNone" xml:space="preserve">
+    <value>Без модели ввода</value>
+  </data>
+  <data name="Br_InputModelNew" xml:space="preserve">
+    <value>Новая модель ввода…</value>
+  </data>
+  <data name="Br_InputModelEdit" xml:space="preserve">
+    <value>Изменить эту модель ввода…</value>
+  </data>
+  <data name="Br_InputModelOneTermbase" xml:space="preserve">
+    <value>Модель ввода относится к одной терминологической базе.</value>
+  </data>
+  <data name="InputModel_Title" xml:space="preserve">
+    <value>Модель ввода: {0}</value>
+  </data>
+  <data name="InputModel_HeadingNew" xml:space="preserve">
+    <value>Новая модель ввода</value>
+  </data>
+  <data name="InputModel_HeadingEdit" xml:space="preserve">
+    <value>Модель ввода</value>
+  </data>
+  <data name="InputModel_Caption" xml:space="preserve">
+    <value>Новые записи начинаются с отмеченных здесь полей, заполненных их значениями.  Модель ввода сохраняется в терминологической базе, поэтому другие программы, читающие её, могут начинать новые записи так же.</value>
+  </data>
+  <data name="InputModel_Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="InputModel_Description" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="InputModel_IncludeName" xml:space="preserve">
+    <value>Новые записи начинаются с поля {0}</value>
+  </data>
+  <data name="InputModel_ValueName" xml:space="preserve">
+    <value>Начальное значение поля {0}</value>
+  </data>
+  <data name="InputModel_NoValue" xml:space="preserve">
+    <value>(нет)</value>
+  </data>
+  <data name="InputModel_Required" xml:space="preserve">
+    <value>Обязательное</value>
+  </data>
+  <data name="InputModel_RequiredName" xml:space="preserve">
+    <value>Поле {0} нужно заполнить</value>
+  </data>
+  <data name="InputModel_RequiredByDefinition" xml:space="preserve">
+    <value>Определение терминологической базы уже делает это поле обязательным.</value>
+  </data>
+  <data name="InputModel_ReadOnly" xml:space="preserve">
+    <value>Только для чтения</value>
+  </data>
+  <data name="InputModel_ReadOnlyName" xml:space="preserve">
+    <value>Поле {0} нельзя изменить</value>
+  </data>
+  <data name="InputModel_ReadOnlyTip" xml:space="preserve">
+    <value>Поле только для чтения со значением нельзя изменить или удалить в редакторе.</value>
+  </data>
+  <data name="InputModel_NoFields" xml:space="preserve">
+    <value>Здесь нет полей.</value>
+  </data>
+  <data name="InputModel_NoFieldsAtAll" xml:space="preserve">
+    <value>В терминологической базе ещё нет полей; сначала добавьте их в разделе «Определение терминологической базы…».</value>
+  </data>
+  <data name="InputModel_ChooseField" xml:space="preserve">
+    <value>Отметьте хотя бы одно поле.</value>
+  </data>
+  <data name="InputModel_Save" xml:space="preserve">
+    <value>Сохранить модель ввода</value>
+  </data>
+  <data name="InputModel_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="InputModel_Delete" xml:space="preserve">
+    <value>Удалить модель ввода</value>
+  </data>
+  <data name="InputModel_DeleteQuestion" xml:space="preserve">
+    <value>Удалить модель ввода {0}?</value>
+  </data>
+  <data name="InputModel_Saved" xml:space="preserve">
+    <value>Модель ввода {0} сохранена.</value>
+  </data>
+  <data name="InputModel_Deleted" xml:space="preserve">
+    <value>Модель ввода {0} удалена.</value>
+  </data>
+  <data name="InputModel_ExampleName" xml:space="preserve">
+    <value>Переводчик</value>
+  </data>
+  <data name="Ed_ReadOnlyField" xml:space="preserve">
+    <value>Модель ввода делает это поле доступным только для чтения.</value>
+  </data>
+  <data name="TbErr_InputModelNameTaken" xml:space="preserve">
+    <value>Модель ввода с именем {0} уже существует.</value>
+  </data>
+  <!-- Assistant (TDD 12, #18) -->
+  <data name="Asst_AddKeyFirst" xml:space="preserve">
+    <value>Добавьте ключ API для {0} в разделе «Параметры › Ассистент», затем спросите снова.</value>
+  </data>
+  <data name="Asst_AiService" xml:space="preserve">
+    <value>сервис ИИ</value>
+  </data>
+  <data name="Asst_LocalAiService" xml:space="preserve">
+    <value>сервис ИИ на этом компьютере</value>
+  </data>
+  <data name="Asst_Allow" xml:space="preserve">
+    <value>Разрешить</value>
+  </data>
+  <data name="Asst_AllowThis" xml:space="preserve">
+    <value>Разрешить это?</value>
+  </data>
+  <data name="Asst_Allowed" xml:space="preserve">
+    <value>Разрешено</value>
+  </data>
+  <data name="Asst_AllowedAlways" xml:space="preserve">
+    <value>Разрешено (всегда для этого инструмента)</value>
+  </data>
+  <data name="Asst_AlwaysAllow" xml:space="preserve">
+    <value>Всегда разрешать</value>
+  </data>
+  <data name="Asst_AlwaysAllowTip" xml:space="preserve">
+    <value>Разрешать этот инструмент без вопросов (можно изменить в разделе «Параметры › Ассистент»)</value>
+  </data>
+  <data name="Asst_ApiKey" xml:space="preserve">
+    <value>Ключ API</value>
+  </data>
+  <data name="Asst_Arguments" xml:space="preserve">
+    <value>Отправлено</value>
+  </data>
+  <data name="Asst_Result" xml:space="preserve">
+    <value>Получено</value>
+  </data>
+  <data name="Asst_Asked" xml:space="preserve">
+    <value>Запрошено</value>
+  </data>
+  <data name="Asst_ChangesMade" xml:space="preserve">
+    <value>Изменено в этом запросе</value>
+  </data>
+  <data name="Asst_ChooseModel" xml:space="preserve">
+    <value>Модель не выбрана. Выберите её в разделе «Параметры › Ассистент».</value>
+  </data>
+  <data name="Asst_ClearPrompt" xml:space="preserve">
+    <value>Начать новый разговор? Ассистент забудет этот, и его нельзя будет вернуть.</value>
+  </data>
+  <data name="Asst_Cleared" xml:space="preserve">
+    <value>Начат новый разговор с Ассистентом.</value>
+  </data>
+  <data name="Asst_Conversation" xml:space="preserve">
+    <value>Разговор с Ассистентом</value>
+  </data>
+  <data name="Asst_Copied" xml:space="preserve">
+    <value>Скопировано</value>
+  </data>
+  <data name="Asst_Copy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="Asst_CopyConversation" xml:space="preserve">
+    <value>Копировать разговор</value>
+  </data>
+  <data name="Asst_CopyTip" xml:space="preserve">
+    <value>Копировать этот ответ</value>
+  </data>
+  <data name="Asst_CutShort" xml:space="preserve">
+    <value>Ответ обрезан настройкой максимальной длины ответа ({0:N0} токенов; модели с рассуждением учитывают в ней свои рассуждения). Увеличьте её в разделе «Параметры › Ассистент».</value>
+  </data>
+  <data name="Asst_Decline" xml:space="preserve">
+    <value>Отклонить</value>
+  </data>
+  <data name="Asst_Declined" xml:space="preserve">
+    <value>Отклонено</value>
+  </data>
+  <data name="Asst_Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Asst_EmptyHeading" xml:space="preserve">
+    <value>Спросите о своих терминологических базах</value>
+  </data>
+  <data name="Asst_EmptyText" xml:space="preserve">
+    <value>Ассистент ищет и читает открытые терминологические базы, добавляет и изменяет записи. Изменения ждут вашего одобрения, а изменения каждого запроса можно отменить.</value>
+  </data>
+  <data name="Asst_Endpoint" xml:space="preserve">
+    <value>Адрес</value>
+  </data>
+  <data name="Asst_EndpointHint" xml:space="preserve">
+    <value>Базовый адрес сервиса. Выберите его из списка или введите другой, например адрес вашего ресурса Azure OpenAI.</value>
+  </data>
+  <data name="Asst_EntriesRead" xml:space="preserve">
+    <value>Прочитано записей: {0}</value>
+  </data>
+  <data name="Asst_EntryShown" xml:space="preserve">
+    <value>Показана запись {0}</value>
+  </data>
+  <data name="Asst_Failed" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="Asst_HelpContents" xml:space="preserve">
+    <value>Содержание</value>
+  </data>
+  <data name="Asst_HideDetails" xml:space="preserve">
+    <value>Скрыть подробности</value>
+  </data>
+  <data name="Asst_ShowDetails" xml:space="preserve">
+    <value>Показать подробности</value>
+  </data>
+  <data name="Asst_HitsFound" xml:space="preserve">
+    <value>Совпадения: {0:N0}</value>
+  </data>
+  <data name="Asst_HitsHeading" xml:space="preserve">
+    <value>Совпадений для {1}: {0:N0}</value>
+  </data>
+  <data name="Asst_InputName" xml:space="preserve">
+    <value>Сообщение Ассистенту</value>
+  </data>
+  <data name="Asst_InputTip" xml:space="preserve">
+    <value>Enter отправляет, Shift+Enter начинает новую строку, Esc останавливает запрос. /clear начинает новый разговор.</value>
+  </data>
+  <data name="Asst_Instructions" xml:space="preserve">
+    <value>Ваши инструкции</value>
+  </data>
+  <data name="Asst_InstructionsHint" xml:space="preserve">
+    <value>Добавляются в каждый разговор, например какой статус получают новые записи.</value>
+  </data>
+  <data name="Asst_KeyNone" xml:space="preserve">
+    <value>Ключ ещё не сохранён.</value>
+  </data>
+  <data name="Asst_KeySaved" xml:space="preserve">
+    <value>Для этого сервиса сохранён ключ.</value>
+  </data>
+  <data name="Asst_LanguagePair" xml:space="preserve">
+    <value>{0} → {1}</value>
+  </data>
+  <data name="Asst_LeftOut" xml:space="preserve">
+    <value>Чтобы уложиться в размер контекста, заданный для Ollama ({0:N0} токенов), ранние части разговора в этот запрос не вошли.</value>
+  </data>
+  <data name="Asst_ListModels" xml:space="preserve">
+    <value>Показать модели сервиса</value>
+  </data>
+  <data name="Asst_LoadingModels" xml:space="preserve">
+    <value>Запрос списка моделей у сервиса…</value>
+  </data>
+  <data name="Asst_MaxSteps" xml:space="preserve">
+    <value>Шагов на запрос</value>
+  </data>
+  <data name="Asst_MaxStepsHint" xml:space="preserve">
+    <value>Сколько раз за запрос Ассистент может обратиться к модели, от 1 до 100.</value>
+  </data>
+  <data name="Asst_MaxTokens" xml:space="preserve">
+    <value>Максимальная длина ответа (токены)</value>
+  </data>
+  <data name="Asst_MaxTokensHint" xml:space="preserve">
+    <value>От 256 до 64 000. Модели с рассуждением учитывают в нём свои рассуждения.</value>
+  </data>
+  <data name="Asst_Model" xml:space="preserve">
+    <value>Модель</value>
+  </data>
+  <data name="Asst_ModelHint" xml:space="preserve">
+    <value>Введите название модели или покажите модели, которые предлагает сервис.</value>
+  </data>
+  <data name="Asst_ModelMissing" xml:space="preserve">
+    <value>Модель {0} не установлена в Ollama, где есть: {1}. Выберите модель в разделе «Параметры › Ассистент».</value>
+  </data>
+  <data name="Asst_ModelMissingNone" xml:space="preserve">
+    <value>Модель {0} не установлена в Ollama, где пока нет ни одной модели.</value>
+  </data>
+  <data name="Asst_ModelNotOnService" xml:space="preserve">
+    <value>Этот сервис не предлагает {0}; выберите одну из его моделей.</value>
+  </data>
+  <data name="Asst_ModelsAfterConnect" xml:space="preserve">
+    <value>Не удалось связаться с сервисом: добавьте его ключ или запустите его, если он работает на этом компьютере.</value>
+  </data>
+  <data name="Asst_ModelsFound" xml:space="preserve">
+    <value>Сервис предлагает моделей: {0:N0}.</value>
+  </data>
+  <data name="Asst_NewConversationTip" xml:space="preserve">
+    <value>Новый разговор (Ассистент забудет этот)</value>
+  </data>
+  <data name="Asst_NoAnswer" xml:space="preserve">
+    <value>Модель не ответила. Спросите снова, возможно другими словами.</value>
+  </data>
+  <data name="Asst_NoChangesMade" xml:space="preserve">
+    <value>В этом запросе ничего не изменено, что бы ни говорилось в ответе выше.</value>
+  </data>
+  <data name="Asst_NoModels" xml:space="preserve">
+    <value>Сервис не предлагает моделей.</value>
+  </data>
+  <data name="Asst_NotPossible" xml:space="preserve">
+    <value>Невозможно</value>
+  </data>
+  <data name="Asst_OllamaAutoStart" xml:space="preserve">
+    <value>Запускать Ollama, когда он нужен Ассистенту</value>
+  </data>
+  <data name="Asst_OllamaChecking" xml:space="preserve">
+    <value>Проверка, запущен ли Ollama…</value>
+  </data>
+  <data name="Asst_OllamaContext" xml:space="preserve">
+    <value>Размер контекста (токены)</value>
+  </data>
+  <data name="Asst_OllamaContextHint" xml:space="preserve">
+    <value>Какую часть разговора модель видит за раз, от 2048 до 131 072. Больший размер требует больше видеопамяти.</value>
+  </data>
+  <data name="Asst_OllamaDidNotStart" xml:space="preserve">
+    <value>Ollama не запустился: {0}</value>
+  </data>
+  <data name="Asst_OllamaExited" xml:space="preserve">
+    <value>Ollama сразу остановился (код выхода {0}).</value>
+  </data>
+  <data name="Asst_OllamaMissing" xml:space="preserve">
+    <value>Ollama не установлен на этом компьютере.</value>
+  </data>
+  <data name="Asst_OllamaNoAnswer" xml:space="preserve">
+    <value>Ollama не ответил в течение 30 секунд.</value>
+  </data>
+  <data name="Asst_OllamaNotRunning" xml:space="preserve">
+    <value>Ollama не запущен. Запустите его в разделе «Параметры › Ассистент» или разрешите vocabula запускать его при необходимости.</value>
+  </data>
+  <data name="Asst_OllamaRunning" xml:space="preserve">
+    <value>Ollama запущен.</value>
+  </data>
+  <data name="Asst_OllamaRunningHere" xml:space="preserve">
+    <value>Ollama запущен, его запустила vocabula.</value>
+  </data>
+  <data name="Asst_OllamaStart" xml:space="preserve">
+    <value>Запустить или остановить Ollama</value>
+  </data>
+  <data name="Asst_OllamaStopped" xml:space="preserve">
+    <value>Ollama не запущен.</value>
+  </data>
+  <data name="Asst_OllamaStopsHint" xml:space="preserve">
+    <value>Ollama работает без окна. Если его запустила vocabula, он останавливается при её закрытии; Ollama, запущенный иначе, продолжает работать.</value>
+  </data>
+  <data name="Asst_OllamaThink" xml:space="preserve">
+    <value>Разрешить модели думать перед ответом (медленнее и занимает больше контекста)</value>
+  </data>
+  <data name="Asst_Open" xml:space="preserve">
+    <value>Открыть</value>
+  </data>
+  <data name="Asst_OpenName" xml:space="preserve">
+    <value>Открыть {0}</value>
+  </data>
+  <data name="Asst_OpenTip" xml:space="preserve">
+    <value>Показать эту запись на панели «Термины»</value>
+  </data>
+  <data name="Asst_PolicyAllow" xml:space="preserve">
+    <value>Разрешать</value>
+  </data>
+  <data name="Asst_PolicyAlwaysAsk" xml:space="preserve">
+    <value>Всегда спрашивать</value>
+  </data>
+  <data name="Asst_PolicyAsk" xml:space="preserve">
+    <value>Сначала спрашивать</value>
+  </data>
+  <data name="Asst_PolicyOff" xml:space="preserve">
+    <value>Выключено</value>
+  </data>
+  <data name="Asst_ProgramAsked" xml:space="preserve">
+    <value>{0} запросила</value>
+  </data>
+  <data name="Asst_ProgramAsks" xml:space="preserve">
+    <value>{0} спрашивает: разрешить это?</value>
+  </data>
+  <data name="Asst_Provider" xml:space="preserve">
+    <value>Сервис</value>
+  </data>
+  <data name="Asst_ProviderCompatible" xml:space="preserve">
+    <value>Совместимый с OpenAI (Azure OpenAI, Gemini, Mistral, DeepSeek, Ollama, LM Studio…)</value>
+  </data>
+  <data name="Asst_ProviderError" xml:space="preserve">
+    <value>{0} ответил {1}: {2}</value>
+  </data>
+  <data name="Asst_ProviderErrorKey" xml:space="preserve">
+    <value>{0} ответил {1}: {2} Проверьте ключ API в разделе «Параметры › Ассистент».</value>
+  </data>
+  <data name="Asst_ProviderNoAnswer" xml:space="preserve">
+    <value>{0} не прислал ответ.</value>
+  </data>
+  <data name="Asst_ProviderNotJson" xml:space="preserve">
+    <value>{0} прислал ответ не в формате JSON.</value>
+  </data>
+  <data name="Asst_ProviderTimeout" xml:space="preserve">
+    <value>{0} не ответил в течение пяти минут.</value>
+  </data>
+  <data name="Asst_ProviderUnreachable" xml:space="preserve">
+    <value>Не удалось связаться с {0}: {1}</value>
+  </data>
+  <data name="Asst_RemoveKey" xml:space="preserve">
+    <value>Удалить ключ</value>
+  </data>
+  <data name="Asst_ReplyReady" xml:space="preserve">
+    <value>Ассистент ответил.</value>
+  </data>
+  <data name="Asst_Revert" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="Asst_RevertFailed" xml:space="preserve">
+    <value>Не отменено: {0}</value>
+  </data>
+  <data name="Asst_RevertTip" xml:space="preserve">
+    <value>Вернуть то, что изменил этот запрос</value>
+  </data>
+  <data name="Asst_Reverted" xml:space="preserve">
+    <value>Отменено.</value>
+  </data>
+  <data name="Asst_Running" xml:space="preserve">
+    <value>Выполняется…</value>
+  </data>
+  <data name="Asst_Send" xml:space="preserve">
+    <value>Отправить</value>
+  </data>
+  <data name="Asst_SendTip" xml:space="preserve">
+    <value>Отправить (Enter)</value>
+  </data>
+  <data name="Asst_SetUpBanner" xml:space="preserve">
+    <value>Прежде чем спрашивать, выберите модель ИИ и добавьте её ключ API в параметрах.</value>
+  </data>
+  <data name="Asst_ShowAll" xml:space="preserve">
+    <value>Показать все ({0:N0})</value>
+  </data>
+  <data name="Asst_SkipApprovals" xml:space="preserve">
+    <value>Не спрашивать перед использованием инструментов. Удаление и объединение записей всё равно требуют подтверждения.</value>
+  </data>
+  <data name="Asst_StartingOllama" xml:space="preserve">
+    <value>Запуск Ollama…</value>
+  </data>
+  <data name="Asst_Stop" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="Asst_StopTip" xml:space="preserve">
+    <value>Остановить запрос (Esc)</value>
+  </data>
+  <data name="Asst_Stopped" xml:space="preserve">
+    <value>Остановлено.</value>
+  </data>
+  <data name="Asst_StoppedAfterSteps" xml:space="preserve">
+    <value>Остановлено после {0} шагов («Параметры › Ассистент»). При необходимости попросите продолжить.</value>
+  </data>
+  <data name="Asst_TermbaseClosed" xml:space="preserve">
+    <value>{0} больше не открыта.</value>
+  </data>
+  <data name="Asst_TermbasesFound" xml:space="preserve">
+    <value>Терминологические базы: {0}</value>
+  </data>
+  <data name="Asst_TermsListed" xml:space="preserve">
+    <value>{0:N0} из {1:N0} терминов</value>
+  </data>
+  <data name="Asst_Test" xml:space="preserve">
+    <value>Проверить</value>
+  </data>
+  <data name="Asst_TestOk" xml:space="preserve">
+    <value>{0} ответила: {1}</value>
+  </data>
+  <data name="Asst_TestTimedOut" xml:space="preserve">
+    <value>Модель не ответила в течение минуты.</value>
+  </data>
+  <data name="Asst_TestTip" xml:space="preserve">
+    <value>Отправить модели короткое сообщение с этими настройками</value>
+  </data>
+  <data name="Asst_Testing" xml:space="preserve">
+    <value>Проверка…</value>
+  </data>
+  <data name="Asst_Thinking" xml:space="preserve">
+    <value>Думаю…</value>
+  </data>
+  <data name="Asst_ThinkingResults" xml:space="preserve">
+    <value>Обдумываю результаты…</value>
+  </data>
+  <data name="Asst_TooLong" xml:space="preserve">
+    <value>Разговор, возможно, стал слишком длинным для модели. Начните новый разговор или введите /clear.</value>
+  </data>
+  <data name="Asst_TooLongOllama" xml:space="preserve">
+    <value>Разговор слишком длинный для размера контекста, заданного для Ollama ({0:N0} токенов). Начните новый разговор или увеличьте размер контекста в разделе «Параметры › Ассистент».</value>
+  </data>
+  <data name="Asst_ToolCount" xml:space="preserve">
+    <value>Инструментов: {0}</value>
+  </data>
+  <data name="Asst_ToolDetailsTip" xml:space="preserve">
+    <value>Показать или скрыть, что отправлено и что получено</value>
+  </data>
+  <data name="Asst_ToolsHeader" xml:space="preserve">
+    <value>Инструменты</value>
+  </data>
+  <data name="Asst_ToolsHint" xml:space="preserve">
+    <value>Что Ассистент может делать сам. Инструменты, изменяющие записи, по умолчанию сначала спрашивают; удаление и объединение записей спрашивают всегда.</value>
+  </data>
+  <data name="Asst_ToolsInGroups" xml:space="preserve">
+    <value>отправляются группами модели на этом компьютере</value>
+  </data>
+  <data name="Asst_UseTool" xml:space="preserve">
+    <value>Использовать {0}.</value>
+  </data>
+  <data name="Asst_WaitingForAnswer" xml:space="preserve">
+    <value>Ожидание вашего ответа…</value>
+  </data>
+  <data name="Asst_WhatIsSent" xml:space="preserve">
+    <value>Ассистент отправляет ваши запросы вместе с прочитанными терминами и записями в выбранный здесь сервис ИИ. Сервис на этом компьютере, например Ollama, оставляет всё на нём. Ключи шифруются для вашей учётной записи Windows.</value>
+  </data>
+  <data name="Asst_You" xml:space="preserve">
+    <value>Вы</value>
+  </data>
+  <data name="Asst_YouDeclined" xml:space="preserve">
+    <value>Вы отклонили это.</value>
+  </data>
+  <data name="Asst_Tool_GetContext" xml:space="preserve">
+    <value>Проверить, что на экране</value>
+  </data>
+  <data name="Asst_Tool_GetEntry" xml:space="preserve">
+    <value>Прочитать записи</value>
+  </data>
+  <data name="Asst_Tool_GetTermbase" xml:space="preserve">
+    <value>Прочитать определение терминологической базы</value>
+  </data>
+  <data name="Asst_Tool_ListEntries" xml:space="preserve">
+    <value>Список записей</value>
+  </data>
+  <data name="Asst_Tool_ListTermbases" xml:space="preserve">
+    <value>Список терминологических баз</value>
+  </data>
+  <data name="Asst_Tool_ReadHelp" xml:space="preserve">
+    <value>Прочитать справку</value>
+  </data>
+  <data name="Asst_Tool_SearchTerms" xml:space="preserve">
+    <value>Поиск терминов</value>
+  </data>
+  <data name="Asst_Tool_ShowEntry" xml:space="preserve">
+    <value>Показать запись</value>
+  </data>
+  <data name="Asst_Tool_UseTools" xml:space="preserve">
+    <value>Получить другие инструменты</value>
+  </data>
+  <data name="Kb_Assistant" xml:space="preserve">
+    <value>Показать Ассистента</value>
+  </data>
+  <data name="Opt_OtherPrograms" xml:space="preserve">
+    <value>Другие программы</value>
+  </data>
+  <data name="Opt_ServerIntro" xml:space="preserve">
+    <value>Другие программы на этом компьютере, например Claude Desktop или Claude Code, могут через Model Context Protocol (MCP) использовать инструменты Ассистента для терминологических баз, открытых в vocabula. Подключиться могут только программы на этом компьютере, у которых есть токен, и только пока vocabula открыта.</value>
+  </data>
+  <data name="Opt_ServerOn" xml:space="preserve">
+    <value>Разрешить другим программам использовать инструменты vocabula</value>
+  </data>
+  <data name="Opt_ServerPort" xml:space="preserve">
+    <value>Порт</value>
+  </data>
+  <data name="Opt_ServerConnect" xml:space="preserve">
+    <value>Подключение программы</value>
+  </data>
+  <data name="Opt_CopyDesktop" xml:space="preserve">
+    <value>Копировать для Claude Desktop</value>
+  </data>
+  <data name="Opt_CopyDesktopTip" xml:space="preserve">
+    <value>Копировать раздел для файла конфигурации Claude Desktop, который запускает ретранслятор vocabula</value>
+  </data>
+  <data name="Opt_CopyCode" xml:space="preserve">
+    <value>Копировать для Claude Code</value>
+  </data>
+  <data name="Opt_CopyCodeTip" xml:space="preserve">
+    <value>Копировать команду, которая добавляет vocabula в Claude Code, с токеном</value>
+  </data>
+  <data name="Opt_CopiedDesktop" xml:space="preserve">
+    <value>Скопировано. Добавьте это в раздел mcpServers конфигурации Claude Desktop, нажмите здесь «ОК» и перезапустите Claude Desktop.</value>
+  </data>
+  <data name="Opt_CopiedCode" xml:space="preserve">
+    <value>Скопировано. Нажмите здесь «ОК», затем выполните команду в терминале.</value>
+  </data>
+  <data name="Opt_NewToken" xml:space="preserve">
+    <value>Новый токен</value>
+  </data>
+  <data name="Opt_NewTokenTip" xml:space="preserve">
+    <value>Создать новый токен; программы со старым токеном нужно подключить заново</value>
+  </data>
+  <data name="Opt_TokenRenewed" xml:space="preserve">
+    <value>Создан новый токен. Нажмите «ОК», чтобы сохранить его, затем подключите каждую программу заново.</value>
+  </data>
+  <data name="Opt_ServerApprovals" xml:space="preserve">
+    <value>Инструмент, изменяющий записи, сначала спрашивает вас на панели Ассистента в vocabula, какая бы программа его ни вызвала, и изменение можно отменить там же.</value>
+  </data>
+  <!-- Assistant's editing and checking tools (TDD 12, #18) -->
+  <data name="Asst_AndMore" xml:space="preserve">
+    <value>{0} и ещё {1}</value>
+  </data>
+  <data name="Asst_AddedHeading" xml:space="preserve">
+    <value>Добавлено записей: {0:N0}</value>
+  </data>
+  <data name="Asst_BatchDone" xml:space="preserve">
+    <value>Изменено: {0:N0}, удалено: {1:N0}</value>
+  </data>
+  <data name="Asst_BatchWouldChange" xml:space="preserve">
+    <value>Будет изменено: {0:N0}</value>
+  </data>
+  <data name="Asst_Chg_Added" xml:space="preserve">
+    <value>{0}: добавлены записи: {1}</value>
+  </data>
+  <data name="Asst_Chg_Updated" xml:space="preserve">
+    <value>{0}: изменены записи: {1}</value>
+  </data>
+  <data name="Asst_Chg_Deleted" xml:space="preserve">
+    <value>{0}: удалены записи: {1}</value>
+  </data>
+  <data name="Asst_Chg_Batch" xml:space="preserve">
+    <value>{0}: пакетное изменение, изменено записей: {1:N0}, удалено: {2:N0}</value>
+  </data>
+  <data name="Asst_Chg_Merged" xml:space="preserve">
+    <value>{0}: записи {1} объединены в запись {2}</value>
+  </data>
+  <data name="Asst_Desc_AddEntries" xml:space="preserve">
+    <value>Добавить записи в {1} ({0}): {2}</value>
+  </data>
+  <data name="Asst_Desc_UpdateEntries" xml:space="preserve">
+    <value>Изменить записи в {1} ({0}): {2}</value>
+  </data>
+  <data name="Asst_Desc_DeleteEntries" xml:space="preserve">
+    <value>Удалить записи из {1} ({0}): {2}. «Отменить» на этой панели вернёт их.</value>
+  </data>
+  <data name="Asst_Desc_Batch" xml:space="preserve">
+    <value>Изменить записи в {1} ({0:N0}), например: {2}</value>
+  </data>
+  <data name="Asst_Desc_BatchDelete" xml:space="preserve">
+    <value>Удалить записи из {1} ({0:N0}), например: {2}</value>
+  </data>
+  <data name="Asst_Desc_Merge" xml:space="preserve">
+    <value>Объединить записи {1} ({0}) в запись {2}: {3}. Остальные будут удалены.</value>
+  </data>
+  <data name="Asst_Desc_MergeChoices" xml:space="preserve">
+    <value>Где значения различаются: {0}</value>
+  </data>
+  <data name="Asst_DuplicateDetail" xml:space="preserve">
+    <value>{0}, записи {1}</value>
+  </data>
+  <data name="Asst_DuplicateGroups" xml:space="preserve">
+    <value>Групп: {0:N0}</value>
+  </data>
+  <data name="Asst_DuplicatesHeading" xml:space="preserve">
+    <value>Групп записей с общим термином: {0:N0}</value>
+  </data>
+  <data name="Asst_EntriesAdded" xml:space="preserve">
+    <value>Добавлено записей: {0}</value>
+  </data>
+  <data name="Asst_EntriesChanged" xml:space="preserve">
+    <value>Изменено записей: {0}</value>
+  </data>
+  <data name="Asst_EntriesDeleted" xml:space="preserve">
+    <value>Удалено записей: {0}</value>
+  </data>
+  <data name="Asst_EntriesFound" xml:space="preserve">
+    <value>Записей: {0:N0}</value>
+  </data>
+  <data name="Asst_FilterHeading" xml:space="preserve">
+    <value>Записей в фильтре {1}: {0:N0}</value>
+  </data>
+  <data name="Asst_InconsistenciesFound" xml:space="preserve">
+    <value>Случаев: {0:N0}</value>
+  </data>
+  <data name="Asst_InconsistenciesHeading" xml:space="preserve">
+    <value>Терминов ({1}), переведённых на {2} по-разному: {0:N0}</value>
+  </data>
+  <data name="Asst_Merged" xml:space="preserve">
+    <value>Записи ({0}) объединены в запись {1}</value>
+  </data>
+  <data name="Asst_MissingHeading" xml:space="preserve">
+    <value>Записей без «{1}»: {0:N0}</value>
+  </data>
+  <data name="Asst_Op_Add" xml:space="preserve">
+    <value>добавлено «{0}»: {1}</value>
+  </data>
+  <data name="Asst_Op_AddTerm" xml:space="preserve">
+    <value>добавлен термин {0} ({1})</value>
+  </data>
+  <data name="Asst_Op_ChangeTerm" xml:space="preserve">
+    <value>{0} заменено на {1}</value>
+  </data>
+  <data name="Asst_Op_Remove" xml:space="preserve">
+    <value>удалено «{0}»</value>
+  </data>
+  <data name="Asst_Op_RemoveLanguage" xml:space="preserve">
+    <value>удалён язык {0} с его терминами</value>
+  </data>
+  <data name="Asst_Op_RemoveTerm" xml:space="preserve">
+    <value>удалён термин {0} ({1})</value>
+  </data>
+  <data name="Asst_Op_Set" xml:space="preserve">
+    <value>«{0}» = {1}</value>
+  </data>
+  <data name="Asst_ProblemsHeading" xml:space="preserve">
+    <value>Записей с проблемами: {0:N0}</value>
+  </data>
+  <data name="Asst_Tool_AddEntries" xml:space="preserve">
+    <value>Добавить записи</value>
+  </data>
+  <data name="Asst_Tool_UpdateEntries" xml:space="preserve">
+    <value>Изменить записи</value>
+  </data>
+  <data name="Asst_Tool_DeleteEntries" xml:space="preserve">
+    <value>Удалить записи</value>
+  </data>
+  <data name="Asst_Tool_PreviewBatch" xml:space="preserve">
+    <value>Предпросмотр пакетного изменения</value>
+  </data>
+  <data name="Asst_Tool_RunBatch" xml:space="preserve">
+    <value>Выполнить пакетное изменение</value>
+  </data>
+  <data name="Asst_Tool_FindDuplicates" xml:space="preserve">
+    <value>Найти дубликаты</value>
+  </data>
+  <data name="Asst_Tool_MergeEntries" xml:space="preserve">
+    <value>Объединить записи</value>
+  </data>
+  <data name="Asst_Tool_RunFilter" xml:space="preserve">
+    <value>Применить фильтр</value>
+  </data>
+  <data name="Asst_Tool_FindMissing" xml:space="preserve">
+    <value>Найти недостающие термины или поля</value>
+  </data>
+  <data name="Asst_Tool_CheckEntries" xml:space="preserve">
+    <value>Проверить записи</value>
+  </data>
+  <data name="Asst_Tool_FindInconsistencies" xml:space="preserve">
+    <value>Найти несогласованные переводы</value>
+  </data>
+  <!-- The MCP server (TDD 12, #18) -->
+  <data name="Asst_ServerPortTaken" xml:space="preserve">
+    <value>Другие программы не могут подключиться к vocabula: порт {0} занят. Выберите другой в разделе «Параметры › Другие программы».</value>
+  </data>
+  <!-- Costs: prices per model, the Assistant's conversation and term extraction (#16) -->
+  <data name="Cost_Amount" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Cost_Tokens" xml:space="preserve">
+    <value>{0:N0} токенов на входе, {1:N0} на выходе</value>
+  </data>
+  <data name="Cost_Line" xml:space="preserve">
+    <value>{0} · около {1}</value>
+  </data>
+  <data name="Cost_LineAtLeast" xml:space="preserve">
+    <value>{0} · не менее {1}</value>
+  </data>
+  <data name="Asst_ConversationCost" xml:space="preserve">
+    <value>Этот разговор: {0}</value>
+  </data>
+  <data name="Asst_CostHeader" xml:space="preserve">
+    <value>Расходы</value>
+  </data>
+  <data name="Asst_CostHint" xml:space="preserve">
+    <value>Сервисы сообщают число токенов каждого запроса, но не его стоимость. Введите, сколько вы платите за выбранную модель за миллион токенов (по прайс-листу сервиса), и vocabula будет показывать стоимость разговоров и извлечения терминов по ходу работы.</value>
+  </data>
+  <data name="Asst_PriceFor" xml:space="preserve">
+    <value>Цены на {0} за миллион токенов</value>
+  </data>
+  <data name="Asst_PriceInput" xml:space="preserve">
+    <value>Вход</value>
+  </data>
+  <data name="Asst_PriceOutput" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="Asst_PriceCached" xml:space="preserve">
+    <value>Вход из кэша (необязательно)</value>
+  </data>
+  <data name="Asst_PriceLocal" xml:space="preserve">
+    <value>Модели на этом компьютере ничего не стоят.</value>
+  </data>
+  <data name="Asst_Currency" xml:space="preserve">
+    <value>Валюта</value>
+  </data>
+  <data name="Asst_CurrencyHint" xml:space="preserve">
+    <value>Как она показывается после сумм: GBP, EUR, $…</value>
+  </data>
+  <data name="Asst_ExtractionLimit" xml:space="preserve">
+    <value>Лимит расходов на одно извлечение терминов</value>
+  </data>
+  <data name="Asst_ExtractionLimitHint" xml:space="preserve">
+    <value>Если оценка превышает лимит, перед запуском будет задан вопрос; при достижении лимита извлечение остановится и сохранит найденное. Оставьте пустым, чтобы не ограничивать.</value>
+  </data>
+  <!-- The Extract workspace (#16) -->
+  <data name="Ex_Sources" xml:space="preserve">
+    <value>Источники</value>
+  </data>
+  <data name="Ex_Candidates" xml:space="preserve">
+    <value>Кандидаты</value>
+  </data>
+  <data name="Ex_Context" xml:space="preserve">
+    <value>Контекст</value>
+  </data>
+  <data name="Ex_StudioProjects" xml:space="preserve">
+    <value>Проекты Trados Studio</value>
+  </data>
+  <data name="Ex_StudioProjectsHint" xml:space="preserve">
+    <value>Из списка проектов каждой версии Trados Studio на этом компьютере. Отметьте проекты и добавьте их.</value>
+  </data>
+  <data name="Ex_SearchProjects" xml:space="preserve">
+    <value>Поиск проектов</value>
+  </data>
+  <data name="Ex_NoStudio" xml:space="preserve">
+    <value>На этом компьютере не найдено проектов Trados Studio.</value>
+  </data>
+  <data name="Ex_NoProjectsMatch" xml:space="preserve">
+    <value>Нет подходящих проектов.</value>
+  </data>
+  <data name="Ex_AddProjects" xml:space="preserve">
+    <value>Добавить отмеченные проекты</value>
+  </data>
+  <data name="Ex_AddFiles" xml:space="preserve">
+    <value>Добавить файлы…</value>
+  </data>
+  <data name="Ex_AddFolder" xml:space="preserve">
+    <value>Добавить папку…</value>
+  </data>
+  <data name="Ex_FileFilter" xml:space="preserve">
+    <value>Источники|*.sdlproj;*.sdlppx;*.sdlrpx;*.sdlxliff;*.tmx;*.txt;*.docx;*.xlsx;*.pptx;*.htm;*.html;*.xml|Проекты и пакеты Studio|*.sdlproj;*.sdlppx;*.sdlrpx|SDLXLIFF|*.sdlxliff|TMX|*.tmx|Документы|*.txt;*.docx;*.xlsx;*.pptx;*.htm;*.html;*.xml|Все файлы|*.*</value>
+  </data>
+  <data name="Ex_FolderTitle" xml:space="preserve">
+    <value>Выберите папку для поиска проектов Studio</value>
+  </data>
+  <data name="Ex_NoProjectsInFolder" xml:space="preserve">
+    <value>В {0} не найдено проектов Studio.</value>
+  </data>
+  <data name="Ex_ChosenSources" xml:space="preserve">
+    <value>Выбранные источники</value>
+  </data>
+  <data name="Ex_NoSources" xml:space="preserve">
+    <value>Добавьте проекты Studio, файлы или папку.</value>
+  </data>
+  <data name="Ex_Remove" xml:space="preserve">
+    <value>Убрать {0}</value>
+  </data>
+  <data name="Ex_KindProject" xml:space="preserve">
+    <value>Проект Studio</value>
+  </data>
+  <data name="Ex_KindPackage" xml:space="preserve">
+    <value>Пакет Studio</value>
+  </data>
+  <data name="Ex_KindDocument" xml:space="preserve">
+    <value>Документ</value>
+  </data>
+  <data name="Ex_SourceLanguage" xml:space="preserve">
+    <value>Исходный язык</value>
+  </data>
+  <data name="Ex_TargetLanguage" xml:space="preserve">
+    <value>Целевой язык</value>
+  </data>
+  <data name="Ex_NoTarget" xml:space="preserve">
+    <value>Нет: только один язык</value>
+  </data>
+  <data name="Ex_Termbase" xml:space="preserve">
+    <value>Терминологическая база</value>
+  </data>
+  <data name="Ex_NoTermbase" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="Ex_TermbaseHint" xml:space="preserve">
+    <value>Уже имеющиеся в ней термины отмечаются, а принятые термины добавляются в неё.</value>
+  </data>
+  <data name="Ex_Options" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="Ex_MinFrequency" xml:space="preserve">
+    <value>Минимум вхождений</value>
+  </data>
+  <data name="Ex_MaxWords" xml:space="preserve">
+    <value>Максимум слов в термине</value>
+  </data>
+  <data name="Ex_SegmentsCount" xml:space="preserve">
+    <value>Сегменты для переводов</value>
+  </data>
+  <data name="Ex_SegmentsTranslated" xml:space="preserve">
+    <value>Переведённые, утверждённые, подписанные или заблокированные</value>
+  </data>
+  <data name="Ex_SegmentsApproved" xml:space="preserve">
+    <value>Только утверждённые и подписанные</value>
+  </data>
+  <data name="Ex_Model" xml:space="preserve">
+    <value>Модель ИИ</value>
+  </data>
+  <data name="Ex_ModelCandidates" xml:space="preserve">
+    <value>Искать кандидатов с моделью ИИ</value>
+  </data>
+  <data name="Ex_ModelTargets" xml:space="preserve">
+    <value>Искать переводы с моделью ИИ</value>
+  </data>
+  <data name="Ex_ModelBaseForms" xml:space="preserve">
+    <value>Искать начальные формы с моделью ИИ</value>
+  </data>
+  <data name="Ex_ModelSegments" xml:space="preserve">
+    <value>Сегменты, которые читает модель ИИ</value>
+  </data>
+  <data name="Ex_ModelTerms" xml:space="preserve">
+    <value>Термины, отправляемые для переводов и начальных форм</value>
+  </data>
+  <data name="Ex_NoModel" xml:space="preserve">
+    <value>Модель ИИ не настроена, поэтому извлечение использует только статистику. С моделью результаты лучше.</value>
+  </data>
+  <data name="Ex_Estimate" xml:space="preserve">
+    <value>Оценка: {0:N0} запросов, около {1:N0} токенов на входе и {2:N0} на выходе</value>
+  </data>
+  <data name="Ex_EstimateCost" xml:space="preserve">
+    <value>около {0}</value>
+  </data>
+  <data name="Ex_EstimateLocal" xml:space="preserve">
+    <value>на этом компьютере</value>
+  </data>
+  <data name="Ex_EstimateNone" xml:space="preserve">
+    <value>Только статистика: запросов к модели ИИ нет.</value>
+  </data>
+  <data name="Ex_Estimating" xml:space="preserve">
+    <value>Чтение источников для оценки…</value>
+  </data>
+  <data name="Ex_Run" xml:space="preserve">
+    <value>Запустить</value>
+  </data>
+  <data name="Ex_RunTip" xml:space="preserve">
+    <value>Найти кандидатов в термины в источниках</value>
+  </data>
+  <data name="Ex_Stop" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="Ex_StageReading" xml:space="preserve">
+    <value>Чтение источников…</value>
+  </data>
+  <data name="Ex_StageCandidates" xml:space="preserve">
+    <value>Поиск кандидатов по статистике…</value>
+  </data>
+  <data name="Ex_StageModelCandidates" xml:space="preserve">
+    <value>Модель ИИ: поиск кандидатов, {0} из {1} запросов</value>
+  </data>
+  <data name="Ex_StagePairing" xml:space="preserve">
+    <value>Сопоставление терминов с переводами…</value>
+  </data>
+  <data name="Ex_StageModelTargets" xml:space="preserve">
+    <value>Модель ИИ: поиск переводов, {0} из {1} запросов</value>
+  </data>
+  <data name="Ex_StageModelBaseForms" xml:space="preserve">
+    <value>Модель ИИ: поиск начальных форм, {0} из {1} запросов</value>
+  </data>
+  <data name="Ex_StageDefinitions" xml:space="preserve">
+    <value>Модель ИИ: составление определений, {0} из {1} запросов</value>
+  </data>
+  <data name="Ex_RunCost" xml:space="preserve">
+    <value>Это извлечение: {0}</value>
+  </data>
+  <data name="Ex_Done" xml:space="preserve">
+    <value>Найдено кандидатов: {0:N0} в {1:N0} сегментах.</value>
+  </data>
+  <data name="Ex_Stopped" xml:space="preserve">
+    <value>Остановлено.</value>
+  </data>
+  <data name="Ex_LimitReached" xml:space="preserve">
+    <value>Достигнут лимит расходов {0}: модель ИИ остановилась, найденное сохранено.</value>
+  </data>
+  <data name="Ex_OverLimitAsk" xml:space="preserve">
+    <value>Оценка (около {0}) превышает ваш лимит расходов {1}. Всё равно продолжить?</value>
+  </data>
+  <data name="Ex_StepCandidates" xml:space="preserve">
+    <value>Кандидаты</value>
+  </data>
+  <data name="Ex_StepTargets" xml:space="preserve">
+    <value>Переводы</value>
+  </data>
+  <data name="Ex_StepBaseForms" xml:space="preserve">
+    <value>Начальные формы</value>
+  </data>
+  <data name="Ex_StepDefinitions" xml:space="preserve">
+    <value>Определения</value>
+  </data>
+  <data name="Ex_Report" xml:space="preserve">
+    <value>{0}: запросов {1}, ответов {2}, отброшено как отсутствующие в тексте: {3}.</value>
+  </data>
+  <data name="Ex_Accept" xml:space="preserve">
+    <value>Принять</value>
+  </data>
+  <data name="Ex_AcceptTip" xml:space="preserve">
+    <value>Принять выбранных кандидатов</value>
+  </data>
+  <data name="Ex_Reject" xml:space="preserve">
+    <value>Отклонить</value>
+  </data>
+  <data name="Ex_RejectTip" xml:space="preserve">
+    <value>Отклонить выбранных кандидатов</value>
+  </data>
+  <data name="Ex_Edit" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="Ex_EditTip" xml:space="preserve">
+    <value>Изменить термин и перевод в списке</value>
+  </data>
+  <data name="Ex_Merge" xml:space="preserve">
+    <value>Объединить</value>
+  </data>
+  <data name="Ex_MergeTip" xml:space="preserve">
+    <value>Сделать выбранных кандидатов одной записью, остальные — синонимами</value>
+  </data>
+  <data name="Ex_AskModel" xml:space="preserve">
+    <value>Спросить модель ИИ</value>
+  </data>
+  <data name="Ex_AskModelTip" xml:space="preserve">
+    <value>Найти переводы и начальные формы выбранных кандидатов с моделью ИИ</value>
+  </data>
+  <data name="Ex_Definitions" xml:space="preserve">
+    <value>Составить определения</value>
+  </data>
+  <data name="Ex_DefinitionsTip" xml:space="preserve">
+    <value>Составить определения выбранных кандидатов с моделью ИИ</value>
+  </data>
+  <data name="Ex_AddAccepted" xml:space="preserve">
+    <value>Добавить принятые в терминологическую базу…</value>
+  </data>
+  <data name="Ex_AddAcceptedTip" xml:space="preserve">
+    <value>Добавить принятых кандидатов в терминологическую базу как новые записи</value>
+  </data>
+  <data name="Ex_Filter" xml:space="preserve">
+    <value>Фильтр кандидатов</value>
+  </data>
+  <data name="Ex_View" xml:space="preserve">
+    <value>Показать</value>
+  </data>
+  <data name="Ex_ViewAll" xml:space="preserve">
+    <value>Все кандидаты</value>
+  </data>
+  <data name="Ex_ViewNone" xml:space="preserve">
+    <value>Не просмотренные</value>
+  </data>
+  <data name="Ex_ViewAccepted" xml:space="preserve">
+    <value>Принятые</value>
+  </data>
+  <data name="Ex_ViewRejected" xml:space="preserve">
+    <value>Отклонённые</value>
+  </data>
+  <data name="Ex_ShowKnown" xml:space="preserve">
+    <value>Термины из терминологической базы</value>
+  </data>
+  <data name="Ex_Count" xml:space="preserve">
+    <value>Показано кандидатов: {0:N0} из {1:N0}, принято: {2:N0}</value>
+  </data>
+  <data name="Ex_NoRun" xml:space="preserve">
+    <value>Добавьте источники и выберите «Запустить», чтобы найти кандидатов в термины.</value>
+  </data>
+  <data name="Ex_SortBy" xml:space="preserve">
+    <value>Сортировать по: {0}</value>
+  </data>
+  <data name="Ex_ColState" xml:space="preserve">
+    <value>Проверка</value>
+  </data>
+  <data name="Ex_ColTerm" xml:space="preserve">
+    <value>Термин</value>
+  </data>
+  <data name="Ex_ColTarget" xml:space="preserve">
+    <value>Перевод</value>
+  </data>
+  <data name="Ex_ColFrequency" xml:space="preserve">
+    <value>Вхождения</value>
+  </data>
+  <data name="Ex_ColDocuments" xml:space="preserve">
+    <value>Документы</value>
+  </data>
+  <data name="Ex_ColScore" xml:space="preserve">
+    <value>Оценка</value>
+  </data>
+  <data name="Ex_ColFoundBy" xml:space="preserve">
+    <value>Найдено с помощью</value>
+  </data>
+  <data name="Ex_ColNotes" xml:space="preserve">
+    <value>Примечания</value>
+  </data>
+  <data name="Ex_StateAccepted" xml:space="preserve">
+    <value>Принят</value>
+  </data>
+  <data name="Ex_StateRejected" xml:space="preserve">
+    <value>Отклонён</value>
+  </data>
+  <data name="Ex_StateAdded" xml:space="preserve">
+    <value>Добавлен</value>
+  </data>
+  <data name="Ex_FoundStatistics" xml:space="preserve">
+    <value>Статистика</value>
+  </data>
+  <data name="Ex_FoundModel" xml:space="preserve">
+    <value>Модель ИИ</value>
+  </data>
+  <data name="Ex_FoundBoth" xml:space="preserve">
+    <value>Оба</value>
+  </data>
+  <data name="Ex_FlagKnown" xml:space="preserve">
+    <value>В терминологической базе</value>
+  </data>
+  <data name="Ex_FlagVariants" xml:space="preserve">
+    <value>Переводится по-разному</value>
+  </data>
+  <data name="Ex_FlagDifferent" xml:space="preserve">
+    <value>Другой перевод?</value>
+  </data>
+  <data name="Ex_MergeNeedsTwo" xml:space="preserve">
+    <value>Выберите двух или более кандидатов для объединения.</value>
+  </data>
+  <data name="Ex_Merged" xml:space="preserve">
+    <value>Кандидатов объединено в {1}: {0}.</value>
+  </data>
+  <data name="Ex_SelectFirst" xml:space="preserve">
+    <value>Сначала выберите одного или нескольких кандидатов.</value>
+  </data>
+  <data name="Ex_AskConfirm" xml:space="preserve">
+    <value>{0}
+
+Продолжить?</value>
+  </data>
+  <data name="Ex_NoTermbaseToAdd" xml:space="preserve">
+    <value>Сначала выберите терминологическую базу в разделе «Источники».</value>
+  </data>
+  <data name="Ex_NoSourceIndex" xml:space="preserve">
+    <value>В {0} нет языка для {1}.</value>
+  </data>
+  <data name="Ex_NothingAccepted" xml:space="preserve">
+    <value>Сначала примите кандидатов, которых нужно добавить.</value>
+  </data>
+  <data name="Ex_Added" xml:space="preserve">
+    <value>Добавлено записей в {1}: {0:N0}.</value>
+  </data>
+  <data name="Ex_AddTitle" xml:space="preserve">
+    <value>Добавить в терминологическую базу</value>
+  </data>
+  <data name="Ex_AddIntro" xml:space="preserve">
+    <value>Принятых кандидатов, которые станут новыми записями в {1}: {0:N0}. Уже имеющиеся ({2:N0}) пропускаются.</value>
+  </data>
+  <data name="Ex_AddContextField" xml:space="preserve">
+    <value>Контекстное предложение в</value>
+  </data>
+  <data name="Ex_AddDefinitionField" xml:space="preserve">
+    <value>Черновик определения в</value>
+  </data>
+  <data name="Ex_AddStatusField" xml:space="preserve">
+    <value>Статус в</value>
+  </data>
+  <data name="Ex_AddStatusValue" xml:space="preserve">
+    <value>Значение статуса</value>
+  </data>
+  <data name="Ex_FieldNone" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="Ex_AddButton" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="Ex_ContextEmpty" xml:space="preserve">
+    <value>Выберите кандидата, чтобы увидеть его формы, переводы и сегменты.</value>
+  </data>
+  <data name="Ex_BaseForm" xml:space="preserve">
+    <value>Начальная форма от модели ИИ.</value>
+  </data>
+  <data name="Ex_Synonyms" xml:space="preserve">
+    <value>Объединены: {0}</value>
+  </data>
+  <data name="Ex_Forms" xml:space="preserve">
+    <value>Формы в тексте</value>
+  </data>
+  <data name="Ex_FormLine" xml:space="preserve">
+    <value>{0} ({1:N0})</value>
+  </data>
+  <data name="Ex_Translations" xml:space="preserve">
+    <value>Переводы</value>
+  </data>
+  <data name="Ex_NoTranslations" xml:space="preserve">
+    <value>Перевод не найден.</value>
+  </data>
+  <data name="Ex_TranslationLine" xml:space="preserve">
+    <value>{0} · logDice {1:N1} · сегментов: {2:N0} · {3}</value>
+  </data>
+  <data name="Ex_TranslationLineModel" xml:space="preserve">
+    <value>{0} · сегментов: {1:N0} · {2}</value>
+  </data>
+  <data name="Ex_UseTranslation" xml:space="preserve">
+    <value>Использовать</value>
+  </data>
+  <data name="Ex_UseTranslationName" xml:space="preserve">
+    <value>Использовать {0} как перевод</value>
+  </data>
+  <data name="Ex_Unmatched" xml:space="preserve">
+    <value>Сегментов без любого из них: {0:N0}.</value>
+  </data>
+  <data name="Ex_Known" xml:space="preserve">
+    <value>В терминологической базе</value>
+  </data>
+  <data name="Ex_KnownTargets" xml:space="preserve">
+    <value>Переводы там: {0}</value>
+  </data>
+  <data name="Ex_Definition" xml:space="preserve">
+    <value>Черновик определения</value>
+  </data>
+  <data name="Ex_DefinitionFromSource" xml:space="preserve">
+    <value>На основе источника: {0}</value>
+  </data>
+  <data name="Ex_DefinitionFromModel" xml:space="preserve">
+    <value>Из собственных знаний модели ИИ, а не из источника.</value>
+  </data>
+  <data name="Ex_Segments" xml:space="preserve">
+    <value>Сегменты ({0:N0})</value>
+  </data>
+  <data name="Ex_SegmentPlace" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Ex_MoreSegments" xml:space="preserve">
+    <value>И ещё {0:N0}.</value>
+  </data>
+  <data name="Kb_ScopeExtract" xml:space="preserve">
+    <value>Рабочая область «Извлечение»</value>
+  </data>
+  <data name="Kb_ExtractRun" xml:space="preserve">
+    <value>Запустить извлечение</value>
+  </data>
+  <data name="Kb_ExtractAccept" xml:space="preserve">
+    <value>Принять кандидатов</value>
+  </data>
+  <data name="Kb_ExtractReject" xml:space="preserve">
+    <value>Отклонить кандидатов</value>
+  </data>
+  <data name="Kb_ExtractEdit" xml:space="preserve">
+    <value>Изменить кандидата</value>
+  </data>
+  <data name="Kb_ExtractMerge" xml:space="preserve">
+    <value>Объединить кандидатов</value>
+  </data>
+  <data name="Kb_ExtractFilter" xml:space="preserve">
+    <value>Фильтр кандидатов</value>
+  </data>
+  <data name="Kb_ExtractAskModel" xml:space="preserve">
+    <value>Спросить модель ИИ о кандидатах</value>
+  </data>
+  <data name="Kb_ExtractDefinitions" xml:space="preserve">
+    <value>Составить определения</value>
+  </data>
+  <data name="Kb_ExtractAdd" xml:space="preserve">
+    <value>Добавить принятые в терминологическую базу</value>
+  </data>
+  <data name="SrcErr_NotFound" xml:space="preserve">
+    <value>{0} не найден.</value>
+  </data>
+  <data name="SrcErr_Unreadable" xml:space="preserve">
+    <value>Не удаётся прочитать {0}: {1}</value>
+  </data>
+  <data name="SrcErr_NoProjectInPackage" xml:space="preserve">
+    <value>{0} не содержит проекта Studio.</value>
+  </data>
+  <data name="SrcErr_NotASource" xml:space="preserve">
+    <value>{0} — файл такого типа извлечение терминов не читает.</value>
+  </data>
+  <!-- The Assistant's tools for term extraction (#16) -->
+  <data name="Asst_Tool_GetExtraction" xml:space="preserve">
+    <value>Просмотр извлечения</value>
+  </data>
+  <data name="Asst_Tool_AddSources" xml:space="preserve">
+    <value>Добавить источники извлечения</value>
+  </data>
+  <data name="Asst_Tool_SetExtraction" xml:space="preserve">
+    <value>Настроить извлечение</value>
+  </data>
+  <data name="Asst_Tool_RunExtraction" xml:space="preserve">
+    <value>Запустить извлечение</value>
+  </data>
+  <data name="Asst_Tool_ListCandidates" xml:space="preserve">
+    <value>Список кандидатов</value>
+  </data>
+  <data name="Asst_Tool_GetCandidate" xml:space="preserve">
+    <value>Прочитать кандидата</value>
+  </data>
+  <data name="Asst_Tool_ReviewCandidates" xml:space="preserve">
+    <value>Проверить кандидатов</value>
+  </data>
+  <data name="Asst_Tool_AskModel" xml:space="preserve">
+    <value>Спросить модель ИИ о кандидатах</value>
+  </data>
+  <data name="Asst_Tool_AddAccepted" xml:space="preserve">
+    <value>Добавить принятых кандидатов в терминологическую базу</value>
+  </data>
+  <data name="Asst_CandidatesListed" xml:space="preserve">
+    <value>Кандидатов: {0:N0} из {1:N0}</value>
+  </data>
+  <data name="Asst_SourcesAdded" xml:space="preserve">
+    <value>Добавлено источников: {0:N0}; всего: {1:N0}</value>
+  </data>
+  <data name="Asst_ExtractionSet" xml:space="preserve">
+    <value>Извлечение настроено</value>
+  </data>
+  <data name="Asst_Desc_RunExtraction" xml:space="preserve">
+    <value>Запустить извлечение терминов из источников: {0}.</value>
+  </data>
+  <data name="Asst_Desc_OverLimit" xml:space="preserve">
+    <value>Это превышает ваш лимит расходов {0}.</value>
+  </data>
+  <data name="Asst_Desc_AskTranslations" xml:space="preserve">
+    <value>Запросить у модели ИИ переводы и начальные формы кандидатов: {0}.</value>
+  </data>
+  <data name="Asst_Desc_AskDefinitions" xml:space="preserve">
+    <value>Составить определения для кандидатов ({0}) с моделью ИИ.</value>
+  </data>
+  <data name="Asst_Desc_AddAccepted" xml:space="preserve">
+    <value>Добавить принятых кандидатов ({0}) в {1} как новые записи.</value>
+  </data>
+  <data name="Asst_Chg_Reviewed" xml:space="preserve">
+    <value>Проверено кандидатов в рабочей области «Извлечение»: {0}.</value>
+  </data>
+  <data name="Asst_Chg_AddedFromExtraction" xml:space="preserve">
+    <value>Добавлено записей в {1} из рабочей области «Извлечение»: {0}.</value>
+  </data>
+  <data name="Opt_Cloud" xml:space="preserve">
+    <value>Trados Cloud</value>
+  </data>
+  <data name="Opt_CloudIntro" xml:space="preserve">
+    <value>vocabula работает в Trados Cloud как приложение Trados Cloud. Администратор создаёт его в разделе Integrations › Applications для служебного пользователя, группы которого определяют, что приложение может видеть и изменять. На вкладке API Access приложения указаны его идентификатор клиента и секрет.</value>
+  </data>
+  <data name="Opt_CloudAccounts" xml:space="preserve">
+    <value>Учётные записи</value>
+  </data>
+  <data name="Opt_CloudAdd" xml:space="preserve">
+    <value>Добавить учётную запись</value>
+  </data>
+  <data name="Opt_CloudRemove" xml:space="preserve">
+    <value>Удалить учётную запись</value>
+  </data>
+  <data name="Opt_CloudMakeDefault" xml:space="preserve">
+    <value>Сделать основной</value>
+  </data>
+  <data name="Opt_CloudDefault" xml:space="preserve">
+    <value>Основная</value>
+  </data>
+  <data name="Opt_CloudNew" xml:space="preserve">
+    <value>Новая учётная запись</value>
+  </data>
+  <data name="Opt_CloudIncomplete" xml:space="preserve">
+    <value>Нужны идентификатор учётной записи, идентификатор клиента и секрет</value>
+  </data>
+  <data name="Opt_CloudRemoveAsk" xml:space="preserve">
+    <value>Удалить учётную запись Trados Cloud {0}? Её секрет клиента и токен входа будут удалены с этого компьютера при нажатии кнопки ОК.</value>
+  </data>
+  <data name="Opt_CloudName" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Opt_CloudNameHint" xml:space="preserve">
+    <value>Ваше название учётной записи, например "ACME production". Если названия нет, проверка подключения присвоит название из Trados Cloud.</value>
+  </data>
+  <data name="Opt_CloudRegion" xml:space="preserve">
+    <value>Регион</value>
+  </data>
+  <data name="Opt_CloudRegionHint" xml:space="preserve">
+    <value>Где хранится учётная запись. Список предоставляет служба регионов Trados Cloud.</value>
+  </data>
+  <data name="Opt_CloudTenant" xml:space="preserve">
+    <value>Идентификатор учётной записи</value>
+  </data>
+  <data name="Opt_CloudTenantHint" xml:space="preserve">
+    <value>В Trados Cloud: Manage Account › Account Information › Trados Account ID.</value>
+  </data>
+  <data name="Opt_CloudClientId" xml:space="preserve">
+    <value>Идентификатор клиента</value>
+  </data>
+  <data name="Opt_CloudSecret" xml:space="preserve">
+    <value>Секрет клиента</value>
+  </data>
+  <data name="Opt_CloudSecretSaved" xml:space="preserve">
+    <value>Для этой учётной записи сохранён секрет.</value>
+  </data>
+  <data name="Opt_CloudSecretNone" xml:space="preserve">
+    <value>Для этой учётной записи секрет не сохранён.</value>
+  </data>
+  <data name="Opt_CloudRemoveSecret" xml:space="preserve">
+    <value>Удалить секрет</value>
+  </data>
+  <data name="Opt_CloudSecretHint" xml:space="preserve">
+    <value>Секрет и токен входа хранятся в зашифрованном виде для вашей учётной записи Windows и больше не отображаются. Токен используется повторно в течение суток: Trados Cloud допускает 16 входов в сутки для каждого приложения.</value>
+  </data>
+  <data name="Opt_CloudTest" xml:space="preserve">
+    <value>Проверить подключение</value>
+  </data>
+  <data name="Opt_CloudTesting" xml:space="preserve">
+    <value>Вход в Trados Cloud…</value>
+  </data>
+  <data name="Opt_CloudTestOk" xml:space="preserve">
+    <value>Подключено к {0} как {1}. Доступно терминологических баз: {2}, проектов: {3}.</value>
+  </data>
+  <data name="Opt_CloudTimedOut" xml:space="preserve">
+    <value>Trados Cloud не ответил вовремя. Повторите попытку позже.</value>
+  </data>
+  <data name="Cloud_ErrNotSetUp" xml:space="preserve">
+    <value>Для этой учётной записи Trados Cloud нужны идентификатор учётной записи, идентификатор клиента и секрет клиента (Параметры › Trados Cloud).</value>
+  </data>
+  <data name="Cloud_ErrSignInUnreachable" xml:space="preserve">
+    <value>Не удалось связаться со службой входа Trados Cloud ({0}): {1}</value>
+  </data>
+  <data name="Cloud_ErrSignInRefused" xml:space="preserve">
+    <value>Trados Cloud не принял идентификатор клиента и секрет ({0}). Проверьте их на вкладке API Access приложения в Trados Cloud.</value>
+  </data>
+  <data name="Cloud_ErrSignInFailed" xml:space="preserve">
+    <value>Не удалось войти в Trados Cloud: HTTP {0} {1}</value>
+  </data>
+  <data name="Cloud_ErrNoToken" xml:space="preserve">
+    <value>Служба входа Trados Cloud не выдала токен.</value>
+  </data>
+  <data name="Cloud_ErrUnreachable" xml:space="preserve">
+    <value>Не удалось связаться с Trados Cloud ({0}): {1}</value>
+  </data>
+  <data name="Cloud_ErrWrongAccount" xml:space="preserve">
+    <value>Trados Cloud принял идентификатор клиента и секрет, но отклонил запрос ({0}). Проверьте идентификатор учётной записи.</value>
+  </data>
+  <data name="Cloud_ErrNotAllowed" xml:space="preserve">
+    <value>Trados Cloud отказал ({0}): служебному пользователю приложения это не разрешено. Его группы определяют, что он может видеть и изменять.</value>
+  </data>
+  <data name="Cloud_ErrRateLimited" xml:space="preserve">
+    <value>Достигнут предел запросов Trados Cloud ({0}). Повторите попытку позже.</value>
+  </data>
+  <data name="Cloud_ErrNotFound" xml:space="preserve">
+    <value>Trados Cloud не удалось это найти ({0}).</value>
+  </data>
+  <data name="Cloud_ErrRefused" xml:space="preserve">
+    <value>Trados Cloud отказал: HTTP {0} {1}</value>
+  </data>
+  <data name="Cloud_ErrBadAnswer" xml:space="preserve">
+    <value>Не удалось прочитать ответ Trados Cloud: {0}</value>
+  </data>
+  <data name="Cloud_TraceId" xml:space="preserve">
+    <value>Идентификатор трассировки {0}.</value>
+  </data>
+  <data name="Cl_Account" xml:space="preserve">
+    <value>Учётная запись Trados Cloud</value>
+  </data>
+  <data name="Cl_AllFilter" xml:space="preserve">
+    <value>Все файлы</value>
+  </data>
+  <data name="Cl_Browse" xml:space="preserve">
+    <value>Обзор…</value>
+  </data>
+  <data name="Cl_Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Cl_ConvertXdt" xml:space="preserve">
+    <value>Преобразовать .xdt…</value>
+  </data>
+  <data name="Cl_ConvertXdtTip" xml:space="preserve">
+    <value>Создать шаблон из определения терминологической базы MultiTerm (.xdt)</value>
+  </data>
+  <data name="Cl_Copyright" xml:space="preserve">
+    <value>Авторские права: {0}</value>
+  </data>
+  <data name="Cl_CopyrightLabel" xml:space="preserve">
+    <value>Авторские права</value>
+  </data>
+  <data name="Cl_DescriptionLabel" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="Cl_Details" xml:space="preserve">
+    <value>Сведения о терминологической базе</value>
+  </data>
+  <data name="Cl_DetailsEmptyText" xml:space="preserve">
+    <value>Выберите терминологическую базу на панели «Терминологические базы», чтобы увидеть её языки и поля, скачать её или импортировать в неё.</value>
+  </data>
+  <data name="Cl_DetailsEmptyTitle" xml:space="preserve">
+    <value>Терминологическая база не выбрана</value>
+  </data>
+  <data name="Cl_Download" xml:space="preserve">
+    <value>Скачать как .ttb…</value>
+  </data>
+  <data name="Cl_DownloadNumbersAsText" xml:space="preserve">
+    <value>Числовые поля с дробными значениями стали текстовыми: {0}.</value>
+  </data>
+  <data name="Cl_DownloadOpen" xml:space="preserve">
+    <value>Эта терминологическая база открыта в vocabula. Сначала закройте её или выберите другой файл.</value>
+  </data>
+  <data name="Cl_DownloadOpenAsk" xml:space="preserve">
+    <value>Открыть {0} сейчас?</value>
+  </data>
+  <data name="Cl_DownloadRenamed" xml:space="preserve">
+    <value>Поля переименованы, так как у одного имени было два типа: {0}.</value>
+  </data>
+  <data name="Cl_DownloadTitle" xml:space="preserve">
+    <value>Скачать как .ttb</value>
+  </data>
+  <data name="Cl_Downloaded" xml:space="preserve">
+    <value>Записей скачано в {1}: {0}.</value>
+  </data>
+  <data name="Cl_DupHeading" xml:space="preserve">
+    <value>Записи, которые уже есть в терминологической базе</value>
+  </data>
+  <data name="Cl_DupHint" xml:space="preserve">
+    <value>Trados Cloud узнаёт запись по её номеру или по идентификатору в файле, экспортированном из Trados Cloud.</value>
+  </data>
+  <data name="Cl_DupIgnore" xml:space="preserve">
+    <value>Оставить как есть</value>
+  </data>
+  <data name="Cl_DupMerge" xml:space="preserve">
+    <value>Объединить с записью из файла</value>
+  </data>
+  <data name="Cl_DupOverwrite" xml:space="preserve">
+    <value>Заменить записью из файла</value>
+  </data>
+  <data name="Cl_Export" xml:space="preserve">
+    <value>Экспорт…</value>
+  </data>
+  <data name="Cl_ExportTitle" xml:space="preserve">
+    <value>Экспорт из Trados Cloud</value>
+  </data>
+  <data name="Cl_Exported" xml:space="preserve">
+    <value>Экспортировано в {0}.</value>
+  </data>
+  <data name="Cl_Failed" xml:space="preserve">
+    <value>Не удалось: {0}</value>
+  </data>
+  <data name="Cl_Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="Cl_Import" xml:space="preserve">
+    <value>Импортировать файл…</value>
+  </data>
+  <data name="Cl_ImportButton" xml:space="preserve">
+    <value>Импортировать</value>
+  </data>
+  <data name="Cl_ImportChecked" xml:space="preserve">
+    <value>Файл проверен.</value>
+  </data>
+  <data name="Cl_ImportClean" xml:space="preserve">
+    <value>Записей: {0}. Все языки и поля файла есть в терминологической базе.</value>
+  </data>
+  <data name="Cl_ImportFilter" xml:space="preserve">
+    <value>MultiTerm XML и TBX</value>
+  </data>
+  <data name="Cl_ImportInto" xml:space="preserve">
+    <value>Импорт {0} в {1}.</value>
+  </data>
+  <data name="Cl_ImportLoses" xml:space="preserve">
+    <value>Записей: {0}. То, чего нет в терминологической базе, Trados Cloud пропустит без предупреждения:</value>
+  </data>
+  <data name="Cl_ImportLosesField" xml:space="preserve">
+    <value>поле {0} на уровне «{1}», записей: {2}</value>
+  </data>
+  <data name="Cl_ImportLosesLanguage" xml:space="preserve">
+    <value>язык {0}, записей: {1}</value>
+  </data>
+  <data name="Cl_ImportTbxUnchecked" xml:space="preserve">
+    <value>Файлы TBX не проверяются: языки и поля, которых нет в терминологической базе, Trados Cloud пропустит.</value>
+  </data>
+  <data name="Cl_ImportTitle" xml:space="preserve">
+    <value>Импорт в Trados Cloud</value>
+  </data>
+  <data name="Cl_Imported" xml:space="preserve">
+    <value>{0} импортирован: было записей {1}, стало {2}.</value>
+  </data>
+  <data name="Cl_InFolder" xml:space="preserve">
+    <value>Папка: {0}</value>
+  </data>
+  <data name="Cl_JobDone" xml:space="preserve">
+    <value>готово</value>
+  </data>
+  <data name="Cl_JobProcessing" xml:space="preserve">
+    <value>выполняется</value>
+  </data>
+  <data name="Cl_JobQueued" xml:space="preserve">
+    <value>ожидает запуска</value>
+  </data>
+  <data name="Cl_LevelEntry" xml:space="preserve">
+    <value>запись</value>
+  </data>
+  <data name="Cl_LevelLanguage" xml:space="preserve">
+    <value>язык</value>
+  </data>
+  <data name="Cl_LevelTerm" xml:space="preserve">
+    <value>термин</value>
+  </data>
+  <data name="Cl_Loading" xml:space="preserve">
+    <value>Чтение терминологических баз…</value>
+  </data>
+  <data name="Cl_LoadingFolders" xml:space="preserve">
+    <value>Чтение папок учётной записи…</value>
+  </data>
+  <data name="Cl_NameNeeded" xml:space="preserve">
+    <value>Введите имя.</value>
+  </data>
+  <data name="Cl_NoAccount" xml:space="preserve">
+    <value>Учётная запись Trados Cloud не настроена. Добавьте её в разделе Параметры › Trados Cloud с идентификатором клиента и секретом приложения Trados Cloud.</value>
+  </data>
+  <data name="Cl_NoAccountAsk" xml:space="preserve">
+    <value>Учётная запись Trados Cloud не настроена. Открыть Параметры › Trados Cloud?</value>
+  </data>
+  <data name="Cl_NoTermbases" xml:space="preserve">
+    <value>Этой учётной записи не видна ни одна терминологическая база.</value>
+  </data>
+  <data name="Cl_NoneFound" xml:space="preserve">
+    <value>Ни в одном названии терминологической базы этого нет.</value>
+  </data>
+  <data name="Cl_Progress" xml:space="preserve">
+    <value>Ход выполнения</value>
+  </data>
+  <data name="Cl_Refresh" xml:space="preserve">
+    <value>Перечитать терминологические базы</value>
+  </data>
+  <data name="Cl_RootFolder" xml:space="preserve">
+    <value>Корневая папка</value>
+  </data>
+  <data name="Cl_RowCaption" xml:space="preserve">
+    <value>Языков: {0} · {1}</value>
+  </data>
+  <data name="Cl_Saving" xml:space="preserve">
+    <value>Сохранение…</value>
+  </data>
+  <data name="Cl_Search" xml:space="preserve">
+    <value>Поиск по названиям терминологических баз</value>
+  </data>
+  <data name="Cl_SetUp" xml:space="preserve">
+    <value>Настроить учётную запись</value>
+  </data>
+  <data name="Cl_StageCounting" xml:space="preserve">
+    <value>Подсчёт записей…</value>
+  </data>
+  <data name="Cl_StageCreating" xml:space="preserve">
+    <value>Создание терминологической базы в Trados Cloud…</value>
+  </data>
+  <data name="Cl_StageExporting" xml:space="preserve">
+    <value>Экспорт из Trados Cloud: {0}</value>
+  </data>
+  <data name="Cl_StageImporting" xml:space="preserve">
+    <value>Импорт в Trados Cloud: {0}</value>
+  </data>
+  <data name="Cl_StagePreparing" xml:space="preserve">
+    <value>Подготовка записей: {0} из {1}</value>
+  </data>
+  <data name="Cl_StageReading" xml:space="preserve">
+    <value>Чтение файла…</value>
+  </data>
+  <data name="Cl_StageWriting" xml:space="preserve">
+    <value>Запись: {0} из {1}</value>
+  </data>
+  <data name="Cl_Stats" xml:space="preserve">
+    <value>Записей: {0} · языков: {1} · полей: {2}</value>
+  </data>
+  <data name="Cl_StatsCounting" xml:space="preserve">
+    <value>Подсчёт записей… · языков: {0} · полей: {1}</value>
+  </data>
+  <data name="Cl_Stop" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="Cl_Stopped" xml:space="preserve">
+    <value>Остановлено.</value>
+  </data>
+  <data name="Cl_TbxFilter" xml:space="preserve">
+    <value>TBX</value>
+  </data>
+  <data name="Cl_TemplateCaption" xml:space="preserve">
+    <value>{0} · полей: {1}</value>
+  </data>
+  <data name="Cl_TemplateIntro" xml:space="preserve">
+    <value>Trados Cloud получил из .xdt эти языки и поля. Сохраните их как шаблон терминологической базы в учётной записи.</value>
+  </data>
+  <data name="Cl_TemplateName" xml:space="preserve">
+    <value>Имя шаблона</value>
+  </data>
+  <data name="Cl_TemplateNoFields" xml:space="preserve">
+    <value>Полей нет.</value>
+  </data>
+  <data name="Cl_TemplateOwn" xml:space="preserve">
+    <value>Собственный шаблон учётной записи</value>
+  </data>
+  <data name="Cl_TemplateSave" xml:space="preserve">
+    <value>Сохранить шаблон</value>
+  </data>
+  <data name="Cl_TemplateSaved" xml:space="preserve">
+    <value>Шаблон {0} сохранён в Trados Cloud.</value>
+  </data>
+  <data name="Cl_TemplateSystem" xml:space="preserve">
+    <value>Шаблон Trados Cloud</value>
+  </data>
+  <data name="Cl_TemplateTitle" xml:space="preserve">
+    <value>Сохранить как шаблон</value>
+  </data>
+  <data name="Cl_Templates" xml:space="preserve">
+    <value>Шаблоны</value>
+  </data>
+  <data name="Cl_Termbases" xml:space="preserve">
+    <value>Терминологические базы</value>
+  </data>
+  <data name="Cl_TtbFilter" xml:space="preserve">
+    <value>Терминологические базы (.ttb)</value>
+  </data>
+  <data name="Cl_Upload" xml:space="preserve">
+    <value>Загрузить терминологическую базу</value>
+  </data>
+  <data name="Cl_UploadButton" xml:space="preserve">
+    <value>Загрузить</value>
+  </data>
+  <data name="Cl_UploadFits" xml:space="preserve">
+    <value>Всё содержимое этой терминологической базы подходит для Trados Cloud.</value>
+  </data>
+  <data name="Cl_UploadFlattened" xml:space="preserve">
+    <value>Поля внутри других полей станут отдельными полями того же уровня: {0} (записей: {1}).</value>
+  </data>
+  <data name="Cl_UploadIntro" xml:space="preserve">
+    <value>Терминологическая база со всеми записями станет новой базой в учётной записи {0}.</value>
+  </data>
+  <data name="Cl_UploadLinks" xml:space="preserve">
+    <value>Ссылки на другие записи будут пропущены: {0}.</value>
+  </data>
+  <data name="Cl_UploadMenu" xml:space="preserve">
+    <value>Загрузить в Trados Cloud…</value>
+  </data>
+  <data name="Cl_UploadMultimedia" xml:space="preserve">
+    <value>Мультимедийные поля будут пропущены: {0} (значений: {1}).</value>
+  </data>
+  <data name="Cl_UploadName" xml:space="preserve">
+    <value>Имя в Trados Cloud</value>
+  </data>
+  <data name="Cl_UploadNoLanguages" xml:space="preserve">
+    <value>Ни один язык терминологической базы нельзя передать в Trados Cloud.</value>
+  </data>
+  <data name="Cl_UploadReady" xml:space="preserve">
+    <value>Готово: записей {0}, языков {1}, полей {2}.</value>
+  </data>
+  <data name="Cl_UploadSource" xml:space="preserve">
+    <value>Терминологическая база</value>
+  </data>
+  <data name="Cl_UploadTitle" xml:space="preserve">
+    <value>Загрузка в Trados Cloud</value>
+  </data>
+  <data name="Cl_UploadUnknownLanguages" xml:space="preserve">
+    <value>Языки, неизвестные Windows, будут пропущены: {0}.</value>
+  </data>
+  <data name="Cl_UploadWontFit" xml:space="preserve">
+    <value>Не всё подходит для терминологической базы Trados Cloud:</value>
+  </data>
+  <data name="Cl_Uploaded" xml:space="preserve">
+    <value>{0} в Trados Cloud: записей {1} из {2}.</value>
+  </data>
+  <data name="Cl_XdtConverted" xml:space="preserve">
+    <value>{0} преобразован.</value>
+  </data>
+  <data name="Cl_XdtFilter" xml:space="preserve">
+    <value>Определения терминологических баз MultiTerm (.xdt)</value>
+  </data>
+  <data name="Cl_XdtTitle" xml:space="preserve">
+    <value>Преобразовать определение терминологической базы</value>
+  </data>
+  <data name="Cl_XmlFilter" xml:space="preserve">
+    <value>MultiTerm XML</value>
+  </data>
+  <data name="Cloud_ErrJobFailed" xml:space="preserve">
+    <value>Задача в Trados Cloud завершилась, не выполнившись: {0}</value>
+  </data>
+  <data name="Cloud_ErrJobTooLong" xml:space="preserve">
+    <value>Задача в Trados Cloud не завершилась за {0} мин.</value>
+  </data>
+  <data name="Tb_CloudPlace" xml:space="preserve">
+    <value>Trados Cloud › {0} › {1}</value>
+  </data>
+  <data name="Cl_Open" xml:space="preserve">
+    <value>Открыть</value>
+  </data>
+  <data name="Cl_StageSaving" xml:space="preserve">
+    <value>Отправка записей в Trados Cloud: {0} из {1}</value>
+  </data>
+  <data name="Cl_Opened" xml:space="preserve">
+    <value>{0} открыта в рабочей области «Терминологические базы»: записей {1}.</value>
+  </data>
+  <data name="Tb_CloudDefinition" xml:space="preserve">
+    <value>Языки и поля этой терминологической базы берутся из базы Trados Cloud. Измените их в Trados Cloud, затем закройте базу здесь и снова откройте её из рабочей области «Облако».</value>
+  </data>
+  <data name="Tb_CloudConflictsAsk" xml:space="preserve">
+    <value>После чтения в Trados Cloud изменено записей: {0}, удалено: {1} (записи {2}). Записать поверх них ваши?</value>
+  </data>
+  <data name="Tb_CloudSaved" xml:space="preserve">
+    <value>{0}: в Trados Cloud добавлено записей {1}, изменено {2}, удалено {3}.</value>
+  </data>
+  <data name="Tb_CloudHeld" xml:space="preserve">
+    <value>Записей не отправлено: {0}. Они изменились и в Trados Cloud.</value>
+  </data>
+  <data name="Tb_CloudLeftOut" xml:space="preserve">
+    <value>Пропущено значений или ссылок, для которых в Trados Cloud нет места: {0}.</value>
+  </data>
+  <data name="Tb_CloudRefused" xml:space="preserve">
+    <value>Записей отклонено Trados Cloud: {0}. Здесь они остаются несохранёнными.</value>
+  </data>
+  <data name="Tb_CloudRefusedList" xml:space="preserve">
+    <value>Trados Cloud отклонил эти записи. Здесь они остаются несохранёнными; исправьте их и сохраните снова.</value>
+  </data>
+  <data name="Tb_CloudRefusedEntry" xml:space="preserve">
+    <value>Запись {0}: {1}</value>
+  </data>
+  <data name="Tb_CloudRefreshed" xml:space="preserve">
+    <value>{0}: из Trados Cloud добавлено записей {1}, изменено {2}, удалено {3}.</value>
+  </data>
+  <data name="Tb_CloudKept" xml:space="preserve">
+    <value>Записи, изменённые и здесь, и в Trados Cloud, оставлены как здесь: {0} (записи {1}).</value>
+  </data>
+  <data name="Tb_CloudFailedShort" xml:space="preserve">
+    <value>Trados Cloud не выполнил это.</value>
+  </data>
+  <data name="Tb_CloudNote" xml:space="preserve">
+    <value>vocabula работает с копией этой терминологической базы Trados Cloud. Изменения остаются в копии, пока вы не сохраните их в Trados Cloud; «Обновить» загружает изменения, сделанные там.</value>
+  </data>
+  <data name="Tb_CloudRead" xml:space="preserve">
+    <value>Прочитано из Trados Cloud: {0}</value>
+  </data>
+  <data name="Tb_CloudUnsaved" xml:space="preserve">
+    <value>В этой копии есть изменения, ещё не сохранённые в Trados Cloud.</value>
+  </data>
+  <data name="Tb_SaveToCloud" xml:space="preserve">
+    <value>Сохранить в Trados Cloud</value>
+  </data>
+  <data name="Tb_RefreshFromCloud" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="Cloud_ErrStructureChanged" xml:space="preserve">
+    <value>Языки или поля {0} изменились в Trados Cloud после того, как vocabula её прочитал. Закройте её и снова откройте из рабочей области «Облако»; несохранённые изменения при закрытии будут потеряны.</value>
+  </data>
+  <data name="Asst_Tool_ListCloudTermbases" xml:space="preserve">
+    <value>Список терминологических баз Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_GetCloudTermbase" xml:space="preserve">
+    <value>Прочитать сведения о терминологической базе Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_SearchCloudTermbase" xml:space="preserve">
+    <value>Поиск в терминологической базе Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_OpenCloudTermbase" xml:space="preserve">
+    <value>Открыть терминологическую базу Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_SaveToCloud" xml:space="preserve">
+    <value>Сохранить изменения в Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_RefreshFromCloud" xml:space="preserve">
+    <value>Обновить из Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_UploadToCloud" xml:space="preserve">
+    <value>Загрузить терминологическую базу в Trados Cloud</value>
+  </data>
+  <data name="Asst_CloudTermbasesFound" xml:space="preserve">
+    <value>Терминологических баз в {1}: {0}</value>
+  </data>
+  <data name="Asst_CloudHits" xml:space="preserve">
+    <value>Найдено терминов в {1}: {0}</value>
+  </data>
+  <data name="Asst_CloudOpened" xml:space="preserve">
+    <value>{0} открыта из Trados Cloud: записей {1}</value>
+  </data>
+  <data name="Asst_Desc_SaveToCloud" xml:space="preserve">
+    <value>Сохранить {0} в Trados Cloud: добавлено записей {1}, изменено {2}, удалено {3}. Другие пользователи увидят изменения, и отменить их отсюда нельзя.</value>
+  </data>
+  <data name="Asst_Desc_SaveToCloudOverwrite" xml:space="preserve">
+    <value>Записи, изменённые или удалённые в Trados Cloud после чтения, будут перезаписаны.</value>
+  </data>
+  <data name="Asst_Chg_SavedToCloud" xml:space="preserve">
+    <value>{0} сохранена в Trados Cloud: добавлено {1}, изменено {2}, удалено {3}.</value>
+  </data>
+  <data name="Asst_Chg_SavedToCloudRefused" xml:space="preserve">
+    <value>Отклонено Trados Cloud: {0}.</value>
+  </data>
+  <data name="Asst_Desc_RefreshFromCloud" xml:space="preserve">
+    <value>Перенести в {0} изменения, сделанные в Trados Cloud.</value>
+  </data>
+  <data name="Asst_Chg_RefreshedFromCloud" xml:space="preserve">
+    <value>{0} обновлена из Trados Cloud: добавлено {1}, изменено {2}, удалено {3}.</value>
+  </data>
+  <data name="Asst_Desc_UploadToCloud" xml:space="preserve">
+    <value>Загрузить {0} в Trados Cloud как новую терминологическую базу {1} в учётную запись {2}, со всеми записями ({3}).</value>
+  </data>
+  <data name="Asst_Desc_UploadToCloudLoses" xml:space="preserve">
+    <value>Поля внутри полей станут отдельными полями; мультимедийные поля, ссылки и языки, неизвестные Windows, будут пропущены.</value>
+  </data>
+  <data name="Asst_Chg_UploadedToCloud" xml:space="preserve">
+    <value>{0} загружена в Trados Cloud ({2}), записей: {1}.</value>
+  </data>
+  <data name="Ex_CloudProjects" xml:space="preserve">
+    <value>Проекты Trados Cloud</value>
+  </data>
+  <data name="Ex_CloudProjectsHint" xml:space="preserve">
+    <value>Из учётной записи Trados Cloud. Отметьте проекты и добавьте их: их файлы скачиваются один раз и хранятся до появления более новой версии.</value>
+  </data>
+  <data name="Ex_FilesAndFolders" xml:space="preserve">
+    <value>Файлы и папки</value>
+  </data>
+  <data name="Ex_FilesHint" xml:space="preserve">
+    <value>Проекты и пакеты Studio, SDLXLIFF, TMX и документы. В папке ищутся проекты Studio.</value>
+  </data>
+  <data name="Ex_CloudRefresh" xml:space="preserve">
+    <value>Перечитать проекты</value>
+  </data>
+  <data name="Ex_SearchCloudProjects" xml:space="preserve">
+    <value>Поиск по названиям проектов</value>
+  </data>
+  <data name="Ex_CloudLoading" xml:space="preserve">
+    <value>Чтение проектов…</value>
+  </data>
+  <data name="Ex_NoCloudProjects" xml:space="preserve">
+    <value>Этой учётной записи не виден ни один проект.</value>
+  </data>
+  <data name="Ex_StatusCreated" xml:space="preserve">
+    <value>Создан</value>
+  </data>
+  <data name="Ex_StatusInProgress" xml:space="preserve">
+    <value>В работе</value>
+  </data>
+  <data name="Ex_StatusCompleted" xml:space="preserve">
+    <value>Завершён</value>
+  </data>
+  <data name="Ex_StatusArchived" xml:space="preserve">
+    <value>В архиве</value>
+  </data>
+  <data name="Ex_CloudFetching" xml:space="preserve">
+    <value>Получение {0}: файлов {1} из {2}</value>
+  </data>
+  <data name="Ex_CloudFetched" xml:space="preserve">
+    <value>{0}: скачано файлов {1}, оставлено прежних {2}.</value>
+  </data>
+  <data name="Ex_CloudNoFiles" xml:space="preserve">
+    <value>В {0} пока нет файлов для чтения.</value>
+  </data>
+  <data name="Ex_KindCloudProject" xml:space="preserve">
+    <value>Проект Trados Cloud</value>
+  </data>
+  <data name="TbErr_ImportUnreadable" xml:space="preserve">
+    <value>Не удаётся прочитать {0}: {1}</value>
+  </data>
+  <data name="TbErr_ImportNotMultiTermXml" xml:space="preserve">
+    <value>{0} не является файлом MultiTerm XML.</value>
+  </data>
+  <data name="Def_StartFile" xml:space="preserve">
+    <value>Загрузить определение</value>
+  </data>
+  <data name="Def_StartFileText" xml:space="preserve">
+    <value>Языки и поля файла определения (.xdt), какой сохраняет MultiTerm.</value>
+  </data>
+  <data name="Def_StartFileTitle" xml:space="preserve">
+    <value>Загрузить определение терминологической базы</value>
+  </data>
+  <data name="Def_StartFileFilter" xml:space="preserve">
+    <value>Определения (*.xdt)|*.xdt|Все файлы (*.*)|*.*</value>
+  </data>
+  <data name="Imp_Menu" xml:space="preserve">
+    <value>Импорт…</value>
+  </data>
+  <data name="Imp_Title" xml:space="preserve">
+    <value>Импорт в {0}</value>
+  </data>
+  <data name="Imp_Heading" xml:space="preserve">
+    <value>Импорт записей из файла</value>
+  </data>
+  <data name="Imp_File" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="Imp_Choose" xml:space="preserve">
+    <value>Выбрать…</value>
+  </data>
+  <data name="Imp_ChooseTitle" xml:space="preserve">
+    <value>Выберите файл для импорта</value>
+  </data>
+  <data name="Imp_FileFilter" xml:space="preserve">
+    <value>Файлы терминологии (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods|MultiTerm XML (*.xml)|*.xml|Электронные таблицы (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|Текст (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|Все файлы (*.*)|*.*</value>
+  </data>
+  <data name="Imp_MatchLabel" xml:space="preserve">
+    <value>Записи в файле</value>
+  </data>
+  <data name="Imp_MatchNone" xml:space="preserve">
+    <value>Добавить каждую как новую запись</value>
+  </data>
+  <data name="Imp_MatchNumber" xml:space="preserve">
+    <value>Сопоставлять записи с тем же номером записи</value>
+  </data>
+  <data name="Imp_MatchTerm" xml:space="preserve">
+    <value>Сопоставлять записи с общим термином на языке</value>
+  </data>
+  <data name="Imp_TermLanguage" xml:space="preserve">
+    <value>Язык для сопоставления терминов</value>
+  </data>
+  <data name="Imp_MatchedLabel" xml:space="preserve">
+    <value>Если запись совпадает</value>
+  </data>
+  <data name="Imp_Merge" xml:space="preserve">
+    <value>Объединить: добавить недостающие термины и значения полей</value>
+  </data>
+  <data name="Imp_Overwrite" xml:space="preserve">
+    <value>Заменить записью из файла</value>
+  </data>
+  <data name="Imp_Leave" xml:space="preserve">
+    <value>Оставить как есть</value>
+  </data>
+  <data name="Imp_UnmatchedLabel" xml:space="preserve">
+    <value>Если совпадений нет</value>
+  </data>
+  <data name="Imp_Add" xml:space="preserve">
+    <value>Добавить как новую запись</value>
+  </data>
+  <data name="Imp_Skip" xml:space="preserve">
+    <value>Пропустить</value>
+  </data>
+  <data name="Imp_ChooseFile" xml:space="preserve">
+    <value>Выберите файл, чтобы увидеть, что сделает импорт.</value>
+  </data>
+  <data name="Imp_NoFile" xml:space="preserve">
+    <value>{0} не найден.</value>
+  </data>
+  <data name="Imp_Reading" xml:space="preserve">
+    <value>Чтение файла…</value>
+  </data>
+  <data name="Imp_ReadingCount" xml:space="preserve">
+    <value>Чтение файла: пока записей: {0}…</value>
+  </data>
+  <data name="Imp_NoEntries" xml:space="preserve">
+    <value>В файле нет записей.</value>
+  </data>
+  <data name="Imp_SummaryNew" xml:space="preserve">
+    <value>Записей в файле: {0}; будут добавлены как новые: {1}.</value>
+  </data>
+  <data name="Imp_Summary" xml:space="preserve">
+    <value>Записей в файле: {0}; новых: {1}, изменённых: {2}, совпадающих с терминологической базой: {3}.</value>
+  </data>
+  <data name="Imp_Ambiguous" xml:space="preserve">
+    <value>Записей с термином, общим для нескольких записей, пропущено: {0}.</value>
+  </data>
+  <data name="Imp_OnlyInTermbase" xml:space="preserve">
+    <value>Записей терминологической базы нет в файле: {0}; они остаются как есть.</value>
+  </data>
+  <data name="Imp_Empty" xml:space="preserve">
+    <value>Записей без терминов на языках этой терминологической базы пропущено: {0}.</value>
+  </data>
+  <data name="Imp_LeftOutLanguages" xml:space="preserve">
+    <value>Языки, которых нет в этой терминологической базе, пропускаются: {0}.</value>
+  </data>
+  <data name="Imp_LeftOutFields" xml:space="preserve">
+    <value>Поля, которых нет в этой терминологической базе, пропускаются: {0}.</value>
+  </data>
+  <data name="Imp_LeftOutItem" xml:space="preserve">
+    <value>{0} (записей: {1})</value>
+  </data>
+  <data name="Imp_MissingFiles" xml:space="preserve">
+    <value>Файлов мультимедиа нет в папке {1}: {0}; в этих полях остаётся только имя файла.</value>
+  </data>
+  <data name="Imp_Import" xml:space="preserve">
+    <value>Импортировать</value>
+  </data>
+  <data name="Imp_Importing" xml:space="preserve">
+    <value>Импорт…</value>
+  </data>
+  <data name="Imp_Stop" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="Imp_Stopped" xml:space="preserve">
+    <value>Остановлено. Ничего не импортировано.</value>
+  </data>
+  <data name="Imp_Done" xml:space="preserve">
+    <value>Импортировано в {0}: добавлено записей: {1}, объединено: {2}, заменено: {3}, без изменений: {4}.</value>
+  </data>
+  <data name="Imp_ChangedSince" xml:space="preserve">
+    <value>Запись {0} изменилась после сравнения файла, поэтому ничего не импортировано. Файл сравнивается заново; проверьте сводку и повторите импорт.</value>
+  </data>
+  <data name="Imp_FileUnreadable" xml:space="preserve">
+    <value>Не удаётся прочитать {0}: {1}</value>
+  </data>
+  <data name="Exp_Menu" xml:space="preserve">
+    <value>Экспорт…</value>
+  </data>
+  <data name="Exp_Title" xml:space="preserve">
+    <value>Экспорт {0}</value>
+  </data>
+  <data name="Exp_Heading" xml:space="preserve">
+    <value>Экспорт записей в файл</value>
+  </data>
+  <data name="Exp_ChooseTitle" xml:space="preserve">
+    <value>Экспорт в файл</value>
+  </data>
+  <data name="Exp_Entries" xml:space="preserve">
+    <value>Записи</value>
+  </data>
+  <data name="Exp_All" xml:space="preserve">
+    <value>Все записи ({0})</value>
+  </data>
+  <data name="Exp_Filter" xml:space="preserve">
+    <value>Записи фильтра {0}</value>
+  </data>
+  <data name="Exp_Definition" xml:space="preserve">
+    <value>Сохранить также определение терминологической базы (.xdt) рядом с файлом</value>
+  </data>
+  <data name="Exp_Media" xml:space="preserve">
+    <value>Файлы мультимедиа помещаются в папку рядом с файлом, как ожидают Trados Studio и MultiTerm.</value>
+  </data>
+  <data name="Exp_Export" xml:space="preserve">
+    <value>Экспортировать</value>
+  </data>
+  <data name="Exp_Exporting" xml:space="preserve">
+    <value>Экспорт…</value>
+  </data>
+  <data name="Exp_Stopped" xml:space="preserve">
+    <value>Остановлено. Ничего не экспортировано.</value>
+  </data>
+  <data name="Exp_Replace" xml:space="preserve">
+    <value>{0} уже существует. Заменить?</value>
+  </data>
+  <data name="Exp_Done" xml:space="preserve">
+    <value>Записей {1} экспортировано в {2}: {0}.</value>
+  </data>
+  <data name="Exp_DoneFiles" xml:space="preserve">
+    <value>Файлы мультимедиа ({0}) находятся в {1}.</value>
+  </data>
+  <data name="Exp_Failed" xml:space="preserve">
+    <value>Не удаётся записать {0}: {1}</value>
+  </data>
+  <data name="Imp_Columns" xml:space="preserve">
+    <value>Столбцы</value>
+  </data>
+  <data name="Imp_ColumnsNote" xml:space="preserve">
+    <value>Куда идёт каждый столбец первого листа. Это сохраняется для файлов с теми же столбцами.</value>
+  </data>
+  <data name="Imp_ColHeader" xml:space="preserve">
+    <value>Столбец</value>
+  </data>
+  <data name="Imp_ColExample" xml:space="preserve">
+    <value>Пример</value>
+  </data>
+  <data name="Imp_ColTarget" xml:space="preserve">
+    <value>Назначение</value>
+  </data>
+  <data name="Imp_ColTargetOf" xml:space="preserve">
+    <value>Назначение для {0}</value>
+  </data>
+  <data name="Imp_ColLeaveOut" xml:space="preserve">
+    <value>Пропустить</value>
+  </data>
+  <data name="Imp_ColEntryNumber" xml:space="preserve">
+    <value>Номер записи</value>
+  </data>
+  <data name="Imp_ColTerms" xml:space="preserve">
+    <value>Термины: {0}</value>
+  </data>
+  <data name="Imp_ColEntryField" xml:space="preserve">
+    <value>Поле записи: {0}</value>
+  </data>
+  <data name="Imp_ColLanguageField" xml:space="preserve">
+    <value>Поле языка: {0} ({1})</value>
+  </data>
+  <data name="Imp_ColTermField" xml:space="preserve">
+    <value>Поле термина: {0} ({1})</value>
+  </data>
+  <data name="Imp_ColSubField" xml:space="preserve">
+    <value>Поле внутри поля: {0}</value>
+  </data>
+  <data name="Imp_ColCreatedBy" xml:space="preserve">
+    <value>Кем создано</value>
+  </data>
+  <data name="Imp_ColCreatedOn" xml:space="preserve">
+    <value>Когда создано</value>
+  </data>
+  <data name="Imp_ColChangedBy" xml:space="preserve">
+    <value>Кем изменено последним</value>
+  </data>
+  <data name="Imp_ColChangedOn" xml:space="preserve">
+    <value>Когда изменено последним</value>
+  </data>
+  <data name="Imp_ColMissing" xml:space="preserve">
+    <value>{0} (нет в этой терминологической базе; пропускается)</value>
+  </data>
+  <data name="Imp_Separator" xml:space="preserve">
+    <value>Между синонимами и значениями в одной ячейке:</value>
+  </data>
+  <data name="Exp_Format" xml:space="preserve">
+    <value>Формат</value>
+  </data>
+  <data name="Exp_FormatXml" xml:space="preserve">
+    <value>MultiTerm XML (*.xml)</value>
+  </data>
+  <data name="Exp_FormatExcel" xml:space="preserve">
+    <value>Книга Excel (*.xlsx)</value>
+  </data>
+  <data name="Exp_FormatCsv" xml:space="preserve">
+    <value>Значения, разделённые запятыми (*.csv)</value>
+  </data>
+  <data name="Exp_FormatTxt" xml:space="preserve">
+    <value>Текст с разделителями-табуляциями (*.txt)</value>
+  </data>
+  <data name="Exp_Languages" xml:space="preserve">
+    <value>Языки</value>
+  </data>
+  <data name="Exp_RowPerSynonym" xml:space="preserve">
+    <value>Каждый синоним в отдельной строке</value>
+  </data>
+  <data name="Exp_HistoryColumns" xml:space="preserve">
+    <value>Столбцы истории: создание и последнее изменение, кем и когда</value>
+  </data>
+  <data name="Exp_Group" xml:space="preserve">
+    <value>Сгруппировать столбцы полей, чтобы их можно было свернуть</value>
+  </data>
+  <data name="Exp_MediaSheet" xml:space="preserve">
+    <value>Поля мультимедиа содержат только имена файлов.</value>
+  </data>
+  <data name="Exp_NoLanguages" xml:space="preserve">
+    <value>Выберите хотя бы один язык для экспорта.</value>
+  </data>
+</root>

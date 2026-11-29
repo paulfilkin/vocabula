@@ -1,0 +1,86 @@
+<DrawingGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ClipGeometry="M0,0H640V480H0Z">
+<GeometryDrawing Geometry="M0,0H640V480H0Z" Brush="#00000000"/>
+<GeometryDrawing Geometry="F1 M0 0h640v480H0Z" Brush="#FF003DA5"/>
+<DrawingGroup Transform="-0.962692,0.2706,-0.2706,-0.962692,676.917907,391.071902">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+<DrawingGroup Transform="0.983885,-0.178802,0.178802,0.983885,-38.286086,59.599934">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="0.858065,-0.513541,0.513541,0.858065,-80.166909,194.34478">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="0.93606,-0.351842,0.351842,0.93606,-65.298593,125.085054">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="0.622515,-0.782608,0.782608,0.622515,-71.961005,335.209396">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="0.307357,-0.951594,0.951594,0.307357,-14.717751,464.179884">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="0.472551,-0.881303,0.881303,0.472551,-49.151259,402.27423">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="0.752415,-0.658689,0.658689,0.752415,-82.411831,265.146876">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.047106,-0.99889,0.99889,-0.047106,84.242532,564.763378">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.395546,-0.918446,0.918446,-0.395546,212.26471,624.097169">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.224951,-0.97437,0.97437,-0.224951,145.579824,600.199421">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.693402,-0.720551,0.720551,-0.693402,352.97719,634.593594">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.902585,-0.430511,0.430511,-0.902585,488.385528,594.910363">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.811064,-0.584958,0.584958,-0.811064,422.469631,620.853973">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.553392,-0.832921,0.832921,-0.553392,282.147943,635.6864">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="0.132256,-0.991216,0.991216,0.132256,30.229731,518.931143">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.996345,-0.085417,0.085417,-0.996345,601.173581,510.122202">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.995562,0.094108,-0.094108,-0.995562,644.410585,454.010368">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.805928,0.592013,-0.592013,-0.805928,705.932252,252.983725">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.546102,0.837719,-0.837719,-0.546102,684.506234,113.516515">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.687088,0.726575,-0.726575,-0.687088,701.504145,182.284585">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.898794,0.438371,-0.438371,-0.898794,697.647837,323.335306">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.965016,-0.262189,0.262189,-0.965016,548.600419,557.598924">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.387516,0.921863,-0.921863,-0.387516,655.48636,48.895903">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-0.21644,0.976296,-0.976296,-0.21644,615.379833,-9.494532">
+<GeometryDrawing Geometry="F1 m472.9 262.8l-8.4 1.5 -1.1 8.5 -4.1 -7.5 -8.4 1.6 5.8 -6.2 -4 -7.5 7.7 3.6 5.8 -6.2 -1 8.5Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<GeometryDrawing Geometry="F1 M444.9 313A151 151 0 0 1 293 392">
+<GeometryDrawing.Pen><Pen Thickness="13.7" MiterLimit="8" Brush="#FF00AEC7"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+<GeometryDrawing Geometry="F1 M474.3 288.5S449 277.2 398 277s-105.2 13.9 -135.1 13.5c-30 -.3 -38.8 -.3 -56.7 -3.7 0 0 27 9 55.8 11.6 28.7 2.7 95.2 -10.4 128.4 -12.5 34 -2.1 60.4 -2.1 83.8 2.6" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F1 M275 303.2s19.2 1 56 -3c37 -4 63 -9.4 92.1 -10.2s61.2 4.4 68 6.1c0 0 -48.5 -1.3 -68.8 1.6s-73 9.5 -100.7 10.2 -37.3 -3.2 -46.6 -4.7m-80.5 -27.8s51 13.6 97.2 4.7c52.3 -10.2 83 -10 106.4 -10 23.4 -.2 47.9 5.7 47.9 5.7s-96 -100.2 -196.5 -153.3c0 0 -7.5 84.5 -55 152.9" Brush="#FF00AEC7"/>
+<GeometryDrawing Geometry="F1 M274.2 197.5s-1.4 -5.3 -8.3 -4.5c0 0 4.4 -2 6.4 -1 2 1.1 2.4 1.4 2 5.5m-16.8 -9.4s1.5 -.5 2.2 -.3c0 0 1 3.3 3.2 4.5 0 0 -3.8 -.3 -5.4 -4.2m22.2 5a13 13 0 0 0 -8.7 -4.8c-1.8 0 -6 3.5 -6 3.5 -1 -2 -.5 -3.4 -.5 -3.4 2 .2 3.7 1 3.7 1 -.8 -2.6 -2 -3.8 -2 -3.8 4 -1 8.8 2.5 8.8 2.5a17 17 0 0 0 -11 -6.8c-1.2 -.1 -2.7 1.6 -2.7 1.6 -7.8 0 -9.9 4.3 -9.9 4.3 3.3 5.1 10 6.3 10 6.3 -11.8 -1.3 -11.5 8 -11.5 8l10.9 -5.7c-4.2 24.1 -21 35 -22.4 36.3 -1.4 1.4 -.5 3 1.5 3.2 1.1 0 2.5 1 6.2 -3.4a65 65 0 0 0 16.4 -35.4l.2 .2c1.2 2.9 .4 5.4 .6 7.3s4.4 6 4.4 6 2.3 -4.5 2 -7.1c-.5 -2.7 -5.5 -7.6 -5.5 -7.6 7.8 -1.5 8.2 11.6 8.2 11.6 3 -3.5 2.4 -7.3 2.4 -7.3s6.3 -4.6 4.9 -6.4" Brush="#FFFFFFFF"/>
+</DrawingGroup>

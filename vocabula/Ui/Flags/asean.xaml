@@ -1,0 +1,18 @@
+<DrawingGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ClipGeometry="M0,0H640V480H0Z">
+<GeometryDrawing Geometry="M0,0H640V480H0Z" Brush="#00000000"/>
+<GeometryDrawing Geometry="F1 M0 0h640v480H0Z" Brush="#FF0039A6"/>
+<GeometryDrawing Geometry="F1 M176 240A144 144 0 1 0 464 240 144 144 0 1 0 176 240Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F1 M182.7 240A137.3 137.3 0 1 0 457.3 240 137.3 137.3 0 1 0 182.7 240Z" Brush="#FFED2939"/>
+<DrawingGroup Transform="-1,0,0,1,640,0">
+<GeometryDrawing Geometry="F1 M357 240c24 -14.4 35 -43.2 35 -72h-11v1c0 9.6 -1.5 44.6 -27.9 71a106 106 0 0 1 27.9 71v1h11c0 -28.8 -11.5 -57.6 -35 -72" Brush="#FFF9E300"/>
+<GeometryDrawing Geometry="F1 M377.6 169v-1h-11.5v1.4c0 9.6 -2 43.2 -20.7 70.6 19.2 27.4 20.7 61 20.7 70.6v1.4h11.5v-1c0 -9.6 -2.4 -44.6 -27.8 -71a106 106 0 0 0 27.8 -71" Brush="#FFF9E300"/>
+<GeometryDrawing Geometry="F1 m341.1 240l1 -1a130 130 0 0 0 20.1 -69.6V168h-10.5v2c0 10 -1.5 42.2 -14.4 70a182 182 0 0 1 14.4 70v2h10.5v-1.4c0 -9.6 -1 -39.9 -20.1 -69.6" Brush="#FFF9E300"/>
+<GeometryDrawing Geometry="F1 M333.4 240a178 178 0 0 0 14.4 -72h-11v3.4c0 12 -1 41.2 -7.2 68.6a336 336 0 0 1 7.2 68.6v3.4h10.6v-2c0 -10 -1 -43.1 -13.5 -69.5" Brush="#FFF9E300"/>
+<GeometryDrawing Geometry="F1 M325.8 240a331 331 0 0 0 6.7 -68.6V168h-10.6v144h10.6v-3.4c0 -11.5 0 -41.2 -6.7 -68.1" Brush="#FFF9E300"/>
+</DrawingGroup>
+<GeometryDrawing Geometry="F1 M357 240c24 -14.4 35 -43.2 35 -72h-11v1c0 9.6 -1.5 44.6 -27.9 71a106 106 0 0 1 27.9 71v1h11c0 -28.8 -11.5 -57.6 -35 -72" Brush="#FFF9E300"/>
+<GeometryDrawing Geometry="F1 M377.6 169v-1h-11.5v1.4c0 9.6 -2 43.2 -20.7 70.6 19.2 27.4 20.7 61 20.7 70.6v1.4h11.5v-1c0 -9.6 -2.4 -44.6 -27.8 -71a106 106 0 0 0 27.8 -71" Brush="#FFF9E300"/>
+<GeometryDrawing Geometry="F1 m341.1 240l1 -1a130 130 0 0 0 20.1 -69.6V168h-10.5v2c0 10 -1.5 42.2 -14.4 70a182 182 0 0 1 14.4 70v2h10.5v-1.4c0 -9.6 -1 -39.9 -20.1 -69.6" Brush="#FFF9E300"/>
+<GeometryDrawing Geometry="F1 M333.4 240a178 178 0 0 0 14.4 -72h-11v3.4c0 12 -1 41.2 -7.2 68.6a336 336 0 0 1 7.2 68.6v3.4h10.6v-2c0 -10 -1 -43.1 -13.5 -69.5" Brush="#FFF9E300"/>
+<GeometryDrawing Geometry="F1 M325.8 240a331 331 0 0 0 6.7 -68.6V168h-10.6v144h10.6v-3.4c0 -11.5 0 -41.2 -6.7 -68.1" Brush="#FFF9E300"/>
+</DrawingGroup>

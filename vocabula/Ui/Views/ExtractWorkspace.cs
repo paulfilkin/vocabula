@@ -1,0 +1,221 @@
+using System.Globalization;
+using System.Windows;
+using System.Windows.Controls;
+using Vocabula.Ai;
+using Vocabula.Ai.Extraction;
+using Vocabula.Resources;
+using Vocabula.Terminology.Extraction;
+
+namespace Vocabula.Ui.Views;
+
+/// <summary>
+/// The Extract workspace (TDD 4.5, #16): three folding panels side by side, as in the Termbases workspace.  Sources:
+/// Studio projects, files and folders, the languages, the termbase, the run options, the estimate and Run.  Candidates:
+/// the candidates found, for review.  Context: the chosen candidate's forms, translations and segments.  One
+/// <see cref="ExtractionSession"/> holds the sources and the results until the next run or until vocabula closes.
+/// </summary>
+public sealed class ExtractWorkspace : ContentControl
+{
+    private readonly FoldPanel _sourcesPanel, _candidatesPanel, _contextPanel;
+    private readonly Action<string> _status;
+    private CancellationTokenSource? _cancel;
+
+    /// <param name="openSettings">Opens Settings on a page ("Assistant", "TradosCloud").</param>
+    public ExtractWorkspace(OpenTermbases termbases, AppSettings settings, Action<string> status, Action<string> openSettings,
+        Action<OpenTermbase, Terminology.Storage.BatchUndo, string> offerUndo)
+    {
+        Focusable = false;
+        _status = status;
+        Settings = settings;
+        Session = new ExtractionSession(settings.Assistant, settings.Extract);
+        Sources = new ExtractSourcesPanel(this, termbases, openSettings);
+        Context = new ExtractContextPanel(this);
+        Candidates = new ExtractCandidatesPanel(this, offerUndo);
+
+        _sourcesPanel = new FoldPanel { Key = "Sources", Title = Strings.Ex_Sources, Icon = "Open", Side = FoldSide.Start, Size = new GridLength(340), MinSize = 280, CanRemove = true, Body = Sources };
+        _candidatesPanel = new FoldPanel { Key = "Candidates", Title = Strings.Ex_Candidates, Icon = "Extract", Side = FoldSide.Start, MinSize = 420, CanRemove = true, Body = Candidates };
+        _contextPanel = new FoldPanel { Key = "Context", Title = Strings.Ex_Context, Icon = "Info", Side = FoldSide.End, Size = new GridLength(380), MinSize = 280, CanRemove = true, Body = Context };
+        Layout = new FoldLayout(settings, "Extract") { Margin = new Thickness(12) };
+        Layout.SetPanels(_sourcesPanel, _candidatesPanel, _contextPanel);
+        Content = Layout;
+
+        // The workspace's shortcuts, from the table (TDD 4.4), after the focused control has had the key.
+        KeyDown += (_, e) => Shortcuts.Run(e,
+        [
+            ("Extract.Run", () => Sources.RunOrStop()),
+            ("Extract.Accept", () => Candidates.SetState(ReviewState.Accepted)),
+            ("Extract.Reject", () => Candidates.SetState(ReviewState.Rejected)),
+            ("Extract.Edit", () => Candidates.Edit()),
+            ("Extract.Merge", () => Candidates.Merge()),
+            ("Extract.Filter", () => { Bring(_candidatesPanel); Candidates.FocusFilter(); }),
+            ("Extract.AskModel", async () => await Candidates.AskModel(definitions: false)),
+            ("Extract.Definitions", async () => await Candidates.AskModel(definitions: true)),
+            ("Extract.Add", () => Candidates.AddAccepted()),
+        ]);
+    }
+
+    public AppSettings Settings { get; }
+    public ExtractionSession Session { get; }
+    public ExtractSourcesPanel Sources { get; }
+    public ExtractCandidatesPanel Candidates { get; }
+    public ExtractContextPanel Context { get; }
+    public FoldLayout Layout { get; }
+
+    /// <summary>Whether a run or a request to the model is under way.</summary>
+    public bool IsBusy => _cancel is not null;
+
+    /// <summary>A run or a request started or ended: the panels' buttons follow.</summary>
+    public event Action? BusyChanged;
+
+    public void SetStatus(string text) => _status(text);
+
+    private void Bring(FoldPanel panel)
+    {
+        Layout.SetShown(panel, true, focus: false);
+        if (panel.IsFolded) panel.SetFolded(false, byPerson: true);
+    }
+
+    /// <summary>Menu › Panels: shows a panel (open, with the focus in it) or removes it.</summary>
+    public void SetPanelShown(FoldPanel panel, bool shown)
+    {
+        if (!shown)
+        {
+            Layout.SetShown(panel, false);
+            return;
+        }
+        Bring(panel);
+        Dispatcher.BeginInvoke(panel.FocusInside, System.Windows.Threading.DispatcherPriority.Input);
+    }
+
+    /// <summary>The candidate chosen in the list changed: the context follows.</summary>
+    public void ShowCandidate(CandidateRow? row) => Context.Show(row);
+
+    /// <summary>The list changed (a run, a merge, an edit): the candidates and the context are drawn again.</summary>
+    public void Refresh()
+    {
+        Candidates.Rebuild();
+        Context.Show(Candidates.Current);
+    }
+
+    /// <summary>
+    /// Runs work that may call the model: Stop cancels it, the cost so far shows as it goes, and a run over the spending
+    /// limit asks first (<paramref name="estimates"/>).  Returns false when the person declined or it failed.
+    /// </summary>
+    public async Task<bool> Busy(IReadOnlyList<StepEstimate> estimates, Func<IProgress<(RunStage Stage, int Done, int Total)>, CancellationToken, Task> work)
+    {
+        if (IsBusy) return false;
+        var assistant = Settings.Assistant;
+        if (assistant.ExtractionLimit is { } limit && estimates.Sum(e => e.Cost ?? 0) > limit)
+        {
+            var text = string.Format(CultureInfo.CurrentCulture, Strings.Ex_OverLimitAsk,
+                TokenCost.Amount(estimates.Sum(e => e.Cost ?? 0), assistant.Currency), TokenCost.Amount(limit, assistant.Currency));
+            if (MessageDialog.Show(Window.GetWindow(this), text, Strings.Ws_Extract, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
+                return false;
+        }
+        _cancel = new CancellationTokenSource();
+        BusyChanged?.Invoke();
+        var progress = new Progress<(RunStage Stage, int Done, int Total)>(p => Sources.ShowProgress(p.Stage, p.Done, p.Total));
+        try
+        {
+            await work(progress, _cancel.Token);
+            return true;
+        }
+        catch (OperationCanceledException)
+        {
+            SetStatus(Strings.Ex_Stopped);
+            return false;
+        }
+        catch (SourceException ex)
+        {
+            MessageDialog.Show(Window.GetWindow(this), SourceText(ex), Strings.Ws_Extract, MessageBoxButton.OK, MessageBoxImage.Warning, MessageBoxResult.OK);
+            return false;
+        }
+        catch (ChatException ex)
+        {
+            MessageDialog.Show(Window.GetWindow(this), ex.Message, Strings.Ws_Extract, MessageBoxButton.OK, MessageBoxImage.Warning, MessageBoxResult.OK);
+            return false;
+        }
+        finally
+        {
+            _cancel.Dispose();
+            _cancel = null;
+            BusyChanged?.Invoke();
+            Sources.ShowProgress(null, 0, 0);
+            ShowReports();
+        }
+    }
+
+    public void Stop() => _cancel?.Cancel();
+
+    /// <summary>
+    /// Runs work for one of the Assistant's tools (#16, TDD 12.3) as Run does (busy, progress, the cost as it goes), with
+    /// Stop in the workspace or the Assistant pane cancelling it.  Errors go back to the tool, not to a message box; the
+    /// spending limit isn't asked about, as the approval card said it.
+    /// </summary>
+    public async Task RunForTool(Func<IProgress<(RunStage Stage, int Done, int Total)>, CancellationToken, Task> work, CancellationToken cancel)
+    {
+        if (IsBusy) throw new InvalidOperationException("The Extract workspace is busy.");
+        _cancel = CancellationTokenSource.CreateLinkedTokenSource(cancel);
+        BusyChanged?.Invoke();
+        var progress = new Progress<(RunStage Stage, int Done, int Total)>(p => Sources.ShowProgress(p.Stage, p.Done, p.Total));
+        try
+        {
+            await work(progress, _cancel.Token);
+        }
+        finally
+        {
+            _cancel.Dispose();
+            _cancel = null;
+            BusyChanged?.Invoke();
+            Sources.ShowProgress(null, 0, 0);
+            ShowReports();
+        }
+    }
+
+    /// <summary>The panels draw the session again after a tool changed it.</summary>
+    public void FromSession()
+    {
+        Sources.FromSession();
+        Refresh();
+    }
+
+    /// <summary>What the model steps did, in the status bar: dropped answers and the spending limit.</summary>
+    private void ShowReports()
+    {
+        if (Session.Model is not { } model) return;
+        if (model.LimitReached && Settings.Assistant.ExtractionLimit is { } limit)
+            SetStatus(string.Format(CultureInfo.CurrentCulture, Strings.Ex_LimitReached, TokenCost.Amount(limit, Settings.Assistant.Currency)));
+    }
+
+    /// <summary>A source that can't be read, in words: the code's string with its values.</summary>
+    public static string SourceText(SourceException ex)
+    {
+        var format = Strings.ResourceManager.GetString("SrcErr_" + ex.Error, Strings.Culture) ?? ex.Message;
+        return string.Format(CultureInfo.CurrentCulture, format, ex.Values.Select(v => (object)LanguageManager.Data(v)).ToArray());
+    }
+
+    /// <summary>An estimate in words (<see cref="ExtractionTexts.Estimate"/>).</summary>
+    public string EstimateText(IReadOnlyList<StepEstimate> estimates) => ExtractionTexts.Estimate(estimates, Settings.Assistant);
+
+    /// <summary>
+    /// --extract and --extract-select, for check pictures: a source added, the statistics run, and a candidate chosen.
+    /// The model steps are left out.
+    /// </summary>
+    internal async Task RunForCheck(string path, string? select)
+    {
+        Sources.AddPaths([path]);
+        var options = Session.Options;
+        var (candidates, targets, forms) = (options.ModelCandidates, options.ModelTargets, options.ModelBaseForms);
+        options.ModelCandidates = options.ModelTargets = options.ModelBaseForms = false;
+        try
+        {
+            await Busy([], (progress, cancel) => Session.RunAsync(progress, cancel));
+        }
+        finally
+        {
+            (options.ModelCandidates, options.ModelTargets, options.ModelBaseForms) = (candidates, targets, forms);
+        }
+        Refresh();
+        if (select is not null) Candidates.Select(select);
+    }
+}

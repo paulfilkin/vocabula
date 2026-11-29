@@ -1,0 +1,172 @@
+<DrawingGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ClipGeometry="M0,0H640V480H0Z">
+<GeometryDrawing Geometry="M0,0H640V480H0Z" Brush="#00000000"/>
+<DrawingGroup Transform="0.9375,0,0,0.9375,80,0">
+<DrawingGroup>
+<DrawingGroup.ClipGeometry><GeometryGroup FillRule="Nonzero"><PathGeometry FillRule="Nonzero" Figures="M-85.3 0h682.7v512H-85.3Z"/></GeometryGroup></DrawingGroup.ClipGeometry>
+<GeometryDrawing Geometry="F0 M-192 0h896v512h-896Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-192 343.8h896V512h-896Z" Brush="#FFDA0000"/>
+<GeometryDrawing Geometry="F0 M-21.6 351h49v3.3h-49Zm7.3 16.8h3.4v3.3h-3.4Zm41.9 0v3.3h-9.8v-3.4Zm5.2 -16.8h3.4v20h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M52.4 367.7v3.4H33.8v-3.4Zm-34.6 -7.9H21v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M49.6 351H53v20h-3.4Zm-8.4 0h3.3v20h-3.3Zm-44.8 8v3.4h-18V359Zm39.3 0v3.4h-18V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M17.8 359.9H21V371h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M17.8 359.9H21V371h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M17.8 359.9H21V371h-3.3Zm-39.3 0h3.3V371h-3.3Zm28.8 0h3.4V371H7.3Zm-14.3 0h3.4V371H-7Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M9.6 367.7v3.4H-5.5v-3.4Zm1 -8.7v3.4H1V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-102.2 351h49v3.3h-49Zm7.3 16.8h3.4v3.3H-95Zm41.9 0v3.3h-9.8v-3.4Zm5.2 -16.8h3.4v20h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-28.2 367.7v3.4h-18.6v-3.4Zm-34.6 -7.9h3.3v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-31 351h3.4v20H-31Zm-8.4 0h3.3v20h-3.3Zm-44.8 8v3.4h-18V359Zm39.3 0v3.4h-18V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-62.8 359.9h3.3V371h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-62.8 359.9h3.3V371h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-62.8 359.9h3.3V371h-3.3Zm-39.3 0h3.3V371h-3.3Zm28.8 0h3.3V371h-3.3Zm-14.3 0h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-71 367.7v3.4h-15v-3.4Zm1 -8.7v3.4h-9.6V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M58.3 351h49v3.3h-49Zm7.3 16.8H69v3.3h-3.4Zm41.9 0v3.3h-9.8v-3.4Zm5.3 -16.8h3.4v20h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M132.3 367.7v3.4h-18.6v-3.4Zm-34.6 -7.9h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M129.5 351h3.4v20h-3.4Zm-8.4 0h3.4v20H121Zm-44.8 8v3.4h-18V359Zm39.3 0v3.4h-18V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M97.7 359.9h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M97.7 359.9h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M97.7 359.9h3.4V371h-3.4Zm-39.3 0h3.4V371h-3.4Zm28.8 0h3.4V371h-3.4Zm-14.3 0h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M89.6 367.7v3.4H74.4v-3.4Zm1 -8.7v3.4H81V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M622.7 351h49v3.3h-49Zm7.3 16.8h3.4v3.3H630Zm41.9 0v3.3H662v-3.4Zm5.3 -16.8h3.3v20h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M696.7 367.7v3.4H678v-3.4Zm-34.6 -7.9h3.4v11.3H662Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M694 351h3.3v20h-3.4Zm-8.5 0h3.4v20h-3.4Zm-44.8 8v3.4h-18V359Zm39.3 0v3.4h-18V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M662 359.9h3.5V371H662Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M662 359.9h3.5V371H662Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M662 359.9h3.5V371H662Zm-39.2 0h3.4V371h-3.4Zm28.8 0h3.4V371h-3.4Zm-14.3 0h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M654 367.7v3.4h-15.2v-3.4Zm1 -8.7v3.4h-9.6V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M138.7 351h49.1v3.3h-49Zm7.4 16.8h3.3v3.3h-3.3Zm41.8 0v3.3h-9.8v-3.4Zm5.3 -16.8h3.4v20h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M212.8 367.7v3.4h-18.6v-3.4Zm-34.7 -7.9h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M210 351h3.4v20H210Zm-8.5 0h3.4v20h-3.4Zm-44.8 8v3.4h-17.9V359Zm39.3 0v3.4h-17.9V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M178.1 359.9h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M178.1 359.9h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M178.1 359.9h3.4V371h-3.4Zm-39.3 0h3.4V371h-3.4Zm28.8 0h3.4V371h-3.4Zm-14.2 0h3.3V371h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M170 367.7v3.4h-15.1v-3.4Zm1 -8.7v3.4h-9.6V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M219.5 351h49v3.3h-49Zm7.3 16.8h3.4v3.3h-3.4Zm41.9 0v3.3h-9.8v-3.4ZM274 351h3.3v20H274Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M293.5 367.7v3.4h-18.6v-3.4Zm-34.6 -7.9h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M290.7 351h3.4v20h-3.4Zm-8.4 0h3.4v20h-3.4Zm-44.8 8v3.4h-18V359Zm39.3 0v3.4h-18V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M258.9 359.9h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M258.9 359.9h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M258.9 359.9h3.4V371h-3.4Zm-39.3 0h3.3V371h-3.3Zm28.8 0h3.4V371h-3.4Zm-14.3 0h3.4V371H234Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M250.8 367.7v3.4h-15.2v-3.4Zm1 -8.7v3.4H242V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-192 0h896v168.2h-896Z" Brush="#FF239F40"/>
+<GeometryDrawing Geometry="F0 M300.7 351h49v3.3h-49Zm7.3 16.8h3.4v3.3H308Zm41.9 0v3.3H340v-3.4Zm5.3 -16.8h3.3v20h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M374.7 367.7v3.4h-18.6v-3.4Zm-34.6 -7.9h3.4v11.3H340Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M372 351h3.3v20H372Zm-8.5 0h3.4v20h-3.4Zm-44.8 8v3.4h-18V359Zm39.3 0v3.4h-18V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M340 359.9h3.5V371H340Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M340 359.9h3.5V371H340Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M340 359.9h3.5V371H340Zm-39.2 0h3.4V371h-3.4Zm28.8 0h3.4V371h-3.4Zm-14.3 0h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M332 367.7v3.4h-15.2v-3.4Zm1 -8.7v3.4h-9.6V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M381.4 351h49v3.3h-49Zm7.3 16.8h3.4v3.3h-3.4Zm42 0v3.3h-9.9v-3.4Zm5.2 -16.8h3.4v20h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M455.4 367.7v3.4h-18.6v-3.4Zm-34.6 -7.9h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M452.7 351h3.3v20h-3.3Zm-8.5 0h3.4v20h-3.4Zm-44.8 8v3.4h-17.9V359Zm39.3 0v3.4h-17.9V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M420.8 359.9h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M420.8 359.9h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M420.8 359.9h3.4V371h-3.4Zm-39.3 0h3.4V371h-3.4Zm28.8 0h3.4V371h-3.4Zm-14.3 0h3.4V371h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M412.7 367.7v3.4h-15.1v-3.4Zm1 -8.7v3.4H404V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M462.2 351h49v3.3h-49Zm7.3 16.8h3.4v3.3h-3.4Zm41.9 0v3.3h-9.8v-3.4Zm5.2 -16.8h3.4v20h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M536.2 367.7v3.4h-18.6v-3.4Zm-34.7 -7.9h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M533.4 351h3.4v20h-3.4Zm-8.4 0h3.3v20H525Zm-44.8 8v3.4h-18V359Zm39.3 0v3.4h-18V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M501.6 359.9h3.3V371h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M501.6 359.9h3.3V371h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M501.6 359.9h3.3V371h-3.3Zm-39.4 0h3.4V371h-3.4Zm28.9 0h3.3V371h-3.3Zm-14.3 0h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M493.4 367.7v3.4h-15.1v-3.4Zm1 -8.7v3.4h-9.6V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M543.4 351h49v3.3h-49Zm7.3 16.8h3.4v3.3h-3.4Zm41.9 0v3.3h-9.8v-3.4Zm5.2 -16.8h3.4v20h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M617.4 367.7v3.4h-18.6v-3.4Zm-34.6 -7.9h3.3v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M614.6 351h3.4v20h-3.4Zm-8.4 0h3.3v20h-3.3Zm-44.8 8v3.4h-18V359Zm39.3 0v3.4h-18V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M582.8 359.9h3.3V371h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M582.8 359.9h3.3V371h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M582.8 359.9h3.3V371h-3.3Zm-39.3 0h3.3V371h-3.3Zm28.8 0h3.4V371h-3.4Zm-14.3 0h3.4V371H558Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M574.6 367.7v3.4h-15.1v-3.4Zm1 -8.7v3.4H566V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-183.8 351h49v3.3h-49Zm7.3 16.8h3.4v3.3h-3.4Zm42 0v3.3h-9.9v-3.4Zm5.2 -16.8h3.4v20h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-109.8 367.7v3.4h-18.6v-3.4Zm-34.6 -7.9h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-112.5 351h3.3v20h-3.3Zm-8.5 0h3.4v20h-3.4Zm-44.8 8v3.4h-17.9V359Zm39.3 0v3.4h-17.9V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-144.4 359.9h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-144.4 359.9h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-144.4 359.9h3.4V371h-3.4Zm-39.3 0h3.4V371h-3.4Zm28.8 0h3.4V371h-3.4Zm-14.3 0h3.4V371h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-152.5 367.7v3.4h-15.2v-3.4Zm1 -8.7v3.4h-9.6V359Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-21.6 143.4h49v3.4h-49Zm7.3 17h3.4v3.2h-3.4Zm41.9 -.2v3.4h-9.8v-3.4Zm5.2 -16.8h3.4v20.2h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M52.4 160.2v3.4H33.8v-3.4Zm-34.6 -7.9H21v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M49.6 143.4H53v20.2h-3.4Zm-8.4 0h3.3v20.2h-3.3Zm-44.8 8v3.4h-18v-3.3Zm39.3 0v3.4h-18v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M17.8 152.3H21v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M17.8 152.3H21v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M17.8 152.3H21v11.3h-3.3Zm-39.3 0h3.3v11.3h-3.3Zm28.8 0h3.4v11.3H7.3Zm-14.3 0h3.4v11.3H-7Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M9.6 160.2v3.4H-5.5v-3.4Zm1 -8.7v3.3H1v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-102.2 143.4h49v3.4h-49Zm7.3 17h3.4v3.2H-95Zm41.9 -.2v3.4h-9.8v-3.4Zm5.2 -16.8h3.4v20.2h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-28.2 160.2v3.4h-18.6v-3.4Zm-34.6 -7.9h3.3v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-31 143.4h3.4v20.2H-31Zm-8.4 0h3.3v20.2h-3.3Zm-44.8 8v3.4h-18v-3.3Zm39.3 0v3.4h-18v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-62.8 152.3h3.3v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-62.8 152.3h3.3v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-62.8 152.3h3.3v11.3h-3.3Zm-39.3 0h3.3v11.3h-3.3Zm28.8 0h3.3v11.3h-3.3Zm-14.3 0h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-71 160.2v3.4h-15v-3.4Zm1 -8.7v3.3h-9.6v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M58.3 143.4h49v3.4h-49Zm7.3 17H69v3.2h-3.4Zm41.9 -.2v3.4h-9.8v-3.4Zm5.3 -16.8h3.4v20.2h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M132.3 160.2v3.4h-18.6v-3.4Zm-34.6 -7.9h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M129.5 143.4h3.4v20.2h-3.4Zm-8.4 0h3.4v20.2H121Zm-44.8 8v3.4h-18v-3.3Zm39.3 0v3.4h-18v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M97.7 152.3h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M97.7 152.3h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M97.7 152.3h3.4v11.3h-3.4Zm-39.3 0h3.4v11.3h-3.4Zm28.8 0h3.4v11.3h-3.4Zm-14.3 0h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M89.6 160.2v3.4H74.4v-3.4Zm1 -8.7v3.3H81v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M622.7 143.4h49v3.4h-49Zm7.3 17h3.4v3.2H630Zm41.9 -.2v3.4H662v-3.4Zm5.3 -16.8h3.3v20.2h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M696.7 160.2v3.4H678v-3.4Zm-34.6 -7.9h3.4v11.3H662Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M694 143.4h3.3v20.2h-3.4Zm-8.5 0h3.4v20.2h-3.4Zm-44.8 8v3.4h-18v-3.3Zm39.3 0v3.4h-18v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M662 152.3h3.5v11.3H662Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M662 152.3h3.5v11.3H662Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M662 152.3h3.5v11.3H662Zm-39.2 0h3.4v11.3h-3.4Zm28.8 0h3.4v11.3h-3.4Zm-14.3 0h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M654 160.2v3.4h-15.2v-3.4Zm1 -8.7v3.3h-9.6v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M138.7 143.4h49.1v3.4h-49Zm7.4 17h3.3v3.2h-3.3Zm41.8 -.2v3.4h-9.8v-3.4Zm5.3 -16.8h3.4v20.2h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M212.8 160.2v3.4h-18.6v-3.4Zm-34.7 -7.9h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M210 143.4h3.4v20.2H210Zm-8.5 0h3.4v20.2h-3.4Zm-44.8 8v3.4h-17.9v-3.3Zm39.3 0v3.4h-17.9v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M178.1 152.3h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M178.1 152.3h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M178.1 152.3h3.4v11.3h-3.4Zm-39.3 0h3.4v11.3h-3.4Zm28.8 0h3.4v11.3h-3.4Zm-14.2 0h3.3v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M170 160.2v3.4h-15.1v-3.4Zm1 -8.7v3.3h-9.6v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M219.5 143.4h49v3.4h-49Zm7.3 17h3.4v3.2h-3.4Zm41.9 -.2v3.4h-9.8v-3.4Zm5.3 -16.8h3.3v20.2H274Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M293.5 160.2v3.4h-18.6v-3.4Zm-34.6 -7.9h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M290.7 143.4h3.4v20.2h-3.4Zm-8.4 0h3.4v20.2h-3.4Zm-44.8 8v3.4h-18v-3.3Zm39.3 0v3.4h-18v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M258.9 152.3h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M258.9 152.3h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M258.9 152.3h3.4v11.3h-3.4Zm-39.3 0h3.3v11.3h-3.3Zm28.8 0h3.4v11.3h-3.4Zm-14.3 0h3.4v11.3H234Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M250.8 160.2v3.4h-15.2v-3.4Zm1 -8.7v3.3H242v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M300.7 143.4h49v3.4h-49Zm7.3 17h3.4v3.2H308Zm41.9 -.2v3.4H340v-3.4Zm5.3 -16.8h3.3v20.2h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M374.7 160.2v3.4h-18.6v-3.4Zm-34.6 -7.9h3.4v11.3H340Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M372 143.4h3.3v20.2H372Zm-8.5 0h3.4v20.2h-3.4Zm-44.8 8v3.4h-18v-3.3Zm39.3 0v3.4h-18v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M340 152.3h3.5v11.3H340Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M340 152.3h3.5v11.3H340Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M340 152.3h3.5v11.3H340Zm-39.2 0h3.4v11.3h-3.4Zm28.8 0h3.4v11.3h-3.4Zm-14.3 0h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M332 160.2v3.4h-15.2v-3.4Zm1 -8.7v3.3h-9.6v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M381.4 143.4h49v3.4h-49Zm7.3 17h3.4v3.2h-3.4Zm42 -.2v3.4h-9.9v-3.4Zm5.2 -16.8h3.4v20.2h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M455.4 160.2v3.4h-18.6v-3.4Zm-34.6 -7.9h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M452.7 143.4h3.3v20.2h-3.3Zm-8.5 0h3.4v20.2h-3.4Zm-44.8 8v3.4h-17.9v-3.3Zm39.3 0v3.4h-17.9v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M420.8 152.3h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M420.8 152.3h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M420.8 152.3h3.4v11.3h-3.4Zm-39.3 0h3.4v11.3h-3.4Zm28.8 0h3.4v11.3h-3.4Zm-14.3 0h3.4v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M412.7 160.2v3.4h-15.1v-3.4Zm1 -8.7v3.3H404v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M462.2 143.4h49v3.4h-49Zm7.3 17h3.4v3.2h-3.4Zm41.9 -.2v3.4h-9.8v-3.4Zm5.2 -16.8h3.4v20.2h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M536.2 160.2v3.4h-18.6v-3.4Zm-34.7 -7.9h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M533.4 143.4h3.4v20.2h-3.4Zm-8.4 0h3.3v20.2H525Zm-44.8 8v3.4h-18v-3.3Zm39.3 0v3.4h-18v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M501.6 152.3h3.3v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M501.6 152.3h3.3v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M501.6 152.3h3.3v11.3h-3.3Zm-39.4 0h3.4v11.3h-3.4Zm28.9 0h3.3v11.3h-3.3Zm-14.3 0h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M493.4 160.2v3.4h-15.1v-3.4Zm1 -8.7v3.3h-9.6v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M543.4 143.4h49v3.4h-49Zm7.3 17h3.4v3.2h-3.4Zm41.9 -.2v3.4h-9.8v-3.4Zm5.2 -16.8h3.4v20.2h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M617.4 160.2v3.4h-18.6v-3.4Zm-34.6 -7.9h3.3v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M614.6 143.4h3.4v20.2h-3.4Zm-8.4 0h3.3v20.2h-3.3Zm-44.8 8v3.4h-18v-3.3Zm39.3 0v3.4h-18v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M582.8 152.3h3.3v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M582.8 152.3h3.3v11.3h-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M582.8 152.3h3.3v11.3h-3.3Zm-39.3 0h3.3v11.3h-3.3Zm28.8 0h3.4v11.3h-3.4Zm-14.3 0h3.4v11.3H558Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M574.6 160.2v3.4h-15.1v-3.4Zm1 -8.7v3.3H566v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-183.8 143.4h49v3.4h-49Zm7.3 17h3.4v3.2h-3.4Zm42 -.2v3.4h-9.9v-3.4Zm5.2 -16.8h3.4v20.2h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-109.8 160.2v3.4h-18.6v-3.4Zm-34.6 -7.9h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-112.5 143.4h3.3v20.2h-3.3Zm-8.5 0h3.4v20.2h-3.4Zm-44.8 8v3.4h-17.9v-3.3Zm39.3 0v3.4h-17.9v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-144.4 152.3h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-144.4 152.3h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-144.4 152.3h3.4v11.3h-3.4Zm-39.3 0h3.4v11.3h-3.4Zm28.8 0h3.4v11.3h-3.4Zm-14.3 0h3.4v11.3h-3.4Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-152.5 160.2v3.4h-15.2v-3.4Zm1 -8.7v3.3h-9.6v-3.3Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M-68.8 339.5h6V350h-6Zm160.5 0h6V350h-6Zm-283.7 0h6V350h-6Zm81.5 0h6V350h-6Zm80.9 0h6V350h-6Zm40 0h6V350h-6Zm40.9 0h6V350h-6Zm80.4 0h6V350h-6Zm203 0h6.1V350h-6Zm-162.1 0h6V350h-6Zm40 0h6V350h-6Zm40.5 0h6V350h-6Zm40.4 0h6V350h-6Zm323.2 0h6V350h-6Zm-242.7 0h6V350h-6Zm40.8 0h6V350h-6Zm41.3 0h6V350h-6Zm38.8 0h6V350h-6Zm41.3 0h6V350h-6Zm40.4 0h6V350h-6Zm119.7 0h6V350h-6Zm-38.8 0h6V350h-6Zm-808.9 0h6V350h-6Z" Brush="#FFD90000"/>
+<GeometryDrawing Geometry="F0 M-68.8 162.6h6v10.5h-6Zm160.5 0h6v10.5h-6Zm-283.7 0h6v10.5h-6Zm81.5 0h6v10.5h-6Zm80.9 0h6v10.5h-6Zm40 0h6v10.5h-6Zm40.9 0h6v10.5h-6Zm80.4 0h6v10.5h-6Zm203 0h6.1v10.5h-6Zm-162.1 0h6v10.5h-6Zm40 0h6v10.5h-6Zm40.5 0h6v10.5h-6Zm40.4 0h6v10.5h-6Zm323.2 0h6v10.5h-6Zm-242.7 0h6v10.5h-6Zm40.8 0h6v10.5h-6Zm41.3 0h6v10.5h-6Zm38.8 0h6v10.5h-6Zm41.3 0h6v10.5h-6Zm40.4 0h6v10.5h-6Zm119.7 0h6v10.5h-6Zm-38.8 0h6v10.5h-6Zm-808.9 0h6v10.5h-6Z" Brush="#FF239E3F"/>
+<GeometryDrawing Geometry="F0 M279.8 197.5c8.4 10.4 34.5 67.6 -15.7 105.2 -23.7 17.8 -9 18.6 -8.3 21.6 38 -20.1 50.3 -47.5 50 -72 -.2 -24.4 -13.2 -46 -26 -54.8" Brush="#FFDA0000"/>
+<GeometryDrawing Geometry="F0 M284.8 194.8a73.3 73.3 0 0 1 15.7 112.4c27.2 -6 62 -86.4 -15.7 -112.4m-57.6 0a73.3 73.3 0 0 0 -15.6 112.4c-27.3 -6 -62 -86.4 15.6 -112.4" Brush="#FFDA0000"/>
+<GeometryDrawing Geometry="F0 M232.2 197.5c-8.4 10.4 -34.5 67.6 15.7 105.2 23.6 17.8 9 18.6 8.3 21.6 -38 -20.1 -50.3 -47.5 -50 -72 .2 -24.4 13.2 -46 26 -54.8" Brush="#FFDA0000"/>
+<GeometryDrawing Geometry="F0 M304.2 319.1c-14.9 .2 -33.6 -2 -47.5 -9.3 2.3 4.5 4.2 7.3 6.5 11.7 13.2 1.3 31.5 2.8 41 -2.4m-95 0c14.9 .2 33.6 -2 47.5 -9.3 -2.3 4.5 -4.2 7.3 -6.5 11.7 -13.2 1.3 -31.5 2.8 -41 -2.4m27.3 -138.7c3 8 10.9 9.2 19.3 4.5 6.2 3.6 15.7 3.9 19 -4.1 2.5 19.8 -18.3 15 -19 11.2 -7.8 7.5 -22.2 3.2 -19.3 -11.6" Brush="#FFDA0000"/>
+<GeometryDrawing Geometry="F0 m256.4 331.6l7.8 -9 1.1 -120.1 -9.3 -8.2 -9.3 7.8 1.9 121Z" Brush="#FFDA0000"/>
+</DrawingGroup>
+</DrawingGroup>
+</DrawingGroup>

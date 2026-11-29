@@ -1,0 +1,6 @@
+<DrawingGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ClipGeometry="M0,0H640V480H0Z">
+<GeometryDrawing Geometry="M0,0H640V480H0Z" Brush="#00000000"/>
+<GeometryDrawing Geometry="F1 M0 0h640v480H0Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F0 M463.7 480L0 1v478.8ZM176.3 0L640 479V.2Z" Brush="#FFE00000"/>
+<GeometryDrawing Geometry="F0 M27.7 .2h118.6l468.2 479.3H492.2Z" Brush="#FF000001"/>
+</DrawingGroup>

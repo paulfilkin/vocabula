@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The terminology model and termbase storage, with no UI, so the tests can use it as well as the application. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Vocabula.Terminology</RootNamespace>
+    <AssemblyName>Vocabula.Terminology</AssemblyName>
+    <Product>vocabula</Product>
+    <Company>multifarious</Company>
+    <Copyright>© multifarious</Copyright>
+    <Version>0.1.0</Version>
+    <!-- The solution doesn't build the .sdltb helper itself (Vocabula.sln), so that it is built once, through the
+         reference below; without this the reference would skip it as not enabled in the solution configuration. -->
+    <OnlyReferenceAndBuildProjectsEnabledInSolutionConfiguration>false</OnlyReferenceAndBuildProjectsEnabledInSolutionConfiguration>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Its bundled SQLite (e_sqlite3) includes FTS5, which every .ttb file uses. -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+    <!-- Reads .docx, .xlsx and .pptx documents for term extraction (#16). -->
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Vocabula.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Snowball's stop word lists (snowballstem.org, BSD licence), for term extraction (#16). -->
+    <EmbeddedResource Include="Extraction\StopWords\*.txt" LogicalName="StopWords.%(Filename).txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The stream between this library and the 32-bit .sdltb helper, shared so both always agree. -->
+    <Compile Include="..\jet\JetProtocol.cs" Link="Storage\JetProtocol.cs" />
+    <!-- The helper itself (.NET Framework 4.8, x86) is built with the library and copied beside whatever uses it:
+         the application, its installer and the tests. -->
+    <ProjectReference Include="..\jet\Vocabula.Jet.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true"
+                      SetTargetFramework="TargetFramework=net48" GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained"
+                      OutputItemType="Content" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

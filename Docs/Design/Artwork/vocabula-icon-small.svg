@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Vocabula Icon, 16 to 24 px">
+  <title>Vocabula (16 to 24 px)</title>
+  <!-- The small-size drawing: cap and shell 32 units apart (about 1.7 px at 16 px), core about 28 units from the V,
+       outer verticals on x=32 and x=224 and the core's top on y=96, so they fall on whole pixels at 16 px. -->
+  <polygon fill="#0E6E6E" points="128,12 224,64 196,80 128,44 60,80 32,64" />
+  <polygon fill="#0E6E6E" points="32,96 60,112 128,220 196,112 224,96 224,184 128,240 32,184" />
+  <polygon fill="#D97736" points="84,96 172,96 128,168" />
+</svg>

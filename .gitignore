@@ -1,0 +1,35 @@
+# Window pictures the app writes in --screenshot mode for checks.
+/vocabula/shots/
+
+# Shipped installers.  Kept on disk, not in the repository.
+[Rr]eleases/
+
+## Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+artifacts/
+[Ll]ogs/
+
+## Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+.vscode/
+
+## NuGet
+*.nupkg
+packages/
+
+## Local instructions for one computer
+CLAUDE.local.md
+
+## Kept on the development machine, not in the repository
+Docs/Research/
+Docs/Vocabula_Investigation_and_Plan.md
+Docs/Build_Progress_Archive/

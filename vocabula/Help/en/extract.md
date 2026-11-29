@@ -1,0 +1,71 @@
+# Extracting terms
+
+The Extract workspace finds candidate terms in your documents, Trados Studio projects and translation memories, finds their translations in bilingual files, and adds the ones you accept to a termbase.  It works by statistics on its own, and better with an AI model set up in Settings › Assistant.
+
+The workspace has three panels, which fold, widen and close like those of the [Termbases workspace](termbases-workspace.md): **Sources**, **Candidates** and **Context**.
+
+## Sources
+
+Sources come from three sections, each of which folds away and stays as you leave it:
+
+- **Trados Studio projects** lists the projects in each Trados Studio version's projects list on this computer.  Tick projects, or find them with the search box, and choose **Add ticked projects**.
+- **Trados Cloud projects** lists the projects in a Trados Cloud account set up in [Settings › Trados Cloud](settings.md#trados-cloud), newest first, with their status, languages and date; archived projects too.  Tick projects and choose **Add ticked projects**: vocabula downloads each file's newest version and reads it directly.  The files are kept on this computer, so adding the project again downloads only files that have changed since.  **Stop** ends a download.  Choose the account at the top when there is more than one; the circular arrow reads the list again.
+- **Files and folders**: **Add files** takes Studio projects (`.sdlproj`), project and return packages (`.sdlppx`, `.sdlrpx`, read without unpacking them), SDLXLIFF and TMX files, and documents: `.txt`, `.docx`, `.xlsx`, `.pptx`, HTML and XML.  **Add folder** finds the Studio projects in a folder and the folders under it.
+
+**Chosen sources** lists what you added, each with its kind (Studio project, Studio package, SDLXLIFF, TMX, document or Trados Cloud project) and languages.  A TMX file can hold more than two languages; any of them can be the source or the target.  A document has no language of its own: choose it under **Source language**.
+
+Choose the **Source language**, and a **Target language** to find translations, or **None** for terms in one language.  Choose a **Termbase** to compare with: terms already in it are marked, and accepted terms are added to it.
+
+### Options
+
+| Option | What it does |
+|---|---|
+| Fewest occurrences, Most words in a term | A candidate occurs at least this often (2) and has at most this many words (5).  Chinese candidates have 2 to 6 characters. |
+| Segments used for translations | Which segments of a Studio file count when finding translations: translated, approved, signed off or locked; or approved and signed off only.  Translation memories always count. |
+| Find candidates, translations and base forms with the AI model | The AI model's steps, each on or off for a run, for example for a confidential document and a hosted model. |
+| Segments the AI model reads | At most this many segments (1,000) are sent for candidates, each text once, spread evenly through the sources. |
+| Terms sent for translations and base forms | The best candidates up to this number (200) are sent for translations and base forms.  Others can be sent from the Candidates panel. |
+
+Without an AI model, the run uses statistics only: the list is longer and noisier, rare terms often get no translation, and terms keep the form that occurs most often.  The note in Options leads to Settings › Assistant.
+
+### The estimate and Run
+
+Before a run, the panel shows what the AI model's steps will send: requests and tokens, and the cost if you have set the model's prices in [Settings › Assistant](assistant.md#settings), or that a model on this computer is used.  **Run** (F5) finds the candidates; while it runs it becomes **Stop**, and the progress and the cost so far show under it.  A run whose estimate is over your spending limit asks first, and one that reaches the limit stops the AI model there and keeps what it found.
+
+## How candidates are found
+
+- **Statistics:** sequences of one to five words that don't cross punctuation and don't start or end with a common word such as "the" or "of", grouped with their other forms ("ink cartridge", "ink cartridges"), and ranked by a score that favours longer sequences that occur often on their own.
+- **The AI model** reads the segments and lists the terms in them.  Every term it gives must be in the segment it was given for, or it is left out; vocabula counts the occurrences, never the model.
+- **Translations:** in a bilingual source, the words that occur in the same segments as a term are scored, and up to three are suggested.  The AI model then gives the exact translation in up to five segments for each term, and each one must be in that segment's translation.  The translation used most is preferred; the others are variants, and the term is marked as translated more than one way.
+- **Base forms:** the AI model gives the dictionary form (singular, for example), which must be one of the forms in the text.
+
+## Candidates
+
+The list shows each candidate's review state, term, translation, occurrences, the number of documents, its score, what found it (statistics, the AI model, or both) and notes: already in the termbase, translated more than one way, or **Different translation?** when the termbase translates it otherwise.  Click a heading to sort by it.  Filter with the box, choose which to show, and tick **Terms in the termbase** to see those too.
+
+| Command | What it does |
+|---|---|
+| Accept (Alt+A), Reject (Alt+R) | Marks the chosen candidates, and moves on to the next.  Again takes the mark away. |
+| Edit (F2) | The term and translation become boxes in the row.  Enter keeps the change, Esc leaves it. |
+| Merge (Ctrl+M) | Makes the chosen candidates one: the first, with the others' terms as its synonyms. |
+| Ask the AI model | Finds translations and base forms for the chosen candidates. |
+| Draft definitions | Drafts a definition for each chosen candidate. |
+| Add accepted to termbase | Adds the accepted candidates as new entries. |
+
+The AI model commands show their estimate and ask before they send anything.
+
+## Context
+
+The chosen candidate's forms in the text, its translations with their scores and **Use** to choose another, the termbase's entry when it is already there, a draft definition, and the segments it occurs in, with the term marked in the source and the translation marked in the target.
+
+A draft definition says where it came from: a segment of the source that defines the term, or the AI model's own knowledge.  Check it before you keep it.
+
+## Adding to a termbase
+
+**Add accepted to termbase** adds each accepted candidate as a new entry: the term and its merged synonyms in the source language, and the translation in the target language.  Choose which of the termbase's fields get the first context sentence, the draft definition and a status, and the status value; the choices are kept for next time.  Candidates already in the termbase are left out unless they are translated differently.  The entries are added together, and **Undo** in the status bar takes them out again.
+
+The results stay until the next run or until vocabula closes.
+
+## With the Assistant
+
+The [Assistant](assistant.md) can do all of this in conversation, on the same extraction: "Find the terms in the Pump project and translate them into German", "Show me the candidates translated more than one way", "Accept 3, 7 and 12".  It reviews with you rather than for you, and adds to a termbase only when you ask.  Anything that sends requests to a hosted AI model asks first, with the estimate.

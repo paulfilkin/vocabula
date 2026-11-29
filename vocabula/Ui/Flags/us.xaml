@@ -1,0 +1,159 @@
+<DrawingGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ClipGeometry="M0,0H640V480H0Z">
+<GeometryDrawing Geometry="M0,0H640V480H0Z" Brush="#00000000"/>
+<GeometryDrawing Geometry="F1 M0 0h640v480H0" Brush="#FFBD3D44"/>
+<GeometryDrawing Geometry="F1 M0 55.3h640M0 129h640M0 203h640M0 277h640M0 351h640M0 425h640">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF000000"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="37" MiterLimit="8" Brush="#FFFFFFFF"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+<GeometryDrawing Geometry="F1 M0 0h364.8v258.5H0" Brush="#FF192F5D"/>
+<DrawingGroup Transform="1,0,0,1,16,11">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,77,11">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,138,11">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,199,11">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,260,11">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,320,11">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,47,37">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,108,37">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,169,37">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,229,37">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,290,37">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,16,63">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,77,63">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,138,63">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,199,63">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,260,63">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,320,63">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,47,89">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,108,89">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,169,89">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,229,89">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,290,89">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,16,115">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,77,115">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,138,115">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,199,115">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,260,115">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,320,115">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,47,141">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,108,141">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,169,141">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,229,141">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,290,141">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,16,166">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,77,166">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,138,166">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,199,166">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,260,166">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,320,166">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,47,192">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,108,192">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,169,192">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,229,192">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,290,192">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,16,218">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,77,218">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,138,218">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,199,218">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,260,218">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,1,320,218">
+<GeometryDrawing Geometry="F1 m14 0l9 27L0 10h28L5 27Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+</DrawingGroup>

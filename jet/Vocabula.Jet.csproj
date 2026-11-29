@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The .sdltb helper (TDD 3): a 32-bit program, because the Jet 4.0 engine Windows ships is 32-bit only.  It is on
+       .NET Framework 4.8, which comes with Windows 10 and 11 and includes System.Data.OleDb, so it needs no package and
+       no second .NET runtime.  It only moves table rows between a Jet file and a stream; Vocabula does the rest. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+    <RuntimeIdentifier>win-x86</RuntimeIdentifier>
+    <!-- Publishing Vocabula restores every project for win-x64; the helper itself always builds for win-x86. -->
+    <RuntimeIdentifiers>win-x86;win-x64</RuntimeIdentifiers>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Vocabula.Jet</AssemblyName>
+    <RootNamespace>Vocabula.Jet</RootNamespace>
+    <Product>vocabula</Product>
+    <Company>multifarious</Company>
+    <Copyright>© multifarious</Copyright>
+    <Version>0.1.0</Version>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Data" />
+  </ItemGroup>
+
+</Project>

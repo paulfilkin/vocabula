@@ -1,0 +1,4546 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Every user-visible string (TDD 6).  Keys are Component_Purpose.  English only for now; translations go in
+       Strings.<culture>.resx beside this file. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Application -->
+  <data name="App_Name" xml:space="preserve">
+    <value>vocabula</value>
+  </data>
+  <data name="App_Description" xml:space="preserve">
+    <value>ينشئ vocabula قواعد المصطلحات ويحررها ويحوّلها ويشاركها.</value>
+  </data>
+  <data name="Ws_Termbases" xml:space="preserve">
+    <value>قواعد المصطلحات</value>
+  </data>
+  <data name="Ws_Termbases_Text" xml:space="preserve">
+    <value>فتح قواعد المصطلحات من نوع .ttb و.sdltb وإنشاؤها وإدارتها.  غير متوفر بعد.</value>
+  </data>
+  <data name="Ws_Convert" xml:space="preserve">
+    <value>تحويل</value>
+  </data>
+  <data name="Ws_Convert_Text" xml:space="preserve">
+    <value>تحويل المسارد وقواعد المصطلحات بين Excel وCSV وTBX وUTX وTMX وMultiTerm XML.  غير متوفر بعد.</value>
+  </data>
+  <data name="Ws_Extract" xml:space="preserve">
+    <value>استخراج</value>
+  </data>
+  <data name="Ws_Extract_Text" xml:space="preserve">
+    <value>البحث عن مصطلحات مرشحة في المستندات والملفات ثنائية اللغة.  غير متوفر بعد.</value>
+  </data>
+  <data name="Ws_Cloud" xml:space="preserve">
+    <value>السحابة</value>
+  </data>
+  <data name="Ws_Cloud_Text" xml:space="preserve">
+    <value>العمل على قواعد المصطلحات في حساب Trados Cloud.  غير متوفر بعد.</value>
+  </data>
+  <data name="Tb_Open" xml:space="preserve">
+    <value>فتح قاعدة مصطلحات</value>
+  </data>
+  <data name="Tb_OpenTitle" xml:space="preserve">
+    <value>فتح قاعدة مصطلحات</value>
+  </data>
+  <data name="Tb_Filter" xml:space="preserve">
+    <value>قواعد المصطلحات (*.ttb;*.sdltb)|*.ttb;*.sdltb|كل الملفات (*.*)|*.*</value>
+  </data>
+  <data name="Tb_Recent" xml:space="preserve">
+    <value>الأخيرة</value>
+  </data>
+  <data name="Tb_NoRecent" xml:space="preserve">
+    <value>ستظهر هنا قواعد المصطلحات التي تفتحها.</value>
+  </data>
+  <data name="Tb_ForgetRecent" xml:space="preserve">
+    <value>إزالة من هذه القائمة</value>
+  </data>
+  <data name="Tb_EmptyTitle" xml:space="preserve">
+    <value>لا توجد قاعدة مصطلحات مفتوحة</value>
+  </data>
+  <data name="Tb_EmptyText" xml:space="preserve">
+    <value>افتح قاعدة مصطلحات من نوع .ttb أو .sdltb بالزر أعلاه.  قواعد المصطلحات الأخيرة مدرجة أدناه.</value>
+  </data>
+  <data name="Tb_OpenList" xml:space="preserve">
+    <value>قواعد المصطلحات المفتوحة</value>
+  </data>
+  <data name="Tb_OpenCount" xml:space="preserve">
+    <value>قواعد المصطلحات: {0}</value>
+  </data>
+  <data name="Tb_EntryCount" xml:space="preserve">
+    <value>المدخلات: {0:N0}</value>
+  </data>
+  <data name="Tb_UnsavedShort" xml:space="preserve">
+    <value>غير محفوظة</value>
+  </data>
+  <data name="Tb_Converting" xml:space="preserve">
+    <value>جارٍ تحويل {0}… {1:P0}</value>
+  </data>
+  <data name="Tb_KeepChanges" xml:space="preserve">
+    <value>غيّر برنامج آخر الملف {0} منذ أن فتحه vocabula، وفي نسخة vocabula تغييرات غير محفوظة.
+
+هل تريد الاحتفاظ بنسخة vocabula مع تغييراتك؟  عند اختيار «لا» يُفتح الملف كما هو الآن وتُفقد تغييراتك.</value>
+  </data>
+  <data name="Tb_CloseUnsaved" xml:space="preserve">
+    <value>في {0} تغييرات غير محفوظة في ملف.  هل تريد إغلاقها وفقدان هذه التغييرات؟</value>
+  </data>
+  <data name="Tb_SdltbNote" xml:space="preserve">
+    <value>فُتحت من ملف .sdltb.  يعمل vocabula على نسخة منها: تبقى التغييرات في النسخة، وتُفتح معها من جديد، إلى أن تحفظها بتنسيق .ttb أو .sdltb.</value>
+  </data>
+  <data name="Tb_SdltbUnsaved" xml:space="preserve">
+    <value>توجد تغييرات غير محفوظة في ملف.</value>
+  </data>
+  <data name="Tb_SaveAsTtb" xml:space="preserve">
+    <value>حفظ بتنسيق .ttb…</value>
+  </data>
+  <data name="Tb_SaveAsSdltb" xml:space="preserve">
+    <value>حفظ بتنسيق .sdltb…</value>
+  </data>
+  <data name="Tb_SaveTtbTitle" xml:space="preserve">
+    <value>حفظ بتنسيق .ttb</value>
+  </data>
+  <data name="Tb_SaveSdltbTitle" xml:space="preserve">
+    <value>حفظ بتنسيق .sdltb</value>
+  </data>
+  <data name="Tb_TtbFilter" xml:space="preserve">
+    <value>قواعد المصطلحات (*.ttb)|*.ttb</value>
+  </data>
+  <data name="Tb_SdltbFilter" xml:space="preserve">
+    <value>قواعد المصطلحات (*.sdltb)|*.sdltb</value>
+  </data>
+  <data name="Tb_Saving" xml:space="preserve">
+    <value>جارٍ حفظ {0}…</value>
+  </data>
+  <data name="Tb_SavingProgress" xml:space="preserve">
+    <value>جارٍ حفظ {0}… {1:P0}</value>
+  </data>
+  <data name="Tb_Saved" xml:space="preserve">
+    <value>تم حفظ {0}</value>
+  </data>
+  <data name="Tb_SaveFailed" xml:space="preserve">
+    <value>تعذّر حفظ {0}.
+
+{1}</value>
+  </data>
+  <data name="Tb_SaveFailedShort" xml:space="preserve">
+    <value>تعذّر حفظ {0}</value>
+  </data>
+  <data name="Tb_SaveTargetOpen" xml:space="preserve">
+    <value>الملف {0} مفتوح في vocabula.  أغلقه أولاً أو احفظ باسم آخر.</value>
+  </data>
+  <data name="Tb_SourceChanged" xml:space="preserve">
+    <value>غيّر برنامج آخر الملف {0} منذ أن فتحه vocabula.  عند الحفظ تُستبدل هذه التغييرات بقاعدة المصطلحات كما هي في vocabula.
+
+هل تريد الحفظ على أي حال؟</value>
+  </data>
+  <data name="TbErr_JetHelperMissing" xml:space="preserve">
+    <value>الملف {0}، الذي يقرأ ملفات .sdltb ويكتبها، غير موجود.  أعد تثبيت vocabula لاستعادته.</value>
+  </data>
+  <data name="TbErr_SdltbUnreadable" xml:space="preserve">
+    <value>تعذّرت قراءة {0} بوصفه قاعدة مصطلحات .sdltb: {1}</value>
+  </data>
+  <data name="TbErr_SdltbNotWritten" xml:space="preserve">
+    <value>تعذّرت كتابة {0}: {1}</value>
+  </data>
+  <data name="Tb_Stats" xml:space="preserve">
+    <value>المدخلات: {0:N0} · اللغات: {1} · الحقول: {2}</value>
+  </data>
+  <data name="Tb_Languages" xml:space="preserve">
+    <value>اللغات</value>
+  </data>
+  <data name="Tb_Fields" xml:space="preserve">
+    <value>الحقول</value>
+  </data>
+  <data name="Tb_Terms" xml:space="preserve">
+    <value>المصطلحات: {0:N0}</value>
+  </data>
+  <data name="Tb_Close" xml:space="preserve">
+    <value>إغلاق قاعدة المصطلحات هذه</value>
+  </data>
+  <data name="Tb_Opening" xml:space="preserve">
+    <value>جارٍ فتح {0}…</value>
+  </data>
+  <data name="Tb_Opened" xml:space="preserve">
+    <value>تم فتح {0}</value>
+  </data>
+  <data name="Tb_Closed" xml:space="preserve">
+    <value>تم إغلاق {0}</value>
+  </data>
+  <data name="Tb_Missing" xml:space="preserve">
+    <value>لم يعد الملف {0} في مكانه السابق.</value>
+  </data>
+  <data name="Tb_OpenFailed" xml:space="preserve">
+    <value>تعذّر فتح {0}.
+
+{1}</value>
+  </data>
+  <data name="Tb_OpenFailedShort" xml:space="preserve">
+    <value>تعذّر فتح {0}</value>
+  </data>
+  <data name="Br_AllTermbases" xml:space="preserve">
+    <value>كل قواعد المصطلحات المفتوحة</value>
+  </data>
+  <data name="Br_AllHint" xml:space="preserve">
+    <value>اكتب مصطلحاً واضغط Enter للبحث في كل قواعد المصطلحات المفتوحة.</value>
+  </data>
+  <data name="Br_Source" xml:space="preserve">
+    <value>اللغة المصدر</value>
+  </data>
+  <data name="Br_Target" xml:space="preserve">
+    <value>اللغة الهدف</value>
+  </data>
+  <data name="Br_NoTarget" xml:space="preserve">
+    <value>(بلا)</value>
+  </data>
+  <data name="Br_Swap" xml:space="preserve">
+    <value>تبديل اللغة المصدر واللغة الهدف</value>
+  </data>
+  <data name="Br_SearchBox" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Br_SearchTip" xml:space="preserve">
+    <value>اكتب للبحث: تتغير النتائج أثناء الكتابة، ويبحث Enter فوراً.  يعيد Esc إلى القائمة الأبجدية.</value>
+  </data>
+  <data name="Br_Mode" xml:space="preserve">
+    <value>نوع البحث</value>
+  </data>
+  <data name="Br_ModeNormal" xml:space="preserve">
+    <value>يبدأ بـ</value>
+  </data>
+  <data name="Br_ModeExact" xml:space="preserve">
+    <value>مطابق</value>
+  </data>
+  <data name="Br_ModeFuzzy" xml:space="preserve">
+    <value>بحث تقريبي</value>
+  </data>
+  <data name="Br_ModeFullText" xml:space="preserve">
+    <value>بحث في النص الكامل</value>
+  </data>
+  <data name="Br_ModeBest" xml:space="preserve">
+    <value>أفضل تطابق</value>
+  </data>
+  <data name="Br_ModeLinguistic" xml:space="preserve">
+    <value>لغوي</value>
+  </data>
+  <data name="Br_ModePattern" xml:space="preserve">
+    <value>نمط</value>
+  </data>
+  <data name="Br_SearchOptions" xml:space="preserve">
+    <value>خيارات البحث</value>
+  </data>
+  <data name="Br_SearchIn" xml:space="preserve">
+    <value>البحث في</value>
+  </data>
+  <data name="Br_SearchInSource" xml:space="preserve">
+    <value>اللغة المصدر</value>
+  </data>
+  <data name="Br_SearchInAll" xml:space="preserve">
+    <value>كل اللغات</value>
+  </data>
+  <data name="Br_MatchAccents" xml:space="preserve">
+    <value>مطابقة علامات التشكيل</value>
+  </data>
+  <data name="Br_MatchAccentsTip" xml:space="preserve">
+    <value>تُراعى علامات التشكيل في البحث بأفضل تطابق والبحث اللغوي والبحث التقريبي: é لا تجد e.</value>
+  </data>
+  <data name="Br_MatchExact" xml:space="preserve">
+    <value>مطابق</value>
+  </data>
+  <data name="Br_MatchWordForm" xml:space="preserve">
+    <value>صيغة الكلمة</value>
+  </data>
+  <data name="Br_MatchStartsWith" xml:space="preserve">
+    <value>يبدأ بـ</value>
+  </data>
+  <data name="Br_MatchWords" xml:space="preserve">
+    <value>كلمات</value>
+  </data>
+  <data name="Br_MatchContains" xml:space="preserve">
+    <value>يحتوي</value>
+  </data>
+  <data name="Br_MatchSimilar" xml:space="preserve">
+    <value>مشابه {0}%</value>
+  </data>
+  <data name="Br_MatchScore" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Br_PatternError" xml:space="preserve">
+    <value>في النمط خطأ عند الحرف {0}.</value>
+  </data>
+  <data name="Br_List" xml:space="preserve">
+    <value>المصطلحات</value>
+  </data>
+  <data name="Br_IndexCount" xml:space="preserve">
+    <value>المصطلحات ({1}): {0:N0}، بالترتيب الأبجدي</value>
+  </data>
+  <data name="Br_Hits" xml:space="preserve">
+    <value>النتائج: {0:N0}</value>
+  </data>
+  <data name="Br_HitsMax" xml:space="preserve">
+    <value>أول {0:N0} من النتائج</value>
+  </data>
+  <data name="Br_NoHits" xml:space="preserve">
+    <value>لا توجد نتائج</value>
+  </data>
+  <data name="Br_SearchFailed" xml:space="preserve">
+    <value>تعذّر تشغيل البحث؛ التفاصيل في ملف السجل</value>
+  </data>
+  <data name="Br_Back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="Br_Forward" xml:space="preserve">
+    <value>تقدم</value>
+  </data>
+  <data name="Br_History" xml:space="preserve">
+    <value>السجل</value>
+  </data>
+  <data name="Br_EmptyTitle" xml:space="preserve">
+    <value>لا توجد قاعدة مصطلحات مفتوحة</value>
+  </data>
+  <data name="Br_EmptyText" xml:space="preserve">
+    <value>افتح قاعدة مصطلحات في لوحة قواعد المصطلحات لاستعراض مدخلاتها والبحث فيها هنا.</value>
+  </data>
+  <data name="Br_ListHide" xml:space="preserve">
+    <value>إخفاء القائمة</value>
+  </data>
+  <data name="Br_ListShow" xml:space="preserve">
+    <value>إظهار القائمة</value>
+  </data>
+  <data name="Pn_Terms" xml:space="preserve">
+    <value>المصطلحات</value>
+  </data>
+  <data name="Pn_Details" xml:space="preserve">
+    <value>تفاصيل قاعدة المصطلحات</value>
+  </data>
+  <data name="Pn_Show" xml:space="preserve">
+    <value>إظهار {0}</value>
+  </data>
+  <data name="Pn_Fold" xml:space="preserve">
+    <value>طيّ {0}</value>
+  </data>
+  <data name="Pn_Close" xml:space="preserve">
+    <value>إغلاق {0}</value>
+  </data>
+  <data name="Pn_ShowDetails" xml:space="preserve">
+    <value>إظهار تفاصيل قاعدة المصطلحات</value>
+  </data>
+  <data name="Tbd_EmptyTitle" xml:space="preserve">
+    <value>لم تُختر قاعدة مصطلحات</value>
+  </data>
+  <data name="Tbd_EmptyText" xml:space="preserve">
+    <value>اختر قاعدة مصطلحات في لوحة قواعد المصطلحات لعرض لغاتها وحقولها وتفاصيلها الأخرى.</value>
+  </data>
+  <data name="Br_NoEntryTitle" xml:space="preserve">
+    <value>لم يتم تحديد مدخل</value>
+  </data>
+  <data name="Br_NoEntryText" xml:space="preserve">
+    <value>اختر مصطلحاً في القائمة، أو ابحث عنه.</value>
+  </data>
+  <data name="Br_LinkNotFound" xml:space="preserve">
+    <value>"{0}" غير موجود في قاعدة المصطلحات هذه</value>
+  </data>
+  <data name="Br_New" xml:space="preserve">
+    <value>جديد</value>
+  </data>
+  <data name="Br_NewTip" xml:space="preserve">
+    <value>مدخل جديد</value>
+  </data>
+  <data name="Br_Edit" xml:space="preserve">
+    <value>تحرير</value>
+  </data>
+  <data name="Br_EditTip" xml:space="preserve">
+    <value>تحرير هذا المدخل</value>
+  </data>
+  <data name="Br_Duplicate" xml:space="preserve">
+    <value>تكرار</value>
+  </data>
+  <data name="Br_Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Br_DeleteTip" xml:space="preserve">
+    <value>حذف هذا المدخل</value>
+  </data>
+  <data name="Br_DeleteQuestion" xml:space="preserve">
+    <value>هل تريد حذف المدخل {0} ({1})؟
+
+لا يمكن التراجع عن ذلك.</value>
+  </data>
+  <data name="Br_Deleted" xml:space="preserve">
+    <value>تم حذف المدخل {0}</value>
+  </data>
+  <data name="Br_Saved" xml:space="preserve">
+    <value>تم حفظ المدخل {0}</value>
+  </data>
+  <data name="Ed_NewTitle" xml:space="preserve">
+    <value>مدخل جديد</value>
+  </data>
+  <data name="Ed_EditTitle" xml:space="preserve">
+    <value>تحرير المدخل {0}</value>
+  </data>
+  <data name="Ed_Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Ed_SaveTip" xml:space="preserve">
+    <value>حفظ المدخل</value>
+  </data>
+  <data name="Ed_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Ed_CancelTip" xml:space="preserve">
+    <value>الخروج دون حفظ</value>
+  </data>
+  <data name="Ed_AddLanguage" xml:space="preserve">
+    <value>إضافة لغة</value>
+  </data>
+  <data name="Ed_AddTerm" xml:space="preserve">
+    <value>إضافة مصطلح</value>
+  </data>
+  <data name="Ed_AddField" xml:space="preserve">
+    <value>إضافة حقل</value>
+  </data>
+  <data name="Ed_RemoveLanguage" xml:space="preserve">
+    <value>إزالة {0} من هذا المدخل</value>
+  </data>
+  <data name="Ed_RemoveTerm" xml:space="preserve">
+    <value>إزالة هذا المصطلح</value>
+  </data>
+  <data name="Ed_RemoveField" xml:space="preserve">
+    <value>إزالة الحقل {0}</value>
+  </data>
+  <data name="Ed_TermName" xml:space="preserve">
+    <value>مصطلح ({0})</value>
+  </data>
+  <data name="Ed_Yes" xml:space="preserve">
+    <value>نعم</value>
+  </data>
+  <data name="Ed_FileField" xml:space="preserve">
+    <value>الملف: {0}</value>
+  </data>
+  <data name="Ed_AddLink" xml:space="preserve">
+    <value>إضافة إحالة</value>
+  </data>
+  <data name="Ed_AddLinkTip" xml:space="preserve">
+    <value>حدد نصاً في المربع، ثم أضف منه إحالة إلى مصطلح أو صفحة ويب</value>
+  </data>
+  <data name="Ed_RemoveLink" xml:space="preserve">
+    <value>إزالة هذه الإحالة</value>
+  </data>
+  <data name="Ed_LinkSelectFirst" xml:space="preserve">
+    <value>حدد أولاً النص الذي ستكون عليه الإحالة.</value>
+  </data>
+  <data name="Ed_LinkTextMissing" xml:space="preserve">
+    <value>لم يعد هذا النص في الحقل، لذا لن تُحفظ الإحالة ما لم يُكتب النص مجدداً.</value>
+  </data>
+  <data name="Ed_NoFile" xml:space="preserve">
+    <value>لم يتم اختيار ملف</value>
+  </data>
+  <data name="Ed_ChooseFile" xml:space="preserve">
+    <value>اختيار ملف…</value>
+  </data>
+  <data name="Ed_ChooseFileTitle" xml:space="preserve">
+    <value>اختيار ملف لهذا الحقل</value>
+  </data>
+  <data name="Ed_FileFilter" xml:space="preserve">
+    <value>الصور (*.jpg;*.jpeg;*.png;*.gif;*.bmp;*.tif)|*.jpg;*.jpeg;*.png;*.gif;*.bmp;*.tif;*.tiff|كل الملفات (*.*)|*.*</value>
+  </data>
+  <data name="Ed_FileTooBig" xml:space="preserve">
+    <value>{0} كبير جداً.  يمكن أن يصل حجم ملفات قاعدة المصطلحات إلى {1} ميغابايت.</value>
+  </data>
+  <data name="Ed_ChangedElsewhere" xml:space="preserve">
+    <value>غيّر برنامج آخر هذا المدخل منذ أن بدأت تحريره.
+
+هل تريد حفظ نسختك بدلاً منه؟  اختر لا لمتابعة التحرير؛ لن تضيع التغييرات الأخرى إلا عند الحفظ.</value>
+  </data>
+  <data name="Ed_DeletedElsewhere" xml:space="preserve">
+    <value>حذف برنامج آخر هذا المدخل منذ أن بدأت تحريره.
+
+هل تريد حفظ نسختك كمدخل جديد؟</value>
+  </data>
+  <data name="Ln_Title" xml:space="preserve">
+    <value>إضافة إحالة</value>
+  </data>
+  <data name="Ln_Prompt" xml:space="preserve">
+    <value>إلى أين يجب أن يحيل "{0}"؟</value>
+  </data>
+  <data name="Ln_ToTerm" xml:space="preserve">
+    <value>إلى مصطلح في قاعدة المصطلحات هذه</value>
+  </data>
+  <data name="Ln_ToWeb" xml:space="preserve">
+    <value>إلى صفحة ويب</value>
+  </data>
+  <data name="Ln_Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Ln_Term" xml:space="preserve">
+    <value>المصطلح</value>
+  </data>
+  <data name="Ln_Address" xml:space="preserve">
+    <value>عنوان الويب</value>
+  </data>
+  <data name="Ln_Add" xml:space="preserve">
+    <value>إضافة إحالة</value>
+  </data>
+  <data name="Ln_BadAddress" xml:space="preserve">
+    <value>اكتب عنوان ويب كاملاً يبدأ بـ https:// (أو http://، أو mailto:).</value>
+  </data>
+  <data name="Ln_NoSuchTerm" xml:space="preserve">
+    <value>"{0}" ليس من مصطلحات {1} في قاعدة المصطلحات هذه.</value>
+  </data>
+  <data name="Ed_AtEntry" xml:space="preserve">
+    <value>المدخل</value>
+  </data>
+  <data name="Ed_SaveFailed" xml:space="preserve">
+    <value>تعذّر حفظ المدخل.
+
+{0}</value>
+  </data>
+  <data name="Ed_DiscardQuestion" xml:space="preserve">
+    <value>هل تريد مغادرة هذا المدخل دون حفظ تغييراتك؟</value>
+  </data>
+  <data name="Ed_SaveQuestion" xml:space="preserve">
+    <value>هل تريد حفظ تغييراتك على المدخل الذي تحرره؟</value>
+  </data>
+  <data name="Pr_NoTerms" xml:space="preserve">
+    <value>يحتاج المدخل إلى مصطلح واحد على الأقل.</value>
+  </data>
+  <data name="Pr_UnknownLanguage" xml:space="preserve">
+    <value>لا تحتوي قاعدة المصطلحات على اللغة {0}.</value>
+  </data>
+  <data name="Pr_EmptyTerm" xml:space="preserve">
+    <value>أحد مصطلحات {0} فارغ: اكتبه أو أزله.</value>
+  </data>
+  <data name="Pr_MissingField" xml:space="preserve">
+    <value>الحقل {0} إلزامي في {1}.</value>
+  </data>
+  <data name="Pr_RepeatedField" xml:space="preserve">
+    <value>يمكن أن يظهر الحقل {0} مرة واحدة فقط في {1}.</value>
+  </data>
+  <data name="Pr_NotInPicklist" xml:space="preserve">
+    <value>"{1}" ليس من قيم الحقل {0}.</value>
+  </data>
+  <data name="Pr_NotANumber" xml:space="preserve">
+    <value>يجب أن تكون قيمة {0} رقماً، لا "{1}".</value>
+  </data>
+  <data name="Pr_NotADate" xml:space="preserve">
+    <value>يجب أن تكون قيمة {0} تاريخاً، لا "{1}".</value>
+  </data>
+  <data name="Pr_EmptyField" xml:space="preserve">
+    <value>الحقل {0} فارغ: املأه أو أزله.</value>
+  </data>
+  <data name="Pr_FieldNotInStructure" xml:space="preserve">
+    <value>الحقل {0} ليس جزءاً من بنية قاعدة المصطلحات في {1}.  سيُحتفظ به كما هو.</value>
+  </data>
+  <data name="Entry_Number" xml:space="preserve">
+    <value>المدخل {0}</value>
+  </data>
+  <data name="Entry_Class" xml:space="preserve">
+    <value>الفئة {0}</value>
+  </data>
+  <data name="Entry_LinkTip" xml:space="preserve">
+    <value>الانتقال إلى {0}</value>
+  </data>
+  <data name="Entry_Created" xml:space="preserve">
+    <value>أنشأه {0}، {1}</value>
+  </data>
+  <data name="Entry_Modified" xml:space="preserve">
+    <value>غيّره {0}، {1}</value>
+  </data>
+  <data name="FieldType_Text" xml:space="preserve">
+    <value>نص</value>
+  </data>
+  <data name="FieldType_Number" xml:space="preserve">
+    <value>رقم</value>
+  </data>
+  <data name="FieldType_Date" xml:space="preserve">
+    <value>تاريخ</value>
+  </data>
+  <data name="FieldType_Boolean" xml:space="preserve">
+    <value>نعم أو لا</value>
+  </data>
+  <data name="FieldType_Multimedia" xml:space="preserve">
+    <value>وسائط متعددة</value>
+  </data>
+  <data name="FieldType_PicklistCount" xml:space="preserve">
+    <value>قائمة انتقاء (عدد القيم: {0})</value>
+  </data>
+  <data name="Assistant_Title" xml:space="preserve">
+    <value>المساعد</value>
+  </data>
+  <data name="Assistant_Toggle" xml:space="preserve">
+    <value>إظهار المساعد أو إخفاؤه</value>
+  </data>
+  <data name="Menu_Tooltip" xml:space="preserve">
+    <value>القائمة</value>
+  </data>
+  <data name="Opt_Theme" xml:space="preserve">
+    <value>السمة</value>
+  </data>
+  <data name="Opt_ThemeSystem" xml:space="preserve">
+    <value>مطابقة Windows</value>
+  </data>
+  <data name="Opt_ThemeLight" xml:space="preserve">
+    <value>فاتح</value>
+  </data>
+  <data name="Opt_ThemeDark" xml:space="preserve">
+    <value>داكن</value>
+  </data>
+  <data name="Lang_Title" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Lang_System" xml:space="preserve">
+    <value>مطابقة Windows</value>
+  </data>
+  <data name="Lang_Restart" xml:space="preserve">
+    <value>لغة vocabula عند تشغيله في المرة القادمة: {0}.  هل تريد إعادة التشغيل الآن؟</value>
+  </data>
+  <data name="Opt_UserName" xml:space="preserve">
+    <value>الاسم الذي يُكتب في سجل المدخلات التي تنشئها وتغيّرها:</value>
+  </data>
+  <data name="Common_OK" xml:space="preserve">
+    <value>موافق</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>نعم</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>لا</value>
+  </data>
+  <data name="Menu_About" xml:space="preserve">
+    <value>حول vocabula</value>
+  </data>
+  <data name="Menu_Exit" xml:space="preserve">
+    <value>خروج</value>
+  </data>
+  <data name="Status_Ready" xml:space="preserve">
+    <value>جاهز</value>
+  </data>
+  <data name="Status_Version" xml:space="preserve">
+    <value>الإصدار {0}</value>
+  </data>
+  <data name="Status_Termbase" xml:space="preserve">
+    <value>قاعدة المصطلحات: {0}</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>حول vocabula</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>الإصدار {0}</value>
+  </data>
+  <data name="About_Copyright" xml:space="preserve">
+    <value>© {0} multifarious</value>
+  </data>
+  <data name="About_Support" xml:space="preserve">
+    <value>multifarious.filkin.com</value>
+  </data>
+  <data name="About_Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>حدث خطأ: {0}
+
+التفاصيل في ملف السجل.</value>
+  </data>
+  <data name="Menu_CheckUpdates" xml:space="preserve">
+    <value>التحقق من وجود تحديثات…</value>
+  </data>
+  <data name="Menu_Panels" xml:space="preserve">
+    <value>اللوحات</value>
+  </data>
+  <data name="Opt_Title" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="Opt_General" xml:space="preserve">
+    <value>عام</value>
+  </data>
+  <data name="Opt_Updates" xml:space="preserve">
+    <value>التحديثات</value>
+  </data>
+  <data name="Opt_WhenToCheck" xml:space="preserve">
+    <value>وقت التحقق</value>
+  </data>
+  <data name="Opt_CheckAtStart" xml:space="preserve">
+    <value>التحقق من وجود تحديثات عند بدء تشغيل vocabula</value>
+  </data>
+  <data name="Opt_CheckManually" xml:space="preserve">
+    <value>التحقق عند الطلب فقط (القائمة › التحقق من وجود تحديثات…)</value>
+  </data>
+  <data name="Opt_WhichReleases" xml:space="preserve">
+    <value>الإصدارات المطلوبة</value>
+  </data>
+  <data name="Opt_Stable" xml:space="preserve">
+    <value>الإصدارات المستقرة</value>
+  </data>
+  <data name="Opt_Beta" xml:space="preserve">
+    <value>الإصدارات التجريبية أيضاً (إصدارات مبكرة قد تحتوي على مشكلات)</value>
+  </data>
+  <data name="Opt_CheckNow" xml:space="preserve">
+    <value>التحقق الآن</value>
+  </data>
+  <data name="Opt_UpdatesStatus" xml:space="preserve">
+    <value>هذا هو vocabula {0}.  {1}  تأتي التحديثات من multifarious.filkin.com، ويُتحقق من كل تحديث بمطابقته مع توقيع الناشر قبل تثبيته.</value>
+  </data>
+  <data name="Opt_LastChecked" xml:space="preserve">
+    <value>آخر تحقق: {0}.</value>
+  </data>
+  <data name="Opt_NotChecked" xml:space="preserve">
+    <value>لم يتم التحقق بعد.</value>
+  </data>
+  <data name="Opt_Pages" xml:space="preserve">
+    <value>صفحات الإعدادات</value>
+  </data>
+  <data name="Opt_Zoom" xml:space="preserve">
+    <value>التكبير</value>
+  </data>
+  <data name="Zoom_Level" xml:space="preserve">
+    <value>التكبير {0:P0}</value>
+  </data>
+  <data name="Opt_ZoomLevel" xml:space="preserve">
+    <value>تكبير كل ما يقع أسفل الشريط العلوي</value>
+  </data>
+  <data name="Opt_ZoomReset" xml:space="preserve">
+    <value>إعادة التعيين إلى 100%</value>
+  </data>
+  <data name="Opt_ZoomNote" xml:space="preserve">
+    <value>في النافذة الرئيسية: {0} و{1} للتكبير والتصغير، و{2} للعودة إلى 100%، ويمكن التكبير أيضًا بالضغط على Ctrl مع عجلة الماوس.</value>
+  </data>
+  <data name="Opt_Accessibility" xml:space="preserve">
+    <value>إمكانية الوصول</value>
+  </data>
+  <data name="Opt_TextSize" xml:space="preserve">
+    <value>حجم النص</value>
+  </data>
+  <data name="Opt_FollowTextSize" xml:space="preserve">
+    <value>اتباع حجم النص في Windows</value>
+  </data>
+  <data name="Opt_TextSizeNote" xml:space="preserve">
+    <value>حجم النص في Windows الآن {0:P0} (في Windows: الإعدادات › إمكانية الوصول › حجم النص). عند تشغيل هذا الخيار، يُضرب في التكبير.</value>
+  </data>
+  <data name="Upd_Title" xml:space="preserve">
+    <value>تحديث البرنامج</value>
+  </data>
+  <data name="Upd_Notice" xml:space="preserve">
+    <value>يتوفر تحديث</value>
+  </data>
+  <data name="Upd_NoticeTip" xml:space="preserve">
+    <value>يتوفر vocabula {0}.  انقر لتنزيله وتثبيته.</value>
+  </data>
+  <data name="Upd_NoticeRequiredTip" xml:space="preserve">
+    <value>vocabula {0} مطلوب: لم يعد هذا الإصدار مدعوماً.  انقر لتنزيله وتثبيته.</value>
+  </data>
+  <data name="Upd_Checking" xml:space="preserve">
+    <value>جارٍ التحقق من وجود تحديثات…</value>
+  </data>
+  <data name="Upd_UpToDate" xml:space="preserve">
+    <value>لديك أحدث إصدار من vocabula ({0}).</value>
+  </data>
+  <data name="Upd_CheckFailed" xml:space="preserve">
+    <value>تعذّر على vocabula التحقق من وجود تحديثات: {0}</value>
+  </data>
+  <data name="Upd_Installing" xml:space="preserve">
+    <value>جارٍ تثبيت التحديث: سيُغلق vocabula ثم يُعاد تشغيله.</value>
+  </data>
+  <data name="Upd_Cancelled" xml:space="preserve">
+    <value>تم إلغاء التحديث.  تحقق من وجود تحديثات مرة أخرى عندما تكون مستعداً.</value>
+  </data>
+  <data name="Upd_Heading" xml:space="preserve">
+    <value>الإصدار {0} من vocabula</value>
+  </data>
+  <data name="Upd_HeadingRequired" xml:space="preserve">
+    <value>الإصدار {0} من vocabula مطلوب</value>
+  </data>
+  <data name="Upd_AvailableText" xml:space="preserve">
+    <value>يتوفر تحديث للتنزيل والتثبيت.  إصدارك الحالي هو {0}.</value>
+  </data>
+  <data name="Upd_RequiredText" xml:space="preserve">
+    <value>إصدارك الحالي هو {0}، ولم يعد مدعوماً.  ثبّت هذا الإصدار لمتابعة استخدام vocabula.</value>
+  </data>
+  <data name="Upd_Published" xml:space="preserve">
+    <value>{0}  نُشر في {1}.</value>
+  </data>
+  <data name="Upd_Beta" xml:space="preserve">
+    <value>{0}  هذا إصدار تجريبي: إصدار مبكر قد يحتوي على مشكلات.</value>
+  </data>
+  <data name="Upd_InstallNote" xml:space="preserve">
+    <value>يحصل زر تنزيل وتثبيت على التحديث ويتحقق من أنه الإصدار الأصلي.  إذا كانت في أحد المدخلات تغييرات غير محفوظة فستُسأل عنها كما يحدث عند الإغلاق، ثم يُغلق vocabula ويُحدَّث ويُعاد تشغيله.</value>
+  </data>
+  <data name="Upd_Install" xml:space="preserve">
+    <value>تنزيل وتثبيت ({0})</value>
+  </data>
+  <data name="Upd_Later" xml:space="preserve">
+    <value>لاحقاً</value>
+  </data>
+  <data name="Upd_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Upd_Megabytes" xml:space="preserve">
+    <value>{0} ميغابايت</value>
+  </data>
+  <data name="Upd_Downloading" xml:space="preserve">
+    <value>جارٍ التنزيل…</value>
+  </data>
+  <data name="Upd_DownloadingProgress" xml:space="preserve">
+    <value>جارٍ التنزيل… {0}% ({1} من {2})</value>
+  </data>
+  <data name="Upd_Verifying" xml:space="preserve">
+    <value>جارٍ التحقق من أنه الإصدار الأصلي…</value>
+  </data>
+  <data name="Upd_Verified" xml:space="preserve">
+    <value>تم التحقق.</value>
+  </data>
+  <data name="Upd_DownloadCancelled" xml:space="preserve">
+    <value>تم إلغاء التنزيل.</value>
+  </data>
+  <data name="Upd_CantInstall" xml:space="preserve">
+    <value>لا يمكن تثبيت التحديث: {0}  لم يتم تغيير أي شيء.</value>
+  </data>
+  <data name="Upd_WhatsNew" xml:space="preserve">
+    <value>ما الجديد</value>
+  </data>
+  <data name="Upd_NoNotes" xml:space="preserve">
+    <value>لم تُنشر ملاحظات إصدار مع هذا الإصدار.</value>
+  </data>
+  <data name="Upd_NotesLink" xml:space="preserve">
+    <value>ملاحظات الإصدار</value>
+  </data>
+  <data name="Upd_ErrInvalidVersion" xml:space="preserve">
+    <value>أرسل خادم التحديثات رقم إصدار غير صالح.</value>
+  </data>
+  <data name="Upd_ErrNoAnswer" xml:space="preserve">
+    <value>لم يستجب خادم التحديثات في الوقت المحدد.</value>
+  </data>
+  <data name="Upd_ErrConnection" xml:space="preserve">
+    <value>تعذّر الوصول إلى خادم التحديثات ({0}).</value>
+  </data>
+  <data name="Upd_ErrServerStatus" xml:space="preserve">
+    <value>ردّ خادم التحديثات بالحالة {0} {1}.</value>
+  </data>
+  <data name="Upd_ErrIncomplete" xml:space="preserve">
+    <value>ردّ خادم التحديثات غير مكتمل.</value>
+  </data>
+  <data name="Upd_ErrOtherProduct" xml:space="preserve">
+    <value>وصف خادم التحديثات منتجاً آخر ({0}).</value>
+  </data>
+  <data name="Upd_ErrDownloadNotOnServer" xml:space="preserve">
+    <value>عنوان التنزيل ليس على خادم التحديثات.</value>
+  </data>
+  <data name="Upd_ErrDownloadStatus" xml:space="preserve">
+    <value>فشل التنزيل: {0} {1}.</value>
+  </data>
+  <data name="Upd_ErrSizeWrong" xml:space="preserve">
+    <value>حجم الملف غير صحيح (المتوقع {0} بايت، والفعلي {1}).</value>
+  </data>
+  <data name="Upd_ErrSizeTooLong" xml:space="preserve">
+    <value>حجم الملف غير صحيح (يتجاوز الحجم المتوقع البالغ {0} بايت).</value>
+  </data>
+  <data name="Upd_ErrFileMissing" xml:space="preserve">
+    <value>الملف الذي تم تنزيله مفقود.</value>
+  </data>
+  <data name="Upd_ErrHashMismatch" xml:space="preserve">
+    <value>قيمة SHA-256 للملف لا تطابق الإصدار.</value>
+  </data>
+  <data name="Upd_ErrUnknownKey" xml:space="preserve">
+    <value>الإصدار موقّع بمفتاح لا يعرفه هذا الإصدار من vocabula ({0}).  نزّل التحديث من multifarious.filkin.com بدلاً من ذلك.</value>
+  </data>
+  <data name="Upd_ErrSignatureNotBase64" xml:space="preserve">
+    <value>توقيع الإصدار ليس بتنسيق Base64 صالح.</value>
+  </data>
+  <data name="Upd_ErrSignatureBad" xml:space="preserve">
+    <value>لم يجتز توقيع الإصدار التحقق.</value>
+  </data>
+  <data name="Upd_ErrSignatureUnchecked" xml:space="preserve">
+    <value>تعذّر التحقق من توقيع الإصدار ({0}).</value>
+  </data>
+  <data name="TbErr_NotFound" xml:space="preserve">
+    <value>لم يُعثر على {0}.</value>
+  </data>
+  <data name="TbErr_AlreadyExists" xml:space="preserve">
+    <value>يوجد بالفعل ملف باسم {0}.</value>
+  </data>
+  <data name="TbErr_NotATermbase" xml:space="preserve">
+    <value>الملف {0} ليس قاعدة مصطلحات يستطيع vocabula فتحها ({1}).</value>
+  </data>
+  <data name="TbErr_MissingTables" xml:space="preserve">
+    <value>الملف {0} ليس قاعدة مصطلحات: تنقصه جداول موجودة في كل قاعدة مصطلحات ({1}).</value>
+  </data>
+  <data name="TbErr_NoDefinition" xml:space="preserve">
+    <value>لا يحتوي الملف {0} على تعريف قاعدة مصطلحات.</value>
+  </data>
+  <data name="TbErr_DefinitionUnreadable" xml:space="preserve">
+    <value>يحتوي الملف {0} على تعريف قاعدة مصطلحات لا يستطيع vocabula قراءته ({1}).</value>
+  </data>
+  <data name="TbErr_DefinitionIncomplete" xml:space="preserve">
+    <value>يحتوي الملف {0} على تعريف قاعدة مصطلحات لا يستطيع vocabula قراءته: لا يوجد فيه العنصر {1}.</value>
+  </data>
+  <data name="TbErr_EntryLocked" xml:space="preserve">
+    <value>المدخل {0} مقفل لدى برنامج آخر.</value>
+  </data>
+  <data name="TbErr_EntryChanged" xml:space="preserve">
+    <value>غيّر برنامج آخر المدخل {0}.</value>
+  </data>
+  <data name="TbErr_EntryDeleted" xml:space="preserve">
+    <value>حذف برنامج آخر المدخل {0}.</value>
+  </data>
+  <data name="TbErr_NoIndex" xml:space="preserve">
+    <value>لا يوجد في قاعدة المصطلحات فهرس للغة {0} ({1}).</value>
+  </data>
+  <data name="TbWarn_NoSchema" xml:space="preserve">
+    <value>لا يحتوي تعريف قاعدة المصطلحات على مخطط؛ قد لا تتمكن برامج أخرى من فتح قاعدة المصطلحات.</value>
+  </data>
+  <data name="TbWarn_LanguageWithoutIndex" xml:space="preserve">
+    <value>اللغة {0} ({1}) موجودة في تعريف قاعدة المصطلحات، لكن ليس لها فهرس.</value>
+  </data>
+  <data name="TbWarn_NoName" xml:space="preserve">
+    <value>ليس لقاعدة المصطلحات اسم؛ قد تعرضها برامج أخرى دون اسم.</value>
+  </data>
+  <data name="Br_View" xml:space="preserve">
+    <value>العرض</value>
+  </data>
+  <data name="Br_ViewTerms" xml:space="preserve">
+    <value>المصطلحات فقط</value>
+  </data>
+  <data name="Br_ViewTermFields" xml:space="preserve">
+    <value>المصطلحات وحقول المصطلحات</value>
+  </data>
+  <data name="Br_ViewFull" xml:space="preserve">
+    <value>المدخل كاملًا</value>
+  </data>
+  <data name="Br_Layout" xml:space="preserve">
+    <value>التخطيط</value>
+  </data>
+  <data name="Br_LayoutTip" xml:space="preserve">
+    <value>مكان حقول المدخل وطريقة ترتيب اللغات</value>
+  </data>
+  <data name="Br_PlaceAbove" xml:space="preserve">
+    <value>فوق اللغات</value>
+  </data>
+  <data name="Br_PlaceBelow" xml:space="preserve">
+    <value>تحت اللغات</value>
+  </data>
+  <data name="Br_PlaceBeside" xml:space="preserve">
+    <value>بجانب اللغات</value>
+  </data>
+  <data name="Br_PlaceOff" xml:space="preserve">
+    <value>إيقاف (تُعرض عند الطلب)</value>
+  </data>
+  <data name="Br_SideBySide" xml:space="preserve">
+    <value>اللغة المصدر واللغة الهدف جنبًا إلى جنب</value>
+  </data>
+  <data name="Br_SourceTargetOnly" xml:space="preserve">
+    <value>اللغة المصدر واللغة الهدف فقط</value>
+  </data>
+  <data name="Br_Compact" xml:space="preserve">
+    <value>تباعد مضغوط</value>
+  </data>
+  <data name="Entry_Fields" xml:space="preserve">
+    <value>حقول المدخل</value>
+  </data>
+  <data name="Entry_FieldCount" xml:space="preserve">
+    <value>الحقول: {0}</value>
+  </data>
+  <data name="Entry_TermCount" xml:space="preserve">
+    <value>المصطلحات: {0}</value>
+  </data>
+  <data name="Entry_TermFields" xml:space="preserve">
+    <value>حقول {0}</value>
+  </data>
+  <data name="Entry_FoldTip" xml:space="preserve">
+    <value>طي (Enter أو مسافة)</value>
+  </data>
+  <data name="Entry_UnfoldTip" xml:space="preserve">
+    <value>إظهار (Enter أو مسافة)</value>
+  </data>
+  <data name="Opt_EntryView" xml:space="preserve">
+    <value>عرض المدخل</value>
+  </data>
+  <data name="Opt_EntryViewNote" xml:space="preserve">
+    <value>يقدم شريط أدوات المدخل في لوحة المصطلحات الخيارات نفسها، في قائمة العرض وقائمة التخطيط. تُحفظ الأقسام المطوية حسب اللغة، لكل المدخلات.</value>
+  </data>
+  <data name="Br_DeleteKey" xml:space="preserve">
+    <value>{0} في القائمة</value>
+  </data>
+  <data name="Key_Tip" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Key_Ctrl" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="Key_Shift" xml:space="preserve">
+    <value>Shift</value>
+  </data>
+  <data name="Key_Alt" xml:space="preserve">
+    <value>Alt</value>
+  </data>
+  <data name="Key_Del" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="Key_Ins" xml:space="preserve">
+    <value>Ins</value>
+  </data>
+  <data name="Key_Esc" xml:space="preserve">
+    <value>Esc</value>
+  </data>
+  <data name="Key_Left" xml:space="preserve">
+    <value>السهم الأيسر</value>
+  </data>
+  <data name="Key_Right" xml:space="preserve">
+    <value>السهم الأيمن</value>
+  </data>
+  <data name="Key_Up" xml:space="preserve">
+    <value>السهم لأعلى</value>
+  </data>
+  <data name="Key_Down" xml:space="preserve">
+    <value>السهم لأسفل</value>
+  </data>
+  <data name="Key_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Key_End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Key_PageUp" xml:space="preserve">
+    <value>Page Up</value>
+  </data>
+  <data name="Key_PageDown" xml:space="preserve">
+    <value>Page Down</value>
+  </data>
+  <data name="Key_Backspace" xml:space="preserve">
+    <value>Backspace</value>
+  </data>
+  <data name="Key_Plus" xml:space="preserve">
+    <value>علامة الجمع</value>
+  </data>
+  <data name="Key_Minus" xml:space="preserve">
+    <value>علامة الطرح</value>
+  </data>
+  <data name="Kb_Title" xml:space="preserve">
+    <value>اختصارات لوحة المفاتيح</value>
+  </data>
+  <data name="Kb_Search" xml:space="preserve">
+    <value>البحث في الاختصارات</value>
+  </data>
+  <data name="Kb_ResetAll" xml:space="preserve">
+    <value>إعادة تعيين الكل</value>
+  </data>
+  <data name="Kb_AllReset" xml:space="preserve">
+    <value>عادت كل الاختصارات إلى قيمها الافتراضية. يحتفظ بها زر موافق.</value>
+  </data>
+  <data name="Kb_ScopeWindow" xml:space="preserve">
+    <value>في كل مكان</value>
+  </data>
+  <data name="Kb_ScopeTermbases" xml:space="preserve">
+    <value>مساحة عمل قواعد المصطلحات</value>
+  </data>
+  <data name="Kb_ScopeTermsList" xml:space="preserve">
+    <value>قائمة المصطلحات</value>
+  </data>
+  <data name="Kb_ScopeEditor" xml:space="preserve">
+    <value>محرر المدخلات</value>
+  </data>
+  <data name="Kb_Change" xml:space="preserve">
+    <value>تغيير</value>
+  </data>
+  <data name="Kb_ChangeFor" xml:space="preserve">
+    <value>تغيير اختصار {0}</value>
+  </data>
+  <data name="Kb_Reset" xml:space="preserve">
+    <value>إعادة تعيين</value>
+  </data>
+  <data name="Kb_ResetFor" xml:space="preserve">
+    <value>إعادة تعيين اختصار {0}</value>
+  </data>
+  <data name="Kb_Remove" xml:space="preserve">
+    <value>إزالة</value>
+  </data>
+  <data name="Kb_RemoveFor" xml:space="preserve">
+    <value>إزالة اختصار {0}</value>
+  </data>
+  <data name="Kb_None" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="Kb_PressKeys" xml:space="preserve">
+    <value>اضغط المفاتيح…</value>
+  </data>
+  <data name="Kb_Recording" xml:space="preserve">
+    <value>اضغط الاختصار الجديد لـ {0}. يوقف Esc أو Tab التسجيل.</value>
+  </data>
+  <data name="Kb_NotChanged" xml:space="preserve">
+    <value>لم يتغير.</value>
+  </data>
+  <data name="Kb_ProblemFixed" xml:space="preserve">
+    <value>لا يمكن استخدام {0}: يعتمد عليه Windows أو قارئات الشاشة أو الكتابة.</value>
+  </data>
+  <data name="Kb_ProblemNeedsModifier" xml:space="preserve">
+    <value>{0} يُستخدم للكتابة. أضف Ctrl أو Alt.</value>
+  </data>
+  <data name="Kb_ConflictQuestion" xml:space="preserve">
+    <value>{0} هو بالفعل اختصار {1}. هل تريد التبديل بينهما، بحيث يحصل {2} على {0} ويحصل {1} على الاختصار الذي كان لـ {2}؟</value>
+  </data>
+  <data name="Kb_Changed" xml:space="preserve">
+    <value>{0}: {1}. يحتفظ به زر موافق.</value>
+  </data>
+  <data name="Kb_FixedNote" xml:space="preserve">
+    <value>مفاتيح ثابتة لا يمكن تغييرها: Tab وEnter وEsc والمسافة ومفاتيح الأسهم؛ وEnter وEsc والسهم لأسفل في مربع البحث؛ وCtrl+Tab في الإعدادات؛ وCtrl+A وC وV وX وY وZ.</value>
+  </data>
+  <data name="Kb_Settings" xml:space="preserve">
+    <value>فتح الإعدادات</value>
+  </data>
+  <data name="Kb_Panels" xml:space="preserve">
+    <value>إظهار قائمة اللوحات</value>
+  </data>
+  <data name="Kb_NextPanel" xml:space="preserve">
+    <value>اللوحة التالية</value>
+  </data>
+  <data name="Kb_PreviousPanel" xml:space="preserve">
+    <value>اللوحة السابقة</value>
+  </data>
+  <data name="Kb_FoldPanel" xml:space="preserve">
+    <value>طي اللوحة أو فتحها</value>
+  </data>
+  <data name="Kb_ClosePanel" xml:space="preserve">
+    <value>إغلاق اللوحة</value>
+  </data>
+  <data name="Kb_ZoomIn" xml:space="preserve">
+    <value>تكبير</value>
+  </data>
+  <data name="Kb_ZoomOut" xml:space="preserve">
+    <value>تصغير</value>
+  </data>
+  <data name="Kb_ZoomReset" xml:space="preserve">
+    <value>التكبير إلى 100%</value>
+  </data>
+  <data name="Kb_Open" xml:space="preserve">
+    <value>فتح قاعدة مصطلحات</value>
+  </data>
+  <data name="Kb_FindTerms" xml:space="preserve">
+    <value>البحث في المصطلحات</value>
+  </data>
+  <data name="Kb_New" xml:space="preserve">
+    <value>مدخل جديد</value>
+  </data>
+  <data name="Kb_Edit" xml:space="preserve">
+    <value>تحرير المدخل</value>
+  </data>
+  <data name="Kb_Back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="Kb_Forward" xml:space="preserve">
+    <value>تقدم</value>
+  </data>
+  <data name="Kb_ToggleList" xml:space="preserve">
+    <value>طي قائمة المصطلحات أو إعادتها</value>
+  </data>
+  <data name="Kb_ViewTerms" xml:space="preserve">
+    <value>العرض: المصطلحات فقط</value>
+  </data>
+  <data name="Kb_ViewTermFields" xml:space="preserve">
+    <value>العرض: المصطلحات وحقول المصطلحات</value>
+  </data>
+  <data name="Kb_ViewFull" xml:space="preserve">
+    <value>العرض: المدخل كاملًا</value>
+  </data>
+  <data name="Kb_History" xml:space="preserve">
+    <value>إظهار السجل أو إخفاؤه</value>
+  </data>
+  <data name="Kb_Delete" xml:space="preserve">
+    <value>حذف المدخل</value>
+  </data>
+  <data name="Kb_Save" xml:space="preserve">
+    <value>حفظ المدخل</value>
+  </data>
+  <data name="Kb_Cancel" xml:space="preserve">
+    <value>الخروج دون حفظ</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>تعليمات vocabula</value>
+  </data>
+  <data name="Menu_Help" xml:space="preserve">
+    <value>التعليمات</value>
+  </data>
+  <data name="Help_Contents" xml:space="preserve">
+    <value>المحتويات</value>
+  </data>
+  <data name="Help_Search" xml:space="preserve">
+    <value>البحث في التعليمات</value>
+  </data>
+  <data name="Help_NoResults" xml:space="preserve">
+    <value>لا توجد صفحة تحتوي على كل الكلمات.</value>
+  </data>
+  <data name="Help_Missing" xml:space="preserve">
+    <value>صفحة التعليمات هذه مفقودة: {0}</value>
+  </data>
+  <data name="Help_Command" xml:space="preserve">
+    <value>الأمر</value>
+  </data>
+  <data name="Help_Shortcut" xml:space="preserve">
+    <value>الاختصار</value>
+  </data>
+  <data name="Help_Default" xml:space="preserve">
+    <value>الافتراضي</value>
+  </data>
+  <data name="Help_FixedKeys" xml:space="preserve">
+    <value>المفاتيح الثابتة</value>
+  </data>
+  <data name="Kb_Help" xml:space="preserve">
+    <value>فتح التعليمات</value>
+  </data>
+  <data name="Kb_ScopeHelp" xml:space="preserve">
+    <value>نافذة التعليمات</value>
+  </data>
+  <data name="Kb_HelpBack" xml:space="preserve">
+    <value>رجوع في التعليمات</value>
+  </data>
+  <data name="Kb_HelpForward" xml:space="preserve">
+    <value>تقدم في التعليمات</value>
+  </data>
+  <data name="Ft_Title" xml:space="preserve">
+    <value>ملفات قواعد المصطلحات</value>
+  </data>
+  <data name="Ft_OpensWith" xml:space="preserve">
+    <value>تُفتح ملفات {0} باستخدام {1}.</value>
+  </data>
+  <data name="Ft_OpensWithVocabula" xml:space="preserve">
+    <value>تُفتح ملفات {0} باستخدام vocabula.</value>
+  </data>
+  <data name="Ft_OpensWithNothing" xml:space="preserve">
+    <value>لا يوجد برنامج يفتح ملفات {0} بعد.</value>
+  </data>
+  <data name="Ft_Use" xml:space="preserve">
+    <value>استخدام vocabula</value>
+  </data>
+  <data name="Ft_UseFor" xml:space="preserve">
+    <value>استخدام vocabula لملفات {0}</value>
+  </data>
+  <data name="Ft_Done" xml:space="preserve">
+    <value>أصبح vocabula يفتح ملفات {0} الآن.</value>
+  </data>
+  <data name="Ft_WindowsChoice" xml:space="preserve">
+    <value>يحتفظ Windows بالبرنامج الذي اخترته لملفات {0}. اختر vocabula في صفحة التطبيقات الافتراضية في Windows، المفتوحة الآن.</value>
+  </data>
+  <data name="Ft_TypeName" xml:space="preserve">
+    <value>قاعدة مصطلحات vocabula</value>
+  </data>
+  <data name="Ft_RegisteredOnly" xml:space="preserve">
+    <value>ملفات {0} مسجلة باسم "{1}"، لكن لا يوجد برنامج يفتحها.</value>
+  </data>
+  <data name="Def_NewTitle" xml:space="preserve">
+    <value>قاعدة مصطلحات جديدة</value>
+  </data>
+  <data name="Def_EditTitle" xml:space="preserve">
+    <value>تعريف قاعدة المصطلحات - {0}</value>
+  </data>
+  <data name="Def_NewMenu" xml:space="preserve">
+    <value>قاعدة مصطلحات جديدة…</value>
+  </data>
+  <data name="Def_NewTip" xml:space="preserve">
+    <value>قاعدة مصطلحات جديدة</value>
+  </data>
+  <data name="Def_Menu" xml:space="preserve">
+    <value>تعريف قاعدة المصطلحات…</value>
+  </data>
+  <data name="Def_Create" xml:space="preserve">
+    <value>إنشاء قاعدة المصطلحات</value>
+  </data>
+  <data name="Def_Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Def_Created" xml:space="preserve">
+    <value>تم إنشاء {0}.</value>
+  </data>
+  <data name="Def_Saved" xml:space="preserve">
+    <value>تم حفظ تعريف {0}.</value>
+  </data>
+  <data name="Def_CreateFailed" xml:space="preserve">
+    <value>تعذّر إنشاء {0}: {1}</value>
+  </data>
+  <data name="Def_SaveFailed" xml:space="preserve">
+    <value>تعذّر حفظ تعريف {0}: {1}</value>
+  </data>
+  <data name="Def_FinishEditing" xml:space="preserve">
+    <value>احفظ المدخل الجاري تحريره أو ألغِه أولاً. يعمل المحرر وفق التعريف الحالي لقاعدة المصطلحات.</value>
+  </data>
+  <data name="Def_Discard" xml:space="preserve">
+    <value>هل تريد الإغلاق دون الاحتفاظ بهذه التغييرات؟</value>
+  </data>
+  <data name="Def_DefaultName" xml:space="preserve">
+    <value>قاعدة مصطلحات جديدة</value>
+  </data>
+  <data name="Def_CopyName" xml:space="preserve">
+    <value>{0} (نسخة)</value>
+  </data>
+  <data name="Def_StartTitle" xml:space="preserve">
+    <value>نقطة البداية</value>
+  </data>
+  <data name="Def_StartEmpty" xml:space="preserve">
+    <value>فارغة</value>
+  </data>
+  <data name="Def_StartEmptyText" xml:space="preserve">
+    <value>لغة واحدة دون حقول. أضف ما تحتاج إليه.</value>
+  </data>
+  <data name="Def_StartGlossary" xml:space="preserve">
+    <value>مسرد ثنائي اللغة</value>
+  </data>
+  <data name="Def_StartGlossaryText" xml:space="preserve">
+    <value>موضوع وملاحظة لكل مدخل، وحالة لكل مصطلح.</value>
+  </data>
+  <data name="Def_StartMultilingual" xml:space="preserve">
+    <value>قاعدة مصطلحات متعددة اللغات</value>
+  </data>
+  <data name="Def_StartMultilingualText" xml:space="preserve">
+    <value>تعريفات ومصادر لكل لغة؛ وحالة ونوع الكلمة وسياق وملاحظات لكل مصطلح.</value>
+  </data>
+  <data name="Def_StartCopy" xml:space="preserve">
+    <value>نسخ قاعدة مصطلحات</value>
+  </data>
+  <data name="Def_StartCopyText" xml:space="preserve">
+    <value>لغات وحقول قاعدة مصطلحات مفتوحة.</value>
+  </data>
+  <data name="Def_CopyFrom" xml:space="preserve">
+    <value>النسخ من</value>
+  </data>
+  <data name="Def_ReplaceStart" xml:space="preserve">
+    <value>هل تريد البدء من جديد من «{0}»؟ ستُستبدل اللغات والحقول المختارة حتى الآن.</value>
+  </data>
+  <data name="Def_GeneralTitle" xml:space="preserve">
+    <value>الاسم والملف</value>
+  </data>
+  <data name="Def_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Def_Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="Def_Copyright" xml:space="preserve">
+    <value>حقوق النشر</value>
+  </data>
+  <data name="Def_File" xml:space="preserve">
+    <value>الملف</value>
+  </data>
+  <data name="Def_FileTitle" xml:space="preserve">
+    <value>حفظ قاعدة المصطلحات الجديدة باسم</value>
+  </data>
+  <data name="Def_Browse" xml:space="preserve">
+    <value>استعراض…</value>
+  </data>
+  <data name="Def_LanguagesTitle" xml:space="preserve">
+    <value>اللغات</value>
+  </data>
+  <data name="Def_LanguagesCaption" xml:space="preserve">
+    <value>اكتب اسم لغة أو رمزها، مثل الألمانية أو de-CH، ثم اضغط Enter.</value>
+  </data>
+  <data name="Def_AddLanguage" xml:space="preserve">
+    <value>إضافة لغة</value>
+  </data>
+  <data name="Def_AddLanguageHint" xml:space="preserve">
+    <value>اكتب اسم لغة أو رمزها؛ يختار السهم لأسفل من القائمة.</value>
+  </data>
+  <data name="Def_LanguageMatches" xml:space="preserve">
+    <value>اللغات المطابقة</value>
+  </data>
+  <data name="Def_NoLanguages" xml:space="preserve">
+    <value>لا توجد لغات بعد.</value>
+  </data>
+  <data name="Def_RemoveLanguage" xml:space="preserve">
+    <value>إزالة {0}</value>
+  </data>
+  <data name="Def_PathEmpty" xml:space="preserve">
+    <value>اختر ملفاً لقاعدة المصطلحات.</value>
+  </data>
+  <data name="Def_PathNotTtb" xml:space="preserve">
+    <value>يجب أن ينتهي اسم الملف بـ .ttb.</value>
+  </data>
+  <data name="Def_PathExists" xml:space="preserve">
+    <value>{0} موجود بالفعل. اختر اسماً آخر.</value>
+  </data>
+  <data name="Def_AndMore" xml:space="preserve">
+    <value>{0} (و{1} أخرى)</value>
+  </data>
+  <data name="Def_CloseElsewhere" xml:space="preserve">
+    <value>أغلق قاعدة المصطلحات هذه في البرامج الأخرى أولاً: فهي تحتفظ بتعريفها ما دامت مفتوحة.</value>
+  </data>
+  <data name="Def_FieldsTitle" xml:space="preserve">
+    <value>الحقول</value>
+  </data>
+  <data name="Def_FieldsCaption" xml:space="preserve">
+    <value>أضف الحقل في موضعه. افتح حقلاً لتغيير نوعه وقيمه وقواعده؛ واسحبه أو استخدم أزراره لنقله.</value>
+  </data>
+  <data name="Def_EntryLevel" xml:space="preserve">
+    <value>المدخل</value>
+  </data>
+  <data name="Def_EntryLevelCaption" xml:space="preserve">
+    <value>مرة لكل مدخل، مثل الموضوع</value>
+  </data>
+  <data name="Def_LanguageLevel" xml:space="preserve">
+    <value>كل لغة</value>
+  </data>
+  <data name="Def_LanguageLevelCaption" xml:space="preserve">
+    <value>لكل لغة في المدخل، مثل التعريف</value>
+  </data>
+  <data name="Def_TermLevel" xml:space="preserve">
+    <value>كل مصطلح</value>
+  </data>
+  <data name="Def_TermLevelCaption" xml:space="preserve">
+    <value>لكل مصطلح، مثل حالته</value>
+  </data>
+  <data name="Def_NoFieldsHere" xml:space="preserve">
+    <value>لا توجد حقول هنا.</value>
+  </data>
+  <data name="Def_AddField" xml:space="preserve">
+    <value>إضافة حقل</value>
+  </data>
+  <data name="Def_AddSubField" xml:space="preserve">
+    <value>إضافة حقل فرعي</value>
+  </data>
+  <data name="Def_NewField" xml:space="preserve">
+    <value>حقل جديد</value>
+  </data>
+  <data name="Def_ExistingField" xml:space="preserve">
+    <value>حقل من قاعدة المصطلحات هذه</value>
+  </data>
+  <data name="Def_FieldName" xml:space="preserve">
+    <value>حقل {0}</value>
+  </data>
+  <data name="Def_DragTip" xml:space="preserve">
+    <value>اسحب للنقل</value>
+  </data>
+  <data name="Def_MoveUp" xml:space="preserve">
+    <value>نقل {0} لأعلى</value>
+  </data>
+  <data name="Def_MoveDown" xml:space="preserve">
+    <value>نقل {0} لأسفل</value>
+  </data>
+  <data name="Def_MoveTo" xml:space="preserve">
+    <value>نقل {0} إلى…</value>
+  </data>
+  <data name="Def_RemoveField" xml:space="preserve">
+    <value>إزالة {0}</value>
+  </data>
+  <data name="Def_FieldUsedHere" xml:space="preserve">
+    <value>مستخدم هنا في {0} مدخلات، لذا يبقى.</value>
+  </data>
+  <data name="Def_Required" xml:space="preserve">
+    <value>إلزامي</value>
+  </data>
+  <data name="Def_CanRepeat" xml:space="preserve">
+    <value>قابل للتكرار</value>
+  </data>
+  <data name="Def_SubFieldCount" xml:space="preserve">
+    <value>{0} حقول فرعية</value>
+  </data>
+  <data name="Def_InEntries" xml:space="preserve">
+    <value>في {0} مدخلات</value>
+  </data>
+  <data name="Def_OpenDetails" xml:space="preserve">
+    <value>إظهار التفاصيل</value>
+  </data>
+  <data name="Def_CloseDetails" xml:space="preserve">
+    <value>إخفاء التفاصيل</value>
+  </data>
+  <data name="Def_FieldNameLabel" xml:space="preserve">
+    <value>اسم الحقل</value>
+  </data>
+  <data name="Def_Type" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="Def_TypeFixed" xml:space="preserve">
+    <value>تستخدم مدخلات هذا الحقل، لذا يبقى نوعه.</value>
+  </data>
+  <data name="Def_TypePicklist" xml:space="preserve">
+    <value>قائمة انتقاء</value>
+  </data>
+  <data name="Def_Values" xml:space="preserve">
+    <value>القيم</value>
+  </data>
+  <data name="Def_NewValue" xml:space="preserve">
+    <value>قيمة جديدة</value>
+  </data>
+  <data name="Def_NewValueTip" xml:space="preserve">
+    <value>اكتب قيمة ثم اضغط Enter.</value>
+  </data>
+  <data name="Def_AddValue" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="Def_RemoveValue" xml:space="preserve">
+    <value>إزالة {0}</value>
+  </data>
+  <data name="Def_AlsoAt" xml:space="preserve">
+    <value>موجود أيضاً في: {0}. النوع والقيم مشتركة.</value>
+  </data>
+  <data name="Def_RequiredLong" xml:space="preserve">
+    <value>إلزامي: يحتاج إليه كل مدخل هنا</value>
+  </data>
+  <data name="Def_CanRepeatLong" xml:space="preserve">
+    <value>قابل للتكرار: يُسمح بأكثر من واحد هنا</value>
+  </data>
+  <data name="Def_History" xml:space="preserve">
+    <value>الاحتفاظ بسجله</value>
+  </data>
+  <data name="Def_FieldDescription" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="Def_SubFields" xml:space="preserve">
+    <value>الحقول الفرعية</value>
+  </data>
+  <data name="Def_Preview" xml:space="preserve">
+    <value>معاينة</value>
+  </data>
+  <data name="Def_PreviewEntry" xml:space="preserve">
+    <value>المدخل</value>
+  </data>
+  <data name="Def_PreviewEditor" xml:space="preserve">
+    <value>المحرر</value>
+  </data>
+  <data name="Def_PreviewCaption" xml:space="preserve">
+    <value>مدخل نموذجي يُعرض كما ستُعرض المدخلات.</value>
+  </data>
+  <data name="Def_PreviewEmptyTitle" xml:space="preserve">
+    <value>لا يوجد ما يُعرض بعد</value>
+  </data>
+  <data name="Def_PreviewEmptyText" xml:space="preserve">
+    <value>أضف لغة لترى مدخلاً نموذجياً.</value>
+  </data>
+  <data name="Def_PreviewEditorIncomplete" xml:space="preserve">
+    <value>يظهر المحرر بعد اكتمال التعريف.</value>
+  </data>
+  <data name="Def_SampleTerm" xml:space="preserve">
+    <value>مصطلح نموذجي</value>
+  </data>
+  <data name="Def_SampleValue" xml:space="preserve">
+    <value>نموذج {0}</value>
+  </data>
+  <data name="Def_SampleFile" xml:space="preserve">
+    <value>picture.png</value>
+  </data>
+  <data name="Kb_NewTermbase" xml:space="preserve">
+    <value>قاعدة مصطلحات جديدة</value>
+  </data>
+  <data name="Dp_NoName" xml:space="preserve">
+    <value>أعطِ قاعدة المصطلحات اسماً.</value>
+  </data>
+  <data name="Dp_NoLanguages" xml:space="preserve">
+    <value>أضف لغة واحدة على الأقل.</value>
+  </data>
+  <data name="Dp_LanguageTwice" xml:space="preserve">
+    <value>{0} موجودة مرتين.</value>
+  </data>
+  <data name="Dp_FieldNoName" xml:space="preserve">
+    <value>أحد الحقول بلا اسم.</value>
+  </data>
+  <data name="Dp_FieldTwice" xml:space="preserve">
+    <value>يوجد حقلان باسم {0}.</value>
+  </data>
+  <data name="Dp_PicklistEmpty" xml:space="preserve">
+    <value>قائمة الانتقاء {0} بلا قيم.</value>
+  </data>
+  <data name="Dp_PicklistValueTwice" xml:space="preserve">
+    <value>يحتوي {0} على القيمة {1} مرتين.</value>
+  </data>
+  <data name="Dp_NameCharacter" xml:space="preserve">
+    <value>يحتوي {0} على | أو '، ولا تقبلهما قواعد المصطلحات في الأسماء.</value>
+  </data>
+  <data name="Dp_PlacedTwice" xml:space="preserve">
+    <value>{0} موجود في الموضع نفسه مرتين.</value>
+  </data>
+  <data name="Dp_PlacedNotDefined" xml:space="preserve">
+    <value>{0} موضوع لكنه غير معرَّف.</value>
+  </data>
+  <data name="TbErr_LanguageInUse" xml:space="preserve">
+    <value>لا يمكن إزالة {0}: تحتوي على {1} مصطلحات.</value>
+  </data>
+  <data name="TbErr_FieldInUse" xml:space="preserve">
+    <value>لا يمكن إزالة الحقل {0}: تستخدمه {1} مدخلات.</value>
+  </data>
+  <data name="TbErr_FieldTypeInUse" xml:space="preserve">
+    <value>لا يمكن تغيير نوع الحقل {0}: تستخدمه مدخلات.</value>
+  </data>
+  <data name="TbErr_PicklistValueInUse" xml:space="preserve">
+    <value>لا يمكن إزالة القيمة {1} من {0}: تستخدمها مدخلات.</value>
+  </data>
+  <data name="TbErr_FieldPlaceInUse" xml:space="preserve">
+    <value>لا يمكن نقل الحقل {0} أو إزالته: تستخدمه {1} مدخلات في موضعه.</value>
+  </data>
+  <data name="TbErr_DefinitionInvalid" xml:space="preserve">
+    <value>تعريف قاعدة المصطلحات غير مكتمل ({0}).</value>
+  </data>
+  <data name="Tpl_Subject" xml:space="preserve">
+    <value>الموضوع</value>
+  </data>
+  <data name="Tpl_Note" xml:space="preserve">
+    <value>ملاحظة</value>
+  </data>
+  <data name="Tpl_Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Tpl_Preferred" xml:space="preserve">
+    <value>مفضّل</value>
+  </data>
+  <data name="Tpl_Admitted" xml:space="preserve">
+    <value>مقبول</value>
+  </data>
+  <data name="Tpl_Forbidden" xml:space="preserve">
+    <value>محظور</value>
+  </data>
+  <data name="Tpl_Definition" xml:space="preserve">
+    <value>التعريف</value>
+  </data>
+  <data name="Tpl_Source" xml:space="preserve">
+    <value>المصدر</value>
+  </data>
+  <data name="Tpl_PartOfSpeech" xml:space="preserve">
+    <value>نوع الكلمة</value>
+  </data>
+  <data name="Tpl_Noun" xml:space="preserve">
+    <value>اسم</value>
+  </data>
+  <data name="Tpl_Verb" xml:space="preserve">
+    <value>فعل</value>
+  </data>
+  <data name="Tpl_Adjective" xml:space="preserve">
+    <value>صفة</value>
+  </data>
+  <data name="Tpl_Adverb" xml:space="preserve">
+    <value>ظرف</value>
+  </data>
+  <data name="Tpl_Other" xml:space="preserve">
+    <value>أخرى</value>
+  </data>
+  <data name="Tpl_Context" xml:space="preserve">
+    <value>السياق</value>
+  </data>
+  <data name="Tpl_Image" xml:space="preserve">
+    <value>صورة</value>
+  </data>
+  <data name="Opt_Languages" xml:space="preserve">
+    <value>اللغات</value>
+  </data>
+  <data name="Opt_ShowFlags" xml:space="preserve">
+    <value>إظهار الأعلام بجانب اللغات</value>
+  </data>
+  <data name="Opt_ShowFlagsNote" xml:space="preserve">
+    <value>علم اللغة هو علم بلدها، أو علم معتاد للغة بلا بلد (المملكة المتحدة للإنجليزية). وحيث لا يناسبها علم (العربية، الإسبرانتو، اللاتينية) يظهر رمز اللغة بدلاً منه. ويظهر الاسم والرمز دائماً بجانبه.</value>
+  </data>
+  <data name="About_Flags" xml:space="preserve">
+    <value>الأعلام: {0}، {1}، بموجب ترخيص MIT.</value>
+  </data>
+  <data name="About_Notices" xml:space="preserve">
+    <value>إشعارات الجهات الخارجية</value>
+  </data>
+  <data name="Def_EffectsTitle" xml:space="preserve">
+    <value>التغييرات على المدخلات</value>
+  </data>
+  <data name="Def_EffectsCaption" xml:space="preserve">
+    <value>تُجرى عند الحفظ دفعة واحدة: إذا حدث خطأ فلن يتغير شيء. ويُسجَّل اسمك في سجل كل مدخل يتغير.</value>
+  </data>
+  <data name="Def_EditLanguage" xml:space="preserve">
+    <value>تغيير {0}</value>
+  </data>
+  <data name="Def_LanguageEntriesFollow" xml:space="preserve">
+    <value>غيّر اسمها أو رمزها: تتبعها مصطلحاتها البالغة {0} عند الحفظ.</value>
+  </data>
+  <data name="Def_LanguageTermsGo" xml:space="preserve">
+    <value>أزلها: تُزال مصطلحاتها البالغة {0} من المدخلات عند الحفظ.</value>
+  </data>
+  <data name="Def_LanguageNameLabel" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Def_LanguageCodeLabel" xml:space="preserve">
+    <value>الرمز</value>
+  </data>
+  <data name="Def_ChangeLanguage" xml:space="preserve">
+    <value>تغيير</value>
+  </data>
+  <data name="Def_FieldRemovedFrom" xml:space="preserve">
+    <value>أزله: تفقده {0} مدخلات عند الحفظ.</value>
+  </data>
+  <data name="Def_NameFollows" xml:space="preserve">
+    <value>تستخدم {0} مدخلات هذا الحقل: تتبع الاسم الجديد عند الحفظ.</value>
+  </data>
+  <data name="Def_RenameValue" xml:space="preserve">
+    <value>إعادة تسمية {0}</value>
+  </data>
+  <data name="Def_ValueEntriesAsked" xml:space="preserve">
+    <value>تستخدم مدخلات هذه القيمة: عند إزالتها يُسأل عمّا تأخذه بدلاً منها.</value>
+  </data>
+  <data name="Def_ValueReplaceTitle" xml:space="preserve">
+    <value>المدخلات التي فيها {0} تأخذ:</value>
+  </data>
+  <data name="Def_ValueNothing" xml:space="preserve">
+    <value>لا قيمة (يُزال الحقل منها)</value>
+  </data>
+  <data name="Def_ConfirmChanges" xml:space="preserve">
+    <value>هل تريد حفظ التعريف وتغيير المدخلات؟
+
+{0}
+
+لا يمكن التراجع عن ذلك.</value>
+  </data>
+  <data name="Eff_RenameLanguage" xml:space="preserve">
+    <value>إعادة تسمية اللغة {0} إلى {1}: {2} مدخلات</value>
+  </data>
+  <data name="Eff_RemoveLanguage" xml:space="preserve">
+    <value>إزالة اللغة {0}: تُزال مصطلحاتها من {1} مدخلات</value>
+  </data>
+  <data name="Eff_EntriesDeleted" xml:space="preserve">
+    <value>حذف {0} مدخلات مصطلحاتها كلها في لغات أُزيلت</value>
+  </data>
+  <data name="Eff_RenameField" xml:space="preserve">
+    <value>إعادة تسمية الحقل {0} إلى {1}: {2} مدخلات</value>
+  </data>
+  <data name="Eff_RemoveField" xml:space="preserve">
+    <value>إزالة الحقل {0}: تفقده {1} مدخلات</value>
+  </data>
+  <data name="Eff_RemoveFieldAt" xml:space="preserve">
+    <value>إزالة الحقل {0} من {1}: تفقده {2} مدخلات</value>
+  </data>
+  <data name="Eff_ChangeValue" xml:space="preserve">
+    <value>تغيير {0} من {1} إلى {2}: {3} مدخلات</value>
+  </data>
+  <data name="Eff_ClearValue" xml:space="preserve">
+    <value>إزالة {1} من {0}: تفقد {2} مدخلات الحقل</value>
+  </data>
+  <data name="Eff_PlaceEntry" xml:space="preserve">
+    <value>كل مدخل</value>
+  </data>
+  <data name="Eff_PlaceLanguage" xml:space="preserve">
+    <value>كل لغة</value>
+  </data>
+  <data name="Eff_PlaceTerm" xml:space="preserve">
+    <value>كل مصطلح</value>
+  </data>
+  <data name="Eff_PlaceSubField" xml:space="preserve">
+    <value>حقول أخرى</value>
+  </data>
+  <data name="Def_BooleanOnce" xml:space="preserve">
+    <value>يرد حقل نعم/لا مرة واحدة.</value>
+  </data>
+  <data name="Br_Batch" xml:space="preserve">
+    <value>دفعة…</value>
+  </data>
+  <data name="Br_BatchTip" xml:space="preserve">
+    <value>تغيير مدخلات كثيرة أو حذفها دفعة واحدة</value>
+  </data>
+  <data name="Kb_Batch" xml:space="preserve">
+    <value>تغييرات بالدفعة</value>
+  </data>
+  <data name="Ev_Copy" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="Ev_ChangeEverywhere" xml:space="preserve">
+    <value>تغيير هذا في كل مكان…</value>
+  </data>
+  <data name="Batch_Title" xml:space="preserve">
+    <value>تغييرات بالدفعة - {0}</value>
+  </data>
+  <data name="Batch_Heading" xml:space="preserve">
+    <value>ما يجب تغييره</value>
+  </data>
+  <data name="Batch_Caption" xml:space="preserve">
+    <value>اختر في الجملة ما تريد فعله. تعرض المعاينة أدناه كل مدخل سيتغير قبل التغيير وبعده.</value>
+  </data>
+  <data name="Batch_SlotScope" xml:space="preserve">
+    <value>أي مدخلات</value>
+  </data>
+  <data name="Batch_SlotVerb" xml:space="preserve">
+    <value>ما يجب فعله</value>
+  </data>
+  <data name="Batch_SlotWhich" xml:space="preserve">
+    <value>كل المدخلات أو بعضها</value>
+  </data>
+  <data name="Batch_SlotTarget" xml:space="preserve">
+    <value>المصطلحات أو الحقل</value>
+  </data>
+  <data name="Batch_SlotPlace" xml:space="preserve">
+    <value>مكان الحقل</value>
+  </data>
+  <data name="Batch_SlotLanguage" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Batch_SlotMatch" xml:space="preserve">
+    <value>طريقة المطابقة</value>
+  </data>
+  <data name="Batch_SlotText" xml:space="preserve">
+    <value>النص المطلوب مطابقته</value>
+  </data>
+  <data name="Batch_SlotValue" xml:space="preserve">
+    <value>القيمة الجديدة</value>
+  </data>
+  <data name="Batch_MatchCase" xml:space="preserve">
+    <value>مطابقة حالة الأحرف</value>
+  </data>
+  <data name="Batch_ScopeHits" xml:space="preserve">
+    <value>نتائج البحث الـ {0}</value>
+  </data>
+  <data name="Batch_ScopeSelected" xml:space="preserve">
+    <value>المدخلات المحددة الـ {0}</value>
+  </data>
+  <data name="Batch_ScopeAll" xml:space="preserve">
+    <value>كل المدخلات ({0})</value>
+  </data>
+  <data name="Batch_VerbChange" xml:space="preserve">
+    <value>غيّر</value>
+  </data>
+  <data name="Batch_VerbSet" xml:space="preserve">
+    <value>عيّن</value>
+  </data>
+  <data name="Batch_VerbAdd" xml:space="preserve">
+    <value>أضف</value>
+  </data>
+  <data name="Batch_VerbRemove" xml:space="preserve">
+    <value>أزل</value>
+  </data>
+  <data name="Batch_VerbDelete" xml:space="preserve">
+    <value>احذف</value>
+  </data>
+  <data name="Batch_WhichAll" xml:space="preserve">
+    <value>كلها</value>
+  </data>
+  <data name="Batch_WhichWhere" xml:space="preserve">
+    <value>المدخلات التي فيها</value>
+  </data>
+  <data name="Batch_MatchAny" xml:space="preserve">
+    <value>له أي قيمة</value>
+  </data>
+  <data name="Batch_MatchContains" xml:space="preserve">
+    <value>يحتوي على</value>
+  </data>
+  <data name="Batch_MatchExactly" xml:space="preserve">
+    <value>يساوي تماماً</value>
+  </data>
+  <data name="Batch_MatchStartsWith" xml:space="preserve">
+    <value>يبدأ بـ</value>
+  </data>
+  <data name="Batch_MatchWildcard" xml:space="preserve">
+    <value>يطابق حرف البدل</value>
+  </data>
+  <data name="Batch_MatchPattern" xml:space="preserve">
+    <value>يطابق النمط</value>
+  </data>
+  <data name="Batch_TargetTerms" xml:space="preserve">
+    <value>المصطلحات</value>
+  </data>
+  <data name="Batch_PlaceAll" xml:space="preserve">
+    <value>أينما كان</value>
+  </data>
+  <data name="Batch_PlaceEntry" xml:space="preserve">
+    <value>على المدخل</value>
+  </data>
+  <data name="Batch_PlaceLanguage" xml:space="preserve">
+    <value>على كل لغة</value>
+  </data>
+  <data name="Batch_PlaceTerm" xml:space="preserve">
+    <value>على كل مصطلح</value>
+  </data>
+  <data name="Batch_AnyLanguage" xml:space="preserve">
+    <value>بأي لغة</value>
+  </data>
+  <data name="Batch_InLanguage" xml:space="preserve">
+    <value>في {0}</value>
+  </data>
+  <data name="Batch_SentenceChange" xml:space="preserve">
+    <value>في {scope}، {verb} {target} {place} {language} حيث {match} {text} إلى {value} .</value>
+  </data>
+  <data name="Batch_SentenceSet" xml:space="preserve">
+    <value>في {scope}، {verb} {target} {place} {language} إلى {value} .</value>
+  </data>
+  <data name="Batch_SentenceAdd" xml:space="preserve">
+    <value>في {scope}، {verb} {target} {place} {language} بالقيمة {value} .</value>
+  </data>
+  <data name="Batch_SentenceRemove" xml:space="preserve">
+    <value>في {scope}، {verb} {target} {place} {language} حيث {match} {text} .</value>
+  </data>
+  <data name="Batch_SentenceDelete" xml:space="preserve">
+    <value>في {scope}، {verb} {which} {target} {language} {match} {text} .</value>
+  </data>
+  <data name="Batch_SentenceDeleteAll" xml:space="preserve">
+    <value>في {scope}، {verb} {which} .</value>
+  </data>
+  <data name="Batch_PatternInvalid" xml:space="preserve">
+    <value>النمط غير صالح عند الحرف {0}.</value>
+  </data>
+  <data name="Batch_PatternHint" xml:space="preserve">
+    <value>في القيمة الجديدة، يضع $1 ما طابقته المجموعة الأولى بين القوسين، و$2 الثانية، وهكذا.</value>
+  </data>
+  <data name="Batch_WildcardHint" xml:space="preserve">
+    <value>* تعني أي نص و? حرفاً واحداً؛ يجب أن تطابق القيمة كلها.</value>
+  </data>
+  <data name="Batch_PreviewTitle" xml:space="preserve">
+    <value>معاينة</value>
+  </data>
+  <data name="Batch_PreviewIncomplete" xml:space="preserve">
+    <value>أكمل الجملة لترى ما تغيّره.</value>
+  </data>
+  <data name="Batch_PreviewLooking" xml:space="preserve">
+    <value>جارٍ فحص المدخلات…</value>
+  </data>
+  <data name="Batch_PreviewFailed" xml:space="preserve">
+    <value>تعذر إنشاء المعاينة؛ السبب في السجل.</value>
+  </data>
+  <data name="Batch_PreviewNone" xml:space="preserve">
+    <value>لن يتغير أي مدخل.</value>
+  </data>
+  <data name="Batch_PreviewChange" xml:space="preserve">
+    <value>سيتغير {0} من المدخلات؛ ويبقى {1} كما هي.</value>
+  </data>
+  <data name="Batch_PreviewDelete" xml:space="preserve">
+    <value>سيُحذف {0} من المدخلات؛ ويبقى {1}.</value>
+  </data>
+  <data name="Batch_PreviewSkipped" xml:space="preserve">
+    <value>استُبعد {0}: سيجعلها التغيير غير صالحة.</value>
+  </data>
+  <data name="Batch_PreviewFirst" xml:space="preserve">
+    <value>تُعرض أول {0}.</value>
+  </data>
+  <data name="Batch_SkipsTitle" xml:space="preserve">
+    <value>مستبعدة</value>
+  </data>
+  <data name="Batch_SkipsTitleCount" xml:space="preserve">
+    <value>مستبعدة ({0})</value>
+  </data>
+  <data name="Batch_SkipRow" xml:space="preserve">
+    <value>المدخل {0}، {1}: {2}</value>
+  </data>
+  <data name="Batch_SkipTimedOut" xml:space="preserve">
+    <value>استغرق النمط وقتاً طويلاً جداً على هذا المدخل</value>
+  </data>
+  <data name="Batch_SampleEntry" xml:space="preserve">
+    <value>المدخل {0}</value>
+  </data>
+  <data name="Batch_SampleDeleted" xml:space="preserve">
+    <value>محذوف</value>
+  </data>
+  <data name="Batch_Term" xml:space="preserve">
+    <value>المصطلح</value>
+  </data>
+  <data name="Batch_SpokenAdded" xml:space="preserve">
+    <value>أُضيف {0}: {1}</value>
+  </data>
+  <data name="Batch_SpokenRemoved" xml:space="preserve">
+    <value>أُزيل {0}: {1}</value>
+  </data>
+  <data name="Batch_SpokenChanged" xml:space="preserve">
+    <value>{0}: {1} إلى {2}</value>
+  </data>
+  <data name="Batch_RunNothing" xml:space="preserve">
+    <value>لا شيء لتغييره</value>
+  </data>
+  <data name="Batch_RunChange" xml:space="preserve">
+    <value>غيّر {0} من المدخلات</value>
+  </data>
+  <data name="Batch_RunSet" xml:space="preserve">
+    <value>عيّن في {0} من المدخلات</value>
+  </data>
+  <data name="Batch_RunAdd" xml:space="preserve">
+    <value>أضف إلى {0} من المدخلات</value>
+  </data>
+  <data name="Batch_RunRemove" xml:space="preserve">
+    <value>أزل من {0} من المدخلات</value>
+  </data>
+  <data name="Batch_RunDelete" xml:space="preserve">
+    <value>احذف {0} من المدخلات</value>
+  </data>
+  <data name="Batch_Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Batch_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Batch_Running" xml:space="preserve">
+    <value>جارٍ تغيير {0} من المدخلات…</value>
+  </data>
+  <data name="Batch_Cancelled" xml:space="preserve">
+    <value>أُلغي؛ لم يتغير شيء.</value>
+  </data>
+  <data name="Batch_Failed" xml:space="preserve">
+    <value>لم يتغير شيء: {0}</value>
+  </data>
+  <data name="Batch_DeleteQuestion" xml:space="preserve">
+    <value>هل تريد حذف {0} من المدخلات؟ يمكنك التراجع من شريط الحالة إلى أن تتغير قاعدة المصطلحات مرة أخرى.</value>
+  </data>
+  <data name="Batch_DoneChange" xml:space="preserve">
+    <value>تم تغيير {0} من المدخلات.</value>
+  </data>
+  <data name="Batch_DoneDelete" xml:space="preserve">
+    <value>تم حذف {0} من المدخلات.</value>
+  </data>
+  <data name="Batch_DoneSkipped" xml:space="preserve">
+    <value>استُبعد {0}.</value>
+  </data>
+  <data name="Batch_Undo" xml:space="preserve">
+    <value>تراجع</value>
+  </data>
+  <data name="Batch_UndoName" xml:space="preserve">
+    <value>التراجع عن تغيير الدفعة</value>
+  </data>
+  <data name="Batch_Undone" xml:space="preserve">
+    <value>تمت إعادة {0} من المدخلات.</value>
+  </data>
+  <data name="Batch_UndoFailed" xml:space="preserve">
+    <value>تعذر التراجع: {0}</value>
+  </data>
+  <data name="TbErr_BatchChangedSince" xml:space="preserve">
+    <value>لا يمكن التراجع عن تغيير الدفعة: تغير المدخل {0} منذ ذلك الحين.</value>
+  </data>
+  <data name="Dup_Menu" xml:space="preserve">
+    <value>البحث عن التكرارات…</value>
+  </data>
+  <data name="Dup_Title" xml:space="preserve">
+    <value>التكرارات - {0}</value>
+  </data>
+  <data name="Dup_Heading" xml:space="preserve">
+    <value>المدخلات المكررة</value>
+  </data>
+  <data name="Dup_Sentence" xml:space="preserve">
+    <value>المدخلات التي تتشارك مصطلحاً</value>
+  </data>
+  <data name="Dup_SlotMatch" xml:space="preserve">
+    <value>طريقة مقارنة المصطلحات</value>
+  </data>
+  <data name="Dup_Exactly" xml:space="preserve">
+    <value>تماماً</value>
+  </data>
+  <data name="Dup_IgnoringCase" xml:space="preserve">
+    <value>مع تجاهل حالة الأحرف</value>
+  </data>
+  <data name="Dup_IgnoringAccents" xml:space="preserve">
+    <value>مع تجاهل حالة الأحرف والتشكيل</value>
+  </data>
+  <data name="Dup_Groups" xml:space="preserve">
+    <value>مجموعات المدخلات المكررة</value>
+  </data>
+  <data name="Dup_Looking" xml:space="preserve">
+    <value>جارٍ البحث عن التكرارات…</value>
+  </data>
+  <data name="Dup_Failed" xml:space="preserve">
+    <value>تعذر البحث عن التكرارات؛ السبب في السجل.</value>
+  </data>
+  <data name="Dup_None" xml:space="preserve">
+    <value>لا توجد تكرارات.</value>
+  </data>
+  <data name="Dup_Found" xml:space="preserve">
+    <value>{0} من المجموعات، و{1} من المدخلات إجمالاً.</value>
+  </data>
+  <data name="Dup_NoneTitle" xml:space="preserve">
+    <value>لا توجد تكرارات</value>
+  </data>
+  <data name="Dup_NoneText" xml:space="preserve">
+    <value>لا يتشارك أي مدخلين مصطلحاً بالمقارنة المختارة أعلاه.</value>
+  </data>
+  <data name="Dup_GroupDetail" xml:space="preserve">
+    <value>{0}، {1} من المدخلات</value>
+  </data>
+  <data name="Dup_Merge" xml:space="preserve">
+    <value>دمج هذه المدخلات…</value>
+  </data>
+  <data name="Dup_Open" xml:space="preserve">
+    <value>فتح</value>
+  </data>
+  <data name="Dup_OpenName" xml:space="preserve">
+    <value>فتح المدخل {0}</value>
+  </data>
+  <data name="Dup_DeleteName" xml:space="preserve">
+    <value>حذف المدخل {0}</value>
+  </data>
+  <data name="Dup_DeleteQuestion" xml:space="preserve">
+    <value>هل تريد حذف المدخل {0}؟ يمكنك التراجع من شريط الحالة إلى أن تتغير قاعدة المصطلحات مرة أخرى.</value>
+  </data>
+  <data name="Dup_Deleted" xml:space="preserve">
+    <value>تم حذف المدخل {0}.</value>
+  </data>
+  <data name="Dup_MergeTitle" xml:space="preserve">
+    <value>دمج {0} من المدخلات في المدخل {1}</value>
+  </data>
+  <data name="Dup_MergeCaption" xml:space="preserve">
+    <value>تُدمج المصطلحات والحقول. وحيث يكون لحقل يرد مرة واحدة قيم مختلفة، اختر القيمة التي تبقى.</value>
+  </data>
+  <data name="Dup_NoDifferences" xml:space="preserve">
+    <value>لا شيء للاختيار: لا تختلف المدخلات.</value>
+  </data>
+  <data name="Dup_Option" xml:space="preserve">
+    <value>{0} (المدخل {1})</value>
+  </data>
+  <data name="Dup_MergeProblem" xml:space="preserve">
+    <value>لا يمكن حفظ المدخل المدمج بعد: {0}</value>
+  </data>
+  <data name="Dup_Save" xml:space="preserve">
+    <value>دمج في المدخل {0}</value>
+  </data>
+  <data name="Dup_Back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="Dup_MergedEntry" xml:space="preserve">
+    <value>المدخل المدمج</value>
+  </data>
+  <data name="Dup_Merged" xml:space="preserve">
+    <value>تم دمج {0} من المدخلات في المدخل {1}.</value>
+  </data>
+  <data name="Dup_ChangedMeanwhile" xml:space="preserve">
+    <value>تغير أحد هذه المدخلات أو حُذف في الأثناء؛ لم يتغير شيء.</value>
+  </data>
+  <data name="Cmp_Menu" xml:space="preserve">
+    <value>ضغط…</value>
+  </data>
+  <data name="Cmp_Sdltb" xml:space="preserve">
+    <value>يُكتب ملف .sdltb جديداً ومضغوطاً في كل مرة يُحفظ فيها.</value>
+  </data>
+  <data name="Cmp_Nothing" xml:space="preserve">
+    <value>حجم {0} هو {1} وليس فيه مساحة فارغة لاستعادتها.</value>
+  </data>
+  <data name="Cmp_Question" xml:space="preserve">
+    <value>حجم {0} هو {1}، منها {2} مساحة فارغة. هل تريد ضغطه الآن؟ أغلقه في البرامج الأخرى أولاً.</value>
+  </data>
+  <data name="Cmp_Done" xml:space="preserve">
+    <value>تم ضغط {0}: من {1} إلى {2}.</value>
+  </data>
+  <data name="Cmp_Size" xml:space="preserve">
+    <value>{0} م.ب</value>
+  </data>
+  <data name="TbErr_CompactBusy" xml:space="preserve">
+    <value>لا يمكن ضغط {0} بينما يستخدمه برنامج آخر.</value>
+  </data>
+  <data name="Batch_ScopeFilter" xml:space="preserve">
+    <value>المدخلات الـ {0} في عامل التصفية {1}</value>
+  </data>
+  <data name="Br_Filter" xml:space="preserve">
+    <value>عامل التصفية</value>
+  </data>
+  <data name="Br_FilterTip" xml:space="preserve">
+    <value>عرض مدخلات عامل تصفية فقط</value>
+  </data>
+  <data name="Br_FilterNone" xml:space="preserve">
+    <value>كل المدخلات</value>
+  </data>
+  <data name="Br_FilterNew" xml:space="preserve">
+    <value>عامل تصفية جديد…</value>
+  </data>
+  <data name="Br_FilterEdit" xml:space="preserve">
+    <value>تحرير عامل التصفية هذا…</value>
+  </data>
+  <data name="Br_FilterCantRun" xml:space="preserve">
+    <value>أُنشئ في برنامج آخر؛ لا يستطيع vocabula قراءة شروطه.</value>
+  </data>
+  <data name="Br_FilterOneTermbase" xml:space="preserve">
+    <value>تعمل عوامل التصفية على قاعدة مصطلحات واحدة في كل مرة.</value>
+  </data>
+  <data name="Br_FilterFailed" xml:space="preserve">
+    <value>تعذّر تطبيق عامل التصفية؛ تُعرض كل المدخلات.</value>
+  </data>
+  <data name="Br_InFilter" xml:space="preserve">
+    <value>(عامل التصفية: {0})</value>
+  </data>
+  <data name="Br_IndexCountFiltered" xml:space="preserve">
+    <value>{0:N0} مصطلحاً في {1} ضمن عامل التصفية {2}</value>
+  </data>
+  <data name="Dup_AmongAll" xml:space="preserve">
+    <value>بين كل المدخلات</value>
+  </data>
+  <data name="Dup_AmongFilter" xml:space="preserve">
+    <value>بين مدخلات {0}</value>
+  </data>
+  <data name="Dup_SlotAmong" xml:space="preserve">
+    <value>أي مدخلات</value>
+  </data>
+  <data name="Filter_Title" xml:space="preserve">
+    <value>عامل التصفية - {0}</value>
+  </data>
+  <data name="Filter_HeadingNew" xml:space="preserve">
+    <value>عامل تصفية جديد</value>
+  </data>
+  <data name="Filter_HeadingEdit" xml:space="preserve">
+    <value>تحرير عامل التصفية</value>
+  </data>
+  <data name="Filter_Caption" xml:space="preserve">
+    <value>عرض المدخلات التي تستوفي هذه الشروط فقط. تُجمع الشروط المربوطة بـ "و" قبل الشروط المربوطة بـ "أو".</value>
+  </data>
+  <data name="Filter_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Filter_Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="Filter_Conditions" xml:space="preserve">
+    <value>الشروط</value>
+  </data>
+  <data name="Filter_AddCondition" xml:space="preserve">
+    <value>إضافة شرط</value>
+  </data>
+  <data name="Filter_RemoveCondition" xml:space="preserve">
+    <value>إزالة هذا الشرط</value>
+  </data>
+  <data name="Filter_ConditionName" xml:space="preserve">
+    <value>الشرط {0}</value>
+  </data>
+  <data name="Filter_RowFirst" xml:space="preserve">
+    <value>المدخلات التي فيها {subject} {language} {operator} {value}</value>
+  </data>
+  <data name="Filter_Row" xml:space="preserve">
+    <value>{join} {subject} {language} {operator} {value}</value>
+  </data>
+  <data name="Filter_RowBetween" xml:space="preserve">
+    <value>{value} و {second}</value>
+  </data>
+  <data name="Filter_JoinAnd" xml:space="preserve">
+    <value>و</value>
+  </data>
+  <data name="Filter_JoinOr" xml:space="preserve">
+    <value>أو</value>
+  </data>
+  <data name="Filter_SlotJoin" xml:space="preserve">
+    <value>طريقة الربط بالشرط السابق</value>
+  </data>
+  <data name="Filter_SlotSubject" xml:space="preserve">
+    <value>ما يُفحص</value>
+  </data>
+  <data name="Filter_SlotOperator" xml:space="preserve">
+    <value>طريقة المقارنة</value>
+  </data>
+  <data name="Filter_SlotValue" xml:space="preserve">
+    <value>القيمة</value>
+  </data>
+  <data name="Filter_SlotValue2" xml:space="preserve">
+    <value>القيمة الثانية</value>
+  </data>
+  <data name="Filter_SourceLanguage" xml:space="preserve">
+    <value>في اللغة المصدر</value>
+  </data>
+  <data name="Filter_TargetLanguage" xml:space="preserve">
+    <value>في اللغة الهدف</value>
+  </data>
+  <data name="Filter_SubjectTerm" xml:space="preserve">
+    <value>مصطلح</value>
+  </data>
+  <data name="Filter_SubjectFirstTerm" xml:space="preserve">
+    <value>المصطلح الأول</value>
+  </data>
+  <data name="Filter_FieldAt" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Filter_SubjectCreatedOn" xml:space="preserve">
+    <value>تاريخ الإنشاء</value>
+  </data>
+  <data name="Filter_SubjectChangedOn" xml:space="preserve">
+    <value>تاريخ آخر تغيير</value>
+  </data>
+  <data name="Filter_SubjectCreatedBy" xml:space="preserve">
+    <value>منشئ المدخل</value>
+  </data>
+  <data name="Filter_SubjectChangedBy" xml:space="preserve">
+    <value>آخر من غيّره</value>
+  </data>
+  <data name="Filter_SubjectEntryNumber" xml:space="preserve">
+    <value>رقم المدخل</value>
+  </data>
+  <data name="Filter_OpIs" xml:space="preserve">
+    <value>يساوي</value>
+  </data>
+  <data name="Filter_OpIsNot" xml:space="preserve">
+    <value>لا يساوي</value>
+  </data>
+  <data name="Filter_OpStartsWith" xml:space="preserve">
+    <value>يبدأ بـ</value>
+  </data>
+  <data name="Filter_OpNotStartsWith" xml:space="preserve">
+    <value>لا يبدأ بـ</value>
+  </data>
+  <data name="Filter_OpContains" xml:space="preserve">
+    <value>يحتوي على</value>
+  </data>
+  <data name="Filter_OpNotContains" xml:space="preserve">
+    <value>لا يحتوي على</value>
+  </data>
+  <data name="Filter_OpEndsWith" xml:space="preserve">
+    <value>ينتهي بـ</value>
+  </data>
+  <data name="Filter_OpExists" xml:space="preserve">
+    <value>موجود</value>
+  </data>
+  <data name="Filter_OpMissing" xml:space="preserve">
+    <value>مفقود</value>
+  </data>
+  <data name="Filter_OpSynonyms" xml:space="preserve">
+    <value>له مرادفات</value>
+  </data>
+  <data name="Filter_OpNoSynonyms" xml:space="preserve">
+    <value>ليس له مرادفات</value>
+  </data>
+  <data name="Filter_OpHasLink" xml:space="preserve">
+    <value>له إحالة</value>
+  </data>
+  <data name="Filter_OpLinksTo" xml:space="preserve">
+    <value>له إحالة إلى</value>
+  </data>
+  <data name="Filter_OpMore" xml:space="preserve">
+    <value>أكبر من</value>
+  </data>
+  <data name="Filter_OpLess" xml:space="preserve">
+    <value>أصغر من</value>
+  </data>
+  <data name="Filter_OpBetween" xml:space="preserve">
+    <value>بين</value>
+  </data>
+  <data name="Filter_OpOn" xml:space="preserve">
+    <value>في</value>
+  </data>
+  <data name="Filter_OpNotOn" xml:space="preserve">
+    <value>ليس في</value>
+  </data>
+  <data name="Filter_OpAfter" xml:space="preserve">
+    <value>بعد</value>
+  </data>
+  <data name="Filter_OpBefore" xml:space="preserve">
+    <value>قبل</value>
+  </data>
+  <data name="Filter_OpTicked" xml:space="preserve">
+    <value>محدد</value>
+  </data>
+  <data name="Filter_OpNotTicked" xml:space="preserve">
+    <value>غير محدد</value>
+  </data>
+  <data name="Filter_DateHint" xml:space="preserve">
+    <value>تُكتب التواريخ بالشكل 2026-11-28.</value>
+  </data>
+  <data name="Filter_LanguagesNote" xml:space="preserve">
+    <value>اللغتان المصدر والهدف هما المختارتان في لوحة المصطلحات، حالياً {0} و {1}.</value>
+  </data>
+  <data name="Filter_Incomplete" xml:space="preserve">
+    <value>أكمل الشروط لمعرفة عدد المدخلات المطابقة.</value>
+  </data>
+  <data name="Filter_Counting" xml:space="preserve">
+    <value>جارٍ العد…</value>
+  </data>
+  <data name="Filter_Count" xml:space="preserve">
+    <value>تطابق {0} من {1} مدخلات.</value>
+  </data>
+  <data name="Filter_CountFailed" xml:space="preserve">
+    <value>تعذّر عد المدخلات.</value>
+  </data>
+  <data name="Filter_Save" xml:space="preserve">
+    <value>حفظ عامل التصفية</value>
+  </data>
+  <data name="Filter_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Filter_Delete" xml:space="preserve">
+    <value>حذف عامل التصفية</value>
+  </data>
+  <data name="Filter_DeleteQuestion" xml:space="preserve">
+    <value>حذف عامل التصفية {0}؟ لا يمكن التراجع عن ذلك.</value>
+  </data>
+  <data name="Filter_Saved" xml:space="preserve">
+    <value>حُفظ عامل التصفية {0}.</value>
+  </data>
+  <data name="Filter_Deleted" xml:space="preserve">
+    <value>حُذف عامل التصفية {0}.</value>
+  </data>
+  <data name="Filter_ExampleName" xml:space="preserve">
+    <value>معتمد، بلا مصطلح هدف</value>
+  </data>
+  <data name="Filter_StarterSynonyms" xml:space="preserve">
+    <value>للمصدر مرادفات</value>
+  </data>
+  <data name="Filter_StarterSynonymsText" xml:space="preserve">
+    <value>مدخلات فيها أكثر من مصطلح في اللغة المصدر.</value>
+  </data>
+  <data name="Filter_StarterNoTarget" xml:space="preserve">
+    <value>بلا مصطلح هدف</value>
+  </data>
+  <data name="Filter_StarterNoTargetText" xml:space="preserve">
+    <value>مدخلات بلا مصطلح في اللغة الهدف.</value>
+  </data>
+  <data name="TbErr_FilterNameTaken" xml:space="preserve">
+    <value>يوجد عامل تصفية باسم {0} بالفعل.</value>
+  </data>
+  <data name="Br_InputModel" xml:space="preserve">
+    <value>نموذج الإدخال</value>
+  </data>
+  <data name="Br_InputModelTip" xml:space="preserve">
+    <value>تبدأ المدخلات الجديدة بحقول نموذج الإدخال المختار هنا وقيمه</value>
+  </data>
+  <data name="Br_InputModelNone" xml:space="preserve">
+    <value>بدون نموذج إدخال</value>
+  </data>
+  <data name="Br_InputModelNew" xml:space="preserve">
+    <value>نموذج إدخال جديد…</value>
+  </data>
+  <data name="Br_InputModelEdit" xml:space="preserve">
+    <value>تحرير نموذج الإدخال هذا…</value>
+  </data>
+  <data name="Br_InputModelOneTermbase" xml:space="preserve">
+    <value>تعمل نماذج الإدخال على قاعدة مصطلحات واحدة في كل مرة.</value>
+  </data>
+  <data name="InputModel_Title" xml:space="preserve">
+    <value>نموذج الإدخال: {0}</value>
+  </data>
+  <data name="InputModel_HeadingNew" xml:space="preserve">
+    <value>نموذج إدخال جديد</value>
+  </data>
+  <data name="InputModel_HeadingEdit" xml:space="preserve">
+    <value>نموذج الإدخال</value>
+  </data>
+  <data name="InputModel_Caption" xml:space="preserve">
+    <value>تبدأ المدخلات الجديدة بالحقول المحددة هنا مملوءة بقيمها.  يُحفظ نموذج الإدخال في قاعدة المصطلحات، فتستطيع البرامج الأخرى التي تقرؤها بدء المدخلات الجديدة بالطريقة نفسها.</value>
+  </data>
+  <data name="InputModel_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="InputModel_Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="InputModel_IncludeName" xml:space="preserve">
+    <value>تبدأ المدخلات الجديدة بـ {0}</value>
+  </data>
+  <data name="InputModel_ValueName" xml:space="preserve">
+    <value>القيمة التي يبدأ بها {0}</value>
+  </data>
+  <data name="InputModel_NoValue" xml:space="preserve">
+    <value>(لا شيء)</value>
+  </data>
+  <data name="InputModel_Required" xml:space="preserve">
+    <value>إلزامي</value>
+  </data>
+  <data name="InputModel_RequiredName" xml:space="preserve">
+    <value>يجب ملء {0}</value>
+  </data>
+  <data name="InputModel_RequiredByDefinition" xml:space="preserve">
+    <value>تعريف قاعدة المصطلحات يجعل هذا الحقل إلزامياً بالفعل.</value>
+  </data>
+  <data name="InputModel_ReadOnly" xml:space="preserve">
+    <value>للقراءة فقط</value>
+  </data>
+  <data name="InputModel_ReadOnlyName" xml:space="preserve">
+    <value>لا يمكن تغيير {0}</value>
+  </data>
+  <data name="InputModel_ReadOnlyTip" xml:space="preserve">
+    <value>لا يمكن تغيير حقل للقراءة فقط له قيمة أو إزالته في المحرر.</value>
+  </data>
+  <data name="InputModel_NoFields" xml:space="preserve">
+    <value>لا توجد حقول هنا.</value>
+  </data>
+  <data name="InputModel_NoFieldsAtAll" xml:space="preserve">
+    <value>لا توجد حقول في قاعدة المصطلحات بعد؛ أضفها أولاً من تعريف قاعدة المصطلحات…</value>
+  </data>
+  <data name="InputModel_ChooseField" xml:space="preserve">
+    <value>حدد حقلاً واحداً على الأقل.</value>
+  </data>
+  <data name="InputModel_Save" xml:space="preserve">
+    <value>حفظ نموذج الإدخال</value>
+  </data>
+  <data name="InputModel_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="InputModel_Delete" xml:space="preserve">
+    <value>حذف نموذج الإدخال</value>
+  </data>
+  <data name="InputModel_DeleteQuestion" xml:space="preserve">
+    <value>هل تريد حذف نموذج الإدخال {0}؟</value>
+  </data>
+  <data name="InputModel_Saved" xml:space="preserve">
+    <value>تم حفظ نموذج الإدخال {0}.</value>
+  </data>
+  <data name="InputModel_Deleted" xml:space="preserve">
+    <value>تم حذف نموذج الإدخال {0}.</value>
+  </data>
+  <data name="InputModel_ExampleName" xml:space="preserve">
+    <value>مترجم</value>
+  </data>
+  <data name="Ed_ReadOnlyField" xml:space="preserve">
+    <value>يجعل نموذج الإدخال هذا الحقل للقراءة فقط.</value>
+  </data>
+  <data name="TbErr_InputModelNameTaken" xml:space="preserve">
+    <value>يوجد بالفعل نموذج إدخال باسم {0}.</value>
+  </data>
+  <!-- Assistant (TDD 12, #18) -->
+  <data name="Asst_AddKeyFirst" xml:space="preserve">
+    <value>أضف مفتاح API لـ {0} في الإعدادات › المساعد، ثم اسأل مرة أخرى.</value>
+  </data>
+  <data name="Asst_AiService" xml:space="preserve">
+    <value>خدمة الذكاء الاصطناعي</value>
+  </data>
+  <data name="Asst_LocalAiService" xml:space="preserve">
+    <value>خدمة ذكاء اصطناعي على هذا الحاسوب</value>
+  </data>
+  <data name="Asst_Allow" xml:space="preserve">
+    <value>سماح</value>
+  </data>
+  <data name="Asst_AllowThis" xml:space="preserve">
+    <value>هل تسمح بهذا؟</value>
+  </data>
+  <data name="Asst_Allowed" xml:space="preserve">
+    <value>مسموح</value>
+  </data>
+  <data name="Asst_AllowedAlways" xml:space="preserve">
+    <value>مسموح (دائمًا لهذه الأداة)</value>
+  </data>
+  <data name="Asst_AlwaysAllow" xml:space="preserve">
+    <value>السماح دائمًا</value>
+  </data>
+  <data name="Asst_AlwaysAllowTip" xml:space="preserve">
+    <value>السماح بهذه الأداة من الآن دون سؤال (يمكن تغيير ذلك في الإعدادات › المساعد)</value>
+  </data>
+  <data name="Asst_ApiKey" xml:space="preserve">
+    <value>مفتاح API</value>
+  </data>
+  <data name="Asst_Arguments" xml:space="preserve">
+    <value>ما أُرسل</value>
+  </data>
+  <data name="Asst_Result" xml:space="preserve">
+    <value>ما عاد</value>
+  </data>
+  <data name="Asst_Asked" xml:space="preserve">
+    <value>تم السؤال</value>
+  </data>
+  <data name="Asst_ChangesMade" xml:space="preserve">
+    <value>ما تغيّر في هذا الطلب</value>
+  </data>
+  <data name="Asst_ChooseModel" xml:space="preserve">
+    <value>لم يتم اختيار نموذج. اختر واحدًا في الإعدادات › المساعد.</value>
+  </data>
+  <data name="Asst_ClearPrompt" xml:space="preserve">
+    <value>هل تبدأ محادثة جديدة؟ سينسى المساعد هذه المحادثة، ولا يمكن استعادتها.</value>
+  </data>
+  <data name="Asst_Cleared" xml:space="preserve">
+    <value>بدأت محادثة جديدة مع المساعد.</value>
+  </data>
+  <data name="Asst_Conversation" xml:space="preserve">
+    <value>المحادثة مع المساعد</value>
+  </data>
+  <data name="Asst_Copied" xml:space="preserve">
+    <value>تم النسخ</value>
+  </data>
+  <data name="Asst_Copy" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="Asst_CopyConversation" xml:space="preserve">
+    <value>نسخ المحادثة</value>
+  </data>
+  <data name="Asst_CopyTip" xml:space="preserve">
+    <value>نسخ هذه الإجابة</value>
+  </data>
+  <data name="Asst_CutShort" xml:space="preserve">
+    <value>قُطعت الإجابة بسبب إعداد أطول إجابة ({0:N0} رمزًا؛ تحتسب نماذج الاستدلال استدلالها ضمنه). ارفعه في الإعدادات › المساعد.</value>
+  </data>
+  <data name="Asst_Decline" xml:space="preserve">
+    <value>رفض</value>
+  </data>
+  <data name="Asst_Declined" xml:space="preserve">
+    <value>مرفوض</value>
+  </data>
+  <data name="Asst_Done" xml:space="preserve">
+    <value>تم</value>
+  </data>
+  <data name="Asst_EmptyHeading" xml:space="preserve">
+    <value>اسأل عن قواعد المصطلحات لديك</value>
+  </data>
+  <data name="Asst_EmptyText" xml:space="preserve">
+    <value>يبحث المساعد في قواعد المصطلحات المفتوحة ويقرؤها، ويضيف المداخل ويغيّرها. تنتظر التغييرات موافقتك، ويمكن التراجع عن تغييرات كل طلب.</value>
+  </data>
+  <data name="Asst_Endpoint" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Asst_EndpointHint" xml:space="preserve">
+    <value>العنوان الأساسي للخدمة. اختر واحدًا من القائمة أو اكتب عنوانًا آخر، مثل عنوان مورد Azure OpenAI لديك.</value>
+  </data>
+  <data name="Asst_EntriesRead" xml:space="preserve">
+    <value>المداخل المقروءة: {0}</value>
+  </data>
+  <data name="Asst_EntryShown" xml:space="preserve">
+    <value>عُرض المدخل {0}</value>
+  </data>
+  <data name="Asst_Failed" xml:space="preserve">
+    <value>فشل</value>
+  </data>
+  <data name="Asst_HelpContents" xml:space="preserve">
+    <value>المحتويات</value>
+  </data>
+  <data name="Asst_HideDetails" xml:space="preserve">
+    <value>إخفاء التفاصيل</value>
+  </data>
+  <data name="Asst_ShowDetails" xml:space="preserve">
+    <value>إظهار التفاصيل</value>
+  </data>
+  <data name="Asst_HitsFound" xml:space="preserve">
+    <value>النتائج: {0:N0}</value>
+  </data>
+  <data name="Asst_HitsHeading" xml:space="preserve">
+    <value>{0:N0} نتيجة لـ {1}</value>
+  </data>
+  <data name="Asst_InputName" xml:space="preserve">
+    <value>رسالة إلى المساعد</value>
+  </data>
+  <data name="Asst_InputTip" xml:space="preserve">
+    <value>Enter للإرسال، وShift+Enter لسطر جديد، وEsc لإيقاف الطلب. /clear لبدء محادثة جديدة.</value>
+  </data>
+  <data name="Asst_Instructions" xml:space="preserve">
+    <value>تعليماتك</value>
+  </data>
+  <data name="Asst_InstructionsHint" xml:space="preserve">
+    <value>تُضاف إلى كل محادثة، مثل الحالة التي تحصل عليها المداخل الجديدة.</value>
+  </data>
+  <data name="Asst_KeyNone" xml:space="preserve">
+    <value>لم يُحفظ أي مفتاح بعد.</value>
+  </data>
+  <data name="Asst_KeySaved" xml:space="preserve">
+    <value>يوجد مفتاح محفوظ لهذه الخدمة.</value>
+  </data>
+  <data name="Asst_LanguagePair" xml:space="preserve">
+    <value>{0} ← {1}</value>
+  </data>
+  <data name="Asst_LeftOut" xml:space="preserve">
+    <value>حُذفت أجزاء سابقة من المحادثة من هذا الطلب لتناسب حجم السياق المحدد لـ Ollama ({0:N0} رمزًا).</value>
+  </data>
+  <data name="Asst_ListModels" xml:space="preserve">
+    <value>عرض نماذج الخدمة</value>
+  </data>
+  <data name="Asst_LoadingModels" xml:space="preserve">
+    <value>جارٍ سؤال الخدمة عن نماذجها…</value>
+  </data>
+  <data name="Asst_MaxSteps" xml:space="preserve">
+    <value>الخطوات لكل طلب</value>
+  </data>
+  <data name="Asst_MaxStepsHint" xml:space="preserve">
+    <value>أقصى عدد من المرات التي يعود فيها المساعد إلى النموذج في طلب واحد، من 1 إلى 100.</value>
+  </data>
+  <data name="Asst_MaxTokens" xml:space="preserve">
+    <value>أطول إجابة (رموز)</value>
+  </data>
+  <data name="Asst_MaxTokensHint" xml:space="preserve">
+    <value>من 256 إلى 64,000. تحتسب نماذج الاستدلال استدلالها ضمنه.</value>
+  </data>
+  <data name="Asst_Model" xml:space="preserve">
+    <value>النموذج</value>
+  </data>
+  <data name="Asst_ModelHint" xml:space="preserve">
+    <value>اكتب اسم نموذج، أو اعرض النماذج التي تقدمها الخدمة.</value>
+  </data>
+  <data name="Asst_ModelMissing" xml:space="preserve">
+    <value>النموذج {0} غير مثبّت في Ollama، الذي يحتوي على: {1}. اختر واحدًا في الإعدادات › المساعد.</value>
+  </data>
+  <data name="Asst_ModelMissingNone" xml:space="preserve">
+    <value>النموذج {0} غير مثبّت في Ollama، الذي لا يحتوي على أي نموذج بعد.</value>
+  </data>
+  <data name="Asst_ModelNotOnService" xml:space="preserve">
+    <value>لا تقدم هذه الخدمة {0}؛ اختر أحد نماذجها.</value>
+  </data>
+  <data name="Asst_ModelsAfterConnect" xml:space="preserve">
+    <value>تعذر الوصول إلى الخدمة: أضف مفتاحها، أو شغّلها إن كانت تعمل على هذا الحاسوب.</value>
+  </data>
+  <data name="Asst_ModelsFound" xml:space="preserve">
+    <value>تقدم الخدمة {0:N0} نموذجًا.</value>
+  </data>
+  <data name="Asst_NewConversationTip" xml:space="preserve">
+    <value>محادثة جديدة (ينسى المساعد هذه)</value>
+  </data>
+  <data name="Asst_NoAnswer" xml:space="preserve">
+    <value>لم يقدّم النموذج إجابة. اسأل مرة أخرى، ربما بكلمات أخرى.</value>
+  </data>
+  <data name="Asst_NoChangesMade" xml:space="preserve">
+    <value>لم يُغيَّر شيء في هذا الطلب، أيًّا كان ما تقوله الإجابة أعلاه.</value>
+  </data>
+  <data name="Asst_NoModels" xml:space="preserve">
+    <value>لا تقدم الخدمة أي نماذج.</value>
+  </data>
+  <data name="Asst_NotPossible" xml:space="preserve">
+    <value>غير ممكن</value>
+  </data>
+  <data name="Asst_OllamaAutoStart" xml:space="preserve">
+    <value>تشغيل Ollama عندما يحتاجه المساعد</value>
+  </data>
+  <data name="Asst_OllamaChecking" xml:space="preserve">
+    <value>جارٍ التحقق مما إذا كان Ollama يعمل…</value>
+  </data>
+  <data name="Asst_OllamaContext" xml:space="preserve">
+    <value>حجم السياق (رموز)</value>
+  </data>
+  <data name="Asst_OllamaContextHint" xml:space="preserve">
+    <value>مقدار المحادثة الذي يراه النموذج دفعة واحدة، من 2,048 إلى 131,072. يحتاج الحجم الأكبر إلى ذاكرة فيديو أكثر.</value>
+  </data>
+  <data name="Asst_OllamaDidNotStart" xml:space="preserve">
+    <value>لم يبدأ Ollama: {0}</value>
+  </data>
+  <data name="Asst_OllamaExited" xml:space="preserve">
+    <value>توقف Ollama فورًا (رمز الخروج {0}).</value>
+  </data>
+  <data name="Asst_OllamaMissing" xml:space="preserve">
+    <value>Ollama غير مثبّت على هذا الحاسوب.</value>
+  </data>
+  <data name="Asst_OllamaNoAnswer" xml:space="preserve">
+    <value>لم يستجب Ollama خلال 30 ثانية.</value>
+  </data>
+  <data name="Asst_OllamaNotRunning" xml:space="preserve">
+    <value>Ollama لا يعمل. شغّله في الإعدادات › المساعد، أو دع vocabula يشغّله عند الحاجة.</value>
+  </data>
+  <data name="Asst_OllamaRunning" xml:space="preserve">
+    <value>Ollama يعمل.</value>
+  </data>
+  <data name="Asst_OllamaRunningHere" xml:space="preserve">
+    <value>Ollama يعمل، وقد شغّله vocabula.</value>
+  </data>
+  <data name="Asst_OllamaStart" xml:space="preserve">
+    <value>تشغيل Ollama أو إيقافه</value>
+  </data>
+  <data name="Asst_OllamaStopped" xml:space="preserve">
+    <value>Ollama لا يعمل.</value>
+  </data>
+  <data name="Asst_OllamaStopsHint" xml:space="preserve">
+    <value>يعمل Ollama دون نافذة. إذا شغّله vocabula فإنه يتوقف عند إغلاق vocabula؛ أما Ollama الذي شُغّل بطريقة أخرى فيبقى يعمل.</value>
+  </data>
+  <data name="Asst_OllamaThink" xml:space="preserve">
+    <value>السماح للنموذج بالتفكير قبل الإجابة (أبطأ، ويستهلك جزءًا أكبر من السياق)</value>
+  </data>
+  <data name="Asst_Open" xml:space="preserve">
+    <value>فتح</value>
+  </data>
+  <data name="Asst_OpenName" xml:space="preserve">
+    <value>فتح {0}</value>
+  </data>
+  <data name="Asst_OpenTip" xml:space="preserve">
+    <value>عرض هذا المدخل في لوحة المصطلحات</value>
+  </data>
+  <data name="Asst_PolicyAllow" xml:space="preserve">
+    <value>سماح</value>
+  </data>
+  <data name="Asst_PolicyAlwaysAsk" xml:space="preserve">
+    <value>السؤال دائمًا</value>
+  </data>
+  <data name="Asst_PolicyAsk" xml:space="preserve">
+    <value>السؤال أولًا</value>
+  </data>
+  <data name="Asst_PolicyOff" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Asst_ProgramAsked" xml:space="preserve">
+    <value>سأل {0}</value>
+  </data>
+  <data name="Asst_ProgramAsks" xml:space="preserve">
+    <value>يسأل {0}: هل تسمح بهذا؟</value>
+  </data>
+  <data name="Asst_Provider" xml:space="preserve">
+    <value>الخدمة</value>
+  </data>
+  <data name="Asst_ProviderCompatible" xml:space="preserve">
+    <value>متوافق مع OpenAI (Azure OpenAI، Gemini، Mistral، DeepSeek، Ollama، LM Studio…)</value>
+  </data>
+  <data name="Asst_ProviderError" xml:space="preserve">
+    <value>أجاب {0} بـ {1}: {2}</value>
+  </data>
+  <data name="Asst_ProviderErrorKey" xml:space="preserve">
+    <value>أجاب {0} بـ {1}: {2} تحقق من مفتاح API في الإعدادات › المساعد.</value>
+  </data>
+  <data name="Asst_ProviderNoAnswer" xml:space="preserve">
+    <value>لم يرسل {0} أي إجابة.</value>
+  </data>
+  <data name="Asst_ProviderNotJson" xml:space="preserve">
+    <value>أرسل {0} إجابة ليست بتنسيق JSON.</value>
+  </data>
+  <data name="Asst_ProviderTimeout" xml:space="preserve">
+    <value>لم يُجب {0} خلال خمس دقائق.</value>
+  </data>
+  <data name="Asst_ProviderUnreachable" xml:space="preserve">
+    <value>تعذر الوصول إلى {0}: {1}</value>
+  </data>
+  <data name="Asst_RemoveKey" xml:space="preserve">
+    <value>إزالة المفتاح</value>
+  </data>
+  <data name="Asst_ReplyReady" xml:space="preserve">
+    <value>أجاب المساعد.</value>
+  </data>
+  <data name="Asst_Revert" xml:space="preserve">
+    <value>تراجع</value>
+  </data>
+  <data name="Asst_RevertFailed" xml:space="preserve">
+    <value>لم يتم التراجع: {0}</value>
+  </data>
+  <data name="Asst_RevertTip" xml:space="preserve">
+    <value>استعادة ما غيّره هذا الطلب</value>
+  </data>
+  <data name="Asst_Reverted" xml:space="preserve">
+    <value>تم التراجع.</value>
+  </data>
+  <data name="Asst_Running" xml:space="preserve">
+    <value>قيد التشغيل…</value>
+  </data>
+  <data name="Asst_Send" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="Asst_SendTip" xml:space="preserve">
+    <value>إرسال (Enter)</value>
+  </data>
+  <data name="Asst_SetUpBanner" xml:space="preserve">
+    <value>اختر نموذج ذكاء اصطناعي وأضف مفتاح API الخاص به في الإعدادات قبل السؤال.</value>
+  </data>
+  <data name="Asst_ShowAll" xml:space="preserve">
+    <value>إظهار الكل ({0:N0})</value>
+  </data>
+  <data name="Asst_SkipApprovals" xml:space="preserve">
+    <value>عدم السؤال قبل تشغيل الأدوات. يظل حذف المداخل ودمجها يتطلب السؤال.</value>
+  </data>
+  <data name="Asst_StartingOllama" xml:space="preserve">
+    <value>جارٍ تشغيل Ollama…</value>
+  </data>
+  <data name="Asst_Stop" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Asst_StopTip" xml:space="preserve">
+    <value>إيقاف الطلب (Esc)</value>
+  </data>
+  <data name="Asst_Stopped" xml:space="preserve">
+    <value>توقف.</value>
+  </data>
+  <data name="Asst_StoppedAfterSteps" xml:space="preserve">
+    <value>توقف بعد {0} خطوات (الإعدادات › المساعد). اطلب منه المتابعة إن لزم.</value>
+  </data>
+  <data name="Asst_TermbaseClosed" xml:space="preserve">
+    <value>لم تعد {0} مفتوحة.</value>
+  </data>
+  <data name="Asst_TermbasesFound" xml:space="preserve">
+    <value>قواعد المصطلحات: {0}</value>
+  </data>
+  <data name="Asst_TermsListed" xml:space="preserve">
+    <value>{0:N0} من {1:N0} مصطلحًا</value>
+  </data>
+  <data name="Asst_Test" xml:space="preserve">
+    <value>اختبار</value>
+  </data>
+  <data name="Asst_TestOk" xml:space="preserve">
+    <value>أجاب {0}: {1}</value>
+  </data>
+  <data name="Asst_TestTimedOut" xml:space="preserve">
+    <value>لم يُجب النموذج خلال دقيقة.</value>
+  </data>
+  <data name="Asst_TestTip" xml:space="preserve">
+    <value>إرسال رسالة قصيرة واحدة إلى النموذج بهذه الإعدادات</value>
+  </data>
+  <data name="Asst_Testing" xml:space="preserve">
+    <value>جارٍ الاختبار…</value>
+  </data>
+  <data name="Asst_Thinking" xml:space="preserve">
+    <value>يفكّر…</value>
+  </data>
+  <data name="Asst_ThinkingResults" xml:space="preserve">
+    <value>يفكّر في النتائج…</value>
+  </data>
+  <data name="Asst_TooLong" xml:space="preserve">
+    <value>ربما أصبحت المحادثة أطول من أن يتعامل معها النموذج. ابدأ محادثة جديدة، أو اكتب /clear.</value>
+  </data>
+  <data name="Asst_TooLongOllama" xml:space="preserve">
+    <value>المحادثة أطول من حجم السياق المحدد لـ Ollama ({0:N0} رمزًا). ابدأ محادثة جديدة، أو ارفع حجم السياق في الإعدادات › المساعد.</value>
+  </data>
+  <data name="Asst_ToolCount" xml:space="preserve">
+    <value>{0} أداة</value>
+  </data>
+  <data name="Asst_ToolDetailsTip" xml:space="preserve">
+    <value>إظهار ما أُرسل وما عاد أو إخفاؤه</value>
+  </data>
+  <data name="Asst_ToolsHeader" xml:space="preserve">
+    <value>الأدوات</value>
+  </data>
+  <data name="Asst_ToolsHint" xml:space="preserve">
+    <value>ما يمكن للمساعد فعله بنفسه. الأدوات التي تغيّر المداخل تسأل أولًا افتراضيًا؛ ويسأل حذف المداخل ودمجها دائمًا.</value>
+  </data>
+  <data name="Asst_ToolsInGroups" xml:space="preserve">
+    <value>تُرسل على مجموعات إلى نموذج على هذا الحاسوب</value>
+  </data>
+  <data name="Asst_UseTool" xml:space="preserve">
+    <value>استخدام {0}.</value>
+  </data>
+  <data name="Asst_WaitingForAnswer" xml:space="preserve">
+    <value>بانتظار إجابتك…</value>
+  </data>
+  <data name="Asst_WhatIsSent" xml:space="preserve">
+    <value>يرسل المساعد طلباتك، مع المصطلحات والمداخل التي يقرؤها، إلى خدمة الذكاء الاصطناعي المختارة هنا. أما الخدمة على هذا الحاسوب، مثل Ollama، فتُبقي كل شيء عليه. تُشفَّر المفاتيح لحساب Windows الخاص بك.</value>
+  </data>
+  <data name="Asst_You" xml:space="preserve">
+    <value>أنت</value>
+  </data>
+  <data name="Asst_YouDeclined" xml:space="preserve">
+    <value>رفضت هذا.</value>
+  </data>
+  <data name="Asst_Tool_GetContext" xml:space="preserve">
+    <value>التحقق مما على الشاشة</value>
+  </data>
+  <data name="Asst_Tool_GetEntry" xml:space="preserve">
+    <value>قراءة المداخل</value>
+  </data>
+  <data name="Asst_Tool_GetTermbase" xml:space="preserve">
+    <value>قراءة تعريف قاعدة مصطلحات</value>
+  </data>
+  <data name="Asst_Tool_ListEntries" xml:space="preserve">
+    <value>عرض المداخل</value>
+  </data>
+  <data name="Asst_Tool_ListTermbases" xml:space="preserve">
+    <value>عرض قواعد المصطلحات</value>
+  </data>
+  <data name="Asst_Tool_ReadHelp" xml:space="preserve">
+    <value>قراءة التعليمات</value>
+  </data>
+  <data name="Asst_Tool_SearchTerms" xml:space="preserve">
+    <value>البحث في المصطلحات</value>
+  </data>
+  <data name="Asst_Tool_ShowEntry" xml:space="preserve">
+    <value>عرض مدخل</value>
+  </data>
+  <data name="Asst_Tool_UseTools" xml:space="preserve">
+    <value>الحصول على أدوات أخرى</value>
+  </data>
+  <data name="Kb_Assistant" xml:space="preserve">
+    <value>إظهار المساعد</value>
+  </data>
+  <data name="Opt_OtherPrograms" xml:space="preserve">
+    <value>برامج أخرى</value>
+  </data>
+  <data name="Opt_ServerIntro" xml:space="preserve">
+    <value>يمكن للبرامج الأخرى على هذا الحاسوب، مثل Claude Desktop أو Claude Code، استخدام أدوات المساعد على قواعد المصطلحات المفتوحة في vocabula عبر بروتوكول سياق النموذج (MCP). لا يمكن الاتصال إلا للبرامج الموجودة على هذا الحاسوب والتي لديها الرمز المميز، وفقط أثناء فتح vocabula.</value>
+  </data>
+  <data name="Opt_ServerOn" xml:space="preserve">
+    <value>السماح للبرامج الأخرى باستخدام أدوات vocabula</value>
+  </data>
+  <data name="Opt_ServerPort" xml:space="preserve">
+    <value>المنفذ</value>
+  </data>
+  <data name="Opt_ServerConnect" xml:space="preserve">
+    <value>توصيل برنامج</value>
+  </data>
+  <data name="Opt_CopyDesktop" xml:space="preserve">
+    <value>نسخ لـ Claude Desktop</value>
+  </data>
+  <data name="Opt_CopyDesktopTip" xml:space="preserve">
+    <value>نسخ الإدخال الخاص بملف إعدادات Claude Desktop، الذي يشغّل مُرحِّل vocabula</value>
+  </data>
+  <data name="Opt_CopyCode" xml:space="preserve">
+    <value>نسخ لـ Claude Code</value>
+  </data>
+  <data name="Opt_CopyCodeTip" xml:space="preserve">
+    <value>نسخ الأمر الذي يضيف vocabula إلى Claude Code، مع الرمز المميز</value>
+  </data>
+  <data name="Opt_CopiedDesktop" xml:space="preserve">
+    <value>تم النسخ. أضفه ضمن mcpServers في إعدادات Claude Desktop، واضغط موافق هنا، ثم أعد تشغيل Claude Desktop.</value>
+  </data>
+  <data name="Opt_CopiedCode" xml:space="preserve">
+    <value>تم النسخ. اضغط موافق هنا، ثم شغّل الأمر في نافذة طرفية.</value>
+  </data>
+  <data name="Opt_NewToken" xml:space="preserve">
+    <value>رمز مميز جديد</value>
+  </data>
+  <data name="Opt_NewTokenTip" xml:space="preserve">
+    <value>إنشاء رمز مميز جديد؛ يجب إعادة توصيل البرامج التي تستخدم القديم</value>
+  </data>
+  <data name="Opt_TokenRenewed" xml:space="preserve">
+    <value>تم إنشاء رمز مميز جديد. اضغط موافق للاحتفاظ به، ثم أعد توصيل كل برنامج.</value>
+  </data>
+  <data name="Opt_ServerApprovals" xml:space="preserve">
+    <value>الأداة التي تغيّر المداخل تسألك أولًا في جزء المساعد في vocabula، أيًّا كان البرنامج الذي يستدعيها، ويمكن التراجع عن التغيير هناك.</value>
+  </data>
+  <!-- Assistant's editing and checking tools (TDD 12, #18) -->
+  <data name="Asst_AndMore" xml:space="preserve">
+    <value>{0} و{1} أخرى</value>
+  </data>
+  <data name="Asst_AddedHeading" xml:space="preserve">
+    <value>أُضيف {0:N0} مدخلًا</value>
+  </data>
+  <data name="Asst_BatchDone" xml:space="preserve">
+    <value>المُغيَّرة: {0:N0}، المحذوفة: {1:N0}</value>
+  </data>
+  <data name="Asst_BatchWouldChange" xml:space="preserve">
+    <value>سيتغيّر: {0:N0}</value>
+  </data>
+  <data name="Asst_Chg_Added" xml:space="preserve">
+    <value>{0}: المداخل المضافة: {1}</value>
+  </data>
+  <data name="Asst_Chg_Updated" xml:space="preserve">
+    <value>{0}: المداخل المُغيَّرة: {1}</value>
+  </data>
+  <data name="Asst_Chg_Deleted" xml:space="preserve">
+    <value>{0}: المداخل المحذوفة: {1}</value>
+  </data>
+  <data name="Asst_Chg_Batch" xml:space="preserve">
+    <value>{0}: تغيير جماعي، تغيّر {1:N0} مدخلًا وحُذف {2:N0}</value>
+  </data>
+  <data name="Asst_Chg_Merged" xml:space="preserve">
+    <value>{0}: دُمجت المداخل {1} في المدخل {2}</value>
+  </data>
+  <data name="Asst_Desc_AddEntries" xml:space="preserve">
+    <value>إضافة {0} مدخلًا إلى {1}: {2}</value>
+  </data>
+  <data name="Asst_Desc_UpdateEntries" xml:space="preserve">
+    <value>تغيير {0} مدخلًا في {1}: {2}</value>
+  </data>
+  <data name="Asst_Desc_DeleteEntries" xml:space="preserve">
+    <value>حذف {0} مدخلًا من {1}: {2}. يعيدها التراجع في هذا الجزء.</value>
+  </data>
+  <data name="Asst_Desc_Batch" xml:space="preserve">
+    <value>تغيير {0:N0} مدخلًا في {1}، مثلًا: {2}</value>
+  </data>
+  <data name="Asst_Desc_BatchDelete" xml:space="preserve">
+    <value>حذف {0:N0} مدخلًا من {1}، مثلًا: {2}</value>
+  </data>
+  <data name="Asst_Desc_Merge" xml:space="preserve">
+    <value>دمج {0} مداخل من {1} في المدخل {2}: {3}. تُحذف المداخل الأخرى.</value>
+  </data>
+  <data name="Asst_Desc_MergeChoices" xml:space="preserve">
+    <value>حيث تختلف القيم: {0}</value>
+  </data>
+  <data name="Asst_DuplicateDetail" xml:space="preserve">
+    <value>{0}، المداخل {1}</value>
+  </data>
+  <data name="Asst_DuplicateGroups" xml:space="preserve">
+    <value>المجموعات: {0:N0}</value>
+  </data>
+  <data name="Asst_DuplicatesHeading" xml:space="preserve">
+    <value>{0:N0} مجموعة من المداخل تشترك في مصطلح</value>
+  </data>
+  <data name="Asst_EntriesAdded" xml:space="preserve">
+    <value>المداخل المضافة: {0}</value>
+  </data>
+  <data name="Asst_EntriesChanged" xml:space="preserve">
+    <value>المداخل المُغيَّرة: {0}</value>
+  </data>
+  <data name="Asst_EntriesDeleted" xml:space="preserve">
+    <value>المداخل المحذوفة: {0}</value>
+  </data>
+  <data name="Asst_EntriesFound" xml:space="preserve">
+    <value>المداخل: {0:N0}</value>
+  </data>
+  <data name="Asst_FilterHeading" xml:space="preserve">
+    <value>{0:N0} مدخلًا في عامل التصفية {1}</value>
+  </data>
+  <data name="Asst_InconsistenciesFound" xml:space="preserve">
+    <value>الحالات: {0:N0}</value>
+  </data>
+  <data name="Asst_InconsistenciesHeading" xml:space="preserve">
+    <value>{0:N0} مصطلحًا ({1}) تُرجمت إلى {2} بشكل مختلف</value>
+  </data>
+  <data name="Asst_Merged" xml:space="preserve">
+    <value>دُمج {0} مداخل في المدخل {1}</value>
+  </data>
+  <data name="Asst_MissingHeading" xml:space="preserve">
+    <value>{0:N0} مدخلًا بلا {1}</value>
+  </data>
+  <data name="Asst_Op_Add" xml:space="preserve">
+    <value>أُضيف {0}: {1}</value>
+  </data>
+  <data name="Asst_Op_AddTerm" xml:space="preserve">
+    <value>أُضيف المصطلح {0} في {1}</value>
+  </data>
+  <data name="Asst_Op_ChangeTerm" xml:space="preserve">
+    <value>تغيّر {0} إلى {1}</value>
+  </data>
+  <data name="Asst_Op_Remove" xml:space="preserve">
+    <value>أُزيل {0}</value>
+  </data>
+  <data name="Asst_Op_RemoveLanguage" xml:space="preserve">
+    <value>أُزيلت {0} مع مصطلحاتها</value>
+  </data>
+  <data name="Asst_Op_RemoveTerm" xml:space="preserve">
+    <value>أُزيل المصطلح {0} من {1}</value>
+  </data>
+  <data name="Asst_Op_Set" xml:space="preserve">
+    <value>عُيّن {0} إلى {1}</value>
+  </data>
+  <data name="Asst_ProblemsHeading" xml:space="preserve">
+    <value>{0:N0} مدخلًا فيها مشكلات</value>
+  </data>
+  <data name="Asst_Tool_AddEntries" xml:space="preserve">
+    <value>إضافة مداخل</value>
+  </data>
+  <data name="Asst_Tool_UpdateEntries" xml:space="preserve">
+    <value>تغيير المداخل</value>
+  </data>
+  <data name="Asst_Tool_DeleteEntries" xml:space="preserve">
+    <value>حذف المداخل</value>
+  </data>
+  <data name="Asst_Tool_PreviewBatch" xml:space="preserve">
+    <value>معاينة تغيير جماعي</value>
+  </data>
+  <data name="Asst_Tool_RunBatch" xml:space="preserve">
+    <value>تنفيذ تغيير جماعي</value>
+  </data>
+  <data name="Asst_Tool_FindDuplicates" xml:space="preserve">
+    <value>البحث عن التكرارات</value>
+  </data>
+  <data name="Asst_Tool_MergeEntries" xml:space="preserve">
+    <value>دمج المداخل</value>
+  </data>
+  <data name="Asst_Tool_RunFilter" xml:space="preserve">
+    <value>تشغيل عامل تصفية</value>
+  </data>
+  <data name="Asst_Tool_FindMissing" xml:space="preserve">
+    <value>البحث عن المصطلحات أو الحقول الناقصة</value>
+  </data>
+  <data name="Asst_Tool_CheckEntries" xml:space="preserve">
+    <value>فحص المداخل</value>
+  </data>
+  <data name="Asst_Tool_FindInconsistencies" xml:space="preserve">
+    <value>البحث عن الترجمات غير المتسقة</value>
+  </data>
+  <!-- The MCP server (TDD 12, #18) -->
+  <data name="Asst_ServerPortTaken" xml:space="preserve">
+    <value>لا تستطيع البرامج الأخرى الوصول إلى vocabula: المنفذ {0} مستخدم. اختر منفذًا آخر في الإعدادات › برامج أخرى.</value>
+  </data>
+  <!-- Costs: prices per model, the Assistant's conversation and term extraction (#16) -->
+  <data name="Cost_Amount" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Cost_Tokens" xml:space="preserve">
+    <value>{0:N0} رمز إدخال، {1:N0} إخراج</value>
+  </data>
+  <data name="Cost_Line" xml:space="preserve">
+    <value>{0} · نحو {1}</value>
+  </data>
+  <data name="Cost_LineAtLeast" xml:space="preserve">
+    <value>{0} · {1} على الأقل</value>
+  </data>
+  <data name="Asst_ConversationCost" xml:space="preserve">
+    <value>هذه المحادثة: {0}</value>
+  </data>
+  <data name="Asst_CostHeader" xml:space="preserve">
+    <value>التكاليف</value>
+  </data>
+  <data name="Asst_CostHint" xml:space="preserve">
+    <value>تُبلغ الخدمات عن الرموز التي يستخدمها كل طلب لكنها لا تُبلغ عن تكلفته. أدخل ما تدفعه للنموذج المختار لكل مليون رمز من قائمة أسعار الخدمة، وسيعرض vocabula تكلفة المحادثات واستخراج المصطلحات أولاً بأول.</value>
+  </data>
+  <data name="Asst_PriceFor" xml:space="preserve">
+    <value>أسعار {0} لكل مليون رمز</value>
+  </data>
+  <data name="Asst_PriceInput" xml:space="preserve">
+    <value>الإدخال</value>
+  </data>
+  <data name="Asst_PriceOutput" xml:space="preserve">
+    <value>الإخراج</value>
+  </data>
+  <data name="Asst_PriceCached" xml:space="preserve">
+    <value>الإدخال من ذاكرة التخزين المؤقت (اختياري)</value>
+  </data>
+  <data name="Asst_PriceLocal" xml:space="preserve">
+    <value>النماذج على هذا الكمبيوتر لا تكلّف شيئاً.</value>
+  </data>
+  <data name="Asst_Currency" xml:space="preserve">
+    <value>العملة</value>
+  </data>
+  <data name="Asst_CurrencyHint" xml:space="preserve">
+    <value>كما تظهر بعد المبالغ: GBP، EUR، $…</value>
+  </data>
+  <data name="Asst_ExtractionLimit" xml:space="preserve">
+    <value>حد الإنفاق لكل عملية استخراج مصطلحات</value>
+  </data>
+  <data name="Asst_ExtractionLimitHint" xml:space="preserve">
+    <value>تسأل عملية الاستخراج أولاً إذا تجاوز تقديرها الحد، وتتوقف العملية التي تبلغه وتحتفظ بما وجدته. اتركه فارغاً لعدم وضع حد.</value>
+  </data>
+  <!-- The Extract workspace (#16) -->
+  <data name="Ex_Sources" xml:space="preserve">
+    <value>المصادر</value>
+  </data>
+  <data name="Ex_Candidates" xml:space="preserve">
+    <value>المرشحات</value>
+  </data>
+  <data name="Ex_Context" xml:space="preserve">
+    <value>السياق</value>
+  </data>
+  <data name="Ex_StudioProjects" xml:space="preserve">
+    <value>مشروعات Trados Studio</value>
+  </data>
+  <data name="Ex_StudioProjectsHint" xml:space="preserve">
+    <value>من قائمة مشروعات كل إصدار من Trados Studio على هذا الكمبيوتر. حدد المشروعات ثم أضفها.</value>
+  </data>
+  <data name="Ex_SearchProjects" xml:space="preserve">
+    <value>البحث في المشروعات</value>
+  </data>
+  <data name="Ex_NoStudio" xml:space="preserve">
+    <value>لم يُعثر على مشروعات Trados Studio على هذا الكمبيوتر.</value>
+  </data>
+  <data name="Ex_NoProjectsMatch" xml:space="preserve">
+    <value>لا يطابق أي مشروع.</value>
+  </data>
+  <data name="Ex_AddProjects" xml:space="preserve">
+    <value>إضافة المشروعات المحددة</value>
+  </data>
+  <data name="Ex_AddFiles" xml:space="preserve">
+    <value>إضافة ملفات…</value>
+  </data>
+  <data name="Ex_AddFolder" xml:space="preserve">
+    <value>إضافة مجلد…</value>
+  </data>
+  <data name="Ex_FileFilter" xml:space="preserve">
+    <value>المصادر|*.sdlproj;*.sdlppx;*.sdlrpx;*.sdlxliff;*.tmx;*.txt;*.docx;*.xlsx;*.pptx;*.htm;*.html;*.xml|مشروعات Studio وحزمها|*.sdlproj;*.sdlppx;*.sdlrpx|SDLXLIFF|*.sdlxliff|TMX|*.tmx|المستندات|*.txt;*.docx;*.xlsx;*.pptx;*.htm;*.html;*.xml|كل الملفات|*.*</value>
+  </data>
+  <data name="Ex_FolderTitle" xml:space="preserve">
+    <value>اختر مجلداً للبحث فيه عن مشروعات Studio</value>
+  </data>
+  <data name="Ex_NoProjectsInFolder" xml:space="preserve">
+    <value>لم يُعثر على مشروعات Studio في {0}.</value>
+  </data>
+  <data name="Ex_ChosenSources" xml:space="preserve">
+    <value>المصادر المختارة</value>
+  </data>
+  <data name="Ex_NoSources" xml:space="preserve">
+    <value>أضف مشروعات Studio أو ملفات أو مجلداً.</value>
+  </data>
+  <data name="Ex_Remove" xml:space="preserve">
+    <value>إزالة {0}</value>
+  </data>
+  <data name="Ex_KindProject" xml:space="preserve">
+    <value>مشروع Studio</value>
+  </data>
+  <data name="Ex_KindPackage" xml:space="preserve">
+    <value>حزمة Studio</value>
+  </data>
+  <data name="Ex_KindDocument" xml:space="preserve">
+    <value>مستند</value>
+  </data>
+  <data name="Ex_SourceLanguage" xml:space="preserve">
+    <value>اللغة المصدر</value>
+  </data>
+  <data name="Ex_TargetLanguage" xml:space="preserve">
+    <value>اللغة الهدف</value>
+  </data>
+  <data name="Ex_NoTarget" xml:space="preserve">
+    <value>لا شيء: لغة واحدة فقط</value>
+  </data>
+  <data name="Ex_Termbase" xml:space="preserve">
+    <value>قاعدة المصطلحات</value>
+  </data>
+  <data name="Ex_NoTermbase" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="Ex_TermbaseHint" xml:space="preserve">
+    <value>تُميَّز المصطلحات الموجودة فيها، وتُضاف إليها المصطلحات المقبولة.</value>
+  </data>
+  <data name="Ex_Options" xml:space="preserve">
+    <value>الخيارات</value>
+  </data>
+  <data name="Ex_MinFrequency" xml:space="preserve">
+    <value>أقل عدد مرات الظهور</value>
+  </data>
+  <data name="Ex_MaxWords" xml:space="preserve">
+    <value>أكبر عدد كلمات في المصطلح</value>
+  </data>
+  <data name="Ex_SegmentsCount" xml:space="preserve">
+    <value>المقاطع المستخدمة للترجمات</value>
+  </data>
+  <data name="Ex_SegmentsTranslated" xml:space="preserve">
+    <value>مترجمة أو معتمدة أو موقّعة أو مقفلة</value>
+  </data>
+  <data name="Ex_SegmentsApproved" xml:space="preserve">
+    <value>المعتمدة والموقّعة فقط</value>
+  </data>
+  <data name="Ex_Model" xml:space="preserve">
+    <value>نموذج الذكاء الاصطناعي</value>
+  </data>
+  <data name="Ex_ModelCandidates" xml:space="preserve">
+    <value>البحث عن مرشحات باستخدام نموذج الذكاء الاصطناعي</value>
+  </data>
+  <data name="Ex_ModelTargets" xml:space="preserve">
+    <value>البحث عن الترجمات باستخدام نموذج الذكاء الاصطناعي</value>
+  </data>
+  <data name="Ex_ModelBaseForms" xml:space="preserve">
+    <value>البحث عن الصيغ الأساسية باستخدام نموذج الذكاء الاصطناعي</value>
+  </data>
+  <data name="Ex_ModelSegments" xml:space="preserve">
+    <value>المقاطع التي يقرؤها نموذج الذكاء الاصطناعي</value>
+  </data>
+  <data name="Ex_ModelTerms" xml:space="preserve">
+    <value>المصطلحات المرسلة للترجمات والصيغ الأساسية</value>
+  </data>
+  <data name="Ex_NoModel" xml:space="preserve">
+    <value>لم يُعدّ أي نموذج ذكاء اصطناعي، لذا يستخدم الاستخراج الإحصاءات فقط. تتحسن النتائج مع نموذج.</value>
+  </data>
+  <data name="Ex_Estimate" xml:space="preserve">
+    <value>التقدير: {0:N0} طلب، نحو {1:N0} رمز إدخال و{2:N0} إخراج</value>
+  </data>
+  <data name="Ex_EstimateCost" xml:space="preserve">
+    <value>نحو {0}</value>
+  </data>
+  <data name="Ex_EstimateLocal" xml:space="preserve">
+    <value>على هذا الكمبيوتر</value>
+  </data>
+  <data name="Ex_EstimateNone" xml:space="preserve">
+    <value>إحصاءات فقط: لا طلبات إلى نموذج ذكاء اصطناعي.</value>
+  </data>
+  <data name="Ex_Estimating" xml:space="preserve">
+    <value>جارٍ قراءة المصادر للتقدير…</value>
+  </data>
+  <data name="Ex_Run" xml:space="preserve">
+    <value>تشغيل</value>
+  </data>
+  <data name="Ex_RunTip" xml:space="preserve">
+    <value>البحث عن مصطلحات مرشحة في المصادر</value>
+  </data>
+  <data name="Ex_Stop" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Ex_StageReading" xml:space="preserve">
+    <value>جارٍ قراءة المصادر…</value>
+  </data>
+  <data name="Ex_StageCandidates" xml:space="preserve">
+    <value>جارٍ البحث عن المرشحات بالإحصاءات…</value>
+  </data>
+  <data name="Ex_StageModelCandidates" xml:space="preserve">
+    <value>نموذج الذكاء الاصطناعي: البحث عن المرشحات، {0} من {1} طلب</value>
+  </data>
+  <data name="Ex_StagePairing" xml:space="preserve">
+    <value>جارٍ إقران المصطلحات بترجماتها…</value>
+  </data>
+  <data name="Ex_StageModelTargets" xml:space="preserve">
+    <value>نموذج الذكاء الاصطناعي: البحث عن الترجمات، {0} من {1} طلب</value>
+  </data>
+  <data name="Ex_StageModelBaseForms" xml:space="preserve">
+    <value>نموذج الذكاء الاصطناعي: البحث عن الصيغ الأساسية، {0} من {1} طلب</value>
+  </data>
+  <data name="Ex_StageDefinitions" xml:space="preserve">
+    <value>نموذج الذكاء الاصطناعي: صياغة التعريفات، {0} من {1} طلب</value>
+  </data>
+  <data name="Ex_RunCost" xml:space="preserve">
+    <value>هذه العملية: {0}</value>
+  </data>
+  <data name="Ex_Done" xml:space="preserve">
+    <value>عُثر على {0:N0} مرشحاً في {1:N0} مقطعاً.</value>
+  </data>
+  <data name="Ex_Stopped" xml:space="preserve">
+    <value>تم الإيقاف.</value>
+  </data>
+  <data name="Ex_LimitReached" xml:space="preserve">
+    <value>بُلغ حد الإنفاق {0}: توقف نموذج الذكاء الاصطناعي عنده، ويُحتفظ بما وجده.</value>
+  </data>
+  <data name="Ex_OverLimitAsk" xml:space="preserve">
+    <value>التقدير، نحو {0}، يتجاوز حد الإنفاق {1}. هل تريد المتابعة رغم ذلك؟</value>
+  </data>
+  <data name="Ex_StepCandidates" xml:space="preserve">
+    <value>المرشحات</value>
+  </data>
+  <data name="Ex_StepTargets" xml:space="preserve">
+    <value>الترجمات</value>
+  </data>
+  <data name="Ex_StepBaseForms" xml:space="preserve">
+    <value>الصيغ الأساسية</value>
+  </data>
+  <data name="Ex_StepDefinitions" xml:space="preserve">
+    <value>التعريفات</value>
+  </data>
+  <data name="Ex_Report" xml:space="preserve">
+    <value>{0}: {1} طلب، {2} إجابة، {3} غير موجودة في النص فاستُبعدت.</value>
+  </data>
+  <data name="Ex_Accept" xml:space="preserve">
+    <value>قبول</value>
+  </data>
+  <data name="Ex_AcceptTip" xml:space="preserve">
+    <value>قبول المرشحات المختارة</value>
+  </data>
+  <data name="Ex_Reject" xml:space="preserve">
+    <value>رفض</value>
+  </data>
+  <data name="Ex_RejectTip" xml:space="preserve">
+    <value>رفض المرشحات المختارة</value>
+  </data>
+  <data name="Ex_Edit" xml:space="preserve">
+    <value>تحرير</value>
+  </data>
+  <data name="Ex_EditTip" xml:space="preserve">
+    <value>تحرير المصطلح والترجمة في القائمة</value>
+  </data>
+  <data name="Ex_Merge" xml:space="preserve">
+    <value>دمج</value>
+  </data>
+  <data name="Ex_MergeTip" xml:space="preserve">
+    <value>جعل المرشحات المختارة مدخلاً واحداً والبقية مرادفات</value>
+  </data>
+  <data name="Ex_AskModel" xml:space="preserve">
+    <value>سؤال نموذج الذكاء الاصطناعي</value>
+  </data>
+  <data name="Ex_AskModelTip" xml:space="preserve">
+    <value>البحث عن ترجمات المرشحات المختارة وصيغها الأساسية باستخدام نموذج الذكاء الاصطناعي</value>
+  </data>
+  <data name="Ex_Definitions" xml:space="preserve">
+    <value>صياغة تعريفات</value>
+  </data>
+  <data name="Ex_DefinitionsTip" xml:space="preserve">
+    <value>صياغة تعريفات للمرشحات المختارة باستخدام نموذج الذكاء الاصطناعي</value>
+  </data>
+  <data name="Ex_AddAccepted" xml:space="preserve">
+    <value>إضافة المقبولة إلى قاعدة المصطلحات…</value>
+  </data>
+  <data name="Ex_AddAcceptedTip" xml:space="preserve">
+    <value>إضافة المرشحات المقبولة إلى قاعدة المصطلحات كمدخلات جديدة</value>
+  </data>
+  <data name="Ex_Filter" xml:space="preserve">
+    <value>تصفية المرشحات</value>
+  </data>
+  <data name="Ex_View" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="Ex_ViewAll" xml:space="preserve">
+    <value>كل المرشحات</value>
+  </data>
+  <data name="Ex_ViewNone" xml:space="preserve">
+    <value>غير مراجعة</value>
+  </data>
+  <data name="Ex_ViewAccepted" xml:space="preserve">
+    <value>مقبولة</value>
+  </data>
+  <data name="Ex_ViewRejected" xml:space="preserve">
+    <value>مرفوضة</value>
+  </data>
+  <data name="Ex_ShowKnown" xml:space="preserve">
+    <value>مصطلحات في قاعدة المصطلحات</value>
+  </data>
+  <data name="Ex_Count" xml:space="preserve">
+    <value>عرض {0:N0} من {1:N0} مرشحاً، والمقبول {2:N0}</value>
+  </data>
+  <data name="Ex_NoRun" xml:space="preserve">
+    <value>أضف مصادر واختر تشغيل للبحث عن مصطلحات مرشحة.</value>
+  </data>
+  <data name="Ex_SortBy" xml:space="preserve">
+    <value>فرز حسب {0}</value>
+  </data>
+  <data name="Ex_ColState" xml:space="preserve">
+    <value>المراجعة</value>
+  </data>
+  <data name="Ex_ColTerm" xml:space="preserve">
+    <value>المصطلح</value>
+  </data>
+  <data name="Ex_ColTarget" xml:space="preserve">
+    <value>الترجمة</value>
+  </data>
+  <data name="Ex_ColFrequency" xml:space="preserve">
+    <value>مرات الظهور</value>
+  </data>
+  <data name="Ex_ColDocuments" xml:space="preserve">
+    <value>المستندات</value>
+  </data>
+  <data name="Ex_ColScore" xml:space="preserve">
+    <value>الدرجة</value>
+  </data>
+  <data name="Ex_ColFoundBy" xml:space="preserve">
+    <value>عثر عليه بواسطة</value>
+  </data>
+  <data name="Ex_ColNotes" xml:space="preserve">
+    <value>ملاحظات</value>
+  </data>
+  <data name="Ex_StateAccepted" xml:space="preserve">
+    <value>مقبول</value>
+  </data>
+  <data name="Ex_StateRejected" xml:space="preserve">
+    <value>مرفوض</value>
+  </data>
+  <data name="Ex_StateAdded" xml:space="preserve">
+    <value>أضيف</value>
+  </data>
+  <data name="Ex_FoundStatistics" xml:space="preserve">
+    <value>الإحصاءات</value>
+  </data>
+  <data name="Ex_FoundModel" xml:space="preserve">
+    <value>نموذج الذكاء الاصطناعي</value>
+  </data>
+  <data name="Ex_FoundBoth" xml:space="preserve">
+    <value>كلاهما</value>
+  </data>
+  <data name="Ex_FlagKnown" xml:space="preserve">
+    <value>في قاعدة المصطلحات</value>
+  </data>
+  <data name="Ex_FlagVariants" xml:space="preserve">
+    <value>مترجم بأكثر من طريقة</value>
+  </data>
+  <data name="Ex_FlagDifferent" xml:space="preserve">
+    <value>ترجمة مختلفة؟</value>
+  </data>
+  <data name="Ex_MergeNeedsTwo" xml:space="preserve">
+    <value>اختر مرشحين اثنين أو أكثر لدمجهما.</value>
+  </data>
+  <data name="Ex_Merged" xml:space="preserve">
+    <value>دُمج {0} مرشحاً في {1}.</value>
+  </data>
+  <data name="Ex_SelectFirst" xml:space="preserve">
+    <value>اختر مرشحاً واحداً أو أكثر أولاً.</value>
+  </data>
+  <data name="Ex_AskConfirm" xml:space="preserve">
+    <value>{0}
+
+هل تريد المتابعة؟</value>
+  </data>
+  <data name="Ex_NoTermbaseToAdd" xml:space="preserve">
+    <value>اختر قاعدة مصطلحات ضمن المصادر أولاً.</value>
+  </data>
+  <data name="Ex_NoSourceIndex" xml:space="preserve">
+    <value>لا تحتوي {0} على لغة لـ {1}.</value>
+  </data>
+  <data name="Ex_NothingAccepted" xml:space="preserve">
+    <value>اقبل المرشحات المراد إضافتها أولاً.</value>
+  </data>
+  <data name="Ex_Added" xml:space="preserve">
+    <value>أضيف {0:N0} مدخلاً إلى {1}.</value>
+  </data>
+  <data name="Ex_AddTitle" xml:space="preserve">
+    <value>إضافة إلى قاعدة المصطلحات</value>
+  </data>
+  <data name="Ex_AddIntro" xml:space="preserve">
+    <value>تصبح {0:N0} من المرشحات المقبولة مدخلات جديدة في {1}. وتُستبعد {2:N0} موجودة فيها.</value>
+  </data>
+  <data name="Ex_AddContextField" xml:space="preserve">
+    <value>جملة السياق في</value>
+  </data>
+  <data name="Ex_AddDefinitionField" xml:space="preserve">
+    <value>مسودة التعريف في</value>
+  </data>
+  <data name="Ex_AddStatusField" xml:space="preserve">
+    <value>الحالة في</value>
+  </data>
+  <data name="Ex_AddStatusValue" xml:space="preserve">
+    <value>قيمة الحالة</value>
+  </data>
+  <data name="Ex_FieldNone" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="Ex_AddButton" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="Ex_ContextEmpty" xml:space="preserve">
+    <value>اختر مرشحاً لترى صيغه وترجماته ومقاطعه.</value>
+  </data>
+  <data name="Ex_BaseForm" xml:space="preserve">
+    <value>الصيغة الأساسية من نموذج الذكاء الاصطناعي.</value>
+  </data>
+  <data name="Ex_Synonyms" xml:space="preserve">
+    <value>مدموجة: {0}</value>
+  </data>
+  <data name="Ex_Forms" xml:space="preserve">
+    <value>الصيغ في النص</value>
+  </data>
+  <data name="Ex_FormLine" xml:space="preserve">
+    <value>{0} ({1:N0})</value>
+  </data>
+  <data name="Ex_Translations" xml:space="preserve">
+    <value>الترجمات</value>
+  </data>
+  <data name="Ex_NoTranslations" xml:space="preserve">
+    <value>لم يُعثر على ترجمة.</value>
+  </data>
+  <data name="Ex_TranslationLine" xml:space="preserve">
+    <value>{0} · logDice {1:N1} · {2:N0} مقطعاً · {3}</value>
+  </data>
+  <data name="Ex_TranslationLineModel" xml:space="preserve">
+    <value>{0} · {1:N0} مقطعاً · {2}</value>
+  </data>
+  <data name="Ex_UseTranslation" xml:space="preserve">
+    <value>استخدام</value>
+  </data>
+  <data name="Ex_UseTranslationName" xml:space="preserve">
+    <value>استخدام {0} ترجمةً</value>
+  </data>
+  <data name="Ex_Unmatched" xml:space="preserve">
+    <value>{0:N0} مقطعاً لا يحتوي أياً منها.</value>
+  </data>
+  <data name="Ex_Known" xml:space="preserve">
+    <value>في قاعدة المصطلحات</value>
+  </data>
+  <data name="Ex_KnownTargets" xml:space="preserve">
+    <value>ترجماته هناك: {0}</value>
+  </data>
+  <data name="Ex_Definition" xml:space="preserve">
+    <value>مسودة تعريف</value>
+  </data>
+  <data name="Ex_DefinitionFromSource" xml:space="preserve">
+    <value>استناداً إلى المصدر: {0}</value>
+  </data>
+  <data name="Ex_DefinitionFromModel" xml:space="preserve">
+    <value>من معرفة نموذج الذكاء الاصطناعي نفسه، لا من المصدر.</value>
+  </data>
+  <data name="Ex_Segments" xml:space="preserve">
+    <value>المقاطع ({0:N0})</value>
+  </data>
+  <data name="Ex_SegmentPlace" xml:space="preserve">
+    <value>{0}، {1}</value>
+  </data>
+  <data name="Ex_MoreSegments" xml:space="preserve">
+    <value>و{0:N0} أخرى.</value>
+  </data>
+  <data name="Kb_ScopeExtract" xml:space="preserve">
+    <value>مساحة عمل الاستخراج</value>
+  </data>
+  <data name="Kb_ExtractRun" xml:space="preserve">
+    <value>تشغيل الاستخراج</value>
+  </data>
+  <data name="Kb_ExtractAccept" xml:space="preserve">
+    <value>قبول المرشحات</value>
+  </data>
+  <data name="Kb_ExtractReject" xml:space="preserve">
+    <value>رفض المرشحات</value>
+  </data>
+  <data name="Kb_ExtractEdit" xml:space="preserve">
+    <value>تحرير مرشح</value>
+  </data>
+  <data name="Kb_ExtractMerge" xml:space="preserve">
+    <value>دمج المرشحات</value>
+  </data>
+  <data name="Kb_ExtractFilter" xml:space="preserve">
+    <value>تصفية المرشحات</value>
+  </data>
+  <data name="Kb_ExtractAskModel" xml:space="preserve">
+    <value>سؤال نموذج الذكاء الاصطناعي عن المرشحات</value>
+  </data>
+  <data name="Kb_ExtractDefinitions" xml:space="preserve">
+    <value>صياغة تعريفات</value>
+  </data>
+  <data name="Kb_ExtractAdd" xml:space="preserve">
+    <value>إضافة المقبولة إلى قاعدة المصطلحات</value>
+  </data>
+  <data name="SrcErr_NotFound" xml:space="preserve">
+    <value>لم يُعثر على {0}.</value>
+  </data>
+  <data name="SrcErr_Unreadable" xml:space="preserve">
+    <value>تعذرت قراءة {0}: {1}</value>
+  </data>
+  <data name="SrcErr_NoProjectInPackage" xml:space="preserve">
+    <value>لا يحتوي {0} على مشروع Studio.</value>
+  </data>
+  <data name="SrcErr_NotASource" xml:space="preserve">
+    <value>{0} ليس نوع ملف يقرؤه استخراج المصطلحات.</value>
+  </data>
+  <!-- The Assistant's tools for term extraction (#16) -->
+  <data name="Asst_Tool_GetExtraction" xml:space="preserve">
+    <value>عرض الاستخراج</value>
+  </data>
+  <data name="Asst_Tool_AddSources" xml:space="preserve">
+    <value>إضافة مصادر الاستخراج</value>
+  </data>
+  <data name="Asst_Tool_SetExtraction" xml:space="preserve">
+    <value>إعداد الاستخراج</value>
+  </data>
+  <data name="Asst_Tool_RunExtraction" xml:space="preserve">
+    <value>تشغيل الاستخراج</value>
+  </data>
+  <data name="Asst_Tool_ListCandidates" xml:space="preserve">
+    <value>سرد المرشحات</value>
+  </data>
+  <data name="Asst_Tool_GetCandidate" xml:space="preserve">
+    <value>قراءة مرشح</value>
+  </data>
+  <data name="Asst_Tool_ReviewCandidates" xml:space="preserve">
+    <value>مراجعة المرشحات</value>
+  </data>
+  <data name="Asst_Tool_AskModel" xml:space="preserve">
+    <value>سؤال نموذج الذكاء الاصطناعي عن المرشحات</value>
+  </data>
+  <data name="Asst_Tool_AddAccepted" xml:space="preserve">
+    <value>إضافة المرشحات المقبولة إلى قاعدة مصطلحات</value>
+  </data>
+  <data name="Asst_CandidatesListed" xml:space="preserve">
+    <value>{0:N0} من {1:N0} مرشحاً</value>
+  </data>
+  <data name="Asst_SourcesAdded" xml:space="preserve">
+    <value>أضيف {0:N0} مصدراً؛ والمجموع {1:N0}</value>
+  </data>
+  <data name="Asst_ExtractionSet" xml:space="preserve">
+    <value>تم إعداد الاستخراج</value>
+  </data>
+  <data name="Asst_Desc_RunExtraction" xml:space="preserve">
+    <value>تشغيل استخراج المصطلحات على {0} مصدراً.</value>
+  </data>
+  <data name="Asst_Desc_OverLimit" xml:space="preserve">
+    <value>هذا يتجاوز حد الإنفاق {0}.</value>
+  </data>
+  <data name="Asst_Desc_AskTranslations" xml:space="preserve">
+    <value>طلب ترجمات {0} مرشحاً وصيغها الأساسية من نموذج الذكاء الاصطناعي.</value>
+  </data>
+  <data name="Asst_Desc_AskDefinitions" xml:space="preserve">
+    <value>صياغة تعريفات لـ {0} مرشحاً باستخدام نموذج الذكاء الاصطناعي.</value>
+  </data>
+  <data name="Asst_Desc_AddAccepted" xml:space="preserve">
+    <value>إضافة {0} من المرشحات المقبولة إلى {1} كمدخلات جديدة.</value>
+  </data>
+  <data name="Asst_Chg_Reviewed" xml:space="preserve">
+    <value>رُوجع {0} مرشحاً في مساحة عمل الاستخراج.</value>
+  </data>
+  <data name="Asst_Chg_AddedFromExtraction" xml:space="preserve">
+    <value>أضيف {0} مدخلاً إلى {1} من مساحة عمل الاستخراج.</value>
+  </data>
+  <data name="Opt_Cloud" xml:space="preserve">
+    <value>Trados Cloud</value>
+  </data>
+  <data name="Opt_CloudIntro" xml:space="preserve">
+    <value>يعمل vocabula في Trados Cloud بوصفه تطبيقًا من تطبيقات Trados Cloud. ينشئه المسؤول ضمن Integrations › Applications لمستخدم خدمة، وتحدد مجموعاته ما يمكن للتطبيق رؤيته وتغييره. تعرض علامة التبويب API Access في التطبيق معرّف العميل والسر.</value>
+  </data>
+  <data name="Opt_CloudAccounts" xml:space="preserve">
+    <value>الحسابات</value>
+  </data>
+  <data name="Opt_CloudAdd" xml:space="preserve">
+    <value>إضافة حساب</value>
+  </data>
+  <data name="Opt_CloudRemove" xml:space="preserve">
+    <value>إزالة الحساب</value>
+  </data>
+  <data name="Opt_CloudMakeDefault" xml:space="preserve">
+    <value>تعيين كافتراضي</value>
+  </data>
+  <data name="Opt_CloudDefault" xml:space="preserve">
+    <value>افتراضي</value>
+  </data>
+  <data name="Opt_CloudNew" xml:space="preserve">
+    <value>حساب جديد</value>
+  </data>
+  <data name="Opt_CloudIncomplete" xml:space="preserve">
+    <value>يلزم معرّف الحساب ومعرّف العميل والسر</value>
+  </data>
+  <data name="Opt_CloudRemoveAsk" xml:space="preserve">
+    <value>هل تريد إزالة حساب Trados Cloud {0}؟ يُحذف سر العميل ورمز تسجيل الدخول الخاصان به من هذا الكمبيوتر عند النقر على موافق.</value>
+  </data>
+  <data name="Opt_CloudName" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Opt_CloudNameHint" xml:space="preserve">
+    <value>اسمك للحساب، مثل "ACME للإنتاج". إذا لم يكن له اسم، يمنحه اختبار الاتصال الاسم المستخدم في Trados Cloud.</value>
+  </data>
+  <data name="Opt_CloudRegion" xml:space="preserve">
+    <value>المنطقة</value>
+  </data>
+  <data name="Opt_CloudRegionHint" xml:space="preserve">
+    <value>مكان حفظ الحساب. تأتي القائمة من خدمة المناطق في Trados Cloud.</value>
+  </data>
+  <data name="Opt_CloudTenant" xml:space="preserve">
+    <value>معرّف الحساب</value>
+  </data>
+  <data name="Opt_CloudTenantHint" xml:space="preserve">
+    <value>في Trados Cloud: ‏Manage Account › Account Information › Trados Account ID.</value>
+  </data>
+  <data name="Opt_CloudClientId" xml:space="preserve">
+    <value>معرّف العميل</value>
+  </data>
+  <data name="Opt_CloudSecret" xml:space="preserve">
+    <value>سر العميل</value>
+  </data>
+  <data name="Opt_CloudSecretSaved" xml:space="preserve">
+    <value>تم حفظ سر لهذا الحساب.</value>
+  </data>
+  <data name="Opt_CloudSecretNone" xml:space="preserve">
+    <value>لم يُحفظ أي سر لهذا الحساب.</value>
+  </data>
+  <data name="Opt_CloudRemoveSecret" xml:space="preserve">
+    <value>إزالة السر</value>
+  </data>
+  <data name="Opt_CloudSecretHint" xml:space="preserve">
+    <value>يُحفظ السر ورمز تسجيل الدخول مشفّرين لحساب Windows الخاص بك ولا يُعرضان مرة أخرى. يُعاد استخدام الرمز لمدة يوم: يسمح Trados Cloud بستة عشر تسجيل دخول يوميًا لكل تطبيق.</value>
+  </data>
+  <data name="Opt_CloudTest" xml:space="preserve">
+    <value>اختبار الاتصال</value>
+  </data>
+  <data name="Opt_CloudTesting" xml:space="preserve">
+    <value>جارٍ تسجيل الدخول إلى Trados Cloud…</value>
+  </data>
+  <data name="Opt_CloudTestOk" xml:space="preserve">
+    <value>تم الاتصال بـ {0} باسم {1}. يمكنه رؤية {2} من قواعد المصطلحات و{3} من المشاريع.</value>
+  </data>
+  <data name="Opt_CloudTimedOut" xml:space="preserve">
+    <value>لم يستجب Trados Cloud في الوقت المحدد. حاول مرة أخرى لاحقًا.</value>
+  </data>
+  <data name="Cloud_ErrNotSetUp" xml:space="preserve">
+    <value>يحتاج حساب Trados Cloud هذا إلى معرّف الحساب ومعرّف العميل وسر العميل (الإعدادات › Trados Cloud).</value>
+  </data>
+  <data name="Cloud_ErrSignInUnreachable" xml:space="preserve">
+    <value>تعذر الوصول إلى خدمة تسجيل الدخول في Trados Cloud ‏({0}): {1}</value>
+  </data>
+  <data name="Cloud_ErrSignInRefused" xml:space="preserve">
+    <value>لم يقبل Trados Cloud معرّف العميل والسر ({0}). تحقق منهما في علامة التبويب API Access للتطبيق في Trados Cloud.</value>
+  </data>
+  <data name="Cloud_ErrSignInFailed" xml:space="preserve">
+    <value>فشل تسجيل الدخول إلى Trados Cloud: ‏HTTP {0} {1}</value>
+  </data>
+  <data name="Cloud_ErrNoToken" xml:space="preserve">
+    <value>لم تُرجع خدمة تسجيل الدخول في Trados Cloud أي رمز.</value>
+  </data>
+  <data name="Cloud_ErrUnreachable" xml:space="preserve">
+    <value>تعذر الوصول إلى Trados Cloud ‏({0}): {1}</value>
+  </data>
+  <data name="Cloud_ErrWrongAccount" xml:space="preserve">
+    <value>قبل Trados Cloud معرّف العميل والسر لكنه رفض الطلب ({0}). تحقق من معرّف الحساب.</value>
+  </data>
+  <data name="Cloud_ErrNotAllowed" xml:space="preserve">
+    <value>رفض Trados Cloud ‏({0}): لا يُسمح لمستخدم خدمة التطبيق بذلك. تحدد مجموعاته ما يمكنه رؤيته وتغييره.</value>
+  </data>
+  <data name="Cloud_ErrRateLimited" xml:space="preserve">
+    <value>تم بلوغ حد الطلبات في Trados Cloud ‏({0}). حاول مرة أخرى لاحقًا.</value>
+  </data>
+  <data name="Cloud_ErrNotFound" xml:space="preserve">
+    <value>تعذر على Trados Cloud العثور عليه ({0}).</value>
+  </data>
+  <data name="Cloud_ErrRefused" xml:space="preserve">
+    <value>رفض Trados Cloud: ‏HTTP {0} {1}</value>
+  </data>
+  <data name="Cloud_ErrBadAnswer" xml:space="preserve">
+    <value>تعذرت قراءة رد Trados Cloud: {0}</value>
+  </data>
+  <data name="Cloud_TraceId" xml:space="preserve">
+    <value>معرّف التتبع {0}.</value>
+  </data>
+  <data name="Cl_Account" xml:space="preserve">
+    <value>حساب Trados Cloud</value>
+  </data>
+  <data name="Cl_AllFilter" xml:space="preserve">
+    <value>كل الملفات</value>
+  </data>
+  <data name="Cl_Browse" xml:space="preserve">
+    <value>استعراض…</value>
+  </data>
+  <data name="Cl_Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Cl_ConvertXdt" xml:space="preserve">
+    <value>تحويل ‎.xdt…</value>
+  </data>
+  <data name="Cl_ConvertXdtTip" xml:space="preserve">
+    <value>إنشاء قالب من تعريف قاعدة مصطلحات MultiTerm ‏(.xdt)</value>
+  </data>
+  <data name="Cl_Copyright" xml:space="preserve">
+    <value>حقوق النشر: {0}</value>
+  </data>
+  <data name="Cl_CopyrightLabel" xml:space="preserve">
+    <value>حقوق النشر</value>
+  </data>
+  <data name="Cl_DescriptionLabel" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="Cl_Details" xml:space="preserve">
+    <value>تفاصيل قاعدة المصطلحات</value>
+  </data>
+  <data name="Cl_DetailsEmptyText" xml:space="preserve">
+    <value>اختر قاعدة مصطلحات في لوحة قواعد المصطلحات لرؤية لغاتها وحقولها أو تنزيلها أو الاستيراد إليها.</value>
+  </data>
+  <data name="Cl_DetailsEmptyTitle" xml:space="preserve">
+    <value>لم تُختر قاعدة مصطلحات</value>
+  </data>
+  <data name="Cl_Download" xml:space="preserve">
+    <value>تنزيل بتنسيق ‎.ttb…</value>
+  </data>
+  <data name="Cl_DownloadNumbersAsText" xml:space="preserve">
+    <value>أصبحت الحقول الرقمية التي فيها كسور حقولًا نصية: {0}.</value>
+  </data>
+  <data name="Cl_DownloadOpen" xml:space="preserve">
+    <value>قاعدة المصطلحات هذه مفتوحة في vocabula. أغلقها أولًا أو اختر ملفًا آخر.</value>
+  </data>
+  <data name="Cl_DownloadOpenAsk" xml:space="preserve">
+    <value>هل تريد فتح {0} الآن؟</value>
+  </data>
+  <data name="Cl_DownloadRenamed" xml:space="preserve">
+    <value>حقول أُعيدت تسميتها لأن اسمًا واحدًا كان له نوعان: {0}.</value>
+  </data>
+  <data name="Cl_DownloadTitle" xml:space="preserve">
+    <value>تنزيل بتنسيق ‎.ttb</value>
+  </data>
+  <data name="Cl_Downloaded" xml:space="preserve">
+    <value>تم تنزيل {0} من المدخلات إلى {1}.</value>
+  </data>
+  <data name="Cl_DupHeading" xml:space="preserve">
+    <value>المدخلات الموجودة في قاعدة المصطلحات</value>
+  </data>
+  <data name="Cl_DupHint" xml:space="preserve">
+    <value>يتعرف Trados Cloud على المدخل من رقمه أو من المعرّف الموجود في ملف مُصدَّر من Trados Cloud.</value>
+  </data>
+  <data name="Cl_DupIgnore" xml:space="preserve">
+    <value>تركها كما هي</value>
+  </data>
+  <data name="Cl_DupMerge" xml:space="preserve">
+    <value>دمج مدخل الملف فيها</value>
+  </data>
+  <data name="Cl_DupOverwrite" xml:space="preserve">
+    <value>استبدالها بمدخل الملف</value>
+  </data>
+  <data name="Cl_Export" xml:space="preserve">
+    <value>تصدير…</value>
+  </data>
+  <data name="Cl_ExportTitle" xml:space="preserve">
+    <value>تصدير من Trados Cloud</value>
+  </data>
+  <data name="Cl_Exported" xml:space="preserve">
+    <value>تم التصدير إلى {0}.</value>
+  </data>
+  <data name="Cl_Failed" xml:space="preserve">
+    <value>تعذّر ذلك: {0}</value>
+  </data>
+  <data name="Cl_Folder" xml:space="preserve">
+    <value>المجلد</value>
+  </data>
+  <data name="Cl_Import" xml:space="preserve">
+    <value>استيراد ملف…</value>
+  </data>
+  <data name="Cl_ImportButton" xml:space="preserve">
+    <value>استيراد</value>
+  </data>
+  <data name="Cl_ImportChecked" xml:space="preserve">
+    <value>تم فحص الملف.</value>
+  </data>
+  <data name="Cl_ImportClean" xml:space="preserve">
+    <value>{0} من المدخلات. كل لغات الملف وحقوله موجودة في قاعدة المصطلحات.</value>
+  </data>
+  <data name="Cl_ImportFilter" xml:space="preserve">
+    <value>MultiTerm XML و TBX</value>
+  </data>
+  <data name="Cl_ImportInto" xml:space="preserve">
+    <value>استيراد {0} إلى {1}.</value>
+  </data>
+  <data name="Cl_ImportLoses" xml:space="preserve">
+    <value>{0} من المدخلات. يتجاهل Trados Cloud دون إشعار ما ليس في قاعدة المصطلحات:</value>
+  </data>
+  <data name="Cl_ImportLosesField" xml:space="preserve">
+    <value>الحقل {0} على مستوى {1}، في {2} من المدخلات</value>
+  </data>
+  <data name="Cl_ImportLosesLanguage" xml:space="preserve">
+    <value>اللغة {0}، في {1} من المدخلات</value>
+  </data>
+  <data name="Cl_ImportTbxUnchecked" xml:space="preserve">
+    <value>لا تُفحص ملفات TBX: يتجاهل Trados Cloud أي لغة أو حقل ليس في قاعدة المصطلحات.</value>
+  </data>
+  <data name="Cl_ImportTitle" xml:space="preserve">
+    <value>استيراد إلى Trados Cloud</value>
+  </data>
+  <data name="Cl_Imported" xml:space="preserve">
+    <value>تم استيراد {0}: {1} من المدخلات قبل ذلك، و{2} الآن.</value>
+  </data>
+  <data name="Cl_InFolder" xml:space="preserve">
+    <value>المجلد: {0}</value>
+  </data>
+  <data name="Cl_JobDone" xml:space="preserve">
+    <value>تم</value>
+  </data>
+  <data name="Cl_JobProcessing" xml:space="preserve">
+    <value>قيد التنفيذ</value>
+  </data>
+  <data name="Cl_JobQueued" xml:space="preserve">
+    <value>في انتظار البدء</value>
+  </data>
+  <data name="Cl_LevelEntry" xml:space="preserve">
+    <value>المدخل</value>
+  </data>
+  <data name="Cl_LevelLanguage" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Cl_LevelTerm" xml:space="preserve">
+    <value>المصطلح</value>
+  </data>
+  <data name="Cl_Loading" xml:space="preserve">
+    <value>جارٍ قراءة قواعد المصطلحات…</value>
+  </data>
+  <data name="Cl_LoadingFolders" xml:space="preserve">
+    <value>جارٍ قراءة مجلدات الحساب…</value>
+  </data>
+  <data name="Cl_NameNeeded" xml:space="preserve">
+    <value>أدخل اسمًا.</value>
+  </data>
+  <data name="Cl_NoAccount" xml:space="preserve">
+    <value>لم يُعدّ أي حساب Trados Cloud. أضف حسابًا في الإعدادات › Trados Cloud بمعرّف العميل والسر لتطبيق من تطبيقات Trados Cloud.</value>
+  </data>
+  <data name="Cl_NoAccountAsk" xml:space="preserve">
+    <value>لم يُعدّ أي حساب Trados Cloud. هل تريد فتح الإعدادات › Trados Cloud؟</value>
+  </data>
+  <data name="Cl_NoTermbases" xml:space="preserve">
+    <value>لا يرى هذا الحساب أي قاعدة مصطلحات.</value>
+  </data>
+  <data name="Cl_NoneFound" xml:space="preserve">
+    <value>لا توجد قاعدة مصطلحات في اسمها هذا النص.</value>
+  </data>
+  <data name="Cl_Progress" xml:space="preserve">
+    <value>التقدم</value>
+  </data>
+  <data name="Cl_Refresh" xml:space="preserve">
+    <value>إعادة قراءة قواعد المصطلحات</value>
+  </data>
+  <data name="Cl_RootFolder" xml:space="preserve">
+    <value>المجلد الجذر</value>
+  </data>
+  <data name="Cl_RowCaption" xml:space="preserve">
+    <value>{0} لغات · {1}</value>
+  </data>
+  <data name="Cl_Saving" xml:space="preserve">
+    <value>جارٍ الحفظ…</value>
+  </data>
+  <data name="Cl_Search" xml:space="preserve">
+    <value>البحث في أسماء قواعد المصطلحات</value>
+  </data>
+  <data name="Cl_SetUp" xml:space="preserve">
+    <value>إعداد حساب</value>
+  </data>
+  <data name="Cl_StageCounting" xml:space="preserve">
+    <value>جارٍ عدّ المدخلات…</value>
+  </data>
+  <data name="Cl_StageCreating" xml:space="preserve">
+    <value>جارٍ إنشاء قاعدة المصطلحات في Trados Cloud…</value>
+  </data>
+  <data name="Cl_StageExporting" xml:space="preserve">
+    <value>جارٍ التصدير من Trados Cloud: {0}</value>
+  </data>
+  <data name="Cl_StageImporting" xml:space="preserve">
+    <value>جارٍ الاستيراد إلى Trados Cloud: {0}</value>
+  </data>
+  <data name="Cl_StagePreparing" xml:space="preserve">
+    <value>جارٍ تجهيز المدخلات: {0} من {1}</value>
+  </data>
+  <data name="Cl_StageReading" xml:space="preserve">
+    <value>جارٍ قراءة الملف…</value>
+  </data>
+  <data name="Cl_StageWriting" xml:space="preserve">
+    <value>جارٍ كتابة المدخلات: {0} من {1}</value>
+  </data>
+  <data name="Cl_Stats" xml:space="preserve">
+    <value>{0} من المدخلات · {1} لغات · {2} حقول</value>
+  </data>
+  <data name="Cl_StatsCounting" xml:space="preserve">
+    <value>جارٍ عدّ المدخلات… · {0} لغات · {1} حقول</value>
+  </data>
+  <data name="Cl_Stop" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Cl_Stopped" xml:space="preserve">
+    <value>تم الإيقاف.</value>
+  </data>
+  <data name="Cl_TbxFilter" xml:space="preserve">
+    <value>TBX</value>
+  </data>
+  <data name="Cl_TemplateCaption" xml:space="preserve">
+    <value>{0} · {1} حقول</value>
+  </data>
+  <data name="Cl_TemplateIntro" xml:space="preserve">
+    <value>استخرج Trados Cloud هذه اللغات والحقول من ملف ‎.xdt. احفظها قالبًا لقاعدة مصطلحات في الحساب.</value>
+  </data>
+  <data name="Cl_TemplateName" xml:space="preserve">
+    <value>اسم القالب</value>
+  </data>
+  <data name="Cl_TemplateNoFields" xml:space="preserve">
+    <value>لا توجد حقول.</value>
+  </data>
+  <data name="Cl_TemplateOwn" xml:space="preserve">
+    <value>خاص بالحساب</value>
+  </data>
+  <data name="Cl_TemplateSave" xml:space="preserve">
+    <value>حفظ القالب</value>
+  </data>
+  <data name="Cl_TemplateSaved" xml:space="preserve">
+    <value>تم حفظ القالب {0} في Trados Cloud.</value>
+  </data>
+  <data name="Cl_TemplateSystem" xml:space="preserve">
+    <value>من Trados Cloud</value>
+  </data>
+  <data name="Cl_TemplateTitle" xml:space="preserve">
+    <value>حفظ كقالب</value>
+  </data>
+  <data name="Cl_Templates" xml:space="preserve">
+    <value>القوالب</value>
+  </data>
+  <data name="Cl_Termbases" xml:space="preserve">
+    <value>قواعد المصطلحات</value>
+  </data>
+  <data name="Cl_TtbFilter" xml:space="preserve">
+    <value>قواعد المصطلحات (‎.ttb)</value>
+  </data>
+  <data name="Cl_Upload" xml:space="preserve">
+    <value>رفع قاعدة مصطلحات</value>
+  </data>
+  <data name="Cl_UploadButton" xml:space="preserve">
+    <value>رفع</value>
+  </data>
+  <data name="Cl_UploadFits" xml:space="preserve">
+    <value>كل ما في قاعدة المصطلحات هذه يناسب Trados Cloud.</value>
+  </data>
+  <data name="Cl_UploadFlattened" xml:space="preserve">
+    <value>تصبح الحقول الموجودة داخل حقول أخرى حقولًا مستقلة على المستوى نفسه: {0} ({1} من المدخلات).</value>
+  </data>
+  <data name="Cl_UploadIntro" xml:space="preserve">
+    <value>تصبح قاعدة المصطلحات بمدخلاتها قاعدة مصطلحات جديدة في الحساب {0}.</value>
+  </data>
+  <data name="Cl_UploadLinks" xml:space="preserve">
+    <value>تُحذف الروابط إلى مدخلات أخرى: {0}.</value>
+  </data>
+  <data name="Cl_UploadMenu" xml:space="preserve">
+    <value>رفع إلى Trados Cloud…</value>
+  </data>
+  <data name="Cl_UploadMultimedia" xml:space="preserve">
+    <value>تُحذف حقول الوسائط المتعددة: {0} ({1} من القيم).</value>
+  </data>
+  <data name="Cl_UploadName" xml:space="preserve">
+    <value>الاسم في Trados Cloud</value>
+  </data>
+  <data name="Cl_UploadNoLanguages" xml:space="preserve">
+    <value>لا يمكن تمرير أي من لغات قاعدة المصطلحات إلى Trados Cloud.</value>
+  </data>
+  <data name="Cl_UploadReady" xml:space="preserve">
+    <value>جاهز: {0} من المدخلات، {1} لغات، {2} حقول.</value>
+  </data>
+  <data name="Cl_UploadSource" xml:space="preserve">
+    <value>قاعدة المصطلحات</value>
+  </data>
+  <data name="Cl_UploadTitle" xml:space="preserve">
+    <value>رفع إلى Trados Cloud</value>
+  </data>
+  <data name="Cl_UploadUnknownLanguages" xml:space="preserve">
+    <value>تُحذف اللغات التي لا يعرفها Windows: {0}.</value>
+  </data>
+  <data name="Cl_UploadWontFit" xml:space="preserve">
+    <value>ليس كل شيء يناسب قاعدة مصطلحات Trados Cloud:</value>
+  </data>
+  <data name="Cl_Uploaded" xml:space="preserve">
+    <value>‏{0} موجودة في Trados Cloud وفيها {1} من أصل {2} من المدخلات.</value>
+  </data>
+  <data name="Cl_XdtConverted" xml:space="preserve">
+    <value>تم تحويل {0}.</value>
+  </data>
+  <data name="Cl_XdtFilter" xml:space="preserve">
+    <value>تعريفات قواعد مصطلحات MultiTerm ‏(‎.xdt)</value>
+  </data>
+  <data name="Cl_XdtTitle" xml:space="preserve">
+    <value>تحويل تعريف قاعدة مصطلحات</value>
+  </data>
+  <data name="Cl_XmlFilter" xml:space="preserve">
+    <value>MultiTerm XML</value>
+  </data>
+  <data name="Cloud_ErrJobFailed" xml:space="preserve">
+    <value>انتهت المهمة في Trados Cloud دون أن تكتمل: {0}</value>
+  </data>
+  <data name="Cloud_ErrJobTooLong" xml:space="preserve">
+    <value>لم تكتمل المهمة في Trados Cloud خلال {0} دقيقة.</value>
+  </data>
+  <data name="Tb_CloudPlace" xml:space="preserve">
+    <value>Trados Cloud › {0} › {1}</value>
+  </data>
+  <data name="Cl_Open" xml:space="preserve">
+    <value>فتح</value>
+  </data>
+  <data name="Cl_StageSaving" xml:space="preserve">
+    <value>جارٍ إرسال المدخلات إلى Trados Cloud: {0} من {1}</value>
+  </data>
+  <data name="Cl_Opened" xml:space="preserve">
+    <value>‏{0} مفتوحة في مساحة عمل قواعد المصطلحات: {1} من المدخلات.</value>
+  </data>
+  <data name="Tb_CloudDefinition" xml:space="preserve">
+    <value>لغات قاعدة المصطلحات هذه وحقولها هي لغات قاعدة مصطلحات Trados Cloud وحقولها. غيّرها في Trados Cloud، ثم أغلقها هنا وافتحها مجددًا من مساحة عمل السحابة.</value>
+  </data>
+  <data name="Tb_CloudConflictsAsk" xml:space="preserve">
+    <value>تغيّر {0} من المدخلات في Trados Cloud منذ قراءتها وحُذف {1} منها هناك (المدخلات {2}). هل تريد الكتابة فوقها بمدخلاتك؟</value>
+  </data>
+  <data name="Tb_CloudSaved" xml:space="preserve">
+    <value>‏{0}: أُضيف {1} من المدخلات وغُيّر {2} وحُذف {3} في Trados Cloud.</value>
+  </data>
+  <data name="Tb_CloudHeld" xml:space="preserve">
+    <value>احتُجز {0} من المدخلات: تغيّرت في Trados Cloud أيضًا.</value>
+  </data>
+  <data name="Tb_CloudLeftOut" xml:space="preserve">
+    <value>حُذف {0} من القيم أو الروابط التي ليس لها مكان في Trados Cloud.</value>
+  </data>
+  <data name="Tb_CloudRefused" xml:space="preserve">
+    <value>رفض Trados Cloud ‏{0} من المدخلات، وستبقى هنا دون حفظ.</value>
+  </data>
+  <data name="Tb_CloudRefusedList" xml:space="preserve">
+    <value>رفض Trados Cloud هذه المدخلات. ستبقى هنا دون حفظ؛ صحّحها ثم احفظ مجددًا.</value>
+  </data>
+  <data name="Tb_CloudRefusedEntry" xml:space="preserve">
+    <value>المدخل {0}: {1}</value>
+  </data>
+  <data name="Tb_CloudRefreshed" xml:space="preserve">
+    <value>‏{0}: أُضيف {1} من المدخلات وغُيّر {2} وحُذف {3} من Trados Cloud.</value>
+  </data>
+  <data name="Tb_CloudKept" xml:space="preserve">
+    <value>أُبقي {0} من المدخلات التي تغيّرت هنا وفي Trados Cloud كما هي هنا (المدخلات {1}).</value>
+  </data>
+  <data name="Tb_CloudFailedShort" xml:space="preserve">
+    <value>لم ينفّذ Trados Cloud ذلك.</value>
+  </data>
+  <data name="Tb_CloudNote" xml:space="preserve">
+    <value>يعمل vocabula على نسخة من قاعدة مصطلحات Trados Cloud هذه. تبقى تغييراتك في النسخة حتى تحفظها في Trados Cloud، ويجلب التحديث التغييرات التي أُجريت هناك.</value>
+  </data>
+  <data name="Tb_CloudRead" xml:space="preserve">
+    <value>قُرئت من Trados Cloud: ‏{0}</value>
+  </data>
+  <data name="Tb_CloudUnsaved" xml:space="preserve">
+    <value>في هذه النسخة تغييرات لم تُحفظ بعد في Trados Cloud.</value>
+  </data>
+  <data name="Tb_SaveToCloud" xml:space="preserve">
+    <value>حفظ في Trados Cloud</value>
+  </data>
+  <data name="Tb_RefreshFromCloud" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="Cloud_ErrStructureChanged" xml:space="preserve">
+    <value>تغيّرت لغات {0} أو حقولها في Trados Cloud منذ أن قرأها vocabula. أغلقها وافتحها مجددًا من مساحة عمل السحابة؛ تضيع التغييرات غير المحفوظة عند الإغلاق.</value>
+  </data>
+  <data name="Asst_Tool_ListCloudTermbases" xml:space="preserve">
+    <value>عرض قواعد مصطلحات Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_GetCloudTermbase" xml:space="preserve">
+    <value>قراءة تفاصيل قاعدة مصطلحات في Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_SearchCloudTermbase" xml:space="preserve">
+    <value>البحث في قاعدة مصطلحات Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_OpenCloudTermbase" xml:space="preserve">
+    <value>فتح قاعدة مصطلحات من Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_SaveToCloud" xml:space="preserve">
+    <value>حفظ التغييرات في Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_RefreshFromCloud" xml:space="preserve">
+    <value>التحديث من Trados Cloud</value>
+  </data>
+  <data name="Asst_Tool_UploadToCloud" xml:space="preserve">
+    <value>رفع قاعدة مصطلحات إلى Trados Cloud</value>
+  </data>
+  <data name="Asst_CloudTermbasesFound" xml:space="preserve">
+    <value>{0} من قواعد المصطلحات في {1}</value>
+  </data>
+  <data name="Asst_CloudHits" xml:space="preserve">
+    <value>تم العثور على {0} من المصطلحات في {1}</value>
+  </data>
+  <data name="Asst_CloudOpened" xml:space="preserve">
+    <value>تم فتح {0} من Trados Cloud: {1} من المدخلات</value>
+  </data>
+  <data name="Asst_Desc_SaveToCloud" xml:space="preserve">
+    <value>حفظ {0} في Trados Cloud: إضافة {1} من المدخلات وتغيير {2} وحذف {3}. سيرى الآخرون الذين يستخدمونها التغييرات، ولا يمكن التراجع عنها من هنا.</value>
+  </data>
+  <data name="Asst_Desc_SaveToCloudOverwrite" xml:space="preserve">
+    <value>تُستبدل المدخلات التي تغيّرت أو حُذفت في Trados Cloud منذ قراءتها.</value>
+  </data>
+  <data name="Asst_Chg_SavedToCloud" xml:space="preserve">
+    <value>تم حفظ {0} في Trados Cloud: أُضيف {1} وغُيّر {2} وحُذف {3}.</value>
+  </data>
+  <data name="Asst_Chg_SavedToCloudRefused" xml:space="preserve">
+    <value>رفض Trados Cloud ‏{0}.</value>
+  </data>
+  <data name="Asst_Desc_RefreshFromCloud" xml:space="preserve">
+    <value>جلب التغييرات التي أُجريت في Trados Cloud إلى {0}.</value>
+  </data>
+  <data name="Asst_Chg_RefreshedFromCloud" xml:space="preserve">
+    <value>تم تحديث {0} من Trados Cloud: أُضيف {1} وغُيّر {2} وحُذف {3}.</value>
+  </data>
+  <data name="Asst_Desc_UploadToCloud" xml:space="preserve">
+    <value>رفع {0} إلى Trados Cloud كقاعدة مصطلحات جديدة باسم {1} في الحساب {2}، مع {3} من مدخلاتها.</value>
+  </data>
+  <data name="Asst_Desc_UploadToCloudLoses" xml:space="preserve">
+    <value>تصبح الحقول داخل الحقول حقولًا مستقلة، وتُحذف حقول الوسائط المتعددة والروابط واللغات التي لا يعرفها Windows.</value>
+  </data>
+  <data name="Asst_Chg_UploadedToCloud" xml:space="preserve">
+    <value>تم رفع {0} إلى Trados Cloud ‏({2}) مع {1} من المدخلات.</value>
+  </data>
+  <data name="Ex_CloudProjects" xml:space="preserve">
+    <value>مشاريع Trados Cloud</value>
+  </data>
+  <data name="Ex_CloudProjectsHint" xml:space="preserve">
+    <value>من حساب Trados Cloud. حدد المشاريع ثم أضفها: تُنزَّل ملفاتها مرة واحدة وتُحفظ حتى تظهر نسخة أحدث.</value>
+  </data>
+  <data name="Ex_FilesAndFolders" xml:space="preserve">
+    <value>الملفات والمجلدات</value>
+  </data>
+  <data name="Ex_FilesHint" xml:space="preserve">
+    <value>مشاريع Studio وحزمها وملفات SDLXLIFF وTMX والمستندات. يُبحث في المجلد عن مشاريع Studio.</value>
+  </data>
+  <data name="Ex_CloudRefresh" xml:space="preserve">
+    <value>إعادة قراءة المشاريع</value>
+  </data>
+  <data name="Ex_SearchCloudProjects" xml:space="preserve">
+    <value>البحث في أسماء المشاريع</value>
+  </data>
+  <data name="Ex_CloudLoading" xml:space="preserve">
+    <value>جارٍ قراءة المشاريع…</value>
+  </data>
+  <data name="Ex_NoCloudProjects" xml:space="preserve">
+    <value>لا يرى هذا الحساب أي مشروع.</value>
+  </data>
+  <data name="Ex_StatusCreated" xml:space="preserve">
+    <value>تم الإنشاء</value>
+  </data>
+  <data name="Ex_StatusInProgress" xml:space="preserve">
+    <value>قيد التنفيذ</value>
+  </data>
+  <data name="Ex_StatusCompleted" xml:space="preserve">
+    <value>مكتمل</value>
+  </data>
+  <data name="Ex_StatusArchived" xml:space="preserve">
+    <value>مؤرشف</value>
+  </data>
+  <data name="Ex_CloudFetching" xml:space="preserve">
+    <value>جارٍ جلب {0}: {1} من {2} من الملفات</value>
+  </data>
+  <data name="Ex_CloudFetched" xml:space="preserve">
+    <value>‏{0}: تم تنزيل {1} من الملفات والإبقاء على {2} من قبل.</value>
+  </data>
+  <data name="Ex_CloudNoFiles" xml:space="preserve">
+    <value>لا توجد في {0} ملفات للقراءة بعد.</value>
+  </data>
+  <data name="Ex_KindCloudProject" xml:space="preserve">
+    <value>مشروع Trados Cloud</value>
+  </data>
+  <data name="TbErr_ImportUnreadable" xml:space="preserve">
+    <value>تتعذر قراءة {0}: {1}</value>
+  </data>
+  <data name="TbErr_ImportNotMultiTermXml" xml:space="preserve">
+    <value>{0} ليس ملف MultiTerm XML.</value>
+  </data>
+  <data name="Def_StartFile" xml:space="preserve">
+    <value>تحميل تعريف</value>
+  </data>
+  <data name="Def_StartFileText" xml:space="preserve">
+    <value>لغات وحقول ملف تعريف (.xdt) كما يحفظه MultiTerm.</value>
+  </data>
+  <data name="Def_StartFileTitle" xml:space="preserve">
+    <value>تحميل تعريف قاعدة مصطلحات</value>
+  </data>
+  <data name="Def_StartFileFilter" xml:space="preserve">
+    <value>ملفات التعريف (*.xdt)|*.xdt|كل الملفات (*.*)|*.*</value>
+  </data>
+  <data name="Imp_Menu" xml:space="preserve">
+    <value>استيراد…</value>
+  </data>
+  <data name="Imp_Title" xml:space="preserve">
+    <value>استيراد إلى {0}</value>
+  </data>
+  <data name="Imp_Heading" xml:space="preserve">
+    <value>استيراد مدخلات من ملف</value>
+  </data>
+  <data name="Imp_File" xml:space="preserve">
+    <value>الملف</value>
+  </data>
+  <data name="Imp_Choose" xml:space="preserve">
+    <value>اختيار…</value>
+  </data>
+  <data name="Imp_ChooseTitle" xml:space="preserve">
+    <value>اختيار ملف للاستيراد</value>
+  </data>
+  <data name="Imp_FileFilter" xml:space="preserve">
+    <value>ملفات المصطلحات (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods|MultiTerm XML (*.xml)|*.xml|جداول البيانات (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|نص (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|كل الملفات (*.*)|*.*</value>
+  </data>
+  <data name="Imp_MatchLabel" xml:space="preserve">
+    <value>المدخلات في الملف</value>
+  </data>
+  <data name="Imp_MatchNone" xml:space="preserve">
+    <value>إضافة كل منها كمدخل جديد</value>
+  </data>
+  <data name="Imp_MatchNumber" xml:space="preserve">
+    <value>مطابقة المدخلات ذات رقم المدخل نفسه</value>
+  </data>
+  <data name="Imp_MatchTerm" xml:space="preserve">
+    <value>مطابقة المدخلات التي تشترك في مصطلح باللغة</value>
+  </data>
+  <data name="Imp_TermLanguage" xml:space="preserve">
+    <value>اللغة التي تتم فيها مطابقة المصطلحات</value>
+  </data>
+  <data name="Imp_MatchedLabel" xml:space="preserve">
+    <value>عند تطابق مدخل</value>
+  </data>
+  <data name="Imp_Merge" xml:space="preserve">
+    <value>دمج: إضافة المصطلحات وقيم الحقول الناقصة</value>
+  </data>
+  <data name="Imp_Overwrite" xml:space="preserve">
+    <value>الاستبدال بمدخل الملف</value>
+  </data>
+  <data name="Imp_Leave" xml:space="preserve">
+    <value>تركه كما هو</value>
+  </data>
+  <data name="Imp_UnmatchedLabel" xml:space="preserve">
+    <value>عند عدم تطابق أي مدخل</value>
+  </data>
+  <data name="Imp_Add" xml:space="preserve">
+    <value>إضافته كمدخل جديد</value>
+  </data>
+  <data name="Imp_Skip" xml:space="preserve">
+    <value>تخطيه</value>
+  </data>
+  <data name="Imp_ChooseFile" xml:space="preserve">
+    <value>اختر ملفًا لترى ما سيفعله الاستيراد.</value>
+  </data>
+  <data name="Imp_NoFile" xml:space="preserve">
+    <value>لم يتم العثور على {0}.</value>
+  </data>
+  <data name="Imp_Reading" xml:space="preserve">
+    <value>جارٍ قراءة الملف…</value>
+  </data>
+  <data name="Imp_ReadingCount" xml:space="preserve">
+    <value>جارٍ قراءة الملف: {0} من المدخلات حتى الآن…</value>
+  </data>
+  <data name="Imp_NoEntries" xml:space="preserve">
+    <value>لا يحتوي الملف على أي مدخلات.</value>
+  </data>
+  <data name="Imp_SummaryNew" xml:space="preserve">
+    <value>{0} من المدخلات في الملف؛ ستتم إضافة {1} كمدخلات جديدة.</value>
+  </data>
+  <data name="Imp_Summary" xml:space="preserve">
+    <value>{0} من المدخلات في الملف: {1} جديدة، {2} متغيرة، {3} مطابقة لقاعدة المصطلحات.</value>
+  </data>
+  <data name="Imp_Ambiguous" xml:space="preserve">
+    <value>{0} تشترك في مصطلح مع أكثر من مدخل ويتم تخطيها.</value>
+  </data>
+  <data name="Imp_OnlyInTermbase" xml:space="preserve">
+    <value>{0} من مدخلات قاعدة المصطلحات غير موجودة في الملف؛ وستبقى كما هي.</value>
+  </data>
+  <data name="Imp_Empty" xml:space="preserve">
+    <value>{0} ليس لها مصطلحات بلغات قاعدة المصطلحات هذه ويتم تخطيها.</value>
+  </data>
+  <data name="Imp_LeftOutLanguages" xml:space="preserve">
+    <value>يتم تخطي اللغات غير الموجودة في قاعدة المصطلحات هذه: {0}.</value>
+  </data>
+  <data name="Imp_LeftOutFields" xml:space="preserve">
+    <value>يتم تخطي الحقول غير الموجودة في قاعدة المصطلحات هذه: {0}.</value>
+  </data>
+  <data name="Imp_LeftOutItem" xml:space="preserve">
+    <value>{0} (المدخلات: {1})</value>
+  </data>
+  <data name="Imp_MissingFiles" xml:space="preserve">
+    <value>{0} من ملفات الوسائط المتعددة غير موجودة في المجلد {1}؛ تحتفظ تلك الحقول باسم الملف فقط.</value>
+  </data>
+  <data name="Imp_Import" xml:space="preserve">
+    <value>استيراد</value>
+  </data>
+  <data name="Imp_Importing" xml:space="preserve">
+    <value>جارٍ الاستيراد…</value>
+  </data>
+  <data name="Imp_Stop" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Imp_Stopped" xml:space="preserve">
+    <value>تم الإيقاف. لم يتم استيراد أي شيء.</value>
+  </data>
+  <data name="Imp_Done" xml:space="preserve">
+    <value>تم الاستيراد إلى {0}: أُضيف {1} من المدخلات، ودُمج {2}، واستُبدل {3}، وبقي {4} كما هي.</value>
+  </data>
+  <data name="Imp_ChangedSince" xml:space="preserve">
+    <value>تغيّر المدخل {0} بعد مقارنة الملف، لذا لم يتم استيراد أي شيء. تتم مقارنة الملف مجددًا؛ راجع الملخص ثم استورد مجددًا.</value>
+  </data>
+  <data name="Imp_FileUnreadable" xml:space="preserve">
+    <value>تتعذر قراءة {0}: {1}</value>
+  </data>
+  <data name="Exp_Menu" xml:space="preserve">
+    <value>تصدير…</value>
+  </data>
+  <data name="Exp_Title" xml:space="preserve">
+    <value>تصدير {0}</value>
+  </data>
+  <data name="Exp_Heading" xml:space="preserve">
+    <value>تصدير المدخلات إلى ملف</value>
+  </data>
+  <data name="Exp_ChooseTitle" xml:space="preserve">
+    <value>تصدير إلى ملف</value>
+  </data>
+  <data name="Exp_Entries" xml:space="preserve">
+    <value>المدخلات</value>
+  </data>
+  <data name="Exp_All" xml:space="preserve">
+    <value>كل المدخلات ({0})</value>
+  </data>
+  <data name="Exp_Filter" xml:space="preserve">
+    <value>مدخلات عامل التصفية {0}</value>
+  </data>
+  <data name="Exp_Definition" xml:space="preserve">
+    <value>حفظ تعريف قاعدة المصطلحات (.xdt) أيضًا بجانب الملف</value>
+  </data>
+  <data name="Exp_Media" xml:space="preserve">
+    <value>توضع ملفات الوسائط المتعددة في مجلد بجانب الملف، كما يتوقع Trados Studio وMultiTerm.</value>
+  </data>
+  <data name="Exp_Export" xml:space="preserve">
+    <value>تصدير</value>
+  </data>
+  <data name="Exp_Exporting" xml:space="preserve">
+    <value>جارٍ التصدير…</value>
+  </data>
+  <data name="Exp_Stopped" xml:space="preserve">
+    <value>تم الإيقاف. لم يتم تصدير أي شيء.</value>
+  </data>
+  <data name="Exp_Replace" xml:space="preserve">
+    <value>{0} موجود بالفعل. هل تريد استبداله؟</value>
+  </data>
+  <data name="Exp_Done" xml:space="preserve">
+    <value>تم تصدير {0} من مدخلات {1} إلى {2}.</value>
+  </data>
+  <data name="Exp_DoneFiles" xml:space="preserve">
+    <value>{0} من ملفات الوسائط المتعددة موجودة في {1}.</value>
+  </data>
+  <data name="Exp_Failed" xml:space="preserve">
+    <value>تتعذر كتابة {0}: {1}</value>
+  </data>
+  <data name="Imp_Columns" xml:space="preserve">
+    <value>الأعمدة</value>
+  </data>
+  <data name="Imp_ColumnsNote" xml:space="preserve">
+    <value>أين يذهب كل عمود من الورقة الأولى. يُحتفظ بذلك للملفات ذات الأعمدة نفسها.</value>
+  </data>
+  <data name="Imp_ColHeader" xml:space="preserve">
+    <value>العمود</value>
+  </data>
+  <data name="Imp_ColExample" xml:space="preserve">
+    <value>مثال</value>
+  </data>
+  <data name="Imp_ColTarget" xml:space="preserve">
+    <value>الوجهة</value>
+  </data>
+  <data name="Imp_ColTargetOf" xml:space="preserve">
+    <value>وجهة {0}</value>
+  </data>
+  <data name="Imp_ColLeaveOut" xml:space="preserve">
+    <value>تخطي</value>
+  </data>
+  <data name="Imp_ColEntryNumber" xml:space="preserve">
+    <value>رقم المدخل</value>
+  </data>
+  <data name="Imp_ColTerms" xml:space="preserve">
+    <value>مصطلحات {0}</value>
+  </data>
+  <data name="Imp_ColEntryField" xml:space="preserve">
+    <value>حقل المدخل: {0}</value>
+  </data>
+  <data name="Imp_ColLanguageField" xml:space="preserve">
+    <value>حقل اللغة: {0} ({1})</value>
+  </data>
+  <data name="Imp_ColTermField" xml:space="preserve">
+    <value>حقل المصطلح: {0} ({1})</value>
+  </data>
+  <data name="Imp_ColSubField" xml:space="preserve">
+    <value>حقل داخل حقل: {0}</value>
+  </data>
+  <data name="Imp_ColCreatedBy" xml:space="preserve">
+    <value>أنشأه</value>
+  </data>
+  <data name="Imp_ColCreatedOn" xml:space="preserve">
+    <value>تاريخ الإنشاء</value>
+  </data>
+  <data name="Imp_ColChangedBy" xml:space="preserve">
+    <value>آخر تغيير بواسطة</value>
+  </data>
+  <data name="Imp_ColChangedOn" xml:space="preserve">
+    <value>تاريخ آخر تغيير</value>
+  </data>
+  <data name="Imp_ColMissing" xml:space="preserve">
+    <value>{0} (غير موجود في قاعدة المصطلحات هذه؛ يتم تخطيه)</value>
+  </data>
+  <data name="Imp_Separator" xml:space="preserve">
+    <value>بين المرادفات والقيم في خلية واحدة:</value>
+  </data>
+  <data name="Exp_Format" xml:space="preserve">
+    <value>التنسيق</value>
+  </data>
+  <data name="Exp_FormatXml" xml:space="preserve">
+    <value>MultiTerm XML (*.xml)</value>
+  </data>
+  <data name="Exp_FormatExcel" xml:space="preserve">
+    <value>مصنف Excel ‏(*.xlsx)</value>
+  </data>
+  <data name="Exp_FormatCsv" xml:space="preserve">
+    <value>قيم مفصولة بفواصل ‏(*.csv)</value>
+  </data>
+  <data name="Exp_FormatTxt" xml:space="preserve">
+    <value>نص مفصول بعلامات جدولة ‏(*.txt)</value>
+  </data>
+  <data name="Exp_Languages" xml:space="preserve">
+    <value>اللغات</value>
+  </data>
+  <data name="Exp_RowPerSynonym" xml:space="preserve">
+    <value>كل مرادف في صف خاص به</value>
+  </data>
+  <data name="Exp_HistoryColumns" xml:space="preserve">
+    <value>أعمدة السجل: الإنشاء وآخر تغيير، بواسطة من ومتى</value>
+  </data>
+  <data name="Exp_Group" xml:space="preserve">
+    <value>تجميع أعمدة الحقول ليمكن طيّها</value>
+  </data>
+  <data name="Exp_MediaSheet" xml:space="preserve">
+    <value>تعطي حقول الوسائط المتعددة أسماء ملفاتها فقط.</value>
+  </data>
+  <data name="Exp_NoLanguages" xml:space="preserve">
+    <value>اختر لغة واحدة على الأقل للتصدير.</value>
+  </data>
+</root>

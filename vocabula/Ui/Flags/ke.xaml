@@ -1,0 +1,40 @@
+<DrawingGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ClipGeometry="M0,0H640V480H0Z">
+<GeometryDrawing Geometry="M0,0H640V480H0Z" Brush="#00000000"/>
+<GeometryDrawing Geometry="F1 M0 0h640v480H0Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F1 M0 0h640v144H0Z" Brush="#FF000001"/>
+<GeometryDrawing Geometry="F1 M0 336h640v144H0Z" Brush="#FF006600"/>
+<DrawingGroup Transform="3,0,0,3,320,240">
+<GeometryDrawing Geometry="F1 m-28.6 47.5l1.8 1 46.7 -81c2.7 -.6 4.2 -3.2 5.7 -5.8 1 -1.8 5 -8.7 6.7 -17.7a58 58 0 0 0 -11.9 14.7c-1.5 2.6 -3 5.2 -2.3 7.9Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF000000"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1" MiterLimit="20" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+<GeometryDrawing Geometry="F1 m-28.6 47.5l1.8 1 46.7 -81c2.7 -.6 4.2 -3.2 5.7 -5.8 1 -1.8 5 -8.7 6.7 -17.7a58 58 0 0 0 -11.9 14.7c-1.5 2.6 -3 5.2 -2.3 7.9Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-1,0,0,1,640,0">
+<DrawingGroup Transform="3,0,0,3,320,240">
+<GeometryDrawing Geometry="F1 m-28.6 47.5l1.8 1 46.7 -81c2.7 -.6 4.2 -3.2 5.7 -5.8 1 -1.8 5 -8.7 6.7 -17.7a58 58 0 0 0 -11.9 14.7c-1.5 2.6 -3 5.2 -2.3 7.9Z">
+<GeometryDrawing.Brush><SolidColorBrush Color="#FF000000"/></GeometryDrawing.Brush>
+<GeometryDrawing.Pen><Pen Thickness="1" MiterLimit="20" Brush="#FF000000"/></GeometryDrawing.Pen>
+</GeometryDrawing>
+<GeometryDrawing Geometry="F1 m-28.6 47.5l1.8 1 46.7 -81c2.7 -.6 4.2 -3.2 5.7 -5.8 1 -1.8 5 -8.7 6.7 -17.7a58 58 0 0 0 -11.9 14.7c-1.5 2.6 -3 5.2 -2.3 7.9Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+</DrawingGroup>
+<GeometryDrawing Geometry="F1 M640.5 168H377c-9 -24 -39 -72 -57 -72s-48 48 -57 72H-.2v144H263c9 24 39 72 57 72s48 -48 57 -72h263.5Z" Brush="#FFBB0000"/>
+<GeometryDrawing Geometry="F1 M377 312c9 -24 15 -48 15 -72s-6 -48 -15 -72c-9 24 -15 48 -15 72s6 48 15 72" Brush="#FF000000"/>
+<DrawingGroup Transform="-1,0,0,1,640,0">
+<GeometryDrawing Geometry="F1 M377 312c9 -24 15 -48 15 -72s-6 -48 -15 -72c-9 24 -15 48 -15 72s6 48 15 72" Brush="#FF000000"/>
+</DrawingGroup>
+<DrawingGroup Transform="3,0,0,3,320,240">
+<GeometryDrawing Geometry="F1 M-4 0A4 6 0 1 0 4 0 4 6 0 1 0 -4 0Z" Brush="#FFFFFFFF"/>
+<GeometryDrawing Geometry="F1 M1 5.8s4 8 4 21 -4 21 -4 21Z" Brush="#FFFFFFFF"/>
+<DrawingGroup Transform="-1,0,0,-1,0,0">
+<GeometryDrawing Geometry="F1 M1 5.8s4 8 4 21 -4 21 -4 21Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="-1,0,0,1,0,0">
+<GeometryDrawing Geometry="F1 M1 5.8s4 8 4 21 -4 21 -4 21Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+<DrawingGroup Transform="1,0,0,-1,0,0">
+<GeometryDrawing Geometry="F1 M1 5.8s4 8 4 21 -4 21 -4 21Z" Brush="#FFFFFFFF"/>
+</DrawingGroup>
+</DrawingGroup>
+</DrawingGroup>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Turns the flag-icons SVGs (Docs/Design/Flags) into WPF drawings (vocabula/Ui/Flags), #54.  Run by hand when the
+       set is updated, not at build time; not part of Vocabula.sln.  No packages. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,373 @@
+using System.Globalization;
+using System.Windows;
+using Vocabula.Core;
+using Vocabula.Resources;
+using Vocabula.Ui;
+
+namespace Vocabula;
+
+public partial class App : Application
+{
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+
+        // --mcp-relay (TDD 12): a windowless bridge between an MCP client on standard input and output (Claude Desktop) and
+        // the running vocabula's server.  It stands outside the one-vocabula-per-user rule and writes no log.
+        if (e.Args.Contains("--mcp-relay"))
+        {
+            Log.Enabled = false;
+            var at = Array.IndexOf(e.Args, "--port");
+            int? port = at >= 0 && at + 1 < e.Args.Length && int.TryParse(e.Args[at + 1], out var p) ? p : null;
+            Ai.Server.McpRelay.RunAsync(AppSettings.Load().Assistant.Server, port).GetAwaiter().GetResult();
+            Shutdown(0);
+            return;
+        }
+
+        var args = CommandLine.Parse(e.Args);
+        // The accessibility report runs like a screenshot, writing its file instead of a picture.
+        var output = args.Screenshot ?? args.Report;
+        var screenshot = output is not null;
+
+        // One vocabula per user (TDD 4, #55): a termbase double-clicked while vocabula is open goes to that one, which
+        // comes to the front.  Check pictures, reports and the help export run on their own.
+        if (!screenshot && args.ExportHelp is null)
+        {
+            var files = args.Files.Select(f => Path.GetFullPath(f)).ToList();
+            Instance = SingleInstance.Start(files, beforeSend: () => AllowSetForegroundWindow(-1));
+            if (Instance is null)
+            {
+                Shutdown(0);
+                return;
+            }
+        }
+
+        // Screenshot mode reads and writes nothing: no settings, no log.
+        Log.Enabled = !screenshot;
+        Log.Prune();
+        Log.Info($"Vocabula {Vocabula.MainWindow.Version} starting.");
+
+        DispatcherUnhandledException += (_, ex) =>
+        {
+            ex.Handled = true;
+            if (screenshot)
+            {
+                // Keep going: one failed redraw must not stop the picture being taken.
+                File.WriteAllText(Path.GetFullPath(output!) + ".error.txt", ex.Exception.ToString());
+                return;
+            }
+            Log.Error("Unhandled exception.", ex.Exception);
+            var text = string.Format(Strings.Error_Unexpected, ex.Exception.Message);
+            try
+            {
+                MessageDialog.Show(null, text, Strings.App_Name, MessageBoxButton.OK, MessageBoxImage.Warning, MessageBoxResult.OK);
+            }
+            catch (Exception) when (!screenshot)
+            {
+                // Too early or too broken for vocabula's own box (no theme yet): Windows' one.
+                MessageBox.Show(text, Strings.App_Name, MessageBoxButton.OK, MessageBoxImage.Warning, MessageBoxResult.OK, LanguageManager.MessageOptions);
+            }
+        };
+
+        try
+        {
+            var settings = screenshot ? new AppSettings { ReadOnly = true } : AppSettings.Load();
+            // The language first: it decides the strings and the direction of every window made after it.
+            LanguageManager.Apply(args.Language ?? settings.Language);
+            ThemeManager.Apply(args.Theme ?? settings.Theme);
+
+            if (args.Workspace is not null) settings.Workspace = args.Workspace;
+            if (args.Assistant) settings.AssistantOpen = true;
+            if (args.EntryView is { } entryView) settings.EntryView = entryView;
+            if (args.EntryFields is { } entryFields) settings.EntryFieldsPlace = entryFields;
+            // The keyboard shortcuts, before any window shows them (TDD 4.4).
+            Shortcuts.Load(settings.Shortcuts);
+            // Flags beside languages (#54).
+            LanguageFlag.Show = settings.ShowFlags;
+
+            // --export-help: the help pages as HTML for the website, then exit (TDD 11).
+            if (args.ExportHelp is { } exportFolder)
+            {
+                HelpExport.Write(Path.GetFullPath(exportFolder));
+                Shutdown(0);
+                return;
+            }
+
+            var window = new MainWindow(settings);
+            MainWindow = window;
+            if (args.Zoom is { } zoom) window.ShowZoom(zoom);
+            if (screenshot)
+            {
+                window.HideVersion();
+                // With --definition, the picture or report is of the definition window instead.
+                if (args.Definition is null && args.Batch is null && args.Duplicates is null && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
+            }
+            window.Show();
+            var opening = window.OpenAtStartAsync(args.Files, showTermbases: args.Workspace is null, edit: args.Edit, search: args.Search, all: args.All, source: args.Source);
+            if (args.Definition is { } which) _ = ShowDefinitionAsync(window, opening, which, args, output);
+            if (args.Batch is { } batch) _ = ShowBatchAsync(window, opening, batch, args, output);
+            if (args.Duplicates is { } duplicates) _ = ShowDuplicatesAsync(window, opening, duplicates, args, output);
+            if (args.Filter is { } filter) _ = ShowFilterAsync(window, opening, filter, args, output);
+            if (args.InputModel is { } model) _ = ShowInputModelAsync(window, opening, model, args, output);
+            if (args.Extract is { } extract) _ = ShowExtractAsync(window, opening, extract, args.ExtractSelect);
+            if (args.Import is not null || args.Export) _ = ShowExchangeAsync(window, opening, args, output);
+            if (Instance is { } instance)
+            {
+                instance.Problem = Log.Warn;
+                instance.Listen(files => Dispatcher.BeginInvoke(() => window.OpenFromAnotherStart(files)));
+            }
+        }
+        catch (Exception ex) when (screenshot)
+        {
+            File.WriteAllText(Path.GetFullPath(output!) + ".error.txt", ex.ToString());
+            Shutdown(1);
+        }
+    }
+
+    /// <summary>--extract: the Extract workspace with a source run by statistics, once the termbases are open (#16).</summary>
+    private static async Task ShowExtractAsync(Vocabula.MainWindow main, Task opening, string path, string? select)
+    {
+        await opening;
+        await main.ExtractForCheck(path, select);
+    }
+
+    /// <summary>--definition: the definition window, once the termbases named are open, for check pictures (#50).</summary>
+    private static async Task ShowDefinitionAsync(Vocabula.MainWindow main, Task opening, string which, CommandLine args, string? output)
+    {
+        await opening;
+        var window = main.DefinitionWindowForCheck(which);
+        if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
+        window.Show();
+    }
+
+    /// <summary>--batch: the Batch window on the chosen termbase, its preview made, for check pictures (#51).</summary>
+    private static async Task ShowBatchAsync(Vocabula.MainWindow main, Task opening, string which, CommandLine args, string? output)
+    {
+        await opening;
+        if (main.BatchWindowForCheck(which) is not { } window) return;
+        window.Owner = main;
+        await window.PreviewNow();
+        if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
+        window.Show();
+    }
+
+    /// <summary>--duplicates: the Duplicates window on the chosen termbase, its groups found (and the first merged), for check pictures (#52).</summary>
+    private static async Task ShowDuplicatesAsync(Vocabula.MainWindow main, Task opening, string which, CommandLine args, string? output)
+    {
+        await opening;
+        if (main.DuplicatesWindowForCheck() is not { } window) return;
+        await window.Find();
+        if (which == "merge") window.ShowFirstMerge();
+        if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
+        window.Show();
+    }
+
+    /// <summary>--import file or --export: the Import window with that file compared, or the Export window, on the chosen termbase (#81).</summary>
+    private static async Task ShowExchangeAsync(Vocabula.MainWindow main, Task opening, CommandLine args, string? output)
+    {
+        await opening;
+        if (main.ExchangeWindowForCheck(args.Import) is not { } window) return;
+        if (window is Ui.ImportWindow import) await import.Compare();
+        if (window is Ui.ExportWindow export && args.ExportFormat is { } format) export.ChooseFormat(format);
+        if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
+        window.Show();
+    }
+
+    /// <summary>--filter: the Filter window with an example filter, or the first filter chosen in the Terms panel, for check pictures (#53).</summary>
+    private static async Task ShowFilterAsync(Vocabula.MainWindow main, Task opening, string which, CommandLine args, string? output)
+    {
+        await opening;
+        if (which == "list")
+        {
+            main.ChooseFirstFilter();
+            return;
+        }
+        if (main.FilterWindowForCheck() is not { } window) return;
+        window.Owner = main;
+        await window.CountNow();
+        if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
+        window.Show();
+    }
+
+    /// <summary>--input-model: the Input model window with an example model, or a new entry started from it in the
+    /// editor, for check pictures (#65).</summary>
+    private static async Task ShowInputModelAsync(Vocabula.MainWindow main, Task opening, string which, CommandLine args, string? output)
+    {
+        await opening;
+        if (which == "new")
+        {
+            main.NewEntryWithExampleModel();
+            return;
+        }
+        if (main.InputModelWindowForCheck() is not { } window) return;
+        window.Owner = main;
+        if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
+        window.Show();
+    }
+
+    /// <summary>This vocabula as the one per user, listening for later starts; null in screenshot mode.</summary>
+    public static SingleInstance? Instance { get; private set; }
+
+    /// <summary>Lets the vocabula already running take the foreground when this start hands over to it.</summary>
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool AllowSetForegroundWindow(int processId);
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        Instance?.Dispose();
+        Log.Info("Vocabula closed.");
+        // A verified update, once everything has closed: the installer replaces the program and starts it again.
+        Updates.UpdateService.StartPendingInstaller();
+        base.OnExit(e);
+    }
+}
+
+/// <summary>
+/// Command-line arguments:
+/// <c>--screenshot &lt;png&gt;</c> draws the window behind the others, saves its picture and exits, reading and writing
+/// no settings; <c>--size WxH</c> (default 1440x900) and <c>--scale 1.5</c> (the picture's resolution, default the
+/// monitor's) go with it.  <c>--workspace &lt;name&gt;</c> starts on a workspace, <c>--theme light|dark|system</c> overrides
+/// the theme for this run, and <c>--assistant</c> opens the Assistant panel.  <c>--edit</c> opens the first entry of
+/// the Terms panel in the editor (for check pictures).  <c>--zoom 200</c> zooms for this run, not saved.
+/// <c>--entry-view</c> and <c>--entry-fields</c> set the entry view's layout (#31), kept like a choice in the toolbar.
+/// <c>--export-help &lt;folder&gt;</c> writes the help pages as HTML and exits (TDD 11).
+/// <c>--definition new|multilingual|edit</c> opens the New termbase window (from the glossary or the multilingual
+/// template) or the chosen termbase's definition, for check pictures (#50).
+/// <c>--filter edit|list</c> opens the Filter window with an example, or chooses the first filter in the Terms panel,
+/// for check pictures (#53).
+/// <c>--input-model edit|new</c> opens the Input model window with an example model, or a new entry started from it, for
+/// check pictures (#65).
+/// <c>--a11y-report &lt;file&gt;</c> runs the same way and writes the accessibility report instead (TDD 6.4).
+/// <c>--high-contrast</c> uses the high-contrast palette for this run (with the system's current colours).  <c>--language &lt;code&gt;</c> sets the interface language for
+/// this run (de, ja, ar…), not saved.  <c>--noautoupdate</c> skips the update check at start-up.  Anything else is a
+/// termbase file to open.
+/// </summary>
+public sealed record CommandLine(string? Screenshot, int Width, int Height, double? Scale, string? Workspace, ThemeChoice? Theme, bool Assistant, IReadOnlyList<string> Files)
+{
+    public bool Edit { get; init; }
+
+    /// <summary><c>--search text</c> runs that search in the Browse workspace, across all open termbases with <c>--all</c>
+    /// (for check pictures).</summary>
+    public string? Search { get; init; }
+    public bool All { get; init; }
+
+    /// <summary><c>--source name</c>: the source language for <c>--search</c>.</summary>
+    public string? Source { get; init; }
+
+    /// <summary><c>--language code</c>: the interface language for this run, not saved.</summary>
+    public string? Language { get; init; }
+
+    /// <summary><c>--a11y-report file</c>: write the accessibility report (TDD 6.4) and exit, like a screenshot.</summary>
+    public string? Report { get; init; }
+
+    /// <summary><c>--zoom percent</c>: the zoom for this run (TDD 4.3), not saved; for check pictures.</summary>
+    public double? Zoom { get; init; }
+
+    /// <summary><c>--entry-view terms|termfields|full</c>: how much of an entry the view shows (#31); for check pictures.</summary>
+    public EntryViewKind? EntryView { get; init; }
+
+    /// <summary><c>--entry-fields above|below|beside|off</c>: where the entry fields go (#31); for check pictures.</summary>
+    public EntryFieldsPlace? EntryFields { get; init; }
+
+    /// <summary><c>--export-help folder</c>: write the help pages as HTML there and exit (TDD 11).</summary>
+    public string? ExportHelp { get; init; }
+
+    /// <summary><c>--definition new|multilingual|edit</c>: the definition window, for check pictures (#50).</summary>
+    public string? Definition { get; init; }
+
+    /// <summary><c>--batch change|pattern|delete</c>: the Batch window with an example sentence, for check pictures (#51).</summary>
+    public string? Batch { get; init; }
+
+    /// <summary><c>--duplicates groups|merge</c>: the Duplicates window, for check pictures (#52).</summary>
+    public string? Duplicates { get; init; }
+
+    /// <summary><c>--filter edit|list</c>: the Filter window, or a filter chosen in the Terms panel, for check pictures (#53).</summary>
+    public string? Filter { get; init; }
+
+    /// <summary><c>--input-model edit|new</c>: the Input model window, or a new entry started from an example model, for check pictures (#65).</summary>
+    public string? InputModel { get; init; }
+
+    /// <summary>--import file: the Import window with that file compared, for check pictures (#81).</summary>
+    public string? Import { get; init; }
+
+    /// <summary>--export [xml|excel|csv|txt]: the Export window in that format, for check pictures (#81, #82).</summary>
+    public bool Export { get; init; }
+
+    public string? ExportFormat { get; init; }
+
+    /// <summary>--extract file: the Extract workspace with that source run by statistics, for check pictures (#16).</summary>
+    public string? Extract { get; init; }
+
+    /// <summary>--extract-select term: that candidate chosen, with --extract.</summary>
+    public string? ExtractSelect { get; init; }
+
+    public static CommandLine Parse(string[] a)
+    {
+        var files = new List<string>();
+        string? screenshot = null, workspace = null;
+        int width = 1440, height = 900;
+        double? scale = null;
+        ThemeChoice? theme = null;
+        var assistant = false;
+        var edit = false;
+        var all = false;
+        string? search = null, source = null, language = null, report = null;
+        double? zoom = null;
+        EntryViewKind? entryView = null;
+        EntryFieldsPlace? entryFields = null;
+        string? exportHelp = null, definition = null, batch = null, duplicates = null, filter = null, inputModel = null;
+        string? extract = null, extractSelect = null, import = null;
+        var export = false;
+        string? exportFormat = null;
+        for (var i = 0; i < a.Length; i++)
+        {
+            var next = i + 1 < a.Length ? a[i + 1] : null;
+            switch (a[i])
+            {
+                case "--screenshot" when next is not null: screenshot = a[++i]; break;
+                case "--a11y-report" when next is not null: report = a[++i]; break;
+                case "--export-help" when next is not null: exportHelp = a[++i]; break;
+                case "--definition" when next is "new" or "multilingual" or "edit": definition = a[++i]; break;
+                case "--batch" when next is "change" or "pattern" or "delete": batch = a[++i]; break;
+                case "--duplicates" when next is "groups" or "merge": duplicates = a[++i]; break;
+                case "--filter" when next is "edit" or "list": filter = a[++i]; break;
+                case "--input-model" when next is "edit" or "new": inputModel = a[++i]; break;
+                case "--workspace" when next is not null: workspace = a[++i]; break;
+                case "--assistant": assistant = true; break;
+                case "--edit": edit = true; break;
+                case "--all": all = true; break;
+                case "--noautoupdate": Updates.UpdateService.NoAutoUpdate = true; break;
+                case "--high-contrast": ThemeManager.ForceHighContrast = true; break;
+                case "--search" when next is not null: search = a[++i]; break;
+                case "--extract" when next is not null: extract = a[++i]; break;
+                case "--import" when next is not null: import = a[++i]; break;
+                case "--export":
+                    export = true;
+                    if (next is "xml" or "excel" or "csv" or "txt") exportFormat = a[++i];
+                    break;
+                case "--extract-select" when next is not null: extractSelect = a[++i]; break;
+                case "--source" when next is not null: source = a[++i]; break;
+                case "--language" when next is not null: language = a[++i]; break;
+                case "--zoom" when next is not null && double.TryParse(next.TrimEnd('%'), NumberStyles.Float, CultureInfo.InvariantCulture, out var z) && z is >= 50 and <= 300:
+                    zoom = z / 100; i++; break;
+                case "--theme" when next is not null && Enum.TryParse<ThemeChoice>(next, true, out var t): theme = t; i++; break;
+                case "--entry-view" when next is not null:
+                    entryView = next.ToLowerInvariant() switch { "terms" => EntryViewKind.TermsOnly, "termfields" => EntryViewKind.TermFields, "full" => EntryViewKind.Full, _ => null };
+                    i++;
+                    break;
+                case "--entry-fields" when next is not null && Enum.TryParse<EntryFieldsPlace>(next, true, out var place): entryFields = place; i++; break;
+                case "--scale" when next is not null && double.TryParse(next, NumberStyles.Float, CultureInfo.InvariantCulture, out var s) && s is >= 0.5 and <= 4:
+                    scale = s; i++; break;
+                case "--size" when next is not null:
+                    var parts = next.Split('x');
+                    if (parts.Length == 2 && int.TryParse(parts[0], out var w) && int.TryParse(parts[1], out var h)) (width, height) = (w, h);
+                    i++;
+                    break;
+                default:
+                    if (!a[i].StartsWith("--", StringComparison.Ordinal)) files.Add(a[i]);
+                    break;
+            }
+        }
+        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, Import = import, Export = export, ExportFormat = exportFormat };
+    }
+}
