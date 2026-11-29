@@ -88,7 +88,7 @@ The solution has four projects: `vocabula\` the application (WPF), `terminology\
 
 ## Status
 
-vocabula is at version 0.1.0, the first public release.  It runs on Windows only.  The interface translations were made with an AI model and have not yet been reviewed by native speakers.  Bugs and ideas are welcome as [issues](https://github.com/paulfilkin/vocabula/issues/new/choose).
+vocabula is at version 0.1.1.  It runs on Windows only.  The interface translations were made with an AI model and have not yet been reviewed by native speakers.  Bugs and ideas are welcome as [issues](https://github.com/paulfilkin/vocabula/issues/new/choose).
 
 ## Documentation
 

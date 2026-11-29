@@ -1,6 +1,6 @@
 # Vocabula changelog
 
-## Unreleased
+## 0.1.1 - 29 November 2026
 
 - The Extract workspace's Trados Studio projects list leaves out Trados Cloud projects whose files aren't on this
   computer, and Run isn't offered when nothing can be read in the source language, so no requests go to an AI model
