@@ -528,7 +528,11 @@ the model with its cost; results last until the next run or until vocabula close
   and **New termbase…** (the New termbase window starting with the sources' languages,
   `ExtractionSession.LanguagesForNewTermbase` and `TermbaseDefinitionWindow.UseLanguages`, which the Empty, Glossary
   and Multilingual cards keep); the termbase opened or made is then chosen.  Run stays unavailable while there is no
-  source language.  Its indexes are matched by code, then by language (`IndexFor`).  Options (`ExtractOptions` in `settings.json` under `Extract`):
+  source language.  Its indexes are matched by code, then by language (`IndexFor`).  The sources are read before Run is
+  offered, with or without a model (#9): a Studio project's files that aren't on this computer are counted
+  (`ExtractionSource.MissingFiles` of `FileCount`, from `StudioProjectFile.Exists`) and said under it in Chosen
+  sources in the warning colour; when nothing is read in the source language, the estimate's line says so and Run
+  stays unavailable.  `RunAsync` also stops after reading when there are no segments, so nothing goes to the model.  Options (`ExtractOptions` in `settings.json` under `Extract`):
   fewest occurrences, most words, the segments that count, the three model steps, segments the model reads (1,000)
   and terms sent for translations and base forms (200); without a model ready (`AssistantSettings.HasKey` and a
   model) the model options are off and a note leads to Settings › Assistant.  The estimate reads the sources in the

@@ -4552,4 +4552,10 @@
   <data name="Ex_NewTermbase" xml:space="preserve">
     <value>מאגר מונחים חדש…</value>
   </data>
+  <data name="Ex_FilesMissing" xml:space="preserve">
+    <value>{0} מתוך {1} קבצים אינם במחשב הזה ומדולגים.</value>
+  </data>
+  <data name="Ex_NothingToRead" xml:space="preserve">
+    <value>אין מה לקרוא: אין במקורות טקסט בשפת המקור, או שהקבצים שלהם אינם במחשב הזה.</value>
+  </data>
 </root>

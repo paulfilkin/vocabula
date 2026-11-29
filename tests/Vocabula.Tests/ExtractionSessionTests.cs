@@ -117,6 +117,45 @@ public sealed class ExtractionSessionTests : IDisposable
     }
 
     [Fact]
+    public async Task A_project_whose_files_are_missing_is_counted_and_its_run_asks_the_model_nothing()
+    {
+        // Only the .sdlproj: its English and German files aren't beside it, as with a project whose folders were removed.
+        Directory.CreateDirectory(Path.Combine(_folder, "Gone"));
+        var project = Write(@"Gone\Gone.sdlproj", """
+            <?xml version="1.0"?>
+            <Project Guid="g" Version="4.0.0.0">
+              <LanguageDirections><LanguageDirection SourceLanguageCode="en-GB" TargetLanguageCode="de-DE"/></LanguageDirections>
+              <ProjectFiles>
+                <ProjectFile Path="" Role="Translatable" Name="a.txt">
+                  <LanguageFiles>
+                    <LanguageFile LanguageCode="en-GB"><FileVersions><FileVersion VersionNumber="1" FileName="a.txt.sdlxliff" PhysicalPath="en-GB\a.txt.sdlxliff"/></FileVersions></LanguageFile>
+                    <LanguageFile LanguageCode="de-DE"><FileVersions><FileVersion VersionNumber="2" FileName="a.txt.sdlxliff" PhysicalPath="de-DE\a.txt.sdlxliff"/></FileVersions></LanguageFile>
+                  </LanguageFiles>
+                </ProjectFile>
+              </ProjectFiles>
+            </Project>
+            """);
+        var source = ExtractionSource.Open(project);
+        Assert.Equal((2, 2), (source.MissingFiles, source.FileCount));
+        Assert.Equal(0, ExtractionSource.Open(Tmx()).MissingFiles);
+
+        // A model is set up, and every model the run makes is counted.
+        var settings = new AssistantSettings();
+        settings.SetApiKey(ModelProvider.Anthropic, "test-key");
+        var models = 0;
+        var session = new ExtractionSession(settings, new ExtractOptions(), _ => { models++; throw new InvalidOperationException("No request is expected."); });
+        session.Sources.Add(source);
+        (session.SourceLanguage, session.TargetLanguage) = ("en-GB", "de-DE");
+        Assert.True(session.ModelReady);
+        Assert.Empty(session.Read(Cancel));
+
+        await session.RunAsync(null, Cancel);
+        Assert.Empty(session.Rows);
+        Assert.Empty(session.Reports);
+        Assert.Equal(0, models);
+    }
+
+    [Fact]
     public async Task A_run_by_statistics_marks_known_terms_and_translations_differing_from_the_termbase()
     {
         using var tb = Termbase();

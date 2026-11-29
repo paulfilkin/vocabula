@@ -351,6 +351,9 @@ public sealed partial class ExtractSourcesPanel : ContentControl
             text.Children.Add(new TextBlock { Text = source.Name, TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = source.Path }
                 .InDirection(LanguageManager.DirectionOfText(source.Name, LanguageManager.Direction)).Themed(TextBlock.ForegroundProperty, "Ink"));
             text.Children.Add(Note(SourceLine(source)));
+            // A Studio project whose files aren't beside it reads nothing from them (#9).
+            if (source.MissingFiles > 0)
+                text.Children.Add(Note(string.Format(CultureInfo.CurrentCulture, Strings.Ex_FilesMissing, source.MissingFiles, source.FileCount)).Themed(TextBlock.ForegroundProperty, "Warning"));
             row.Children.Add(text);
             _sources.Children.Add(row);
         }
@@ -526,17 +529,19 @@ public sealed partial class ExtractSourcesPanel : ContentControl
             _run.IsEnabled = false;
             return;
         }
-        _run.IsEnabled = true;
-        if (!Session.ModelReady)
-        {
-            _estimate.Text = Strings.Ex_EstimateNone;
-            return;
-        }
+        // The sources are read first, with or without a model, so a run with nothing to read isn't offered (#9).
+        _run.IsEnabled = false;
         _estimate.Text = Strings.Ex_Estimating;
         try
         {
             await Task.Run(() => Session.Read());
-            _estimate.Text = _workspace.EstimateText(Session.EstimateRun());
+            if (Session.Segments.Count == 0)
+            {
+                _estimate.Text = Strings.Ex_NothingToRead;
+                return;
+            }
+            _run.IsEnabled = true;
+            _estimate.Text = Session.ModelReady ? _workspace.EstimateText(Session.EstimateRun()) : Strings.Ex_EstimateNone;
         }
         catch (SourceException ex)
         {
@@ -568,7 +573,9 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         var done = await _workspace.Busy(estimates, (progress, cancel) => Session.RunAsync(progress, cancel));
         _workspace.Refresh();
         if (done)
-            _workspace.SetStatus(string.Format(CultureInfo.CurrentCulture, Strings.Ex_Done, Session.Rows.Count, Session.Segments.Count));
+            _workspace.SetStatus(Session.Segments.Count == 0
+                ? Strings.Ex_NothingToRead
+                : string.Format(CultureInfo.CurrentCulture, Strings.Ex_Done, Session.Rows.Count, Session.Segments.Count));
     }
 
     private void ShowBusy()

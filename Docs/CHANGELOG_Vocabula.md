@@ -1,5 +1,11 @@
 # Vocabula changelog
 
+## Unreleased
+
+- The Extract workspace says when it has nothing to read: a Trados Studio project whose files aren't on this
+  computer shows how many are missing, and Run isn't offered when nothing can be read in the source language, so no
+  requests go to an AI model (#9).
+
 ## 0.1.0 - 29 November 2026
 
 The application shell, opening, browsing, searching and editing .ttb termbases, and opening and saving .sdltb.

@@ -62,6 +62,12 @@ public sealed class ExtractionSource
 
     public StudioProject? Project { get; }
 
+    /// <summary>A Studio project's files (in every language); 0 for other sources (#9).</summary>
+    public int FileCount => Project?.Files.Count ?? 0;
+
+    /// <summary>A Studio project's files that aren't on this computer, which are left out when it is read (#9).</summary>
+    public int MissingFiles => Project?.Files.Count(f => !f.Exists) ?? 0;
+
     /// <summary>A Trados Cloud project's files on this computer (#72); its <see cref="Path"/> is the project's address.</summary>
     public Cloud.CloudProjectCopy? Cloud { get; }
 
@@ -305,6 +311,8 @@ public sealed class ExtractionSession(AssistantSettings assistant, ExtractOption
         var target = TargetCulture;
         progress?.Report((RunStage.Reading, 0, 0));
         var segments = await Task.Run(() => Read(cancel), cancel);
+        // Nothing to read in the source language (#9): no statistics, and nothing is sent to the model.
+        if (segments.Count == 0) return;
 
         progress?.Report((RunStage.Candidates, 0, 0));
         var candidateOptions = new CandidateOptions { MinFrequency = Math.Max(1, Options.MinFrequency), MaxWords = Math.Clamp(Options.MaxWords, 1, 6) };

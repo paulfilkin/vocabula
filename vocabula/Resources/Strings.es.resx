@@ -4552,4 +4552,10 @@ No se puede deshacer.</value>
   <data name="Ex_NewTermbase" xml:space="preserve">
     <value>Nueva base de datos terminológica…</value>
   </data>
+  <data name="Ex_FilesMissing" xml:space="preserve">
+    <value>{0} de {1} archivos no están en este equipo y se omiten.</value>
+  </data>
+  <data name="Ex_NothingToRead" xml:space="preserve">
+    <value>No hay nada que leer: las fuentes no tienen texto en el idioma de origen o sus archivos no están en este equipo.</value>
+  </data>
 </root>

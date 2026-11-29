@@ -4552,4 +4552,10 @@
   <data name="Ex_NewTermbase" xml:space="preserve">
     <value>قاعدة مصطلحات جديدة…</value>
   </data>
+  <data name="Ex_FilesMissing" xml:space="preserve">
+    <value>{0} من {1} ملفات غير موجودة على هذا الكمبيوتر ويتم تخطيها.</value>
+  </data>
+  <data name="Ex_NothingToRead" xml:space="preserve">
+    <value>لا يوجد ما يُقرأ: لا تحتوي المصادر على نص باللغة المصدر، أو أن ملفاتها غير موجودة على هذا الكمبيوتر.</value>
+  </data>
 </root>

@@ -4552,4 +4552,10 @@
   <data name="Ex_NewTermbase" xml:space="preserve">
     <value>新建术语库…</value>
   </data>
+  <data name="Ex_FilesMissing" xml:space="preserve">
+    <value>{1} 个文件中有 {0} 个不在此计算机上，已跳过。</value>
+  </data>
+  <data name="Ex_NothingToRead" xml:space="preserve">
+    <value>没有可读取的内容：源中没有源语言的文本，或者其文件不在此计算机上。</value>
+  </data>
 </root>
