@@ -33,6 +33,8 @@ public sealed class TermbaseDetailsPanel : ContentControl
         selection.Changed += Refresh;
         // Raised on whichever thread saved the entry.
         termbases.SavedStateChanged += _ => Dispatcher.BeginInvoke(Refresh);
+        // The entry and term counts after entries were added or deleted, for the termbase shown (#27).
+        termbases.SummaryChanged += t => { if (selection.Current is null || selection.Current == t) Refresh(); };
         // Save to Trados Cloud and Refresh show Stop while they work (TDD 13.3).
         actions.CloudBusyChanged += Refresh;
         LanguageFlag.Changed += Refresh;

@@ -72,6 +72,8 @@ public sealed class TermbaseListPanel : Grid
         // Raised on whichever thread saved the entry.
         termbases.SavedStateChanged += _ => Dispatcher.BeginInvoke(Refresh);
         termbases.DefinitionChanged += _ => Refresh();
+        // The entry counts after entries were added or deleted (#27).
+        termbases.SummaryChanged += _ => Refresh();
         selection.Changed += ShowSelection;
         Refresh();
         RefreshRecent();
