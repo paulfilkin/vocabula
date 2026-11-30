@@ -16,6 +16,7 @@ Press F1 anywhere in vocabula to open help on what you are working on.  Search t
 - [Input models](input-models.md): the fields and values new entries start with.
 - [Batch changes](batch-changes.md): changing or deleting many entries at once, with a preview and Undo.
 - [Duplicates and compacting](duplicates-and-compacting.md): finding and merging entries that share a term, and making a file smaller.
+- [Change history](change-history.md): who changed which entry in a .ttb termbase, when and how, with restoring and exporting.
 - [Glossary document](glossary-document.md): a Word glossary for a customer, with a cover page, the content and formatting you choose, and saved layouts.
 - [Translation check](translation-check.md): checking that a translation service used through an MCP server applies the termbase's terms.
 - [Ready for AI translation](ready-for-ai.md): checking a termbase's status values, definitions, term forms and language codes for translation with an AI model.

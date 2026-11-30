@@ -148,7 +148,7 @@ public sealed class TtbTermbaseTests : IDisposable
         using var tb = TtbTermbase.Create(path, Definition());
         var keep = tb.AddEntry(PrinterEntry(), "ann");
         var gone = tb.AddEntry(PrinterEntry(), "ann");
-        tb.DeleteEntry(gone);
+        tb.DeleteEntry(gone, "Tester");
         Assert.Equal([keep], tb.EntryIds());
         Assert.Empty(Rows(path, $"SELECT 1 FROM mtTerms WHERE ConceptId = {gone}"));
         Assert.Empty(Rows(path, $"SELECT 1 FROM mtFieldsValues WHERE EntryId = {gone}"));
@@ -283,7 +283,7 @@ public sealed class TtbTermbaseTests : IDisposable
             cmd.CommandText = $"INSERT INTO mtLocks (ConceptId, Lock, SessionId) VALUES ({id}, 'x', 'y')";
             cmd.ExecuteNonQuery();
         }
-        var ex = Assert.Throws<TermbaseException>(() => tb.DeleteEntry(id));
+        var ex = Assert.Throws<TermbaseException>(() => tb.DeleteEntry(id, "Tester"));
         Assert.Equal(TermbaseError.EntryLocked, ex.Error);
         Assert.Equal([id.ToString(System.Globalization.CultureInfo.InvariantCulture)], ex.Values);
         Assert.Equal(1, tb.EntryCount);

@@ -123,6 +123,7 @@ public sealed partial class TtbTermbase
             try
             {
                 using var tx = _connection.BeginTransaction();
+                using var recording = Recording(ChangeSource.Batch, user, now);
                 for (var at = 0; at < ids.Count; at += BatchRead)
                 {
                     cancel.ThrowIfCancellationRequested();
@@ -168,12 +169,15 @@ public sealed partial class TtbTermbase
         return new BatchResult(undo.ChangedCount, undo.DeletedCount, skipped, undo);
     }
 
-    /// <summary>Deletes entries in one transaction, as a batch Delete of these entries does.</summary>
-    public BatchResult DeleteEntries(IEnumerable<int> ids, IProgress<double>? progress = null, CancellationToken cancel = default) =>
-        RunBatch(BatchScope.Of(ids), new BatchChange(BatchVerb.Delete, null, BatchMatch.Any), "", progress, cancel);
+    /// <summary>Deletes entries in one transaction, as a batch Delete of these entries does; <paramref name="user"/> for the change history (#20).</summary>
+    public BatchResult DeleteEntries(IEnumerable<int> ids, string user, IProgress<double>? progress = null, CancellationToken cancel = default) =>
+        RunBatch(BatchScope.Of(ids), new BatchChange(BatchVerb.Delete, null, BatchMatch.Any), user, progress, cancel);
 
+    /// <summary>Deletes an entry's rows and files, inside a transaction, and records the delete (#20).</summary>
     private void DeleteRows(long id)
     {
+        if (RecordHistory)
+            Record(id, HistoryKind.Deleted, Scalar<string>(_connection, "SELECT Text FROM mtConcepts WHERE ConceptId = $id", ("$id", id)), null);
         Execute(_connection, "DELETE FROM mtTerms WHERE ConceptId = $id", ("$id", id));
         Execute(_connection, "DELETE FROM mtBlobs WHERE ConceptId = $id AND ObjectId > 0", ("$id", id));
         Execute(_connection, "DELETE FROM mtFieldsValues WHERE EntryId = $id", ("$id", id));
@@ -184,9 +188,9 @@ public sealed partial class TtbTermbase
     /// Puts a batch back, in one transaction (#51): changed entries get their text, rows and files as they were, deleted
     /// entries come back with their numbers and files, and added entries go (#18).  Refused with
     /// <see cref="TermbaseError.BatchChangedSince"/>, and nothing done, if any changed or added entry is no longer as the
-    /// batch left it or a deleted number is in use again.
+    /// batch left it or a deleted number is in use again.  Recorded in the change history as by <paramref name="user"/> (#20).
     /// </summary>
-    public void UndoBatch(BatchUndo undo)
+    public void UndoBatch(BatchUndo undo, string user)
     {
         EnsureWritable();
         lock (_gate)
@@ -194,6 +198,7 @@ public sealed partial class TtbTermbase
             try
             {
                 using var tx = _connection.BeginTransaction();
+                using var recording = Recording(ChangeSource.Undo, user, DateTime.Now);
                 foreach (var (id, _, after, _) in undo.Changed)
                     if (Scalar<string>(_connection, "SELECT Text FROM mtConcepts WHERE ConceptId = $id", ("$id", id)) != after)
                         throw new TermbaseException(TermbaseError.BatchChangedSince, id.ToString(CultureInfo.InvariantCulture));
@@ -212,14 +217,15 @@ public sealed partial class TtbTermbase
                         Execute(_connection, "INSERT INTO mtBlobs (ObjectId, ConceptId, Blob, Name) VALUES ($o, $c, $b, $n)",
                             ("$o", objectId), ("$c", id), ("$b", blob), ("$n", name));
                 }
-                foreach (var (id, before, _, files) in undo.Changed)
+                foreach (var (id, before, after, files) in undo.Changed)
                 {
                     RestoreFiles(id, files);
                     var entry = Entry.FromStored(before);
                     entry.Id = id;
-                    WriteEntry(entry, insert: false);
+                    WriteEntry(entry, insert: false, record: false);
                     // Written back exactly as it was stored.
                     Execute(_connection, "UPDATE mtConcepts SET Text = $t WHERE ConceptId = $id", ("$t", before), ("$id", id));
+                    Record(id, HistoryKind.Changed, after, before);
                 }
                 foreach (var (id, text, files) in undo.Deleted)
                 {
@@ -227,8 +233,9 @@ public sealed partial class TtbTermbase
                     RestoreFiles(id, files);
                     var entry = Entry.FromStored(text);
                     entry.Id = id;
-                    WriteEntry(entry, insert: true);
+                    WriteEntry(entry, insert: true, record: false);
                     Execute(_connection, "UPDATE mtConcepts SET Text = $t WHERE ConceptId = $id", ("$t", text), ("$id", id));
+                    Record(id, HistoryKind.Added, null, text);
                 }
                 tx.Commit();
             }

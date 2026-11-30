@@ -621,6 +621,8 @@ public sealed class AssistantSession
         SetBusyText(tool.Title() + "…");
         try
         {
+            // The Assistant's changes go into a termbase's change history as its own (#20).
+            using var source = Vocabula.Terminology.Storage.TermbaseHistory.From(Vocabula.Terminology.Storage.ChangeSource.Assistant);
             var outcome = await tool.Run(call.Arguments, cancel);
             if (!tool.IsBuiltIn) Remember(tool.Name);
             var content = Cut(outcome.Content);
@@ -824,6 +826,7 @@ public sealed class AssistantSession
         Items.Add(activity);
         try
         {
+            using var source = Vocabula.Terminology.Storage.TermbaseHistory.From(Vocabula.Terminology.Storage.ChangeSource.Assistant);
             var outcome = await tool.Run(arguments, cancel);
             activity.Result = Cut(outcome.Content);
             activity.Summary = outcome.Summary ?? (outcome.IsError ? Strings.Asst_Failed : Strings.Asst_Done);

@@ -91,7 +91,7 @@ public sealed class FilesLinksConflictTests : IDisposable
         var b = _tb.GetEntry(copy)!.Fields.Single(f => f.Type == "Image").MultimediaId;
         Assert.NotEqual(a, b);
         Assert.Equal(2, BlobCount());
-        _tb.DeleteEntry(first);
+        _tb.DeleteEntry(first, "Tester");
         Assert.Equal(Png, _tb.GetFile(b!.Value)!.Data);
     }
 
@@ -129,7 +129,7 @@ public sealed class FilesLinksConflictTests : IDisposable
         Assert.False(ex.Deleted);
         Assert.Equal("printing device", _tb.GetEntry(id)!.Language("English")!.Terms.Single().Text);
 
-        _tb.DeleteEntry(id);
+        _tb.DeleteEntry(id, "Tester");
         Assert.True(Assert.Throws<EntryChangedException>(() => _tb.UpdateEntry(mine, "ann", expectedStored: startedWith)).Deleted);
     }
 }

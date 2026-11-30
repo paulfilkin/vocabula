@@ -81,7 +81,7 @@ public sealed class CloudCopyTests : IDisposable
             var added = Terminology.Model.Entry.New();
             added.AddLanguage("French", "FR").AddTerm("importer");
             ttb.AddEntries([added], "tester");
-            ttb.DeleteEntry(IdOf(ttb, "capture"));
+            ttb.DeleteEntry(IdOf(ttb, "capture"), "Tester");
             var (a, c, d) = CloudCopies.LocalChanges(state, ttb);
             Assert.Equal((1, 1, 1), (a.Count, c.Count, d.Count));
 

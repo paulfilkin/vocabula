@@ -126,6 +126,9 @@ public sealed class TermbaseListPanel : Grid
             // A glossary document (#18).
             var glossary = new MenuItem { Header = Strings.Gls_Menu };
             glossary.Click += (_, _) => _tools.Glossary(t);
+            // Change history (#20): kept in .ttb files only.
+            var history = new MenuItem { Header = Strings.Hist_Menu, Visibility = t.Termbase.RecordHistory ? Visibility.Visible : Visibility.Collapsed };
+            history.Click += (_, _) => _tools.History(t);
             var export = new MenuItem { Header = Strings.Exp_Menu };
             export.Click += (_, _) => _tools.Export(t);
             // Update from a changed file (#15).
@@ -135,7 +138,7 @@ public sealed class TermbaseListPanel : Grid
             upload.Click += (_, _) => _tools.UploadToCloud(t);
             var close = new MenuItem { Header = Strings.Tb_Close };
             close.Click += (_, _) => _actions.Close(t);
-            item.ContextMenu = new ContextMenu { Items = { details, definition, duplicates, readiness, translation, compact, import, update, export, glossary, upload, close } };
+            item.ContextMenu = new ContextMenu { Items = { details, definition, duplicates, readiness, translation, compact, import, update, export, glossary, history, upload, close } };
             _open.Items.Add(item);
         }
         _open.Visibility = _termbases.Items.Count == 0 ? Visibility.Collapsed : Visibility.Visible;

@@ -151,7 +151,7 @@ public sealed class ExchangeTests : IDisposable
         Assert.Equal(3, tb.EntryCount);
 
         // Undo takes it all back.
-        tb.UndoBatch(merged.Undo);
+        tb.UndoBatch(merged.Undo, "Tester");
         Assert.Equal(2, tb.EntryCount);
         Assert.Empty(Terms(tb.GetEntry(one)!, "German"));
 

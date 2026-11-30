@@ -422,7 +422,7 @@ public static class CloudCopies
                 }
                 if (stored is not null)
                 {
-                    ttb.DeleteEntry(id);
+                    ttb.DeleteEntry(id, user);
                     deleted++;
                 }
                 state.Entries.Remove(id);

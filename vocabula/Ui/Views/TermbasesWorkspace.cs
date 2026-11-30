@@ -27,8 +27,10 @@ public sealed class TermbasesWorkspace : ContentControl
         Selection = new TermbaseSelection(termbases, settings);
         Actions = new TermbaseActions(termbases, status, () => UiKit.OwnerOf(this));
         Terms = new TermsPanel(termbases, Selection, settings, status);
+        // An entry's change history (#20).
+        Terms.ShowHistory = (t, id) => History(t, id);
         // Upload to Trados Cloud (#17) goes through the Cloud workspace, which the main window gives.
-        var tools = new TermbaseTools(EditDefinition, FindDuplicates, t => Actions.Compact(t), t => UploadToCloud?.Invoke(t), Import, Export, UpdateFromFile, CheckReadiness, CheckTranslation, Glossary);
+        var tools = new TermbaseTools(EditDefinition, FindDuplicates, t => Actions.Compact(t), t => UploadToCloud?.Invoke(t), Import, Export, UpdateFromFile, CheckReadiness, CheckTranslation, Glossary, t => History(t));
         Details = new TermbaseDetailsPanel(termbases, Selection, Actions, tools);
         _settings = settings;
         _status = status;
@@ -182,6 +184,18 @@ public sealed class TermbasesWorkspace : ContentControl
     internal TranslationCheckWindow? TranslationCheckWindowFor(OpenTermbase t) =>
         McpHub?.Invoke() is not { } hub ? null
         : new TranslationCheckWindow(t, hub, id => { Bring(_termsPanel); Terms.ShowEntry(t, id); }, _settings.BrowseSource, _settings.BrowseTarget)
+        { Owner = UiKit.OwnerOf(this) };
+
+    /// <summary>
+    /// Change history (#20): the History window for a termbase's changes, or one entry's, beside the main window; Open entry
+    /// shows the entry in the Terms panel, and a restore shows it as it now is.
+    /// </summary>
+    public void History(OpenTermbase t, int? entryId = null) => HistoryWindowFor(t, entryId).Show();
+
+    internal HistoryWindow HistoryWindowFor(OpenTermbase t, int? entryId = null) =>
+        new(t, entryId, _settings,
+            id => { Bring(_termsPanel); Terms.ShowEntry(t, id); },
+            () => Terms.AfterAssistantChange())
         { Owner = UiKit.OwnerOf(this) };
 
     /// <summary>Glossary document (#18): the Glossary document window for a termbase, beside the main window.</summary>

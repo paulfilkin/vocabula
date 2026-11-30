@@ -192,7 +192,10 @@ public enum EntryDifferenceKind
 /// </summary>
 public sealed record EntryDifference(EntryDifferenceKind Kind, string? Language, string? Term, string? Field, string? Before, string? After);
 
-/// <summary>The differences between two versions of an entry, in reading order (#15).  History is left out.</summary>
+/// <summary>
+/// The differences between two versions of an entry, in reading order (#15); a term added or removed brings its fields
+/// (#20).  History is left out.
+/// </summary>
 public static class EntryDiff
 {
     public static List<EntryDifference> Between(Entry before, Entry after)
@@ -210,11 +213,19 @@ public static class EntryDiff
             var oldTerms = from?.Terms.ToList() ?? [];
             var newTerms = to?.Terms.ToList() ?? [];
             foreach (var term in oldTerms.Where(t => newTerms.All(n => n.Text != t.Text)))
+            {
                 list.Add(new EntryDifference(EntryDifferenceKind.TermRemoved, name, term.Text, null, term.Text, null));
+                Fields(term.Fields, [], name, term.Text, list);
+            }
             foreach (var term in newTerms)
             {
                 if (oldTerms.FirstOrDefault(o => o.Text == term.Text) is { } same) Fields(same.Fields, term.Fields, name, term.Text, list);
-                else list.Add(new EntryDifference(EntryDifferenceKind.TermAdded, name, term.Text, null, null, term.Text));
+                else
+                {
+                    // A new term with its fields (#20).
+                    list.Add(new EntryDifference(EntryDifferenceKind.TermAdded, name, term.Text, null, null, term.Text));
+                    Fields([], term.Fields, name, term.Text, list);
+                }
             }
         }
         return list;

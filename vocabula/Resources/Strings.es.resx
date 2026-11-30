@@ -6670,4 +6670,289 @@ No se puede deshacer.</value>
   <data name="Gls_WordForbidden" xml:space="preserve">
     <value>(no usar)</value>
   </data>
+  <data name="Hist_Menu" xml:space="preserve">
+    <value>Historial de cambios…</value>
+  </data>
+  <data name="Hist_MenuTip" xml:space="preserve">
+    <value>Lo que vocabula ha añadido, cambiado y eliminado en esta base de datos terminológica: quién, cuándo y qué cambió.</value>
+  </data>
+  <data name="Hist_EntryButton" xml:space="preserve">
+    <value>Cambios</value>
+  </data>
+  <data name="Hist_EntryButtonTip" xml:space="preserve">
+    <value>El historial de cambios de esta entrada: quién la cambió en vocabula, cuándo y qué cambió.</value>
+  </data>
+  <data name="Hist_Title" xml:space="preserve">
+    <value>Historial de cambios: {0}</value>
+  </data>
+  <data name="Hist_EntryTitle" xml:space="preserve">
+    <value>Historial de cambios de la entrada {0}: {1}</value>
+  </data>
+  <data name="Hist_Caption" xml:space="preserve">
+    <value>Cambios hechos por vocabula, los más recientes primero. Elija uno para ver qué cambió; Restaurar devuelve la entrada a como estaba antes. Los cambios hechos en otros programas no se registran.</value>
+  </data>
+  <data name="Hist_From" xml:space="preserve">
+    <value>Desde</value>
+  </data>
+  <data name="Hist_To" xml:space="preserve">
+    <value>Hasta</value>
+  </data>
+  <data name="Hist_Person" xml:space="preserve">
+    <value>Persona</value>
+  </data>
+  <data name="Hist_Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Hist_Field" xml:space="preserve">
+    <value>Campo</value>
+  </data>
+  <data name="Hist_Anyone" xml:space="preserve">
+    <value>Cualquiera</value>
+  </data>
+  <data name="Hist_AnyLanguage" xml:space="preserve">
+    <value>Cualquier idioma</value>
+  </data>
+  <data name="Hist_AnyField" xml:space="preserve">
+    <value>Cualquier campo</value>
+  </data>
+  <data name="Hist_Count" xml:space="preserve">
+    <value>{0} cambios</value>
+  </data>
+  <data name="Hist_CountLimited" xml:space="preserve">
+    <value>Los {0} cambios más recientes</value>
+  </data>
+  <data name="Hist_None" xml:space="preserve">
+    <value>Aún no hay cambios registrados. vocabula los registra a partir de ahora.</value>
+  </data>
+  <data name="Hist_NoneFound" xml:space="preserve">
+    <value>Ningún cambio coincide.</value>
+  </data>
+  <data name="Hist_List" xml:space="preserve">
+    <value>Cambios</value>
+  </data>
+  <data name="Hist_Added" xml:space="preserve">
+    <value>Añadida</value>
+  </data>
+  <data name="Hist_Changed" xml:space="preserve">
+    <value>Cambiada</value>
+  </data>
+  <data name="Hist_Deleted" xml:space="preserve">
+    <value>Eliminada</value>
+  </data>
+  <data name="Hist_SrcEditing" xml:space="preserve">
+    <value>Edición</value>
+  </data>
+  <data name="Hist_SrcBatch" xml:space="preserve">
+    <value>Cambio por lotes</value>
+  </data>
+  <data name="Hist_SrcImport" xml:space="preserve">
+    <value>Importación</value>
+  </data>
+  <data name="Hist_SrcUpdate" xml:space="preserve">
+    <value>Actualizar desde archivo</value>
+  </data>
+  <data name="Hist_SrcUndo" xml:space="preserve">
+    <value>Deshacer</value>
+  </data>
+  <data name="Hist_SrcRestore" xml:space="preserve">
+    <value>Restauración</value>
+  </data>
+  <data name="Hist_SrcDefinition" xml:space="preserve">
+    <value>Cambio de definición</value>
+  </data>
+  <data name="Hist_SrcAssistant" xml:space="preserve">
+    <value>Asistente</value>
+  </data>
+  <data name="Hist_SrcDuplicates" xml:space="preserve">
+    <value>Duplicados</value>
+  </data>
+  <data name="Hist_SrcExtract" xml:space="preserve">
+    <value>Extraer</value>
+  </data>
+  <data name="Hist_RowWhat" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Hist_RowEntry" xml:space="preserve">
+    <value>Entrada {0}: {1}</value>
+  </data>
+  <data name="Hist_RowWho" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Hist_Heading" xml:space="preserve">
+    <value>{0} por {1}, {2}</value>
+  </data>
+  <data name="Hist_Via" xml:space="preserve">
+    <value>{1} · {0}</value>
+  </data>
+  <data name="Hist_Outside" xml:space="preserve">
+    <value>Otro programa cambió esta entrada después de este cambio, así que la versión posterior incluye también esos cambios.</value>
+  </data>
+  <data name="Hist_NoDifferences" xml:space="preserve">
+    <value>Solo cambió el historial propio de la entrada.</value>
+  </data>
+  <data name="Hist_Differences" xml:space="preserve">
+    <value>Qué cambió</value>
+  </data>
+  <data name="Hist_Where" xml:space="preserve">
+    <value>Dónde</value>
+  </data>
+  <data name="Hist_Before" xml:space="preserve">
+    <value>Antes</value>
+  </data>
+  <data name="Hist_After" xml:space="preserve">
+    <value>Después</value>
+  </data>
+  <data name="Hist_EntryLevel" xml:space="preserve">
+    <value>Entrada</value>
+  </data>
+  <data name="Hist_Restore" xml:space="preserve">
+    <value>Restaurar como antes</value>
+  </data>
+  <data name="Hist_RestoreTip" xml:space="preserve">
+    <value>Devuelve la entrada a como estaba antes de este cambio, como un cambio nuevo.</value>
+  </data>
+  <data name="Hist_RestoreQuestion" xml:space="preserve">
+    <value>¿Devolver la entrada {0} ({1}) a como estaba antes de este cambio? La restauración también se registra como un cambio.</value>
+  </data>
+  <data name="Hist_OpenEntry" xml:space="preserve">
+    <value>Mostrar en el panel Términos</value>
+  </data>
+  <data name="Hist_Export" xml:space="preserve">
+    <value>Exportar…</value>
+  </data>
+  <data name="Hist_ExportFilter" xml:space="preserve">
+    <value>Libro de Excel (*.xlsx)|*.xlsx|Archivo CSV (*.csv)|*.csv|Página web (*.html)|*.html</value>
+  </data>
+  <data name="Hist_Exported" xml:space="preserve">
+    <value>Se exportaron {0} cambios a {1}.</value>
+  </data>
+  <data name="Hist_ExportFailed" xml:space="preserve">
+    <value>No se pudieron exportar los cambios: {0}</value>
+  </data>
+  <data name="Hist_ColWhen" xml:space="preserve">
+    <value>Cuándo</value>
+  </data>
+  <data name="Hist_ColPerson" xml:space="preserve">
+    <value>Persona</value>
+  </data>
+  <data name="Hist_ColChange" xml:space="preserve">
+    <value>Cambio</value>
+  </data>
+  <data name="Hist_ColSource" xml:space="preserve">
+    <value>Hecho en</value>
+  </data>
+  <data name="Hist_ColEntry" xml:space="preserve">
+    <value>Entrada</value>
+  </data>
+  <data name="Hist_ColTerm" xml:space="preserve">
+    <value>Término</value>
+  </data>
+  <data name="Hist_Keeping" xml:space="preserve">
+    <value>Historial de cambios</value>
+  </data>
+  <data name="Hist_KeepAll" xml:space="preserve">
+    <value>Conservar todos los cambios</value>
+  </data>
+  <data name="Hist_KeepDays" xml:space="preserve">
+    <value>Conservar los cambios {0} días</value>
+  </data>
+  <data name="Hist_KeepDaysChoice" xml:space="preserve">
+    <value>Conservar los cambios un número de días</value>
+  </data>
+  <data name="Hist_KeepDaysCount" xml:space="preserve">
+    <value>Número de días</value>
+  </data>
+  <data name="Hist_KeepVersions" xml:space="preserve">
+    <value>Conservar los últimos {0} cambios de cada entrada</value>
+  </data>
+  <data name="Hist_KeepVersionsChoice" xml:space="preserve">
+    <value>Conservar un número de cambios por entrada</value>
+  </data>
+  <data name="Hist_KeepVersionsCount" xml:space="preserve">
+    <value>Número de cambios por entrada</value>
+  </data>
+  <data name="Hist_KeepingNote" xml:space="preserve">
+    <value>vocabula registra dentro del archivo los cambios que hace en las bases de datos terminológicas .ttb: quién, cuándo y qué cambió. Los cambios hechos en otros programas no se registran, y las bases de datos terminológicas .sdltb no guardan historial de cambios.</value>
+  </data>
+  <data name="Hist_OpenEntryTip" xml:space="preserve">
+    <value>Muestra esta entrada tal como está ahora en el panel Términos de la ventana principal y pone esa ventana delante.</value>
+  </data>
+  <data name="Hist_OutsideBy" xml:space="preserve">
+    <value>Otro programa cambió esta entrada después de este cambio: último cambio de {0}, {1}. La versión posterior incluye también esos cambios.</value>
+  </data>
+  <data name="Hist_GroupBy" xml:space="preserve">
+    <value>Agrupar por</value>
+  </data>
+  <data name="Hist_GroupNone" xml:space="preserve">
+    <value>Ninguno</value>
+  </data>
+  <data name="Hist_GroupDay" xml:space="preserve">
+    <value>Día</value>
+  </data>
+  <data name="Hist_GroupWeek" xml:space="preserve">
+    <value>Semana</value>
+  </data>
+  <data name="Hist_GroupMonth" xml:space="preserve">
+    <value>Mes</value>
+  </data>
+  <data name="Hist_GroupYear" xml:space="preserve">
+    <value>Año</value>
+  </data>
+  <data name="Hist_Today" xml:space="preserve">
+    <value>Hoy</value>
+  </data>
+  <data name="Hist_Yesterday" xml:space="preserve">
+    <value>Ayer</value>
+  </data>
+  <data name="Hist_ThisWeek" xml:space="preserve">
+    <value>Esta semana</value>
+  </data>
+  <data name="Hist_WeekOf" xml:space="preserve">
+    <value>Semana del {0}</value>
+  </data>
+  <data name="Hist_GroupHeading" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Hist_GroupOpenName" xml:space="preserve">
+    <value>{0}, {1} cambios, abierto</value>
+  </data>
+  <data name="Hist_GroupFoldedName" xml:space="preserve">
+    <value>{0}, {1} cambios, plegado</value>
+  </data>
+  <data name="Hist_GroupOpen" xml:space="preserve">
+    <value>Izquierda o Entrar lo pliega.</value>
+  </data>
+  <data name="Hist_GroupFolded" xml:space="preserve">
+    <value>Derecha o Entrar lo abre.</value>
+  </data>
+  <data name="Hist_NoBefore" xml:space="preserve">
+    <value>(nuevo)</value>
+  </data>
+  <data name="Hist_NoAfter" xml:space="preserve">
+    <value>(eliminado)</value>
+  </data>
+  <data name="Hist_RowOutside" xml:space="preserve">
+    <value>Después cambiada en otro programa: {0}, {1}</value>
+  </data>
+  <data name="Hist_RowOutsideUnknown" xml:space="preserve">
+    <value>Después cambiada en otro programa</value>
+  </data>
+  <data name="Hist_RowOutsideDeleted" xml:space="preserve">
+    <value>Después eliminada en otro programa</value>
+  </data>
+  <data name="Hist_OutsideDeleted" xml:space="preserve">
+    <value>Otro programa eliminó esta entrada después de este cambio.</value>
+  </data>
+  <data name="Hist_OutsideOnly" xml:space="preserve">
+    <value>Cambiadas en otro programa</value>
+  </data>
+  <data name="Hist_OutsideOnlyTip" xml:space="preserve">
+    <value>Solo los cambios tras los que otro programa, como Trados Studio, cambió o eliminó la entrada.</value>
+  </data>
+  <data name="Hist_ColOutside" xml:space="preserve">
+    <value>Después cambiada en otro programa</value>
+  </data>
+  <data name="Hist_CountOne" xml:space="preserve">
+    <value>1 cambio</value>
+  </data>
 </root>

@@ -181,6 +181,7 @@ public sealed partial class TtbTermbase
             try
             {
                 using var tx = _connection.BeginTransaction();
+                using var recording = Recording(ChangeSource.Duplicates, user, now);
                 var storedText = Scalar<string>(_connection, "SELECT Text FROM mtConcepts WHERE ConceptId = $id", ("$id", keep))
                     ?? throw new EntryChangedException(keep, deleted: true);
                 var keepFiles = Files(keep);

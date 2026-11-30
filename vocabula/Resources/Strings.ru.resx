@@ -6670,4 +6670,289 @@
   <data name="Gls_WordForbidden" xml:space="preserve">
     <value>(не использовать)</value>
   </data>
+  <data name="Hist_Menu" xml:space="preserve">
+    <value>История изменений…</value>
+  </data>
+  <data name="Hist_MenuTip" xml:space="preserve">
+    <value>Добавления, изменения и удаления, сделанные vocabula в этой терминологической базе: кто, когда и что изменилось.</value>
+  </data>
+  <data name="Hist_EntryButton" xml:space="preserve">
+    <value>Изменения</value>
+  </data>
+  <data name="Hist_EntryButtonTip" xml:space="preserve">
+    <value>История изменений этой записи: кто изменил её в vocabula, когда и что изменилось.</value>
+  </data>
+  <data name="Hist_Title" xml:space="preserve">
+    <value>История изменений: {0}</value>
+  </data>
+  <data name="Hist_EntryTitle" xml:space="preserve">
+    <value>История изменений записи {0}: {1}</value>
+  </data>
+  <data name="Hist_Caption" xml:space="preserve">
+    <value>Изменения, сделанные vocabula, сначала новые. Выберите изменение, чтобы увидеть, что изменилось; «Восстановить» возвращает запись к состоянию до него. Изменения в других программах не записываются.</value>
+  </data>
+  <data name="Hist_From" xml:space="preserve">
+    <value>С</value>
+  </data>
+  <data name="Hist_To" xml:space="preserve">
+    <value>По</value>
+  </data>
+  <data name="Hist_Person" xml:space="preserve">
+    <value>Пользователь</value>
+  </data>
+  <data name="Hist_Language" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Hist_Field" xml:space="preserve">
+    <value>Поле</value>
+  </data>
+  <data name="Hist_Anyone" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="Hist_AnyLanguage" xml:space="preserve">
+    <value>Все языки</value>
+  </data>
+  <data name="Hist_AnyField" xml:space="preserve">
+    <value>Все поля</value>
+  </data>
+  <data name="Hist_Count" xml:space="preserve">
+    <value>Изменений: {0}</value>
+  </data>
+  <data name="Hist_CountLimited" xml:space="preserve">
+    <value>Последние изменения: {0}</value>
+  </data>
+  <data name="Hist_None" xml:space="preserve">
+    <value>Изменения ещё не записаны. vocabula записывает их с этого момента.</value>
+  </data>
+  <data name="Hist_NoneFound" xml:space="preserve">
+    <value>Подходящих изменений нет.</value>
+  </data>
+  <data name="Hist_List" xml:space="preserve">
+    <value>Изменения</value>
+  </data>
+  <data name="Hist_Added" xml:space="preserve">
+    <value>Добавлена</value>
+  </data>
+  <data name="Hist_Changed" xml:space="preserve">
+    <value>Изменена</value>
+  </data>
+  <data name="Hist_Deleted" xml:space="preserve">
+    <value>Удалена</value>
+  </data>
+  <data name="Hist_SrcEditing" xml:space="preserve">
+    <value>Правка</value>
+  </data>
+  <data name="Hist_SrcBatch" xml:space="preserve">
+    <value>Пакетное изменение</value>
+  </data>
+  <data name="Hist_SrcImport" xml:space="preserve">
+    <value>Импорт</value>
+  </data>
+  <data name="Hist_SrcUpdate" xml:space="preserve">
+    <value>Обновление из файла</value>
+  </data>
+  <data name="Hist_SrcUndo" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Hist_SrcRestore" xml:space="preserve">
+    <value>Восстановление</value>
+  </data>
+  <data name="Hist_SrcDefinition" xml:space="preserve">
+    <value>Изменение определения</value>
+  </data>
+  <data name="Hist_SrcAssistant" xml:space="preserve">
+    <value>Ассистент</value>
+  </data>
+  <data name="Hist_SrcDuplicates" xml:space="preserve">
+    <value>Дубликаты</value>
+  </data>
+  <data name="Hist_SrcExtract" xml:space="preserve">
+    <value>Извлечение</value>
+  </data>
+  <data name="Hist_RowWhat" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Hist_RowEntry" xml:space="preserve">
+    <value>Запись {0}: {1}</value>
+  </data>
+  <data name="Hist_RowWho" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Hist_Heading" xml:space="preserve">
+    <value>{0}: {1}, {2}</value>
+  </data>
+  <data name="Hist_Via" xml:space="preserve">
+    <value>{1} · {0}</value>
+  </data>
+  <data name="Hist_Outside" xml:space="preserve">
+    <value>После этого изменения запись изменила другая программа, поэтому версия после него включает и эти изменения.</value>
+  </data>
+  <data name="Hist_NoDifferences" xml:space="preserve">
+    <value>Изменилась только история самой записи.</value>
+  </data>
+  <data name="Hist_Differences" xml:space="preserve">
+    <value>Что изменилось</value>
+  </data>
+  <data name="Hist_Where" xml:space="preserve">
+    <value>Где</value>
+  </data>
+  <data name="Hist_Before" xml:space="preserve">
+    <value>До</value>
+  </data>
+  <data name="Hist_After" xml:space="preserve">
+    <value>После</value>
+  </data>
+  <data name="Hist_EntryLevel" xml:space="preserve">
+    <value>Запись</value>
+  </data>
+  <data name="Hist_Restore" xml:space="preserve">
+    <value>Восстановить как было</value>
+  </data>
+  <data name="Hist_RestoreTip" xml:space="preserve">
+    <value>Возвращает запись к состоянию до этого изменения в виде нового изменения.</value>
+  </data>
+  <data name="Hist_RestoreQuestion" xml:space="preserve">
+    <value>Вернуть запись {0} ({1}) к состоянию до этого изменения? Восстановление тоже записывается как изменение.</value>
+  </data>
+  <data name="Hist_OpenEntry" xml:space="preserve">
+    <value>Показать на панели «Термины»</value>
+  </data>
+  <data name="Hist_Export" xml:space="preserve">
+    <value>Экспорт…</value>
+  </data>
+  <data name="Hist_ExportFilter" xml:space="preserve">
+    <value>Книга Excel (*.xlsx)|*.xlsx|Файл CSV (*.csv)|*.csv|Веб-страница (*.html)|*.html</value>
+  </data>
+  <data name="Hist_Exported" xml:space="preserve">
+    <value>Экспортировано изменений: {0}, в {1}.</value>
+  </data>
+  <data name="Hist_ExportFailed" xml:space="preserve">
+    <value>Не удалось экспортировать изменения: {0}</value>
+  </data>
+  <data name="Hist_ColWhen" xml:space="preserve">
+    <value>Когда</value>
+  </data>
+  <data name="Hist_ColPerson" xml:space="preserve">
+    <value>Пользователь</value>
+  </data>
+  <data name="Hist_ColChange" xml:space="preserve">
+    <value>Изменение</value>
+  </data>
+  <data name="Hist_ColSource" xml:space="preserve">
+    <value>Где сделано</value>
+  </data>
+  <data name="Hist_ColEntry" xml:space="preserve">
+    <value>Запись</value>
+  </data>
+  <data name="Hist_ColTerm" xml:space="preserve">
+    <value>Термин</value>
+  </data>
+  <data name="Hist_Keeping" xml:space="preserve">
+    <value>История изменений</value>
+  </data>
+  <data name="Hist_KeepAll" xml:space="preserve">
+    <value>Хранить все изменения</value>
+  </data>
+  <data name="Hist_KeepDays" xml:space="preserve">
+    <value>Хранить изменения {0} дн.</value>
+  </data>
+  <data name="Hist_KeepDaysChoice" xml:space="preserve">
+    <value>Хранить изменения заданное число дней</value>
+  </data>
+  <data name="Hist_KeepDaysCount" xml:space="preserve">
+    <value>Число дней</value>
+  </data>
+  <data name="Hist_KeepVersions" xml:space="preserve">
+    <value>Хранить последние {0} изм. каждой записи</value>
+  </data>
+  <data name="Hist_KeepVersionsChoice" xml:space="preserve">
+    <value>Хранить заданное число изменений каждой записи</value>
+  </data>
+  <data name="Hist_KeepVersionsCount" xml:space="preserve">
+    <value>Число изменений на запись</value>
+  </data>
+  <data name="Hist_KeepingNote" xml:space="preserve">
+    <value>vocabula записывает изменения, которые вносит в терминологические базы .ttb, в сам файл: кто, когда и что изменилось. Изменения в других программах не записываются, а у терминологических баз .sdltb истории изменений нет.</value>
+  </data>
+  <data name="Hist_OpenEntryTip" xml:space="preserve">
+    <value>Показывает текущую версию записи на панели «Термины» главного окна и выводит это окно на передний план.</value>
+  </data>
+  <data name="Hist_OutsideBy" xml:space="preserve">
+    <value>После этого изменения запись изменила другая программа (последнее изменение: {0}, {1}). Версия после него включает и эти изменения.</value>
+  </data>
+  <data name="Hist_GroupBy" xml:space="preserve">
+    <value>Группировать по</value>
+  </data>
+  <data name="Hist_GroupNone" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="Hist_GroupDay" xml:space="preserve">
+    <value>Дням</value>
+  </data>
+  <data name="Hist_GroupWeek" xml:space="preserve">
+    <value>Неделям</value>
+  </data>
+  <data name="Hist_GroupMonth" xml:space="preserve">
+    <value>Месяцам</value>
+  </data>
+  <data name="Hist_GroupYear" xml:space="preserve">
+    <value>Годам</value>
+  </data>
+  <data name="Hist_Today" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="Hist_Yesterday" xml:space="preserve">
+    <value>Вчера</value>
+  </data>
+  <data name="Hist_ThisWeek" xml:space="preserve">
+    <value>Эта неделя</value>
+  </data>
+  <data name="Hist_WeekOf" xml:space="preserve">
+    <value>Неделя с {0}</value>
+  </data>
+  <data name="Hist_GroupHeading" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Hist_GroupOpenName" xml:space="preserve">
+    <value>{0}, изменений: {1}, развёрнуто</value>
+  </data>
+  <data name="Hist_GroupFoldedName" xml:space="preserve">
+    <value>{0}, изменений: {1}, свёрнуто</value>
+  </data>
+  <data name="Hist_GroupOpen" xml:space="preserve">
+    <value>Стрелка влево или Ввод сворачивает группу.</value>
+  </data>
+  <data name="Hist_GroupFolded" xml:space="preserve">
+    <value>Стрелка вправо или Ввод разворачивает группу.</value>
+  </data>
+  <data name="Hist_NoBefore" xml:space="preserve">
+    <value>(новое)</value>
+  </data>
+  <data name="Hist_NoAfter" xml:space="preserve">
+    <value>(удалено)</value>
+  </data>
+  <data name="Hist_RowOutside" xml:space="preserve">
+    <value>Затем изменена в другой программе: {0}, {1}</value>
+  </data>
+  <data name="Hist_RowOutsideUnknown" xml:space="preserve">
+    <value>Затем изменена в другой программе</value>
+  </data>
+  <data name="Hist_RowOutsideDeleted" xml:space="preserve">
+    <value>Затем удалена в другой программе</value>
+  </data>
+  <data name="Hist_OutsideDeleted" xml:space="preserve">
+    <value>После этого изменения запись удалила другая программа.</value>
+  </data>
+  <data name="Hist_OutsideOnly" xml:space="preserve">
+    <value>Изменены в другой программе</value>
+  </data>
+  <data name="Hist_OutsideOnlyTip" xml:space="preserve">
+    <value>Только изменения, после которых другая программа, например Trados Studio, изменила или удалила запись.</value>
+  </data>
+  <data name="Hist_ColOutside" xml:space="preserve">
+    <value>Затем изменена в другой программе</value>
+  </data>
+  <data name="Hist_CountOne" xml:space="preserve">
+    <value>1 изменение</value>
+  </data>
 </root>

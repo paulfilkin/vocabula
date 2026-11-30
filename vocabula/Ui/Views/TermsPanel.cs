@@ -69,7 +69,13 @@ public sealed class TermsPanel : Grid
     private readonly ComboBox _view = new();
     private readonly Button _layout;
     private readonly ContentControl _entryHost = new() { Focusable = false };
-    private readonly Button _back, _forward, _newEntry, _edit, _duplicate, _delete, _batch;
+    private readonly Button _back, _forward, _newEntry, _edit, _duplicate, _delete, _batch, _changes;
+
+    /// <summary>Opens the History window on an entry (#20); set by the workspace.</summary>
+    public Action<OpenTermbase, int>? ShowHistory { get; set; }
+
+    /// <summary>The number of the entry shown, for check pictures.</summary>
+    internal int? ShownEntryId => ShownEntry()?.Id;
 
     /// <summary>The search the list shows, for a batch change on its hits (#51); null while the list is the index.</summary>
     private SearchQuery? _lastQuery;
@@ -229,12 +235,14 @@ public sealed class TermsPanel : Grid
         _edit = Shortcuts.Show(UiKit.Button("GhostButton", Strings.Br_Edit, (_, _) => EditEntry(), icon: "Edit"), "Termbases.Edit", Strings.Br_EditTip);
         _duplicate = UiKit.Button("GhostButton", Strings.Br_Duplicate, (_, _) => DuplicateEntry(), icon: "Copy");
         _delete = Shortcuts.Show(UiKit.Button("GhostButton", Strings.Br_Delete, (_, _) => DeleteEntry(), icon: "Trash"), "TermsList.Delete", Strings.Br_DeleteTip, Strings.Br_DeleteKey);
+        // The entry's change history (#20), in .ttb termbases.
+        _changes = UiKit.Button("GhostButton", Strings.Hist_EntryButton, (_, _) => { if (Shown is { } o && ShownEntry() is { } e) ShowHistory?.Invoke(o, e.Id); }, icon: "History", tooltip: Strings.Hist_EntryButtonTip);
         // Batch changes (#51): the sentence window, on the search hits, the selection or every entry.
         _batch = Shortcuts.Show(UiKit.Button("GhostButton", Strings.Br_Batch, (_, _) => Batch(), icon: "Update"), "Termbases.Batch", Strings.Br_BatchTip);
         var gap = new Border { Width = 1, Height = 22, Margin = new Thickness(8, 0, 8, 0) };
         gap.SetResourceReference(Border.BackgroundProperty, "Border");
         buttons.Children.Add(gap);
-        foreach (var b in new[] { _newEntry, _edit, _duplicate, _delete, _batch }) buttons.Children.Add(b);
+        foreach (var b in new[] { _newEntry, _edit, _duplicate, _delete, _batch, _changes }) buttons.Children.Add(b);
 
         // How much of the entry to show, and the Layout menu: where the entry fields go and the other options (#31).
         var gap2 = new Border { Width = 1, Height = 22, Margin = new Thickness(8, 0, 8, 0) };
@@ -1039,6 +1047,8 @@ public sealed class TermsPanel : Grid
         // New needs one termbase to put the entry in; the others act on the entry shown.
         _newEntry.IsEnabled = Current is { Termbase.ReadOnly: false };
         _edit.IsEnabled = _duplicate.IsEnabled = _delete.IsEnabled = open is { Termbase.ReadOnly: false } && entry is not null;
+        _changes.Visibility = open?.Termbase.RecordHistory == true ? Visibility.Visible : Visibility.Collapsed;
+        _changes.IsEnabled = entry is not null && _editor is null;
         // A batch works on one termbase (#51).
         _batch.IsEnabled = Current is { Termbase.ReadOnly: false };
         if (entry is null)
@@ -1213,7 +1223,7 @@ public sealed class TermsPanel : Grid
         try
         {
             var position = _list.SelectedIndex;
-            open.Termbase.DeleteEntry(entry.Id);
+            open.Termbase.DeleteEntry(entry.Id, _settings.UserName);
             Log.Info($"Deleted entry {entry.Id} in {Path.GetFileName(open.FilePath)}.");
             _status(string.Format(CultureInfo.CurrentCulture, Strings.Br_Deleted, entry.Id));
             _current = null;
@@ -1390,7 +1400,7 @@ public sealed class TermsPanel : Grid
         if (!_termbases.Items.Contains(open)) return;
         try
         {
-            await Task.Run(() => open.Termbase.UndoBatch(undo));
+            await Task.Run(() => open.Termbase.UndoBatch(undo, _settings.UserName));
             _status(string.Format(CultureInfo.CurrentCulture, Strings.Batch_Undone, (undo.ChangedCount + undo.DeletedCount).ToString("N0", CultureInfo.CurrentCulture)));
         }
         catch (TermbaseException ex)

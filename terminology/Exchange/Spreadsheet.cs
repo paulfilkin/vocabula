@@ -465,7 +465,7 @@ public static class Spreadsheet
     /// <summary>A value on one line, as a cell holds it.</summary>
     private static string Clean(string value) => value.Replace("\r\n", " ").Replace('\n', ' ').Replace('\r', ' ');
 
-    private static void WriteDelimited(string path, IReadOnlyList<string> headers, IEnumerable<string[]> rows, char separator)
+    internal static void WriteDelimited(string path, IReadOnlyList<string> headers, IEnumerable<string[]> rows, char separator)
     {
         using var writer = new StreamWriter(path, false, new UTF8Encoding(true));
         string Cell(string v) => v.IndexOfAny([separator, '"']) >= 0 || v != v.Trim() ? "\"" + v.Replace("\"", "\"\"") + "\"" : v;
@@ -478,7 +478,8 @@ public static class Spreadsheet
         }
     }
 
-    private static void WriteExcel(string path, IReadOnlyList<string> headers, IReadOnlyList<SheetColumn> columns, IEnumerable<string[]> rows, bool group)
+    /// <param name="columns">The columns' kinds, for widths and grouping; null for a plain table (#20).</param>
+    internal static void WriteExcel(string path, IReadOnlyList<string> headers, IReadOnlyList<SheetColumn>? columns, IEnumerable<string[]> rows, bool group, string sheet = "Termbase")
     {
         using var doc = SpreadsheetDocument.Create(path, SpreadsheetDocumentType.Workbook);
         var workbook = doc.AddWorkbookPart();
@@ -507,10 +508,10 @@ public static class Spreadsheet
             for (var i = 0; i < headers.Count; i++)
             {
                 var longest = buffered.Select(r => r[i].Length).Append(headers[i].Length).Max();
-                var term = columns[i].Kind == ColumnKind.Term;
+                var term = columns?[i].Kind == ColumnKind.Term;
                 var width = Math.Clamp(longest + 2, term ? 18 : 10, 60);
                 var col = new S.Column { Min = (uint)(i + 1), Max = (uint)(i + 1), Width = width, CustomWidth = true };
-                if (group && columns[i].Kind is ColumnKind.EntryField or ColumnKind.LanguageField or ColumnKind.TermField or ColumnKind.SubField)
+                if (group && columns?[i].Kind is ColumnKind.EntryField or ColumnKind.LanguageField or ColumnKind.TermField or ColumnKind.SubField)
                     col.OutlineLevel = 1;
                 writer.WriteElement(col);
             }
@@ -522,7 +523,7 @@ public static class Spreadsheet
             writer.WriteEndElement();
             writer.WriteEndElement();
         }
-        workbook.Workbook.AppendChild(new S.Sheets(new S.Sheet { Id = workbook.GetIdOfPart(sheetPart), SheetId = 1, Name = "Termbase" }));
+        workbook.Workbook.AppendChild(new S.Sheets(new S.Sheet { Id = workbook.GetIdOfPart(sheetPart), SheetId = 1, Name = sheet }));
         workbook.Workbook.Save();
     }
 

@@ -284,9 +284,9 @@ public sealed class AssistantToolTests : IDisposable
         changed.Language("English")!.Terms.Single().Text = "scalpel";
         var change = _tb.UpdateEntries([(changed, _tb.GetStoredText(ids[0]))], "test");
         // The added entry changed since: its add can't be undone, and nothing is.
-        Assert.Equal(TermbaseError.BatchChangedSince, Assert.Throws<TermbaseException>(() => _tb.UndoBatch(undo)).Error);
-        _tb.UndoBatch(change);
-        _tb.UndoBatch(undo);
+        Assert.Equal(TermbaseError.BatchChangedSince, Assert.Throws<TermbaseException>(() => _tb.UndoBatch(undo, "Tester")).Error);
+        _tb.UndoBatch(change, "Tester");
+        _tb.UndoBatch(undo, "Tester");
         Assert.Null(_tb.GetEntry(ids[0]));
     }
 

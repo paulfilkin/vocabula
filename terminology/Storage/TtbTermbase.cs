@@ -325,6 +325,7 @@ public sealed partial class TtbTermbase : IDisposable
         lock (_gate)
         {
             using var tx = _connection.BeginTransaction();
+            using var change = Recording(ChangeSource.Editing, user, when ?? DateTime.Now);
             Execute(_connection, "INSERT INTO mtConcepts (Text, Incomplete) VALUES ('', 0)");
             var id = (int)Scalar<long>(_connection, "SELECT last_insert_rowid()");
             entry.Id = id;
@@ -362,6 +363,7 @@ public sealed partial class TtbTermbase : IDisposable
         lock (_gate)
         {
             using var tx = _connection.BeginTransaction();
+            using var change = Recording(ChangeSource.Editing, user, now);
             var storedText = Scalar<string>(_connection, "SELECT Text FROM mtConcepts WHERE ConceptId = $id", ("$id", entry.Id))
                 ?? throw new EntryChangedException(entry.Id, deleted: true);
             if (expectedStored is not null && storedText != expectedStored)
@@ -376,27 +378,31 @@ public sealed partial class TtbTermbase : IDisposable
         }
     }
 
-    /// <summary>Deletes an entry with its terms, field index rows and stored files.</summary>
-    public void DeleteEntry(int id)
+    /// <summary>Deletes an entry with its terms, field index rows and stored files; <paramref name="user"/> for the change history (#20).</summary>
+    public void DeleteEntry(int id, string user)
     {
         EnsureWritable();
         lock (_gate)
         {
             using var tx = _connection.BeginTransaction();
+            using var change = Recording(ChangeSource.Editing, user, DateTime.Now);
             if (Scalar<long>(_connection, "SELECT COUNT(*) FROM mtLocks WHERE ConceptId = $id", ("$id", id)) > 0)
                 throw new TermbaseException(TermbaseError.EntryLocked, id.ToString(CultureInfo.InvariantCulture));
-            Execute(_connection, "DELETE FROM mtTerms WHERE ConceptId = $id", ("$id", id));
-            Execute(_connection, "DELETE FROM mtBlobs WHERE ConceptId = $id AND ObjectId > 0", ("$id", id));
-            Execute(_connection, "DELETE FROM mtFieldsValues WHERE EntryId = $id", ("$id", id));
-            Execute(_connection, "DELETE FROM mtConcepts WHERE ConceptId = $id", ("$id", id));
+            DeleteRows(id);
             tx.Commit();
             TermsChanged();
         }
     }
 
-    /// <summary>Writes the entry's text, terms and field index rows; inside a transaction.</summary>
-    private void WriteEntry(Entry entry, bool insert)
+    /// <summary>
+    /// Writes the entry's text, terms and field index rows; inside a transaction.  The change goes into the history
+    /// (#20) unless <paramref name="record"/> is false, for a caller that records it itself.
+    /// </summary>
+    private void WriteEntry(Entry entry, bool insert, bool record = true)
     {
+        var before = record && RecordHistory && !insert
+            ? Scalar<string>(_connection, "SELECT Text FROM mtConcepts WHERE ConceptId = $id", ("$id", entry.Id))
+            : null;
         var terms = EntryRows.Terms(entry).ToList();
         var indexIds = new List<long>();
         foreach (var t in terms)
@@ -407,7 +413,9 @@ public sealed partial class TtbTermbase : IDisposable
         }
 
         WriteFiles(entry);
-        Execute(_connection, "UPDATE mtConcepts SET Text = $t, Incomplete = 0 WHERE ConceptId = $id", ("$t", entry.ToStored()), ("$id", entry.Id));
+        var text = entry.ToStored();
+        Execute(_connection, "UPDATE mtConcepts SET Text = $t, Incomplete = 0 WHERE ConceptId = $id", ("$t", text), ("$id", entry.Id));
+        if (record) Record(entry.Id, insert ? HistoryKind.Added : HistoryKind.Changed, before, text);
         if (!insert)
         {
             Execute(_connection, "DELETE FROM mtTerms WHERE ConceptId = $id", ("$id", entry.Id));

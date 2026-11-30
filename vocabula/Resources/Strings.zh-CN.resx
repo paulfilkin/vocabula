@@ -6670,4 +6670,289 @@
   <data name="Gls_WordForbidden" xml:space="preserve">
     <value>（禁用）</value>
   </data>
+  <data name="Hist_Menu" xml:space="preserve">
+    <value>更改历史记录…</value>
+  </data>
+  <data name="Hist_MenuTip" xml:space="preserve">
+    <value>vocabula 在此术语库中所做的添加、更改和删除：谁、何时以及更改了什么。</value>
+  </data>
+  <data name="Hist_EntryButton" xml:space="preserve">
+    <value>更改</value>
+  </data>
+  <data name="Hist_EntryButtonTip" xml:space="preserve">
+    <value>此条目的更改历史记录：谁在 vocabula 中更改了它、何时以及更改了什么。</value>
+  </data>
+  <data name="Hist_Title" xml:space="preserve">
+    <value>更改历史记录：{0}</value>
+  </data>
+  <data name="Hist_EntryTitle" xml:space="preserve">
+    <value>条目 {0} 的更改历史记录：{1}</value>
+  </data>
+  <data name="Hist_Caption" xml:space="preserve">
+    <value>vocabula 所做的更改，最新的在前。选择一项可查看更改了什么；“还原”会将条目恢复到该更改之前的状态。在其他程序中所做的更改不会被记录。</value>
+  </data>
+  <data name="Hist_From" xml:space="preserve">
+    <value>从</value>
+  </data>
+  <data name="Hist_To" xml:space="preserve">
+    <value>到</value>
+  </data>
+  <data name="Hist_Person" xml:space="preserve">
+    <value>人员</value>
+  </data>
+  <data name="Hist_Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Hist_Field" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Hist_Anyone" xml:space="preserve">
+    <value>任何人</value>
+  </data>
+  <data name="Hist_AnyLanguage" xml:space="preserve">
+    <value>任何语言</value>
+  </data>
+  <data name="Hist_AnyField" xml:space="preserve">
+    <value>任何字段</value>
+  </data>
+  <data name="Hist_Count" xml:space="preserve">
+    <value>{0} 项更改</value>
+  </data>
+  <data name="Hist_CountLimited" xml:space="preserve">
+    <value>最新的 {0} 项更改</value>
+  </data>
+  <data name="Hist_None" xml:space="preserve">
+    <value>尚未记录任何更改。vocabula 从现在起记录更改。</value>
+  </data>
+  <data name="Hist_NoneFound" xml:space="preserve">
+    <value>没有匹配的更改。</value>
+  </data>
+  <data name="Hist_List" xml:space="preserve">
+    <value>更改</value>
+  </data>
+  <data name="Hist_Added" xml:space="preserve">
+    <value>已添加</value>
+  </data>
+  <data name="Hist_Changed" xml:space="preserve">
+    <value>已更改</value>
+  </data>
+  <data name="Hist_Deleted" xml:space="preserve">
+    <value>已删除</value>
+  </data>
+  <data name="Hist_SrcEditing" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Hist_SrcBatch" xml:space="preserve">
+    <value>批量更改</value>
+  </data>
+  <data name="Hist_SrcImport" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="Hist_SrcUpdate" xml:space="preserve">
+    <value>从文件更新</value>
+  </data>
+  <data name="Hist_SrcUndo" xml:space="preserve">
+    <value>撤消</value>
+  </data>
+  <data name="Hist_SrcRestore" xml:space="preserve">
+    <value>还原</value>
+  </data>
+  <data name="Hist_SrcDefinition" xml:space="preserve">
+    <value>定义更改</value>
+  </data>
+  <data name="Hist_SrcAssistant" xml:space="preserve">
+    <value>助手</value>
+  </data>
+  <data name="Hist_SrcDuplicates" xml:space="preserve">
+    <value>重复项</value>
+  </data>
+  <data name="Hist_SrcExtract" xml:space="preserve">
+    <value>提取</value>
+  </data>
+  <data name="Hist_RowWhat" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Hist_RowEntry" xml:space="preserve">
+    <value>条目 {0}：{1}</value>
+  </data>
+  <data name="Hist_RowWho" xml:space="preserve">
+    <value>{0}，{1}</value>
+  </data>
+  <data name="Hist_Heading" xml:space="preserve">
+    <value>{0}（{1}，{2}）</value>
+  </data>
+  <data name="Hist_Via" xml:space="preserve">
+    <value>{1} · {0}</value>
+  </data>
+  <data name="Hist_Outside" xml:space="preserve">
+    <value>在此更改之后，另一个程序更改了此条目，因此更改后的版本也包含那些更改。</value>
+  </data>
+  <data name="Hist_NoDifferences" xml:space="preserve">
+    <value>除条目自身的历史记录外，没有任何更改。</value>
+  </data>
+  <data name="Hist_Differences" xml:space="preserve">
+    <value>更改内容</value>
+  </data>
+  <data name="Hist_Where" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="Hist_Before" xml:space="preserve">
+    <value>之前</value>
+  </data>
+  <data name="Hist_After" xml:space="preserve">
+    <value>之后</value>
+  </data>
+  <data name="Hist_EntryLevel" xml:space="preserve">
+    <value>条目</value>
+  </data>
+  <data name="Hist_Restore" xml:space="preserve">
+    <value>还原到之前</value>
+  </data>
+  <data name="Hist_RestoreTip" xml:space="preserve">
+    <value>将条目恢复到此更改之前的状态，作为一项新更改。</value>
+  </data>
+  <data name="Hist_RestoreQuestion" xml:space="preserve">
+    <value>将条目 {0}（{1}）恢复到此更改之前的状态？还原也会记录为一项更改。</value>
+  </data>
+  <data name="Hist_OpenEntry" xml:space="preserve">
+    <value>在术语面板中显示</value>
+  </data>
+  <data name="Hist_Export" xml:space="preserve">
+    <value>导出…</value>
+  </data>
+  <data name="Hist_ExportFilter" xml:space="preserve">
+    <value>Excel 工作簿 (*.xlsx)|*.xlsx|CSV 文件 (*.csv)|*.csv|网页 (*.html)|*.html</value>
+  </data>
+  <data name="Hist_Exported" xml:space="preserve">
+    <value>已将 {0} 项更改导出到 {1}。</value>
+  </data>
+  <data name="Hist_ExportFailed" xml:space="preserve">
+    <value>无法导出更改：{0}</value>
+  </data>
+  <data name="Hist_ColWhen" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="Hist_ColPerson" xml:space="preserve">
+    <value>人员</value>
+  </data>
+  <data name="Hist_ColChange" xml:space="preserve">
+    <value>更改</value>
+  </data>
+  <data name="Hist_ColSource" xml:space="preserve">
+    <value>来源</value>
+  </data>
+  <data name="Hist_ColEntry" xml:space="preserve">
+    <value>条目</value>
+  </data>
+  <data name="Hist_ColTerm" xml:space="preserve">
+    <value>术语</value>
+  </data>
+  <data name="Hist_Keeping" xml:space="preserve">
+    <value>更改历史记录</value>
+  </data>
+  <data name="Hist_KeepAll" xml:space="preserve">
+    <value>保留所有更改</value>
+  </data>
+  <data name="Hist_KeepDays" xml:space="preserve">
+    <value>将更改保留 {0} 天</value>
+  </data>
+  <data name="Hist_KeepDaysChoice" xml:space="preserve">
+    <value>将更改保留若干天</value>
+  </data>
+  <data name="Hist_KeepDaysCount" xml:space="preserve">
+    <value>天数</value>
+  </data>
+  <data name="Hist_KeepVersions" xml:space="preserve">
+    <value>保留每个条目最近的 {0} 项更改</value>
+  </data>
+  <data name="Hist_KeepVersionsChoice" xml:space="preserve">
+    <value>为每个条目保留若干项更改</value>
+  </data>
+  <data name="Hist_KeepVersionsCount" xml:space="preserve">
+    <value>每个条目的更改数</value>
+  </data>
+  <data name="Hist_KeepingNote" xml:space="preserve">
+    <value>vocabula 在文件内记录它对 .ttb 术语库所做的更改：谁、何时以及更改了什么。在其他程序中所做的更改不会被记录，.sdltb 术语库没有更改历史记录。</value>
+  </data>
+  <data name="Hist_OpenEntryTip" xml:space="preserve">
+    <value>在主窗口的术语面板中显示此条目的当前内容，并将该窗口置于前面。</value>
+  </data>
+  <data name="Hist_OutsideBy" xml:space="preserve">
+    <value>在此更改之后，另一个程序更改了此条目：最后更改者 {0}，{1}。更改后的版本也包含那些更改。</value>
+  </data>
+  <data name="Hist_GroupBy" xml:space="preserve">
+    <value>分组依据</value>
+  </data>
+  <data name="Hist_GroupNone" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Hist_GroupDay" xml:space="preserve">
+    <value>天</value>
+  </data>
+  <data name="Hist_GroupWeek" xml:space="preserve">
+    <value>周</value>
+  </data>
+  <data name="Hist_GroupMonth" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="Hist_GroupYear" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="Hist_Today" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="Hist_Yesterday" xml:space="preserve">
+    <value>昨天</value>
+  </data>
+  <data name="Hist_ThisWeek" xml:space="preserve">
+    <value>本周</value>
+  </data>
+  <data name="Hist_WeekOf" xml:space="preserve">
+    <value>{0} 起的一周</value>
+  </data>
+  <data name="Hist_GroupHeading" xml:space="preserve">
+    <value>{0}（{1}）</value>
+  </data>
+  <data name="Hist_GroupOpenName" xml:space="preserve">
+    <value>{0}，{1} 项更改，已展开</value>
+  </data>
+  <data name="Hist_GroupFoldedName" xml:space="preserve">
+    <value>{0}，{1} 项更改，已折叠</value>
+  </data>
+  <data name="Hist_GroupOpen" xml:space="preserve">
+    <value>按向左键或 Enter 折叠。</value>
+  </data>
+  <data name="Hist_GroupFolded" xml:space="preserve">
+    <value>按向右键或 Enter 展开。</value>
+  </data>
+  <data name="Hist_NoBefore" xml:space="preserve">
+    <value>（新）</value>
+  </data>
+  <data name="Hist_NoAfter" xml:space="preserve">
+    <value>（已移除）</value>
+  </data>
+  <data name="Hist_RowOutside" xml:space="preserve">
+    <value>之后在另一个程序中更改：{0}，{1}</value>
+  </data>
+  <data name="Hist_RowOutsideUnknown" xml:space="preserve">
+    <value>之后在另一个程序中更改</value>
+  </data>
+  <data name="Hist_RowOutsideDeleted" xml:space="preserve">
+    <value>之后在另一个程序中删除</value>
+  </data>
+  <data name="Hist_OutsideDeleted" xml:space="preserve">
+    <value>在此更改之后，另一个程序删除了此条目。</value>
+  </data>
+  <data name="Hist_OutsideOnly" xml:space="preserve">
+    <value>在另一个程序中更改</value>
+  </data>
+  <data name="Hist_OutsideOnlyTip" xml:space="preserve">
+    <value>仅显示之后另一个程序（如 Trados Studio）更改或删除了条目的更改。</value>
+  </data>
+  <data name="Hist_ColOutside" xml:space="preserve">
+    <value>之后在另一个程序中更改</value>
+  </data>
+  <data name="Hist_CountOne" xml:space="preserve">
+    <value>1 项更改</value>
+  </data>
 </root>

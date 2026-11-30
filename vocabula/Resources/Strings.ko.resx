@@ -6670,4 +6670,289 @@
   <data name="Gls_WordForbidden" xml:space="preserve">
     <value>(사용 금지)</value>
   </data>
+  <data name="Hist_Menu" xml:space="preserve">
+    <value>변경 기록…</value>
+  </data>
+  <data name="Hist_MenuTip" xml:space="preserve">
+    <value>vocabula가 이 텀베이스에서 한 추가, 변경, 삭제: 누가, 언제, 무엇을 바꿨는지.</value>
+  </data>
+  <data name="Hist_EntryButton" xml:space="preserve">
+    <value>변경 사항</value>
+  </data>
+  <data name="Hist_EntryButtonTip" xml:space="preserve">
+    <value>이 항목의 변경 기록: vocabula에서 누가, 언제 바꿨고 무엇이 바뀌었는지.</value>
+  </data>
+  <data name="Hist_Title" xml:space="preserve">
+    <value>변경 기록: {0}</value>
+  </data>
+  <data name="Hist_EntryTitle" xml:space="preserve">
+    <value>항목 {0}의 변경 기록: {1}</value>
+  </data>
+  <data name="Hist_Caption" xml:space="preserve">
+    <value>vocabula가 한 변경 사항, 최신순. 하나를 선택하면 무엇이 바뀌었는지 볼 수 있으며, 복원은 항목을 그 변경 전으로 되돌립니다. 다른 프로그램에서 한 변경은 기록되지 않습니다.</value>
+  </data>
+  <data name="Hist_From" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="Hist_To" xml:space="preserve">
+    <value>끝</value>
+  </data>
+  <data name="Hist_Person" xml:space="preserve">
+    <value>사용자</value>
+  </data>
+  <data name="Hist_Language" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Hist_Field" xml:space="preserve">
+    <value>필드</value>
+  </data>
+  <data name="Hist_Anyone" xml:space="preserve">
+    <value>모든 사용자</value>
+  </data>
+  <data name="Hist_AnyLanguage" xml:space="preserve">
+    <value>모든 언어</value>
+  </data>
+  <data name="Hist_AnyField" xml:space="preserve">
+    <value>모든 필드</value>
+  </data>
+  <data name="Hist_Count" xml:space="preserve">
+    <value>변경 {0}건</value>
+  </data>
+  <data name="Hist_CountLimited" xml:space="preserve">
+    <value>최신 변경 {0}건</value>
+  </data>
+  <data name="Hist_None" xml:space="preserve">
+    <value>아직 기록된 변경 사항이 없습니다. vocabula는 지금부터 기록합니다.</value>
+  </data>
+  <data name="Hist_NoneFound" xml:space="preserve">
+    <value>일치하는 변경 사항이 없습니다.</value>
+  </data>
+  <data name="Hist_List" xml:space="preserve">
+    <value>변경 사항</value>
+  </data>
+  <data name="Hist_Added" xml:space="preserve">
+    <value>추가됨</value>
+  </data>
+  <data name="Hist_Changed" xml:space="preserve">
+    <value>변경됨</value>
+  </data>
+  <data name="Hist_Deleted" xml:space="preserve">
+    <value>삭제됨</value>
+  </data>
+  <data name="Hist_SrcEditing" xml:space="preserve">
+    <value>편집</value>
+  </data>
+  <data name="Hist_SrcBatch" xml:space="preserve">
+    <value>일괄 변경</value>
+  </data>
+  <data name="Hist_SrcImport" xml:space="preserve">
+    <value>가져오기</value>
+  </data>
+  <data name="Hist_SrcUpdate" xml:space="preserve">
+    <value>파일에서 업데이트</value>
+  </data>
+  <data name="Hist_SrcUndo" xml:space="preserve">
+    <value>실행 취소</value>
+  </data>
+  <data name="Hist_SrcRestore" xml:space="preserve">
+    <value>복원</value>
+  </data>
+  <data name="Hist_SrcDefinition" xml:space="preserve">
+    <value>정의 변경</value>
+  </data>
+  <data name="Hist_SrcAssistant" xml:space="preserve">
+    <value>어시스턴트</value>
+  </data>
+  <data name="Hist_SrcDuplicates" xml:space="preserve">
+    <value>중복</value>
+  </data>
+  <data name="Hist_SrcExtract" xml:space="preserve">
+    <value>추출</value>
+  </data>
+  <data name="Hist_RowWhat" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Hist_RowEntry" xml:space="preserve">
+    <value>항목 {0}: {1}</value>
+  </data>
+  <data name="Hist_RowWho" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Hist_Heading" xml:space="preserve">
+    <value>{0}: {1}, {2}</value>
+  </data>
+  <data name="Hist_Via" xml:space="preserve">
+    <value>{1} · {0}</value>
+  </data>
+  <data name="Hist_Outside" xml:space="preserve">
+    <value>이 변경 후 다른 프로그램이 이 항목을 바꿨으므로, 변경 후 내용에는 그 변경도 포함됩니다.</value>
+  </data>
+  <data name="Hist_NoDifferences" xml:space="preserve">
+    <value>항목 자체의 기록 외에는 바뀐 것이 없습니다.</value>
+  </data>
+  <data name="Hist_Differences" xml:space="preserve">
+    <value>바뀐 내용</value>
+  </data>
+  <data name="Hist_Where" xml:space="preserve">
+    <value>위치</value>
+  </data>
+  <data name="Hist_Before" xml:space="preserve">
+    <value>이전</value>
+  </data>
+  <data name="Hist_After" xml:space="preserve">
+    <value>이후</value>
+  </data>
+  <data name="Hist_EntryLevel" xml:space="preserve">
+    <value>항목</value>
+  </data>
+  <data name="Hist_Restore" xml:space="preserve">
+    <value>이전대로 복원</value>
+  </data>
+  <data name="Hist_RestoreTip" xml:space="preserve">
+    <value>항목을 이 변경 전 상태로 되돌립니다(새 변경으로 기록).</value>
+  </data>
+  <data name="Hist_RestoreQuestion" xml:space="preserve">
+    <value>항목 {0}({1})을(를) 이 변경 전 상태로 되돌리시겠습니까? 복원도 변경으로 기록됩니다.</value>
+  </data>
+  <data name="Hist_OpenEntry" xml:space="preserve">
+    <value>용어 패널에 표시</value>
+  </data>
+  <data name="Hist_Export" xml:space="preserve">
+    <value>내보내기…</value>
+  </data>
+  <data name="Hist_ExportFilter" xml:space="preserve">
+    <value>Excel 통합 문서 (*.xlsx)|*.xlsx|CSV 파일 (*.csv)|*.csv|웹 페이지 (*.html)|*.html</value>
+  </data>
+  <data name="Hist_Exported" xml:space="preserve">
+    <value>변경 {0}건을 {1}(으)로 내보냈습니다.</value>
+  </data>
+  <data name="Hist_ExportFailed" xml:space="preserve">
+    <value>변경 사항을 내보낼 수 없습니다: {0}</value>
+  </data>
+  <data name="Hist_ColWhen" xml:space="preserve">
+    <value>일시</value>
+  </data>
+  <data name="Hist_ColPerson" xml:space="preserve">
+    <value>사용자</value>
+  </data>
+  <data name="Hist_ColChange" xml:space="preserve">
+    <value>변경</value>
+  </data>
+  <data name="Hist_ColSource" xml:space="preserve">
+    <value>변경 위치</value>
+  </data>
+  <data name="Hist_ColEntry" xml:space="preserve">
+    <value>항목</value>
+  </data>
+  <data name="Hist_ColTerm" xml:space="preserve">
+    <value>용어</value>
+  </data>
+  <data name="Hist_Keeping" xml:space="preserve">
+    <value>변경 기록</value>
+  </data>
+  <data name="Hist_KeepAll" xml:space="preserve">
+    <value>모든 변경 사항 보관</value>
+  </data>
+  <data name="Hist_KeepDays" xml:space="preserve">
+    <value>변경 사항을 {0}일 동안 보관</value>
+  </data>
+  <data name="Hist_KeepDaysChoice" xml:space="preserve">
+    <value>변경 사항을 지정한 일수 동안 보관</value>
+  </data>
+  <data name="Hist_KeepDaysCount" xml:space="preserve">
+    <value>일수</value>
+  </data>
+  <data name="Hist_KeepVersions" xml:space="preserve">
+    <value>각 항목의 최근 변경 {0}건 보관</value>
+  </data>
+  <data name="Hist_KeepVersionsChoice" xml:space="preserve">
+    <value>항목마다 지정한 수의 변경 사항 보관</value>
+  </data>
+  <data name="Hist_KeepVersionsCount" xml:space="preserve">
+    <value>항목당 변경 수</value>
+  </data>
+  <data name="Hist_KeepingNote" xml:space="preserve">
+    <value>vocabula는 .ttb 텀베이스에 한 변경 사항(누가, 언제, 무엇을)을 파일 안에 기록합니다. 다른 프로그램에서 한 변경은 기록되지 않으며, .sdltb 텀베이스에는 변경 기록이 없습니다.</value>
+  </data>
+  <data name="Hist_OpenEntryTip" xml:space="preserve">
+    <value>이 항목의 현재 내용을 기본 창의 용어 패널에 표시하고 그 창을 앞으로 가져옵니다.</value>
+  </data>
+  <data name="Hist_OutsideBy" xml:space="preserve">
+    <value>이 변경 후 다른 프로그램이 이 항목을 바꿨습니다(마지막 변경: {0}, {1}). 변경 후 내용에는 그 변경도 포함됩니다.</value>
+  </data>
+  <data name="Hist_GroupBy" xml:space="preserve">
+    <value>그룹화 기준</value>
+  </data>
+  <data name="Hist_GroupNone" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="Hist_GroupDay" xml:space="preserve">
+    <value>일</value>
+  </data>
+  <data name="Hist_GroupWeek" xml:space="preserve">
+    <value>주</value>
+  </data>
+  <data name="Hist_GroupMonth" xml:space="preserve">
+    <value>월</value>
+  </data>
+  <data name="Hist_GroupYear" xml:space="preserve">
+    <value>연도</value>
+  </data>
+  <data name="Hist_Today" xml:space="preserve">
+    <value>오늘</value>
+  </data>
+  <data name="Hist_Yesterday" xml:space="preserve">
+    <value>어제</value>
+  </data>
+  <data name="Hist_ThisWeek" xml:space="preserve">
+    <value>이번 주</value>
+  </data>
+  <data name="Hist_WeekOf" xml:space="preserve">
+    <value>{0}부터의 주</value>
+  </data>
+  <data name="Hist_GroupHeading" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Hist_GroupOpenName" xml:space="preserve">
+    <value>{0}, 변경 {1}건, 펼침</value>
+  </data>
+  <data name="Hist_GroupFoldedName" xml:space="preserve">
+    <value>{0}, 변경 {1}건, 접힘</value>
+  </data>
+  <data name="Hist_GroupOpen" xml:space="preserve">
+    <value>왼쪽 화살표 또는 Enter로 접습니다.</value>
+  </data>
+  <data name="Hist_GroupFolded" xml:space="preserve">
+    <value>오른쪽 화살표 또는 Enter로 펼칩니다.</value>
+  </data>
+  <data name="Hist_NoBefore" xml:space="preserve">
+    <value>(새 항목)</value>
+  </data>
+  <data name="Hist_NoAfter" xml:space="preserve">
+    <value>(제거됨)</value>
+  </data>
+  <data name="Hist_RowOutside" xml:space="preserve">
+    <value>이후 다른 프로그램에서 변경됨: {0}, {1}</value>
+  </data>
+  <data name="Hist_RowOutsideUnknown" xml:space="preserve">
+    <value>이후 다른 프로그램에서 변경됨</value>
+  </data>
+  <data name="Hist_RowOutsideDeleted" xml:space="preserve">
+    <value>이후 다른 프로그램에서 삭제됨</value>
+  </data>
+  <data name="Hist_OutsideDeleted" xml:space="preserve">
+    <value>이 변경 후 다른 프로그램이 이 항목을 삭제했습니다.</value>
+  </data>
+  <data name="Hist_OutsideOnly" xml:space="preserve">
+    <value>다른 프로그램에서 변경됨</value>
+  </data>
+  <data name="Hist_OutsideOnlyTip" xml:space="preserve">
+    <value>이후 Trados Studio 같은 다른 프로그램이 항목을 바꾸거나 삭제한 변경만 표시합니다.</value>
+  </data>
+  <data name="Hist_ColOutside" xml:space="preserve">
+    <value>이후 다른 프로그램에서 변경됨</value>
+  </data>
+  <data name="Hist_CountOne" xml:space="preserve">
+    <value>변경 1건</value>
+  </data>
 </root>

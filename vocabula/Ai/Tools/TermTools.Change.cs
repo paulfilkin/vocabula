@@ -118,7 +118,7 @@ public sealed partial class TermTools
         if (open is null) return string.Format(Strings.Asst_TermbaseClosed, AssistantText.Data(t.Name));
         try
         {
-            open.Termbase.UndoBatch(undo);
+            open.Termbase.UndoBatch(undo, host.UserName);
             host.AfterWrite(open);
             return null;
         }
@@ -400,7 +400,7 @@ public sealed partial class TermTools
         {
             var (t, entries, problem) = PlanDelete(args);
             if (problem is not null) return Error(problem);
-            var result = await Task.Run(() => t!.Termbase.DeleteEntries(entries.Select(e => e.Id), cancel: cancel), cancel);
+            var result = await Task.Run(() => t!.Termbase.DeleteEntries(entries.Select(e => e.Id), host.UserName, cancel: cancel), cancel);
             host.AfterWrite(t!);
             return new ToolOutcome(Json(new JsonObject { ["deleted"] = result.Deleted }),
                 Summary: string.Format(CultureInfo.CurrentCulture, Strings.Asst_EntriesDeleted, result.Deleted))

@@ -117,9 +117,12 @@ public sealed class TermbaseDetailsPanel : ContentControl
             var readiness = UiKit.Button("SecondaryButton", Strings.Rdy_Menu, (_, _) => _tools.CheckReadiness(t), icon: "Check", tooltip: Strings.Rdy_MenuTip);
             // Translation check (#63).
             var translation = UiKit.Button("SecondaryButton", Strings.Tc_Menu, (_, _) => _tools.CheckTranslation(t), icon: "Language", tooltip: Strings.Tc_MenuTip);
+            // Change history (#20): kept in .ttb files only.
+            var history = UiKit.Button("SecondaryButton", Strings.Hist_Menu, (_, _) => _tools.History(t), icon: "History", tooltip: Strings.Hist_MenuTip);
             var tools = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
-            foreach (var b in new[] { definition, duplicates, readiness, translation, compact, import, update, export, glossary })
+            foreach (var b in new[] { definition, duplicates, readiness, translation, compact, import, update, export, glossary, history })
             {
+                if (b == history && !t.Termbase.RecordHistory) continue;
                 b.Margin = new Thickness(0, 0, 8, 8);
                 tools.Children.Add(b);
             }
