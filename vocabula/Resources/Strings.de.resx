@@ -5692,4 +5692,10 @@ Fortfahren?</value>
   <data name="Esw_Count" xml:space="preserve">
     <value>{0:N0} Stoppwörter: {1:N0} eigene, {2:N0} herausgenommen.</value>
   </data>
+  <data name="Ex_CardProjected" xml:space="preserve">
+    <value>Bei diesem Verbrauch insgesamt etwa {0}: mehr als geschätzt.</value>
+  </data>
+  <data name="Ex_CardProjectedLimit" xml:space="preserve">
+    <value>Bei diesem Verbrauch insgesamt etwa {0}: über Ihrem Ausgabenlimit von {1}, bei dem das KI-Modell anhält.</value>
+  </data>
 </root>

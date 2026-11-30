@@ -62,6 +62,10 @@ public sealed class ExtractionModel(AssistantSettings settings, Func<ChatProvide
 
     private readonly Func<ChatProviderOptions, IChatProvider> _factory = factory ?? ChatProviders.Create;
     private bool _noTemperature;
+    private bool _noReasoningEffort;
+
+    /// <summary>The reasoning effort asked of a reasoning model (#48): extraction's tasks are simple, and reasoning is billed as output.</summary>
+    internal const string ReasoningEffort = "low";
 
     public ExtractionModelOptions Options { get; } = options ?? new ExtractionModelOptions();
 
@@ -373,15 +377,26 @@ public sealed class ExtractionModel(AssistantSettings settings, Func<ChatProvide
 
     /// <summary>
     /// One request and its reply's arguments: the step's tool call, or JSON the model wrote as text.  Temperature 0 is
-    /// sent until a service refuses it (OpenAI's reasoning models), then left out for the rest of the run.
+    /// sent until a service refuses it (OpenAI's reasoning models), then left out for the rest of the run; so is low
+    /// reasoning effort (#48) to OpenAI and compatible services, which models that don't reason refuse.
     /// </summary>
     private async Task<JsonObject?> AskAsync(string system, ToolSpec tool, string user, CancellationToken cancel)
     {
-        var options = settings.ProviderOptions(Math.Clamp(settings.MaxTokens, 1024, 64000)) with { Temperature = _noTemperature ? null : 0 };
+        var options = settings.ProviderOptions(Math.Clamp(settings.MaxTokens, 1024, 64000));
+        options = options with
+        {
+            Temperature = _noTemperature ? null : 0,
+            ReasoningEffort = _noReasoningEffort || options.Provider == ModelProvider.Anthropic ? null : ReasoningEffort,
+        };
         ChatReply reply;
         try
         {
             reply = await _factory(options).CompleteAsync(system, [new UserTurn(user)], [tool], cancel);
+        }
+        catch (ChatException ex) when (!_noReasoningEffort && options.ReasoningEffort is not null && ex.Message.Contains("reasoning", StringComparison.OrdinalIgnoreCase))
+        {
+            _noReasoningEffort = true;
+            return await AskAsync(system, tool, user, cancel);
         }
         catch (ChatException ex) when (!_noTemperature && ex.Message.Contains("temperature", StringComparison.OrdinalIgnoreCase))
         {

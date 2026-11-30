@@ -5692,4 +5692,10 @@
   <data name="Esw_Count" xml:space="preserve">
     <value>{0:N0} كلمة توقف: {1:N0} من إضافتك، و{2:N0} مُخرجة.</value>
   </data>
+  <data name="Ex_CardProjected" xml:space="preserve">
+    <value>بهذا المعدل، نحو {0} إجمالاً: أكثر من التقدير.</value>
+  </data>
+  <data name="Ex_CardProjectedLimit" xml:space="preserve">
+    <value>بهذا المعدل، نحو {0} إجمالاً: فوق حد الإنفاق لديك البالغ {1}، حيث يتوقف نموذج الذكاء الاصطناعي.</value>
+  </data>
 </root>

@@ -5692,4 +5692,10 @@
   <data name="Esw_Count" xml:space="preserve">
     <value>Стоп-слов: {0:N0}; ваших {1:N0}, убрано {2:N0}.</value>
   </data>
+  <data name="Ex_CardProjected" xml:space="preserve">
+    <value>При таком расходе всего около {0}: больше оценки.</value>
+  </data>
+  <data name="Ex_CardProjectedLimit" xml:space="preserve">
+    <value>При таком расходе всего около {0}: выше вашего лимита расходов {1}, на котором модель ИИ остановится.</value>
+  </data>
 </root>

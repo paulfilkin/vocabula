@@ -91,8 +91,12 @@ public interface IChatProvider
 /// What a request needs.  ContextSize and Think are for Ollama only.  Temperature is sent only when set: term extraction
 /// sets 0 for repeatable runs (#16); the Assistant leaves the service's own.
 /// </summary>
+/// <remarks>
+/// <c>ReasoningEffort</c> (#48): how much a reasoning model may think ("low"), sent to OpenAI and compatible services
+/// as <c>reasoning_effort</c>; null sends nothing.  Their reasoning is billed as output.
+/// </remarks>
 public sealed record ChatProviderOptions(ModelProvider Provider, string Model, string ApiKey, string Endpoint, int MaxTokens,
-    int ContextSize = AssistantSettings.DefaultOllamaContext, bool Think = false, double? Temperature = null);
+    int ContextSize = AssistantSettings.DefaultOllamaContext, bool Think = false, double? Temperature = null, string? ReasoningEffort = null);
 
 /// <summary>
 /// The AI services the Assistant talks to, over plain HTTP so the request body is wholly vocabula's (caching depends on
@@ -474,6 +478,7 @@ public sealed class OpenAiChatProvider(ChatProviderOptions options) : IChatProvi
         // OpenAI's newer models take max_completion_tokens; compatible services still read max_tokens.
         body[options.Provider == ModelProvider.OpenAI ? "max_completion_tokens" : "max_tokens"] = options.MaxTokens;
         if (options.Temperature is { } temperature) body["temperature"] = temperature;
+        if (options.ReasoningEffort is { } effort) body["reasoning_effort"] = effort;
         if (tools.Count > 0)
         {
             body["tools"] = new JsonArray(tools.Select(t => (JsonNode)new JsonObject

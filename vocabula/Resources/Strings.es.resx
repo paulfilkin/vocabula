@@ -5692,4 +5692,10 @@ No se puede deshacer.</value>
   <data name="Esw_Count" xml:space="preserve">
     <value>{0:N0} palabras vacías: {1:N0} suyas, {2:N0} quitadas.</value>
   </data>
+  <data name="Ex_CardProjected" xml:space="preserve">
+    <value>A este ritmo, unos {0} en total: más de lo estimado.</value>
+  </data>
+  <data name="Ex_CardProjectedLimit" xml:space="preserve">
+    <value>A este ritmo, unos {0} en total: por encima de su límite de gasto de {1}, donde el modelo de IA se detiene.</value>
+  </data>
 </root>

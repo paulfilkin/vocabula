@@ -10,6 +10,9 @@
   list is cleaned at once.  Run the AI model runs the AI model steps on the list as it stands, keeping the review, so
   a quick run by statistics can be cleaned before anything is sent.  The notes column shows its whole text on
   hovering (#47).
+- Term extraction asks reasoning models, such as OpenAI's gpt-5, to keep their reasoning low, which is billed as
+  output and made runs cost more and take longer than estimated.  While a run goes on, the progress card says when,
+  at the rate so far, it will cost well over the estimate or more than the spending limit (#48).
 - Update from file… compares a changed file with a termbase, typically a spreadsheet exported from it and edited, and
   lists the differences entry by entry: changed, new, only in the termbase, and matching more than one entry, each
   change shown term by term and field by field.  Only the ticked changes are written, entries only in the termbase

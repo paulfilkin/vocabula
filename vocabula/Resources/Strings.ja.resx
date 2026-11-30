@@ -5692,4 +5692,10 @@
   <data name="Esw_Count" xml:space="preserve">
     <value>ストップワード {0:N0} 語: ユーザー追加 {1:N0} 語、除外 {2:N0} 語。</value>
   </data>
+  <data name="Ex_CardProjected" xml:space="preserve">
+    <value>このペースでは合計で約 {0}: 見積もりを上回ります。</value>
+  </data>
+  <data name="Ex_CardProjectedLimit" xml:space="preserve">
+    <value>このペースでは合計で約 {0}: 支出上限 {1} を超えます。上限で AI モデルは停止します。</value>
+  </data>
 </root>

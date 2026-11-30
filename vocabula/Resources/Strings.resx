@@ -5719,4 +5719,10 @@ Go ahead?</value>
   <data name="Esw_Count" xml:space="preserve">
     <value>{0:N0} stop words: {1:N0} yours, {2:N0} taken out.</value>
   </data>
+  <data name="Ex_CardProjected" xml:space="preserve">
+    <value>At this rate, about {0} in all: more than the estimate.</value>
+  </data>
+  <data name="Ex_CardProjectedLimit" xml:space="preserve">
+    <value>At this rate, about {0} in all: over your spending limit of {1}, where the AI model stops.</value>
+  </data>
 </root>
