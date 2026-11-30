@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using Vocabula.Cloud;
+using Vocabula.Core;
 using Vocabula.Resources;
 
 namespace Vocabula.Ui;
@@ -22,6 +23,7 @@ public sealed partial class SettingsWindow
     private readonly TextBox _cloudTenant = new() { Width = 320, HorizontalAlignment = HorizontalAlignment.Left };
     private readonly TextBox _cloudClientId = new() { Width = 320, HorizontalAlignment = HorizontalAlignment.Left };
     private readonly PasswordBox _cloudSecret = new() { Width = 320, HorizontalAlignment = HorizontalAlignment.Left };
+    private readonly TextBlock _cloudSecretMask = new();
     private readonly TextBlock _cloudSecretState = new() { FontSize = 12, Margin = new Thickness(0, 4, 0, 0), TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _cloudTestResult = new() { FontSize = 12, Margin = new Thickness(0, 6, 0, 0), TextWrapping = TextWrapping.Wrap };
     private Button? _cloudRemove, _cloudMakeDefault, _cloudTest;
@@ -98,7 +100,7 @@ public sealed partial class SettingsWindow
         _cloudEditor.Children.Add(_cloudClientId);
         _cloudEditor.Children.Add(Label(Strings.Opt_CloudSecret, 12));
         var secretLine = new StackPanel { Orientation = Orientation.Horizontal };
-        secretLine.Children.Add(_cloudSecret);
+        secretLine.Children.Add(UiKit.SecretBox(_cloudSecret, _cloudSecretMask));
         var removeSecret = UiKit.Button("GhostButton", Strings.Opt_CloudRemoveSecret, (_, _) => CloudEdited(a => { _cloudSecret.Clear(); a.SetSecret(null); }));
         removeSecret.Margin = new Thickness(8, 0, 0, 0);
         secretLine.Children.Add(removeSecret);
@@ -192,8 +194,13 @@ public sealed partial class SettingsWindow
         if (_cloudTest is not null) _cloudTest.IsEnabled = !_settings.ReadOnly;
     }
 
-    private void ShowCloudSecretState(CloudAccount account) =>
+    private void ShowCloudSecretState(CloudAccount account)
+    {
         _cloudSecretState.Text = account.ClientSecret.Length > 0 ? Strings.Opt_CloudSecretSaved : Strings.Opt_CloudSecretNone;
+        // The saved secret, masked, in the empty box (#51).
+        _cloudSecretMask.Text = SecretStore.Mask(account.GetSecret());
+        AutomationProperties.SetHelpText(_cloudSecret, _cloudSecretMask.Text);
+    }
 
     /// <summary>A field typed into: the change goes into the chosen account, and its row follows.</summary>
     private void CloudEdited(Action<CloudAccount> change)

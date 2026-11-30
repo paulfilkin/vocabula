@@ -2647,7 +2647,7 @@ This can't be undone.</value>
     <value>No key saved yet.</value>
   </data>
   <data name="Asst_KeySaved" xml:space="preserve">
-    <value>A key is saved for this service.</value>
+    <value>Key saved.</value>
   </data>
   <data name="Asst_LanguagePair" xml:space="preserve">
     <value>{0} → {1}</value>
@@ -3860,7 +3860,7 @@ Go ahead?</value>
     <value>Client secret</value>
   </data>
   <data name="Opt_CloudSecretSaved" xml:space="preserve">
-    <value>A secret is saved for this account.</value>
+    <value>Secret saved.</value>
   </data>
   <data name="Opt_CloudSecretNone" xml:space="preserve">
     <value>No secret is saved for this account.</value>

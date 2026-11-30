@@ -13,6 +13,23 @@ public static class UiKit
     /// when it isn't in one (a workspace not on screen, such as Termbases while Extract is shown).  An owned window opens
     /// centred over its owner, on its monitor, and stays above it; one without an owner opens where Windows puts it.
     /// </summary>
+    /// <summary>
+    /// A secret's box with its saved value shown masked over it while it is empty (#51): <paramref name="mask"/> is drawn
+    /// in the muted colour and ignores the pointer, so typing replaces the saved value; the value itself is never put in
+    /// the box.  Set the mask's text to <c>SecretStore.Mask</c> of the saved value, or empty when there is none.
+    /// </summary>
+    public static Grid SecretBox(PasswordBox box, TextBlock mask)
+    {
+        mask.IsHitTestVisible = false;
+        mask.VerticalAlignment = VerticalAlignment.Center;
+        mask.HorizontalAlignment = HorizontalAlignment.Left;
+        mask.Margin = new Thickness(11, 0, 11, 0);
+        mask.FlowDirection = FlowDirection.LeftToRight;
+        mask.Themed(TextBlock.ForegroundProperty, "Muted");
+        box.PasswordChanged += (_, _) => mask.Visibility = box.Password.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+        return new Grid { HorizontalAlignment = HorizontalAlignment.Left, Children = { box, mask } };
+    }
+
     public static Window? OwnerOf(DependencyObject element) =>
         Window.GetWindow(element) ?? (Application.Current?.MainWindow is { IsLoaded: true } main ? main : null);
 
