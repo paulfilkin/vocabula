@@ -62,6 +62,19 @@ Settings › Assistant chooses the AI model:
 
 The Assistant sends your requests, with the terms and entries it reads, to the service chosen.  A service on this computer, such as Ollama, keeps everything on it.
 
+## MCP servers
+
+The Assistant can also use the tools of other MCP servers: machine translation, dictionaries, Trados or Weava, for example.  Set them up in Settings › MCP servers.
+
+- **MCP Helper…** sets a server up for you: type its name, its address, its documentation page or a configuration snippet.  It looks the server up in the MCP Registry, finds out how it signs in, and, with an AI model set up, explains what to do and answers questions.  **Fill in the settings** puts what it found into the list.
+- **Add** starts an empty server; **Import…** reads the servers you set up for Claude Desktop, Claude Code, Cursor or VS Code.
+- A server is either **a command on this computer**, which vocabula starts, or **a web address**.  For a web address, sign in with the browser (**Sign in**), or set a header with a key the service gave you.  Keys, secrets and tokens are kept encrypted.
+- **Test connection** connects once and lists the server's tools.  Each tool can be allowed, asked about first, or switched off; **Its tools** sets the rest, and tools the server marks as only reading can be allowed together.
+
+Servers that are on connect when the Assistant is first used, and again after you press OK in Settings.  The line under the model's name says how many are connected and how many tools they give.  A server's tools work like vocabula's own: those that ask first show a card, and **Always allow** remembers the answer for that tool.  The AI service may take only so many tools at once (OpenAI takes 128): the Assistant then sends vocabula's own and the ones that best fit your request, and finds others when it needs them.
+
+What a server's tools return comes from that service.  The Assistant treats it as data, and sends it to the AI model with the rest of the conversation.
+
 ## Other programs
 
 Settings › Other programs lets programs on this computer, such as Claude Desktop or Claude Code, use the Assistant's tools on the termbases open in vocabula, through the Model Context Protocol (MCP).  It is off until you turn it on.

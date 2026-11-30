@@ -43,13 +43,13 @@ vocabula reads and writes the files themselves.  A `.ttb` is opened and edited i
 
 ## What it does
 
-- **Opens and edits termbases.**  `.ttb` natively, `.sdltb` through a working copy saved back on request, several at once.  Browse the terms, read each entry with its fields, images, cross-references and history, and edit it in place.
+- **Opens and edits termbases.**  `.ttb` natively, `.sdltb` through a working copy saved back on request, several at once, with each stage of a large file's opening shown and a way to stop it.  Browse the terms, read each entry with its fields, images, cross-references and history, and edit it in place.
 - **Finds terms.**  Best match (word forms, typos, accents and case all at once), exact, wildcard, fuzzy and full-text search, in one language or all, in one termbase or every open one.
 - **Shapes termbases.**  New termbases from templates or a definition file, and their languages, fields, picklists and entry structure changed later.  Input models for new entries, filters that Trados Studio and MultiTerm read too, batch changes with a preview and Undo, duplicates found and merged, files compacted.
 - **Imports and exports.**  MultiTerm XML with its `.xdt` definition, Excel, CSV, tab-separated text and OpenDocument.  An import is compared with the termbase first and says what it will do: entries added, or matched on entry number or term and then merged, overwritten or left.  Spreadsheets are mapped column by column, and exports carry entry numbers, so an edited spreadsheet goes back onto the entries it came from.
-- **Extracts terms.**  Candidate terms and their translations from documents, Trados Studio projects, Trados Cloud projects and translation memories, by statistics and, if you choose, a language model; reviewed, then added to a termbase.
+- **Extracts terms.**  Candidate terms and their translations from documents, Trados Studio projects, Trados Cloud projects and translation memories, by statistics and, if you choose, a language model, with each step's progress and cost shown as it runs; reviewed, then added to a termbase.
 - **Works with Trados Cloud.**  An account's termbases listed, searched, downloaded, uploaded and edited through a working copy, with changes made elsewhere in the meantime held back for you to decide.
-- **Has an Assistant.**  Ask a language model about your termbases and have it change them, each change approved and revertible.  The same tools are served over MCP to Claude Desktop and other clients.
+- **Has an Assistant.**  Ask a language model about your termbases and have it change them, each change approved and revertible.  It can also use the tools of other MCP servers you connect, such as machine translation, dictionaries or Trados, set up by hand, imported from Claude Desktop and similar programs, or with the MCP Helper.  vocabula's own tools are served over MCP to Claude Desktop and other clients.
 - **Speaks your language.**  The interface is in English, German, Spanish, French, Italian, Japanese, Korean, Russian, Chinese, Arabic and Hebrew, with Arabic and Hebrew right to left.  Light, dark and high-contrast themes, zoom, keyboard shortcuts you can change, and screen reader support throughout.
 
 ## Getting started
@@ -88,7 +88,7 @@ The solution has four projects: `vocabula\` the application (WPF), `terminology\
 
 ## Status
 
-vocabula is at version 0.1.1.  It runs on Windows only.  The interface translations were made with an AI model and have not yet been reviewed by native speakers.  Bugs and ideas are welcome as [issues](https://github.com/paulfilkin/vocabula/issues/new/choose).
+vocabula is in its first releases; the [changelog](Docs/CHANGELOG_Vocabula.md) says what each one brings.  It runs on Windows only.  The interface translations were made with an AI model and have not yet been reviewed by native speakers.  Bugs and ideas are welcome as [issues](https://github.com/paulfilkin/vocabula/issues/new/choose).
 
 ## Documentation
 

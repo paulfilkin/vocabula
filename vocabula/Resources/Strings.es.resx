@@ -4675,4 +4675,829 @@ No se puede deshacer.</value>
   <data name="Ex_NothingToRead" xml:space="preserve">
     <value>No hay nada que leer: las fuentes no tienen texto en el idioma de origen o sus archivos no están en este equipo.</value>
   </data>
+  <data name="Asst_Tool_FindTools" xml:space="preserve">
+    <value>Buscar herramientas</value>
+  </data>
+  <data name="Asst_Desc_FindTools" xml:space="preserve">
+    <value>Buscar herramientas de los servidores MCP que coincidan con "{0}".</value>
+  </data>
+  <data name="Asst_FindToolsNone" xml:space="preserve">
+    <value>Sin coincidencias</value>
+  </data>
+  <data name="Asst_FindToolsFound" xml:space="preserve">
+    <value>Se encontraron {0} herramientas</value>
+  </data>
+  <data name="Asst_Desc_McpTool" xml:space="preserve">
+    <value>Usar {0} en {1}.</value>
+  </data>
+  <data name="Asst_Desc_McpToolDestructive" xml:space="preserve">
+    <value>Usar {0} en {1}. El servidor indica que puede eliminar o sobrescribir.</value>
+  </data>
+  <data name="Asst_McpSummary" xml:space="preserve">
+    <value>{0} de {1} servidores MCP ({2} herramientas)</value>
+  </data>
+  <data name="Asst_McpFailed" xml:space="preserve">
+    <value>{0} falló</value>
+  </data>
+  <data name="Asst_McpRefuseSelf" xml:space="preserve">
+    <value>Es el propio servidor MCP de vocabula: el Asistente se llamaría a sí mismo.</value>
+  </data>
+  <data name="McpSrv_NotConnected" xml:space="preserve">
+    <value>No conectado.</value>
+  </data>
+  <data name="McpSrv_ServerError" xml:space="preserve">
+    <value>El servidor informó de un error.</value>
+  </data>
+  <data name="McpSrv_NoAnswer" xml:space="preserve">
+    <value>{0} no recibió respuesta en {1} segundos.</value>
+  </data>
+  <data name="McpSrv_NoCommand" xml:space="preserve">
+    <value>No hay ningún comando definido para este servidor.</value>
+  </data>
+  <data name="McpSrv_DidNotStart" xml:space="preserve">
+    <value>{0} no se inició.</value>
+  </data>
+  <data name="McpSrv_CouldNotStart" xml:space="preserve">
+    <value>No se pudo iniciar {0}: {1}. Compruebe el comando o indique su ruta completa.</value>
+  </data>
+  <data name="McpSrv_Stopped" xml:space="preserve">
+    <value>El servidor se detuvo (código de salida {0}).</value>
+  </data>
+  <data name="McpSrv_LastMessages" xml:space="preserve">
+    <value>{0} Sus últimos mensajes: {1}</value>
+  </data>
+  <data name="McpSrv_NotRunning" xml:space="preserve">
+    <value>El servidor no está en ejecución.</value>
+  </data>
+  <data name="McpSrv_InputClosed" xml:space="preserve">
+    <value>El servidor cerró su entrada: {0}</value>
+  </data>
+  <data name="McpSrv_BadAddress" xml:space="preserve">
+    <value>La dirección del servidor debe empezar por https:// (o http:// para este equipo).</value>
+  </data>
+  <data name="McpSrv_SessionEnded" xml:space="preserve">
+    <value>El servidor finalizó la sesión. Vuelva a conectarse.</value>
+  </data>
+  <data name="McpSrv_NeedsToken" xml:space="preserve">
+    <value>El servidor necesita un token de inicio de sesión: añada un encabezado Authorization.</value>
+  </data>
+  <data name="McpSrv_Answered" xml:space="preserve">
+    <value>El servidor respondió {0} {1}. {2}</value>
+  </data>
+  <data name="McpSrv_HostPort" xml:space="preserve">
+    <value>{0} (puerto {1})</value>
+  </data>
+  <data name="McpSrv_NoAnswerIn" xml:space="preserve">
+    <value>{0} no respondió en {1} segundos. Puede que el servidor solo acepte conexiones de ciertas redes: compruebe la dirección o consulte a su administrador.</value>
+  </data>
+  <data name="McpSrv_HostNotFound" xml:space="preserve">
+    <value>No se encontró {0}. Compruebe la dirección.</value>
+  </data>
+  <data name="McpSrv_Refused" xml:space="preserve">
+    <value>{0} rechazó la conexión. Compruebe la dirección y que el servidor esté en ejecución.</value>
+  </data>
+  <data name="McpSrv_Unreachable" xml:space="preserve">
+    <value>No se pudo conectar con {0}: {1}</value>
+  </data>
+  <data name="McpSrv_StatusConnected" xml:space="preserve">
+    <value>Conectado, {0} herramientas</value>
+  </data>
+  <data name="McpSrv_StatusConnecting" xml:space="preserve">
+    <value>Conectando…</value>
+  </data>
+  <data name="McpSrv_StatusFailed" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="McpSrv_StatusNotConnected" xml:space="preserve">
+    <value>No conectado</value>
+  </data>
+  <data name="McpSrv_StatusOff" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="McpSrv_ServerDescription" xml:space="preserve">
+    <value>{0} · protocolo {1}</value>
+  </data>
+  <data name="McpSrv_Cancelled" xml:space="preserve">
+    <value>Cancelado.</value>
+  </data>
+  <data name="McpSrv_SwitchedOff" xml:space="preserve">
+    <value>Ese servidor está desactivado en Configuración › Asistente › Servidores MCP.</value>
+  </data>
+  <data name="McpSrv_NotConnectedName" xml:space="preserve">
+    <value>{0} no está conectado: {1}</value>
+  </data>
+  <data name="McpSrv_TestOk" xml:space="preserve">
+    <value>Conectado a {0} (protocolo {1}): {2} herramientas.</value>
+  </data>
+  <data name="McpOpt_Title" xml:space="preserve">
+    <value>Servidores MCP</value>
+  </data>
+  <data name="McpOpt_Intro" xml:space="preserve">
+    <value>Los servidores MCP dan al Asistente herramientas además de las de vocabula, como traducción automática, diccionarios o Trados. Un servidor es un programa en este equipo (un comando) o un servicio en una dirección web.</value>
+  </data>
+  <data name="McpOpt_Servers" xml:space="preserve">
+    <value>Servidores</value>
+  </data>
+  <data name="McpOpt_Helper" xml:space="preserve">
+    <value>Ayudante MCP…</value>
+  </data>
+  <data name="McpOpt_HelperTip" xml:space="preserve">
+    <value>Buscar un servidor y configurarlo paso a paso</value>
+  </data>
+  <data name="McpOpt_Add" xml:space="preserve">
+    <value>Añadir</value>
+  </data>
+  <data name="McpOpt_NewServer" xml:space="preserve">
+    <value>Servidor nuevo</value>
+  </data>
+  <data name="McpOpt_Import" xml:space="preserve">
+    <value>Importar…</value>
+  </data>
+  <data name="McpOpt_Remove" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="McpOpt_ImportHint" xml:space="preserve">
+    <value>Importar lee los servidores configurados para Claude Desktop, Claude Code, Cursor o VS Code (su lista mcpServers).</value>
+  </data>
+  <data name="McpOpt_Name" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="McpOpt_Enabled" xml:space="preserve">
+    <value>Activado: conectar y ofrecer sus herramientas</value>
+  </data>
+  <data name="McpOpt_ConnectsBy" xml:space="preserve">
+    <value>Se conecta mediante</value>
+  </data>
+  <data name="McpOpt_TransportStdio" xml:space="preserve">
+    <value>Un comando en este equipo (stdio)</value>
+  </data>
+  <data name="McpOpt_TransportHttp" xml:space="preserve">
+    <value>Una dirección web (Streamable HTTP)</value>
+  </data>
+  <data name="McpOpt_Command" xml:space="preserve">
+    <value>Comando</value>
+  </data>
+  <data name="McpOpt_CommandHint" xml:space="preserve">
+    <value>Por ejemplo npx, uvx, node, python o la ruta completa de un programa.</value>
+  </data>
+  <data name="McpOpt_Arguments" xml:space="preserve">
+    <value>Argumentos</value>
+  </data>
+  <data name="McpOpt_ArgumentsHint" xml:space="preserve">
+    <value>Uno por línea, por ejemplo -y y el nombre del paquete.</value>
+  </data>
+  <data name="McpOpt_Folder" xml:space="preserve">
+    <value>Iniciar en la carpeta</value>
+  </data>
+  <data name="McpOpt_Environment" xml:space="preserve">
+    <value>Entorno</value>
+  </data>
+  <data name="McpOpt_EnvironmentHint" xml:space="preserve">
+    <value>NAME=value, uno por línea, para las claves que necesita el servidor. Los valores se guardan cifrados.</value>
+  </data>
+  <data name="McpOpt_Address" xml:space="preserve">
+    <value>Dirección</value>
+  </data>
+  <data name="McpOpt_AddressHint" xml:space="preserve">
+    <value>https://… (o http://localhost para este equipo).</value>
+  </data>
+  <data name="McpOpt_HeaderSignIn" xml:space="preserve">
+    <value>Inicio de sesión por encabezado</value>
+  </data>
+  <data name="McpOpt_HeaderSignInHint" xml:space="preserve">
+    <value>Para servidores que usan una clave: crea el encabezado Authorization a partir de un nombre de usuario y un token (Basic) o de un token (Bearer). O escriba el encabezado abajo.</value>
+  </data>
+  <data name="McpOpt_Basic" xml:space="preserve">
+    <value>Basic: nombre de usuario y token</value>
+  </data>
+  <data name="McpOpt_Bearer" xml:space="preserve">
+    <value>Bearer: token</value>
+  </data>
+  <data name="McpOpt_UserName" xml:space="preserve">
+    <value>Nombre de usuario</value>
+  </data>
+  <data name="McpOpt_Token" xml:space="preserve">
+    <value>Token o contraseña</value>
+  </data>
+  <data name="McpOpt_SetHeader" xml:space="preserve">
+    <value>Definir encabezado</value>
+  </data>
+  <data name="McpOpt_TypeUserAndToken" xml:space="preserve">
+    <value>Escriba el nombre de usuario y el token.</value>
+  </data>
+  <data name="McpOpt_TypeToken" xml:space="preserve">
+    <value>Escriba el token.</value>
+  </data>
+  <data name="McpOpt_HeaderSet" xml:space="preserve">
+    <value>El encabezado Authorization está definido. Pruebe la conexión para comprobarlo.</value>
+  </data>
+  <data name="McpOpt_Headers" xml:space="preserve">
+    <value>Encabezados</value>
+  </data>
+  <data name="McpOpt_HeadersHint" xml:space="preserve">
+    <value>Name: value, uno por línea. Los valores se guardan cifrados.</value>
+  </data>
+  <data name="McpOpt_Timeout" xml:space="preserve">
+    <value>Esperar respuestas</value>
+  </data>
+  <data name="McpOpt_TimeoutHint" xml:space="preserve">
+    <value>Segundos.</value>
+  </data>
+  <data name="McpOpt_NewTools" xml:space="preserve">
+    <value>Sus herramientas</value>
+  </data>
+  <data name="McpOpt_NewToolsHint" xml:space="preserve">
+    <value>Permitir: se usa libremente. Preguntar antes: usted aprueba cada uso. Desactivado: no se ofrece al modelo de IA. La elección propia de cada herramienta, más abajo, tiene prioridad.</value>
+  </data>
+  <data name="McpOpt_AllowReadOnly" xml:space="preserve">
+    <value>Permitir sin preguntar las herramientas que el servidor marca como de solo lectura</value>
+  </data>
+  <data name="McpOpt_Test" xml:space="preserve">
+    <value>Probar la conexión</value>
+  </data>
+  <data name="McpOpt_AllowAll" xml:space="preserve">
+    <value>Permitir todas</value>
+  </data>
+  <data name="McpOpt_AskAll" xml:space="preserve">
+    <value>Preguntar por todas</value>
+  </data>
+  <data name="McpOpt_Tools" xml:space="preserve">
+    <value>Herramientas</value>
+  </data>
+  <data name="McpOpt_ToolsHint" xml:space="preserve">
+    <value>Pruebe la conexión para ver las herramientas del servidor y elegir para cada una si está permitida, si pregunta o si está desactivada.</value>
+  </data>
+  <data name="McpOpt_NoTools" xml:space="preserve">
+    <value>El servidor no ofrece herramientas.</value>
+  </data>
+  <data name="McpOpt_ToolReads" xml:space="preserve">
+    <value>Lee</value>
+  </data>
+  <data name="McpOpt_ToolChanges" xml:space="preserve">
+    <value>Cambia</value>
+  </data>
+  <data name="McpOpt_ToolDeletes" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="McpOpt_PolicyFor" xml:space="preserve">
+    <value>Política para {0}</value>
+  </data>
+  <data name="McpOpt_KindStdio" xml:space="preserve">
+    <value>Comando</value>
+  </data>
+  <data name="McpOpt_KindHttp" xml:space="preserve">
+    <value>Dirección web</value>
+  </data>
+  <data name="McpOpt_NotConnectedYet" xml:space="preserve">
+    <value>Aún no conectado (Aceptar conecta)</value>
+  </data>
+  <data name="McpOpt_RemoveAsk" xml:space="preserve">
+    <value>¿Quitar {0}?</value>
+  </data>
+  <data name="McpOpt_Filled" xml:space="preserve">
+    <value>Completado por el Ayudante MCP. Pulse Probar la conexión para comprobarlo; Aceptar lo guarda.</value>
+  </data>
+  <data name="McpOpt_FilledSignIn" xml:space="preserve">
+    <value>Completado por el Ayudante MCP. Pulse Iniciar sesión en el inicio de sesión con el navegador y luego Probar la conexión; Aceptar lo guarda.</value>
+  </data>
+  <data name="McpOpt_ImportTitle" xml:space="preserve">
+    <value>Importar servidores MCP</value>
+  </data>
+  <data name="McpOpt_ImportFilter" xml:space="preserve">
+    <value>Configuración MCP (*.json)|*.json|Todos los archivos (*.*)|*.*</value>
+  </data>
+  <data name="McpOpt_ImportFailed" xml:space="preserve">
+    <value>No se pudo leer el archivo: {0}</value>
+  </data>
+  <data name="McpOpt_ImportNone" xml:space="preserve">
+    <value>El archivo no tiene una lista mcpServers.</value>
+  </data>
+  <data name="McpOpt_Imported" xml:space="preserve">
+    <value>Se importaron {0} de {1} servidores. Se omitieron los servidores con nombres que ya existen aquí.</value>
+  </data>
+  <data name="McpOpt_Log" xml:space="preserve">
+    <value>Registro de actividad</value>
+  </data>
+  <data name="McpOpt_LogEmpty" xml:space="preserve">
+    <value>Nada todavía.</value>
+  </data>
+  <data name="McpOpt_CopyLog" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="McpOpt_OAuth" xml:space="preserve">
+    <value>Iniciar sesión con el navegador (OAuth)</value>
+  </data>
+  <data name="McpOpt_OAuthHint" xml:space="preserve">
+    <value>Para servidores que responden con su propia página de inicio de sesión. El Ayudante MCP lo marca cuando un servidor lo pide.</value>
+  </data>
+  <data name="McpOpt_ClientId" xml:space="preserve">
+    <value>ID de cliente</value>
+  </data>
+  <data name="McpOpt_ClientIdHint" xml:space="preserve">
+    <value>El ID de su propia aplicación, de la consola para desarrolladores del servicio. Déjelo vacío para registrarse automáticamente, algo que solo aceptan algunos servicios.</value>
+  </data>
+  <data name="McpOpt_ClientSecret" xml:space="preserve">
+    <value>Secreto de cliente</value>
+  </data>
+  <data name="McpOpt_ClientSecretHint" xml:space="preserve">
+    <value>El secreto de su propia aplicación, si tiene uno. Se guarda cifrado.</value>
+  </data>
+  <data name="McpOpt_Callback" xml:space="preserve">
+    <value>Dirección de devolución de llamada</value>
+  </data>
+  <data name="McpOpt_CopyCallback" xml:space="preserve">
+    <value>Copiar la dirección de devolución de llamada</value>
+  </data>
+  <data name="McpOpt_CallbackHint" xml:space="preserve">
+    <value>Registre exactamente esta dirección como dirección de redirección de su aplicación. vocabula solo escucha en ella mientras inicia sesión.</value>
+  </data>
+  <data name="McpOpt_Scopes" xml:space="preserve">
+    <value>Ámbitos</value>
+  </data>
+  <data name="McpOpt_ScopesHint" xml:space="preserve">
+    <value>Separados por espacios. Si está vacío, se piden los que indica el servidor.</value>
+  </data>
+  <data name="McpOpt_Extra" xml:space="preserve">
+    <value>Parámetros adicionales</value>
+  </data>
+  <data name="McpOpt_ExtraHint" xml:space="preserve">
+    <value>name=value, uno por línea, que se añaden a la dirección de inicio de sesión (algunos servicios necesitan token_access_type=offline para un inicio de sesión duradero).</value>
+  </data>
+  <data name="McpOpt_OAuthResource" xml:space="preserve">
+    <value>Indicar el servidor en el inicio de sesión (parámetro resource); desmarcar solo si el servicio lo rechaza</value>
+  </data>
+  <data name="McpOpt_SignIn" xml:space="preserve">
+    <value>Iniciar sesión</value>
+  </data>
+  <data name="McpOpt_SignOut" xml:space="preserve">
+    <value>Cerrar sesión</value>
+  </data>
+  <data name="McpOpt_StopWaiting" xml:space="preserve">
+    <value>Dejar de esperar</value>
+  </data>
+  <data name="McpOpt_Waiting" xml:space="preserve">
+    <value>Esperando al navegador: inicie sesión allí y permita vocabula.</value>
+  </data>
+  <data name="McpOpt_StoppedWaiting" xml:space="preserve">
+    <value>Se dejó de esperar al navegador.</value>
+  </data>
+  <data name="McpOpt_NotSignedIn" xml:space="preserve">
+    <value>No se ha iniciado sesión.</value>
+  </data>
+  <data name="McpOpt_SignedIn" xml:space="preserve">
+    <value>Sesión iniciada.</value>
+  </data>
+  <data name="McpOpt_SignedInUntil" xml:space="preserve">
+    <value>Sesión iniciada; el token es válido hasta {0}.</value>
+  </data>
+  <data name="McpOpt_Renewed" xml:space="preserve">
+    <value>Se renueva automáticamente.</value>
+  </data>
+  <data name="McpOpt_NotRenewed" xml:space="preserve">
+    <value>Vuelva a iniciar sesión cuando caduque (no hay token de actualización).</value>
+  </data>
+  <data name="McpOpt_Scopes2" xml:space="preserve">
+    <value>Ámbitos: {0}</value>
+  </data>
+  <data name="McpOpt_SignedInTest" xml:space="preserve">
+    <value>Sesión iniciada. Probar la conexión muestra sus herramientas; Aceptar guarda el inicio de sesión.</value>
+  </data>
+  <data name="Mcp_SignInUnreachable" xml:space="preserve">
+    <value>No se ha podido contactar con {0} para iniciar sesión: {1}</value>
+  </data>
+  <data name="Mcp_TypeAddressFirst" xml:space="preserve">
+    <value>Escriba primero la dirección del servidor.</value>
+  </data>
+  <data name="Mcp_CallbackNotLocal" xml:space="preserve">
+    <value>La dirección de devolución de llamada debe estar en este equipo y tener un puerto, por ejemplo {0}.</value>
+  </data>
+  <data name="Mcp_NoPkce" xml:space="preserve">
+    <value>{0} no ofrece PKCE con S256, que el inicio de sesión de MCP requiere.</value>
+  </data>
+  <data name="Mcp_SignInTimedOut" xml:space="preserve">
+    <value>El navegador no ha vuelto en {0} minutos. Vuelva a iniciar sesión.</value>
+  </data>
+  <data name="Mcp_SignInRefused" xml:space="preserve">
+    <value>Inicio de sesión rechazado: {0}.</value>
+  </data>
+  <data name="Mcp_SignInRefusedDescribed" xml:space="preserve">
+    <value>Inicio de sesión rechazado: {0} ({1}).</value>
+  </data>
+  <data name="Mcp_SignInCheckClient" xml:space="preserve">
+    <value>Compruebe el ID de cliente y que la dirección de devolución de llamada esté registrada en la aplicación exactamente como se muestra.</value>
+  </data>
+  <data name="Mcp_StateMismatch" xml:space="preserve">
+    <value>La respuesta del inicio de sesión no coincidía con la solicitud (state), así que se ha rechazado. Vuelva a iniciar sesión.</value>
+  </data>
+  <data name="Mcp_NoCode" xml:space="preserve">
+    <value>La respuesta del inicio de sesión no contenía ningún código de autorización.</value>
+  </data>
+  <data name="Mcp_NoRegistration" xml:space="preserve">
+    <value>{0} no registra aplicaciones automáticamente. Cree una aplicación en la consola para desarrolladores del servicio, registre {1} como su dirección de redirección y escriba su ID de cliente (y su secreto).</value>
+  </data>
+  <data name="Mcp_RegistrationRefused" xml:space="preserve">
+    <value>{0} no ha registrado vocabula automáticamente ({1}). Muchos servicios solo lo permiten para aplicaciones que conocen: cree su propia aplicación en la consola para desarrolladores del servicio, registre {2} como su dirección de redirección y escriba su ID de cliente (y su secreto).</value>
+  </data>
+  <data name="Mcp_TokenServiceUnreachable" xml:space="preserve">
+    <value>No se ha podido contactar con el servicio de inicio de sesión: {0}</value>
+  </data>
+  <data name="Mcp_TokenRefused" xml:space="preserve">
+    <value>El servicio de inicio de sesión ha rechazado la solicitud de token: {0}.</value>
+  </data>
+  <data name="Mcp_TokenRefusedDescribed" xml:space="preserve">
+    <value>El servicio de inicio de sesión ha rechazado la solicitud de token: {0} ({1}).</value>
+  </data>
+  <data name="Mcp_SignInNeeded" xml:space="preserve">
+    <value>{0} necesita que inicie sesión: Configuración › Asistente › Servidores MCP › {0} › Iniciar sesión.</value>
+  </data>
+  <data name="Mcp_SignInAsked" xml:space="preserve">
+    <value>{0} pide un inicio de sesión. Si se inicia sesión con el navegador, marque «Iniciar sesión con el navegador» para él en Configuración › Asistente › Servidores MCP y pulse Iniciar sesión. Si no, añada un encabezado Authorization.</value>
+  </data>
+  <data name="Mcp_PortInUse" xml:space="preserve">
+    <value>El puerto {0} de este equipo está en uso ({1}), así que el navegador no puede volver a él. Elija otra dirección de devolución de llamada y regístrela en la aplicación.</value>
+  </data>
+  <data name="Mcp_PortNotOpened" xml:space="preserve">
+    <value>No se ha podido abrir el puerto {0} de este equipo para el inicio de sesión.</value>
+  </data>
+  <data name="Mcp_PageTitle" xml:space="preserve">
+    <value>Inicio de sesión de vocabula</value>
+  </data>
+  <data name="Mcp_PageSignedIn" xml:space="preserve">
+    <value>Sesión iniciada</value>
+  </data>
+  <data name="Mcp_PageNotCompleted" xml:space="preserve">
+    <value>El inicio de sesión no se ha completado</value>
+  </data>
+  <data name="Mcp_PageServiceSaid" xml:space="preserve">
+    <value>El servicio ha indicado: {0}. Puede cerrar esta pestaña y volver a vocabula.</value>
+  </data>
+  <data name="Mcp_PageReturn" xml:space="preserve">
+    <value>Puede cerrar esta pestaña y volver a vocabula.</value>
+  </data>
+  <data name="Mcp_PageNotFound" xml:space="preserve">
+    <value>No encontrado.</value>
+  </data>
+  <data name="Mcp_KindWebAddress" xml:space="preserve">
+    <value>Dirección web</value>
+  </data>
+  <data name="Mcp_KindRunsHere" xml:space="preserve">
+    <value>Se ejecuta aquí ({0})</value>
+  </data>
+  <data name="Mcp_KindNone" xml:space="preserve">
+    <value>Sin datos de conexión</value>
+  </data>
+  <data name="Mcp_RegistryAnswered" xml:space="preserve">
+    <value>El MCP Registry ha respondido {0} {1}.</value>
+  </data>
+  <data name="Mcp_OwnAddressTitle" xml:space="preserve">
+    <value>{0} (dirección propia)</value>
+  </data>
+  <data name="Mcp_OwnAddressDescription" xml:space="preserve">
+    <value>Encontrado en {0}, la dirección MCP propia de la empresa. No figura en el MCP Registry.</value>
+  </data>
+  <data name="Mcp_NoName" xml:space="preserve">
+    <value>(sin nombre)</value>
+  </data>
+  <data name="Mcp_SourceOwnAddress" xml:space="preserve">
+    <value>Encontrado en la dirección MCP propia de la empresa</value>
+  </data>
+  <data name="Mcp_SourceRegistry" xml:space="preserve">
+    <value>MCP Registry: {0}</value>
+  </data>
+  <data name="Mcp_SourceAddress" xml:space="preserve">
+    <value>La dirección que ha indicado</value>
+  </data>
+  <data name="Mcp_SourcePasted" xml:space="preserve">
+    <value>La configuración que ha pegado</value>
+  </data>
+  <data name="Mcp_HelpAddressPart" xml:space="preserve">
+    <value>Parte de la dirección del servidor.</value>
+  </data>
+  <data name="Mcp_AccessTokenLabel" xml:space="preserve">
+    <value>Token de acceso</value>
+  </data>
+  <data name="Mcp_HelpTokenGiven" xml:space="preserve">
+    <value>El token que le da el servicio.</value>
+  </data>
+  <data name="Mcp_HelpPasteToken" xml:space="preserve">
+    <value>Pegue solo el token: «Bearer» se añade delante.</value>
+  </data>
+  <data name="Mcp_HelpHeaderValue" xml:space="preserve">
+    <value>El valor del encabezado {0}.</value>
+  </data>
+  <data name="Mcp_HelpGoesIntoHeader" xml:space="preserve">
+    <value>Se coloca en el encabezado {0}.</value>
+  </data>
+  <data name="Mcp_HelpArgument" xml:space="preserve">
+    <value>Un valor con el que se inicia el programa.</value>
+  </data>
+  <data name="Mcp_HelpGoesIntoSetting" xml:space="preserve">
+    <value>Se coloca en el ajuste {0}.</value>
+  </data>
+  <data name="Mcp_HelpGoesInto" xml:space="preserve">
+    <value>Se coloca en {0}.</value>
+  </data>
+  <data name="Mcp_NoteConnectsHttp" xml:space="preserve">
+    <value>Se conecta a {0} por la web (Streamable HTTP).</value>
+  </data>
+  <data name="Mcp_NoteConnectsWeb" xml:space="preserve">
+    <value>Se conecta a {0} por la web.</value>
+  </data>
+  <data name="Mcp_NoteNotStdio" xml:space="preserve">
+    <value>Este paquete funciona mediante {0}. vocabula lo inicia como programa y se comunica con él directamente, lo que puede no funcionar. Consulte su documentación.</value>
+  </data>
+  <data name="Mcp_NoteSseOnly" xml:space="preserve">
+    <value>Este servidor solo ofrece la conexión SSE antigua ({0}), que vocabula no admite. Busque una dirección Streamable HTTP en su documentación: suele ser la misma dirección terminada en /mcp en lugar de /sse.</value>
+  </data>
+  <data name="Mcp_NoteNoDetails" xml:space="preserve">
+    <value>El registro no indica ninguna dirección ni paquete para este servidor. Consulte su documentación.</value>
+  </data>
+  <data name="Mcp_NoteRunsHere" xml:space="preserve">
+    <value>Se ejecuta en este equipo: {0}.</value>
+  </data>
+  <data name="Mcp_NoteInstalled" xml:space="preserve">
+    <value>{0} está instalado en este equipo.</value>
+  </data>
+  <data name="Mcp_NoteNotInstalled" xml:space="preserve">
+    <value>{0} no está instalado en este equipo. Instale primero {1} y luego vuelva a iniciar vocabula.</value>
+  </data>
+  <data name="Mcp_GetNode" xml:space="preserve">
+    <value>Node.js (nodejs.org, el instalador LTS)</value>
+  </data>
+  <data name="Mcp_GetUv" xml:space="preserve">
+    <value>uv (docs.astral.sh/uv, un comando de PowerShell)</value>
+  </data>
+  <data name="Mcp_GetDocker" xml:space="preserve">
+    <value>Docker Desktop (docker.com)</value>
+  </data>
+  <data name="Mcp_GetDotnet" xml:space="preserve">
+    <value>el SDK de .NET 10 (dot.net)</value>
+  </data>
+  <data name="Mcp_GetPython" xml:space="preserve">
+    <value>Python (python.org)</value>
+  </data>
+  <data name="Mcp_NoteManyServers" xml:space="preserve">
+    <value>La configuración tiene {0} servidores. Este es el primero, {1}. Para añadirlos todos, use Importar… en Configuración › Asistente › Servidores MCP.</value>
+  </data>
+  <data name="Mcp_NoteOpen" xml:space="preserve">
+    <value>La dirección ha respondido sin inicio de sesión.</value>
+  </data>
+  <data name="Mcp_NoteBrowserSignIn" xml:space="preserve">
+    <value>Se inicia sesión con el navegador ({0}). Después de rellenar la configuración, pulse Iniciar sesión y autorice a vocabula allí.</value>
+  </data>
+  <data name="Mcp_ItsSignInService" xml:space="preserve">
+    <value>su servicio de inicio de sesión</value>
+  </data>
+  <data name="Mcp_NoteOwnApp" xml:space="preserve">
+    <value>Su servicio de inicio de sesión no registra aplicaciones automáticamente, así que necesita una aplicación propia en él. Cree una en la configuración para desarrolladores del servicio, añada la dirección de devolución de llamada que se muestra abajo como su dirección de redirección y escriba su ID de cliente (y su secreto).</value>
+  </data>
+  <data name="Mcp_NoteAutoRegister" xml:space="preserve">
+    <value>Su servicio de inicio de sesión puede registrar vocabula automáticamente. Si Iniciar sesión indica que no lo hace (algunos servicios solo lo permiten para aplicaciones que conocen), cree allí una aplicación propia y escriba su ID de cliente y su secreto en los cuadros ID de cliente y Secreto de cliente.</value>
+  </data>
+  <data name="Mcp_NoteDropbox" xml:space="preserve">
+    <value>Dropbox solo mantiene un inicio de sesión si se le pide (token_access_type=offline). vocabula lo pide.</value>
+  </data>
+  <data name="Mcp_NoteTokenInstead" xml:space="preserve">
+    <value>También permite iniciar sesión con el navegador. Esta configuración usa en su lugar el token de abajo.</value>
+  </data>
+  <data name="Mcp_NoteNeedsToken" xml:space="preserve">
+    <value>Pide una clave o un token. Cree uno en la configuración de cuenta o para desarrolladores del servicio y escríbalo abajo.</value>
+  </data>
+  <data name="Mcp_ClientIdLabel" xml:space="preserve">
+    <value>ID de cliente de su aplicación</value>
+  </data>
+  <data name="Mcp_ClientIdHelp" xml:space="preserve">
+    <value>De la aplicación que creó en la configuración para desarrolladores del servicio.</value>
+  </data>
+  <data name="Mcp_ClientSecretLabel" xml:space="preserve">
+    <value>Secreto de cliente de su aplicación</value>
+  </data>
+  <data name="Mcp_ClientSecretHelp" xml:space="preserve">
+    <value>Déjelo vacío si la aplicación no tiene.</value>
+  </data>
+  <data name="Mcp_TokenOrKeyLabel" xml:space="preserve">
+    <value>Token de acceso o clave de API</value>
+  </data>
+  <data name="Mcp_TokenOrKeyHelp" xml:space="preserve">
+    <value>Se envía como Authorization: Bearer &lt;token&gt;. Si la documentación del servicio indica otro encabezado, cámbielo en Configuración › Asistente › Servidores MCP después de rellenar la configuración.</value>
+  </data>
+  <data name="Mcp_NoteNotMcp" xml:space="preserve">
+    <value>La dirección no ha respondido como servidor MCP: {0} Puede que sea una página de documentación y no la dirección del servidor.</value>
+  </data>
+  <data name="Mcp_NoteUnreachable" xml:space="preserve">
+    <value>No se ha podido acceder a la dirección: {0}</value>
+  </data>
+  <data name="Mcp_ProbeEventStream" xml:space="preserve">
+    <value>Ha respondido con un flujo de eventos.</value>
+  </data>
+  <data name="Mcp_ProbeInitialise" xml:space="preserve">
+    <value>Ha respondido a la solicitud de inicialización de MCP.</value>
+  </data>
+  <data name="Mcp_ProbeWebPage" xml:space="preserve">
+    <value>Ha respondido con una página web.</value>
+  </data>
+  <data name="Mcp_ProbeAnsweredWith" xml:space="preserve">
+    <value>Ha respondido {0} con {1}.</value>
+  </data>
+  <data name="Mcp_ProbeBrowser" xml:space="preserve">
+    <value>Ha pedido un inicio de sesión con el navegador.</value>
+  </data>
+  <data name="Mcp_ProbeAnswered" xml:space="preserve">
+    <value>Ha respondido {0} {1}.</value>
+  </data>
+  <data name="Mcp_ProbeAnsweredMcp" xml:space="preserve">
+    <value>Ha respondido {0} {1} a una solicitud MCP.</value>
+  </data>
+  <data name="McpHelp_Title" xml:space="preserve">
+    <value>Ayudante MCP</value>
+  </data>
+  <data name="McpHelp_Intro" xml:space="preserve">
+    <value>Dígame qué servidor MCP quiere añadir. Lo busco en el MCP Registry, compruebo cómo inicia sesión, le explico qué hacer en ese producto, le pido los datos que necesito y relleno la configuración por usted.</value>
+  </data>
+  <data name="McpHelp_QueryName" xml:space="preserve">
+    <value>Nombre, dirección o configuración del servidor</value>
+  </data>
+  <data name="McpHelp_QueryHint" xml:space="preserve">
+    <value>Un nombre (Canva, GitHub, Atlassian, Notion...), la dirección web del servidor, su página de documentación o un fragmento de configuración de sus instrucciones (la parte con "mcpServers").</value>
+  </data>
+  <data name="McpHelp_LookUp" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="McpHelp_Fill" xml:space="preserve">
+    <value>Rellenar la configuración</value>
+  </data>
+  <data name="McpHelp_AskTitle" xml:space="preserve">
+    <value>Preguntar al ayudante</value>
+  </data>
+  <data name="McpHelp_AskHint" xml:space="preserve">
+    <value>Cualquier cosa poco clara en los pasos, o un paso que no funcionó como se describe.</value>
+  </data>
+  <data name="McpHelp_SuggestSimpler" xml:space="preserve">
+    <value>Explicar los pasos de forma más sencilla</value>
+  </data>
+  <data name="McpHelp_SuggestWhere" xml:space="preserve">
+    <value>¿Dónde encuentro lo que tengo que introducir?</value>
+  </data>
+  <data name="McpHelp_SuggestSignIn" xml:space="preserve">
+    <value>¿Y si el inicio de sesión no funciona?</value>
+  </data>
+  <data name="McpHelp_Ask" xml:space="preserve">
+    <value>Preguntar</value>
+  </data>
+  <data name="McpHelp_EnterTip" xml:space="preserve">
+    <value>Entrar pregunta; Mayús+Entrar empieza una línea nueva</value>
+  </data>
+  <data name="McpHelp_FollowUpName" xml:space="preserve">
+    <value>Pregunta sobre los pasos</value>
+  </data>
+  <data name="McpHelp_WhichOne" xml:space="preserve">
+    <value>¿Cuál quiere decir?</value>
+  </data>
+  <data name="McpHelp_Copy" xml:space="preserve">
+    <value>Copiar instrucciones</value>
+  </data>
+  <data name="McpHelp_CopyTip" xml:space="preserve">
+    <value>Copiar las notas, los pasos y sus preguntas con las respuestas, con formato, para pegarlos en un correo o un documento</value>
+  </data>
+  <data name="McpHelp_Instructions" xml:space="preserve">
+    <value>Instrucciones</value>
+  </data>
+  <data name="McpHelp_PleaseWait" xml:space="preserve">
+    <value>Espere, estoy en ello. Puede tardar hasta un minuto.</value>
+  </data>
+  <data name="McpHelp_TypeFirst" xml:space="preserve">
+    <value>Escriba primero el nombre, la dirección o la configuración de un servidor.</value>
+  </data>
+  <data name="McpHelp_LookingUp" xml:space="preserve">
+    <value>Buscando {0}…</value>
+  </data>
+  <data name="McpHelp_BadConfig" xml:space="preserve">
+    <value>No se pudo leer esa configuración: pegue toda la parte "mcpServers", llaves incluidas.</value>
+  </data>
+  <data name="McpHelp_CheckingSignIn" xml:space="preserve">
+    <value>Comprobando cómo inicia sesión {0}…</value>
+  </data>
+  <data name="McpHelp_Checking" xml:space="preserve">
+    <value>Comprobando {0}…</value>
+  </data>
+  <data name="McpHelp_Reading" xml:space="preserve">
+    <value>Leyendo {0}…</value>
+  </data>
+  <data name="McpHelp_LookingUpRegistry" xml:space="preserve">
+    <value>Buscando "{0}" en el MCP Registry…</value>
+  </data>
+  <data name="McpHelp_RegistryUnreachable" xml:space="preserve">
+    <value>No se pudo acceder al MCP Registry ({0}).</value>
+  </data>
+  <data name="McpHelp_Matches" xml:space="preserve">
+    <value>Coinciden {0} servidores del MCP Registry. Se ha elegido el más cercano; elija otro si no es el que busca.</value>
+  </data>
+  <data name="McpHelp_KindWeb" xml:space="preserve">
+    <value>Dirección web</value>
+  </data>
+  <data name="McpHelp_KindPackage" xml:space="preserve">
+    <value>Se ejecuta aquí ({0})</value>
+  </data>
+  <data name="McpHelp_KindNone" xml:space="preserve">
+    <value>Sin datos de conexión</value>
+  </data>
+  <data name="McpHelp_GettingReady" xml:space="preserve">
+    <value>Preparando {0}…</value>
+  </data>
+  <data name="McpHelp_NotPublisher" xml:space="preserve">
+    <value>Publicado por {0}, no por {1}: sus datos de {1} pasan por su servicio, así que asegúrese de que confía en él. Elija otra entrada si hay una de {1}.</value>
+  </data>
+  <data name="McpHelp_ReadingDocs" xml:space="preserve">
+    <value>Leyendo su documentación…</value>
+  </data>
+  <data name="McpHelp_NotFound" xml:space="preserve">
+    <value>No he encontrado este servidor en el MCP Registry. Indique la dirección de su servidor MCP (suele terminar en /mcp) o pegue la configuración de sus instrucciones. Con un modelo de IA configurado en Configuración › Asistente también puedo leer su documentación por usted.</value>
+  </data>
+  <data name="McpHelp_NotFoundAtAddress" xml:space="preserve">
+    <value>No he encontrado este servidor en el MCP Registry ni en esa dirección. Indique la dirección de su servidor MCP (suele terminar en /mcp) o pegue la configuración de sus instrucciones. Con un modelo de IA configurado en Configuración › Asistente también puedo leer su documentación por usted.</value>
+  </data>
+  <data name="McpHelp_FindingOut" xml:space="preserve">
+    <value>Averiguando lo que puedo sobre él…</value>
+  </data>
+  <data name="McpHelp_ModelNamedAddress" xml:space="preserve">
+    <value>El modelo de IA ha indicado esta dirección, y responde como servidor MCP.</value>
+  </data>
+  <data name="McpHelp_SuggestedDidntAnswer" xml:space="preserve">
+    <value>La dirección que propuso el modelo de IA, {0}, no respondió como servidor MCP: {1}</value>
+  </data>
+  <data name="McpHelp_SuggestedSource" xml:space="preserve">
+    <value>Propuesto por el modelo de IA; compruébelo con la documentación</value>
+  </data>
+  <data name="McpHelp_RunsHere" xml:space="preserve">
+    <value>Se ejecuta en este equipo: {0}.</value>
+  </data>
+  <data name="McpHelp_NoAddress" xml:space="preserve">
+    <value>No he encontrado ninguna dirección que responda como servidor MCP. Indíquela, o un fragmento de configuración, arriba.</value>
+  </data>
+  <data name="McpHelp_SetUpModel" xml:space="preserve">
+    <value>Configure un modelo de IA en Configuración › Asistente y también le explicaré, paso a paso, qué hacer en el producto.</value>
+  </data>
+  <data name="McpHelp_AnswerThenFill" xml:space="preserve">
+    <value>Responda a las preguntas de abajo y pulse Rellenar la configuración.</value>
+  </data>
+  <data name="McpHelp_PressFill" xml:space="preserve">
+    <value>Pulse Rellenar la configuración cuando esté listo.</value>
+  </data>
+  <data name="McpHelp_WritingSteps" xml:space="preserve">
+    <value>Escribiendo los pasos…</value>
+  </data>
+  <data name="McpHelp_WritingStepsBody" xml:space="preserve">
+    <value>Los estoy escribiendo. Aparecerán aquí en un momento.</value>
+  </data>
+  <data name="McpHelp_Callback" xml:space="preserve">
+    <value>Dirección de devolución de llamada (regístrela en su propia aplicación si la necesita): {0}</value>
+  </data>
+  <data name="McpHelp_WhatToDo" xml:space="preserve">
+    <value>Qué hacer</value>
+  </data>
+  <data name="McpHelp_CopyHeading" xml:space="preserve">
+    <value>Configurar {0} en vocabula</value>
+  </data>
+  <data name="McpHelp_CopyHeadingNoName" xml:space="preserve">
+    <value>Configurar el servidor MCP en vocabula</value>
+  </data>
+  <data name="McpHelp_CopyQuestion" xml:space="preserve">
+    <value>Pregunta:</value>
+  </data>
+  <data name="McpHelp_ClipboardBusy" xml:space="preserve">
+    <value>Otro programa está usando el portapapeles. Vuelva a intentarlo en un momento.</value>
+  </data>
+  <data name="McpHelp_Copied" xml:space="preserve">
+    <value>Se han copiado las instrucciones. Péguelas en un correo o un documento.</value>
+  </data>
+  <data name="McpHelp_AnswerName" xml:space="preserve">
+    <value>Respuesta del ayudante</value>
+  </data>
+  <data name="McpHelp_DetailsToEnter" xml:space="preserve">
+    <value>Datos que introducir</value>
+  </data>
+  <data name="McpHelp_Optional" xml:space="preserve">
+    <value>{0} (opcional)</value>
+  </data>
+  <data name="McpHelp_HelpEncrypted" xml:space="preserve">
+    <value>{0} Se guarda cifrado.</value>
+  </data>
+  <data name="McpHelp_OutOfRoom" xml:space="preserve">
+    <value>El modelo de IA se quedó sin espacio antes de responder. Aumente la respuesta más larga en Configuración › Asistente o vuelva a preguntar abajo.</value>
+  </data>
+  <data name="McpHelp_NoAnswer" xml:space="preserve">
+    <value>El modelo de IA no ha respondido. Vuelva a preguntar abajo.</value>
+  </data>
+  <data name="McpHelp_ModelFailed" xml:space="preserve">
+    <value>No se pudo preguntar al modelo de IA: {0}</value>
+  </data>
+  <data name="McpHelp_ModelFailedNotes" xml:space="preserve">
+    <value>No se pudo preguntar al modelo de IA. Las notas de arriba siguen siendo válidas.</value>
+  </data>
+  <data name="McpHelp_ThinkingAbout" xml:space="preserve">
+    <value>Pensando en su pregunta…</value>
+  </data>
+  <data name="McpHelp_StillNeeded" xml:space="preserve">
+    <value>Aún falta: {0}.</value>
+  </data>
 </root>

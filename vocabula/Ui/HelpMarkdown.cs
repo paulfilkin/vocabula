@@ -175,6 +175,7 @@ public static class HelpTopics
         "Updates" => Settings + "#updates",
         "Assistant" => Assistant + "#settings",
         "OtherPrograms" => Assistant + "#other-programs",
+        "McpServers" => Assistant + "#mcp-servers",
         "TradosCloud" => Settings + "#trados-cloud",
         _ => Settings,
     };

@@ -675,7 +675,7 @@ public partial class MainWindow : Window, Updates.IUpdateHost
     public void ShowSettings(string? page)
     {
         if (page is not null) _settings.SettingsPage = page;
-        var dialog = new SettingsWindow(_settings, ((Ai.IAssistantHost)this).Tools, Assistant.Ollama) { Owner = this };
+        var dialog = new SettingsWindow(_settings, ((Ai.IAssistantHost)this).Tools, Assistant.Ollama, Assistant.Hub) { Owner = this };
         dialog.CheckForUpdatesNow = channel => Updates.UpdateService.CheckManuallyAsync(dialog, this, channel);
         dialog.PreviewZoom = ShowZoom;
         var ok = dialog.ShowDialog() == true;
