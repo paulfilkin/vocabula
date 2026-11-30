@@ -108,6 +108,8 @@ public sealed class TermbaseDetailsPanel : ContentControl
             // Import and export (#81).
             var import = UiKit.Button("SecondaryButton", Strings.Imp_Menu, (_, _) => _tools.Import(t), icon: "ArrowDown");
             var export = UiKit.Button("SecondaryButton", Strings.Exp_Menu, (_, _) => _tools.Export(t), icon: "Upload");
+            // A glossary document for a customer (#18).
+            var glossary = UiKit.Button("SecondaryButton", Strings.Gls_Menu, (_, _) => _tools.Glossary(t), icon: "Layout", tooltip: Strings.Gls_MenuTip);
             // Update from a changed file (#15).
             var update = UiKit.Button("SecondaryButton", Strings.Upf_Menu, (_, _) => _tools.UpdateFromFile(t), icon: "Update");
             update.IsEnabled = !t.Termbase.ReadOnly;
@@ -116,7 +118,7 @@ public sealed class TermbaseDetailsPanel : ContentControl
             // Translation check (#63).
             var translation = UiKit.Button("SecondaryButton", Strings.Tc_Menu, (_, _) => _tools.CheckTranslation(t), icon: "Language", tooltip: Strings.Tc_MenuTip);
             var tools = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
-            foreach (var b in new[] { definition, duplicates, readiness, translation, compact, import, update, export })
+            foreach (var b in new[] { definition, duplicates, readiness, translation, compact, import, update, export, glossary })
             {
                 b.Margin = new Thickness(0, 0, 8, 8);
                 tools.Children.Add(b);

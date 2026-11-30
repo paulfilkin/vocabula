@@ -6421,4 +6421,253 @@
   <data name="Exm_FailedTitle" xml:space="preserve">
     <value>فشل البحث</value>
   </data>
+  <data name="Gls_Menu" xml:space="preserve">
+    <value>مستند المسرد…</value>
+  </data>
+  <data name="Gls_MenuTip" xml:space="preserve">
+    <value>ينشئ مسردًا منسقًا بتنسيق Word من قاعدة المصطلحات هذه، مع صفحة غلاف، لعميل</value>
+  </data>
+  <data name="Gls_Title" xml:space="preserve">
+    <value>مستند المسرد: {0}</value>
+  </data>
+  <data name="Gls_Heading" xml:space="preserve">
+    <value>مستند المسرد</value>
+  </data>
+  <data name="Gls_Caption" xml:space="preserve">
+    <value>مستند Word من قاعدة المصطلحات هذه، بالتخطيط الذي تختاره، لتسليمه إلى عميل. تُحفظ التخطيطات باسم ويمكن استخدامها مع قواعد مصطلحات أخرى.</value>
+  </data>
+  <data name="Gls_SectionLayout" xml:space="preserve">
+    <value>التخطيط</value>
+  </data>
+  <data name="Gls_Layout" xml:space="preserve">
+    <value>التخطيطات المحفوظة</value>
+  </data>
+  <data name="Gls_LayoutName" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Gls_SaveLayout" xml:space="preserve">
+    <value>حفظ التخطيط</value>
+  </data>
+  <data name="Gls_DeleteLayout" xml:space="preserve">
+    <value>حذف التخطيط</value>
+  </data>
+  <data name="Gls_NewLayoutName" xml:space="preserve">
+    <value>تخطيط المسرد الخاص بي</value>
+  </data>
+  <data name="Gls_LayoutSaved" xml:space="preserve">
+    <value>حُفظ التخطيط {0}.</value>
+  </data>
+  <data name="Gls_DeleteQuestion" xml:space="preserve">
+    <value>هل تريد حذف التخطيط {0}؟</value>
+  </data>
+  <data name="Gls_SectionCover" xml:space="preserve">
+    <value>صفحة الغلاف</value>
+  </data>
+  <data name="Gls_Cover" xml:space="preserve">
+    <value>البدء بصفحة غلاف</value>
+  </data>
+  <data name="Gls_DocTitle" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Gls_Subtitle" xml:space="preserve">
+    <value>العنوان الفرعي</value>
+  </data>
+  <data name="Gls_Customer" xml:space="preserve">
+    <value>العميل</value>
+  </data>
+  <data name="Gls_PreparedByField" xml:space="preserve">
+    <value>أعدّه</value>
+  </data>
+  <data name="Gls_Date" xml:space="preserve">
+    <value>التاريخ (فارغ لتاريخ اليوم)</value>
+  </data>
+  <data name="Gls_VersionField" xml:space="preserve">
+    <value>الإصدار</value>
+  </data>
+  <data name="Gls_Logo" xml:space="preserve">
+    <value>شعار أو صورة</value>
+  </data>
+  <data name="Gls_Browse" xml:space="preserve">
+    <value>استعراض…</value>
+  </data>
+  <data name="Gls_LogoTitle" xml:space="preserve">
+    <value>اختر صورة للغلاف</value>
+  </data>
+  <data name="Gls_LogoFilter" xml:space="preserve">
+    <value>الصور|*.png;*.jpg;*.jpeg;*.gif;*.bmp</value>
+  </data>
+  <data name="Gls_Introduction" xml:space="preserve">
+    <value>المقدمة (سطر فارغ بين الفقرات)</value>
+  </data>
+  <data name="Gls_SectionContent" xml:space="preserve">
+    <value>المحتوى</value>
+  </data>
+  <data name="Gls_Entries" xml:space="preserve">
+    <value>المدخلات</value>
+  </data>
+  <data name="Gls_SortBy" xml:space="preserve">
+    <value>الترتيب حسب</value>
+  </data>
+  <data name="Gls_Languages" xml:space="preserve">
+    <value>اللغات</value>
+  </data>
+  <data name="Gls_Fields" xml:space="preserve">
+    <value>الحقول وتسمياتها</value>
+  </data>
+  <data name="Gls_FieldLabel" xml:space="preserve">
+    <value>تسمية {0}</value>
+  </data>
+  <data name="Gls_FieldLabelTip" xml:space="preserve">
+    <value>التسمية المعروضة قبل قيمة الحقل؛ فارغة لعدم عرضها</value>
+  </data>
+  <data name="Gls_NoFields" xml:space="preserve">
+    <value>لا حقول في قاعدة المصطلحات.</value>
+  </data>
+  <data name="Gls_LevelEntry" xml:space="preserve">
+    <value>المدخل</value>
+  </data>
+  <data name="Gls_LevelLanguage" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Gls_LevelTerm" xml:space="preserve">
+    <value>المصطلح</value>
+  </data>
+  <data name="Gls_Pictures" xml:space="preserve">
+    <value>تضمين الصور</value>
+  </data>
+  <data name="Gls_Forbidden" xml:space="preserve">
+    <value>المصطلحات الممنوعة</value>
+  </data>
+  <data name="Gls_ForbiddenMark" xml:space="preserve">
+    <value>عرضها مشطوبة ومعلّمة</value>
+  </data>
+  <data name="Gls_ForbiddenShow" xml:space="preserve">
+    <value>عرضها مثل غيرها</value>
+  </data>
+  <data name="Gls_ForbiddenLeave" xml:space="preserve">
+    <value>استبعادها</value>
+  </data>
+  <data name="Gls_SectionArrangement" xml:space="preserve">
+    <value>الترتيب</value>
+  </data>
+  <data name="Gls_Arrangement" xml:space="preserve">
+    <value>المدخلات على شكل</value>
+  </data>
+  <data name="Gls_Dictionary" xml:space="preserve">
+    <value>قاموس: كل مدخل ككتلة</value>
+  </data>
+  <data name="Gls_Table" xml:space="preserve">
+    <value>جدول: صف لكل مدخل</value>
+  </data>
+  <data name="Gls_Letters" xml:space="preserve">
+    <value>عناوين الحروف (A، B، C…)</value>
+  </data>
+  <data name="Gls_LetterPage" xml:space="preserve">
+    <value>كل حرف في صفحة جديدة</value>
+  </data>
+  <data name="Gls_Contents" xml:space="preserve">
+    <value>صفحة المحتويات</value>
+  </data>
+  <data name="Gls_SectionFormat" xml:space="preserve">
+    <value>التنسيق</value>
+  </data>
+  <data name="Gls_PageSize" xml:space="preserve">
+    <value>حجم الصفحة</value>
+  </data>
+  <data name="Gls_Letter" xml:space="preserve">
+    <value>Letter</value>
+  </data>
+  <data name="Gls_Landscape" xml:space="preserve">
+    <value>أفقي</value>
+  </data>
+  <data name="Gls_Margins" xml:space="preserve">
+    <value>الهوامش</value>
+  </data>
+  <data name="Gls_MarginValue" xml:space="preserve">
+    <value>{0} سم</value>
+  </data>
+  <data name="Gls_Font" xml:space="preserve">
+    <value>الخط</value>
+  </data>
+  <data name="Gls_FontSize" xml:space="preserve">
+    <value>حجم النص (نقاط)</value>
+  </data>
+  <data name="Gls_TermSize" xml:space="preserve">
+    <value>حجم المصطلح (نقاط)</value>
+  </data>
+  <data name="Gls_Colour" xml:space="preserve">
+    <value>لون العناوين والمصطلحات</value>
+  </data>
+  <data name="Gls_ColourBlue" xml:space="preserve">
+    <value>أزرق</value>
+  </data>
+  <data name="Gls_ColourTeal" xml:space="preserve">
+    <value>أزرق مخضر</value>
+  </data>
+  <data name="Gls_ColourOrange" xml:space="preserve">
+    <value>برتقالي</value>
+  </data>
+  <data name="Gls_ColourRed" xml:space="preserve">
+    <value>عنابي</value>
+  </data>
+  <data name="Gls_ColourGrey" xml:space="preserve">
+    <value>رمادي</value>
+  </data>
+  <data name="Gls_ColourBlack" xml:space="preserve">
+    <value>أسود</value>
+  </data>
+  <data name="Gls_Header" xml:space="preserve">
+    <value>العنوان والعميل أعلى كل صفحة</value>
+  </data>
+  <data name="Gls_PageNumbers" xml:space="preserve">
+    <value>أرقام الصفحات</value>
+  </data>
+  <data name="Gls_Preview" xml:space="preserve">
+    <value>المعاينة: الغلاف والمدخلات الأولى</value>
+  </data>
+  <data name="Gls_PreviewMore" xml:space="preserve">
+    <value>يتابع المستند ببقية المدخلات.</value>
+  </data>
+  <data name="Gls_PreviewNone" xml:space="preserve">
+    <value>لا مدخلات لعرضها بهذه الخيارات.</value>
+  </data>
+  <data name="Gls_Save" xml:space="preserve">
+    <value>حفظ .docx…</value>
+  </data>
+  <data name="Gls_OpenAfter" xml:space="preserve">
+    <value>فتحه بعد الحفظ</value>
+  </data>
+  <data name="Gls_SaveTitle" xml:space="preserve">
+    <value>حفظ مستند المسرد</value>
+  </data>
+  <data name="Gls_SaveFilter" xml:space="preserve">
+    <value>مستندات Word|*.docx</value>
+  </data>
+  <data name="Gls_Saving" xml:space="preserve">
+    <value>جارٍ كتابة المستند…</value>
+  </data>
+  <data name="Gls_Saved" xml:space="preserve">
+    <value>كُتب {0} من المدخلات في {1}.</value>
+  </data>
+  <data name="Gls_SaveFailed" xml:space="preserve">
+    <value>تعذّرت كتابة المستند. {0}</value>
+  </data>
+  <data name="Gls_WordContents" xml:space="preserve">
+    <value>المحتويات</value>
+  </data>
+  <data name="Gls_WordPage" xml:space="preserve">
+    <value>الصفحة {0}</value>
+  </data>
+  <data name="Gls_WordPreparedFor" xml:space="preserve">
+    <value>أُعدّ لـ {0}</value>
+  </data>
+  <data name="Gls_WordPreparedBy" xml:space="preserve">
+    <value>أعدّه {0}</value>
+  </data>
+  <data name="Gls_WordVersion" xml:space="preserve">
+    <value>الإصدار {0}</value>
+  </data>
+  <data name="Gls_WordForbidden" xml:space="preserve">
+    <value>(لا تستخدم)</value>
+  </data>
 </root>

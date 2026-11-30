@@ -28,7 +28,7 @@ public sealed class TermbasesWorkspace : ContentControl
         Actions = new TermbaseActions(termbases, status, () => UiKit.OwnerOf(this));
         Terms = new TermsPanel(termbases, Selection, settings, status);
         // Upload to Trados Cloud (#17) goes through the Cloud workspace, which the main window gives.
-        var tools = new TermbaseTools(EditDefinition, FindDuplicates, t => Actions.Compact(t), t => UploadToCloud?.Invoke(t), Import, Export, UpdateFromFile, CheckReadiness, CheckTranslation);
+        var tools = new TermbaseTools(EditDefinition, FindDuplicates, t => Actions.Compact(t), t => UploadToCloud?.Invoke(t), Import, Export, UpdateFromFile, CheckReadiness, CheckTranslation, Glossary);
         Details = new TermbaseDetailsPanel(termbases, Selection, Actions, tools);
         _settings = settings;
         _status = status;
@@ -183,6 +183,12 @@ public sealed class TermbasesWorkspace : ContentControl
         McpHub?.Invoke() is not { } hub ? null
         : new TranslationCheckWindow(t, hub, id => { Bring(_termsPanel); Terms.ShowEntry(t, id); }, _settings.BrowseSource, _settings.BrowseTarget)
         { Owner = UiKit.OwnerOf(this) };
+
+    /// <summary>Glossary document (#18): the Glossary document window for a termbase, beside the main window.</summary>
+    public void Glossary(OpenTermbase t) => GlossaryWindowFor(t).Show();
+
+    internal GlossaryWindow GlossaryWindowFor(OpenTermbase t) =>
+        new(t, _settings, _settings.BrowseSource, _settings.BrowseTarget) { Owner = UiKit.OwnerOf(this) };
 
     internal ReadinessWindow ReadinessWindowFor(OpenTermbase t) =>
         new(t,

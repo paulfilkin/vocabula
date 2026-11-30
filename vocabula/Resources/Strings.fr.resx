@@ -6421,4 +6421,253 @@ Continuer ?</value>
   <data name="Exm_FailedTitle" xml:space="preserve">
     <value>La recherche a échoué</value>
   </data>
+  <data name="Gls_Menu" xml:space="preserve">
+    <value>Document glossaire…</value>
+  </data>
+  <data name="Gls_MenuTip" xml:space="preserve">
+    <value>Crée un glossaire Word mis en forme de cette base terminologique, avec une page de garde, pour un client</value>
+  </data>
+  <data name="Gls_Title" xml:space="preserve">
+    <value>Document glossaire : {0}</value>
+  </data>
+  <data name="Gls_Heading" xml:space="preserve">
+    <value>Document glossaire</value>
+  </data>
+  <data name="Gls_Caption" xml:space="preserve">
+    <value>Un document Word de cette base terminologique, mis en page à votre choix, à remettre à un client. Les mises en page sont enregistrées sous un nom et peuvent servir pour d'autres bases terminologiques.</value>
+  </data>
+  <data name="Gls_SectionLayout" xml:space="preserve">
+    <value>Mise en page</value>
+  </data>
+  <data name="Gls_Layout" xml:space="preserve">
+    <value>Mises en page enregistrées</value>
+  </data>
+  <data name="Gls_LayoutName" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="Gls_SaveLayout" xml:space="preserve">
+    <value>Enregistrer la mise en page</value>
+  </data>
+  <data name="Gls_DeleteLayout" xml:space="preserve">
+    <value>Supprimer la mise en page</value>
+  </data>
+  <data name="Gls_NewLayoutName" xml:space="preserve">
+    <value>Ma mise en page de glossaire</value>
+  </data>
+  <data name="Gls_LayoutSaved" xml:space="preserve">
+    <value>Mise en page {0} enregistrée.</value>
+  </data>
+  <data name="Gls_DeleteQuestion" xml:space="preserve">
+    <value>Supprimer la mise en page {0} ?</value>
+  </data>
+  <data name="Gls_SectionCover" xml:space="preserve">
+    <value>Page de garde</value>
+  </data>
+  <data name="Gls_Cover" xml:space="preserve">
+    <value>Commencer par une page de garde</value>
+  </data>
+  <data name="Gls_DocTitle" xml:space="preserve">
+    <value>Titre</value>
+  </data>
+  <data name="Gls_Subtitle" xml:space="preserve">
+    <value>Sous-titre</value>
+  </data>
+  <data name="Gls_Customer" xml:space="preserve">
+    <value>Client</value>
+  </data>
+  <data name="Gls_PreparedByField" xml:space="preserve">
+    <value>Préparé par</value>
+  </data>
+  <data name="Gls_Date" xml:space="preserve">
+    <value>Date (vide pour aujourd'hui)</value>
+  </data>
+  <data name="Gls_VersionField" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Gls_Logo" xml:space="preserve">
+    <value>Logo ou image</value>
+  </data>
+  <data name="Gls_Browse" xml:space="preserve">
+    <value>Parcourir…</value>
+  </data>
+  <data name="Gls_LogoTitle" xml:space="preserve">
+    <value>Choisissez une image pour la page de garde</value>
+  </data>
+  <data name="Gls_LogoFilter" xml:space="preserve">
+    <value>Images|*.png;*.jpg;*.jpeg;*.gif;*.bmp</value>
+  </data>
+  <data name="Gls_Introduction" xml:space="preserve">
+    <value>Introduction (une ligne vide entre les paragraphes)</value>
+  </data>
+  <data name="Gls_SectionContent" xml:space="preserve">
+    <value>Contenu</value>
+  </data>
+  <data name="Gls_Entries" xml:space="preserve">
+    <value>Fiches</value>
+  </data>
+  <data name="Gls_SortBy" xml:space="preserve">
+    <value>Trier par</value>
+  </data>
+  <data name="Gls_Languages" xml:space="preserve">
+    <value>Langues</value>
+  </data>
+  <data name="Gls_Fields" xml:space="preserve">
+    <value>Champs, avec leurs libellés</value>
+  </data>
+  <data name="Gls_FieldLabel" xml:space="preserve">
+    <value>Libellé de {0}</value>
+  </data>
+  <data name="Gls_FieldLabelTip" xml:space="preserve">
+    <value>Le libellé affiché avant la valeur du champ ; vide pour aucun</value>
+  </data>
+  <data name="Gls_NoFields" xml:space="preserve">
+    <value>La base terminologique n'a pas de champs.</value>
+  </data>
+  <data name="Gls_LevelEntry" xml:space="preserve">
+    <value>fiche</value>
+  </data>
+  <data name="Gls_LevelLanguage" xml:space="preserve">
+    <value>langue</value>
+  </data>
+  <data name="Gls_LevelTerm" xml:space="preserve">
+    <value>terme</value>
+  </data>
+  <data name="Gls_Pictures" xml:space="preserve">
+    <value>Inclure les images</value>
+  </data>
+  <data name="Gls_Forbidden" xml:space="preserve">
+    <value>Termes interdits</value>
+  </data>
+  <data name="Gls_ForbiddenMark" xml:space="preserve">
+    <value>Les afficher barrés et signalés</value>
+  </data>
+  <data name="Gls_ForbiddenShow" xml:space="preserve">
+    <value>Les afficher comme les autres</value>
+  </data>
+  <data name="Gls_ForbiddenLeave" xml:space="preserve">
+    <value>Les omettre</value>
+  </data>
+  <data name="Gls_SectionArrangement" xml:space="preserve">
+    <value>Disposition</value>
+  </data>
+  <data name="Gls_Arrangement" xml:space="preserve">
+    <value>Fiches sous forme de</value>
+  </data>
+  <data name="Gls_Dictionary" xml:space="preserve">
+    <value>Dictionnaire : chaque fiche en bloc</value>
+  </data>
+  <data name="Gls_Table" xml:space="preserve">
+    <value>Tableau : une ligne par fiche</value>
+  </data>
+  <data name="Gls_Letters" xml:space="preserve">
+    <value>Titres par lettre (A, B, C…)</value>
+  </data>
+  <data name="Gls_LetterPage" xml:space="preserve">
+    <value>Chaque lettre sur une nouvelle page</value>
+  </data>
+  <data name="Gls_Contents" xml:space="preserve">
+    <value>Une table des matières</value>
+  </data>
+  <data name="Gls_SectionFormat" xml:space="preserve">
+    <value>Mise en forme</value>
+  </data>
+  <data name="Gls_PageSize" xml:space="preserve">
+    <value>Format de page</value>
+  </data>
+  <data name="Gls_Letter" xml:space="preserve">
+    <value>Lettre US</value>
+  </data>
+  <data name="Gls_Landscape" xml:space="preserve">
+    <value>Paysage</value>
+  </data>
+  <data name="Gls_Margins" xml:space="preserve">
+    <value>Marges</value>
+  </data>
+  <data name="Gls_MarginValue" xml:space="preserve">
+    <value>{0} cm</value>
+  </data>
+  <data name="Gls_Font" xml:space="preserve">
+    <value>Police</value>
+  </data>
+  <data name="Gls_FontSize" xml:space="preserve">
+    <value>Taille du texte (points)</value>
+  </data>
+  <data name="Gls_TermSize" xml:space="preserve">
+    <value>Taille des termes (points)</value>
+  </data>
+  <data name="Gls_Colour" xml:space="preserve">
+    <value>Couleur des titres et des termes</value>
+  </data>
+  <data name="Gls_ColourBlue" xml:space="preserve">
+    <value>Bleu</value>
+  </data>
+  <data name="Gls_ColourTeal" xml:space="preserve">
+    <value>Bleu canard</value>
+  </data>
+  <data name="Gls_ColourOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="Gls_ColourRed" xml:space="preserve">
+    <value>Bordeaux</value>
+  </data>
+  <data name="Gls_ColourGrey" xml:space="preserve">
+    <value>Gris</value>
+  </data>
+  <data name="Gls_ColourBlack" xml:space="preserve">
+    <value>Noir</value>
+  </data>
+  <data name="Gls_Header" xml:space="preserve">
+    <value>Titre et client en haut de chaque page</value>
+  </data>
+  <data name="Gls_PageNumbers" xml:space="preserve">
+    <value>Numéros de page</value>
+  </data>
+  <data name="Gls_Preview" xml:space="preserve">
+    <value>Aperçu : la page de garde et les premières fiches</value>
+  </data>
+  <data name="Gls_PreviewMore" xml:space="preserve">
+    <value>Le document continue avec les autres fiches.</value>
+  </data>
+  <data name="Gls_PreviewNone" xml:space="preserve">
+    <value>Aucune fiche à afficher avec ces choix.</value>
+  </data>
+  <data name="Gls_Save" xml:space="preserve">
+    <value>Enregistrer en .docx…</value>
+  </data>
+  <data name="Gls_OpenAfter" xml:space="preserve">
+    <value>L'ouvrir après l'enregistrement</value>
+  </data>
+  <data name="Gls_SaveTitle" xml:space="preserve">
+    <value>Enregistrer le document glossaire</value>
+  </data>
+  <data name="Gls_SaveFilter" xml:space="preserve">
+    <value>Documents Word|*.docx</value>
+  </data>
+  <data name="Gls_Saving" xml:space="preserve">
+    <value>Écriture du document…</value>
+  </data>
+  <data name="Gls_Saved" xml:space="preserve">
+    <value>{0} fiches écrites dans {1}.</value>
+  </data>
+  <data name="Gls_SaveFailed" xml:space="preserve">
+    <value>Le document n'a pas pu être écrit. {0}</value>
+  </data>
+  <data name="Gls_WordContents" xml:space="preserve">
+    <value>Sommaire</value>
+  </data>
+  <data name="Gls_WordPage" xml:space="preserve">
+    <value>Page {0}</value>
+  </data>
+  <data name="Gls_WordPreparedFor" xml:space="preserve">
+    <value>Préparé pour {0}</value>
+  </data>
+  <data name="Gls_WordPreparedBy" xml:space="preserve">
+    <value>Préparé par {0}</value>
+  </data>
+  <data name="Gls_WordVersion" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Gls_WordForbidden" xml:space="preserve">
+    <value>(à ne pas utiliser)</value>
+  </data>
 </root>

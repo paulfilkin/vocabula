@@ -6421,4 +6421,253 @@
   <data name="Exm_FailedTitle" xml:space="preserve">
     <value>查找失败</value>
   </data>
+  <data name="Gls_Menu" xml:space="preserve">
+    <value>术语表文档…</value>
+  </data>
+  <data name="Gls_MenuTip" xml:space="preserve">
+    <value>为客户用此术语库生成带封面、已排版的 Word 术语表</value>
+  </data>
+  <data name="Gls_Title" xml:space="preserve">
+    <value>术语表文档：{0}</value>
+  </data>
+  <data name="Gls_Heading" xml:space="preserve">
+    <value>术语表文档</value>
+  </data>
+  <data name="Gls_Caption" xml:space="preserve">
+    <value>按您选择的版式将此术语库生成 Word 文档，交给客户。版式按名称保存，可用于其他术语库。</value>
+  </data>
+  <data name="Gls_SectionLayout" xml:space="preserve">
+    <value>版式</value>
+  </data>
+  <data name="Gls_Layout" xml:space="preserve">
+    <value>已保存的版式</value>
+  </data>
+  <data name="Gls_LayoutName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Gls_SaveLayout" xml:space="preserve">
+    <value>保存版式</value>
+  </data>
+  <data name="Gls_DeleteLayout" xml:space="preserve">
+    <value>删除版式</value>
+  </data>
+  <data name="Gls_NewLayoutName" xml:space="preserve">
+    <value>我的术语表版式</value>
+  </data>
+  <data name="Gls_LayoutSaved" xml:space="preserve">
+    <value>已保存版式 {0}。</value>
+  </data>
+  <data name="Gls_DeleteQuestion" xml:space="preserve">
+    <value>删除版式 {0}？</value>
+  </data>
+  <data name="Gls_SectionCover" xml:space="preserve">
+    <value>封面</value>
+  </data>
+  <data name="Gls_Cover" xml:space="preserve">
+    <value>以封面开头</value>
+  </data>
+  <data name="Gls_DocTitle" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="Gls_Subtitle" xml:space="preserve">
+    <value>副标题</value>
+  </data>
+  <data name="Gls_Customer" xml:space="preserve">
+    <value>客户</value>
+  </data>
+  <data name="Gls_PreparedByField" xml:space="preserve">
+    <value>编制人</value>
+  </data>
+  <data name="Gls_Date" xml:space="preserve">
+    <value>日期（留空为今天）</value>
+  </data>
+  <data name="Gls_VersionField" xml:space="preserve">
+    <value>版本</value>
+  </data>
+  <data name="Gls_Logo" xml:space="preserve">
+    <value>徽标或图片</value>
+  </data>
+  <data name="Gls_Browse" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="Gls_LogoTitle" xml:space="preserve">
+    <value>选择封面图片</value>
+  </data>
+  <data name="Gls_LogoFilter" xml:space="preserve">
+    <value>图片|*.png;*.jpg;*.jpeg;*.gif;*.bmp</value>
+  </data>
+  <data name="Gls_Introduction" xml:space="preserve">
+    <value>简介（段落之间空一行）</value>
+  </data>
+  <data name="Gls_SectionContent" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Gls_Entries" xml:space="preserve">
+    <value>条目</value>
+  </data>
+  <data name="Gls_SortBy" xml:space="preserve">
+    <value>排序依据</value>
+  </data>
+  <data name="Gls_Languages" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Gls_Fields" xml:space="preserve">
+    <value>字段及其标签</value>
+  </data>
+  <data name="Gls_FieldLabel" xml:space="preserve">
+    <value>{0} 的标签</value>
+  </data>
+  <data name="Gls_FieldLabelTip" xml:space="preserve">
+    <value>显示在字段值前的标签；留空则不显示</value>
+  </data>
+  <data name="Gls_NoFields" xml:space="preserve">
+    <value>术语库没有字段。</value>
+  </data>
+  <data name="Gls_LevelEntry" xml:space="preserve">
+    <value>条目</value>
+  </data>
+  <data name="Gls_LevelLanguage" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Gls_LevelTerm" xml:space="preserve">
+    <value>术语</value>
+  </data>
+  <data name="Gls_Pictures" xml:space="preserve">
+    <value>包含图片</value>
+  </data>
+  <data name="Gls_Forbidden" xml:space="preserve">
+    <value>禁用术语</value>
+  </data>
+  <data name="Gls_ForbiddenMark" xml:space="preserve">
+    <value>加删除线并标注显示</value>
+  </data>
+  <data name="Gls_ForbiddenShow" xml:space="preserve">
+    <value>与其他术语一样显示</value>
+  </data>
+  <data name="Gls_ForbiddenLeave" xml:space="preserve">
+    <value>不包含</value>
+  </data>
+  <data name="Gls_SectionArrangement" xml:space="preserve">
+    <value>排列</value>
+  </data>
+  <data name="Gls_Arrangement" xml:space="preserve">
+    <value>条目形式</value>
+  </data>
+  <data name="Gls_Dictionary" xml:space="preserve">
+    <value>词典：每个条目为一块</value>
+  </data>
+  <data name="Gls_Table" xml:space="preserve">
+    <value>表格：每个条目一行</value>
+  </data>
+  <data name="Gls_Letters" xml:space="preserve">
+    <value>字母标题（A、B、C…）</value>
+  </data>
+  <data name="Gls_LetterPage" xml:space="preserve">
+    <value>每个字母另起一页</value>
+  </data>
+  <data name="Gls_Contents" xml:space="preserve">
+    <value>目录页</value>
+  </data>
+  <data name="Gls_SectionFormat" xml:space="preserve">
+    <value>格式</value>
+  </data>
+  <data name="Gls_PageSize" xml:space="preserve">
+    <value>页面大小</value>
+  </data>
+  <data name="Gls_Letter" xml:space="preserve">
+    <value>信纸</value>
+  </data>
+  <data name="Gls_Landscape" xml:space="preserve">
+    <value>横向</value>
+  </data>
+  <data name="Gls_Margins" xml:space="preserve">
+    <value>页边距</value>
+  </data>
+  <data name="Gls_MarginValue" xml:space="preserve">
+    <value>{0} 厘米</value>
+  </data>
+  <data name="Gls_Font" xml:space="preserve">
+    <value>字体</value>
+  </data>
+  <data name="Gls_FontSize" xml:space="preserve">
+    <value>文字大小（磅）</value>
+  </data>
+  <data name="Gls_TermSize" xml:space="preserve">
+    <value>术语大小（磅）</value>
+  </data>
+  <data name="Gls_Colour" xml:space="preserve">
+    <value>标题和术语颜色</value>
+  </data>
+  <data name="Gls_ColourBlue" xml:space="preserve">
+    <value>蓝色</value>
+  </data>
+  <data name="Gls_ColourTeal" xml:space="preserve">
+    <value>青色</value>
+  </data>
+  <data name="Gls_ColourOrange" xml:space="preserve">
+    <value>橙色</value>
+  </data>
+  <data name="Gls_ColourRed" xml:space="preserve">
+    <value>酒红色</value>
+  </data>
+  <data name="Gls_ColourGrey" xml:space="preserve">
+    <value>灰色</value>
+  </data>
+  <data name="Gls_ColourBlack" xml:space="preserve">
+    <value>黑色</value>
+  </data>
+  <data name="Gls_Header" xml:space="preserve">
+    <value>每页顶部显示标题和客户</value>
+  </data>
+  <data name="Gls_PageNumbers" xml:space="preserve">
+    <value>页码</value>
+  </data>
+  <data name="Gls_Preview" xml:space="preserve">
+    <value>预览：封面和前几个条目</value>
+  </data>
+  <data name="Gls_PreviewMore" xml:space="preserve">
+    <value>文档接着包含其余条目。</value>
+  </data>
+  <data name="Gls_PreviewNone" xml:space="preserve">
+    <value>按这些选项没有可显示的条目。</value>
+  </data>
+  <data name="Gls_Save" xml:space="preserve">
+    <value>保存 .docx…</value>
+  </data>
+  <data name="Gls_OpenAfter" xml:space="preserve">
+    <value>保存后打开</value>
+  </data>
+  <data name="Gls_SaveTitle" xml:space="preserve">
+    <value>保存术语表文档</value>
+  </data>
+  <data name="Gls_SaveFilter" xml:space="preserve">
+    <value>Word 文档|*.docx</value>
+  </data>
+  <data name="Gls_Saving" xml:space="preserve">
+    <value>正在写入文档…</value>
+  </data>
+  <data name="Gls_Saved" xml:space="preserve">
+    <value>已将 {0} 个条目写入 {1}。</value>
+  </data>
+  <data name="Gls_SaveFailed" xml:space="preserve">
+    <value>无法写入文档。{0}</value>
+  </data>
+  <data name="Gls_WordContents" xml:space="preserve">
+    <value>目录</value>
+  </data>
+  <data name="Gls_WordPage" xml:space="preserve">
+    <value>第 {0} 页</value>
+  </data>
+  <data name="Gls_WordPreparedFor" xml:space="preserve">
+    <value>为 {0} 编制</value>
+  </data>
+  <data name="Gls_WordPreparedBy" xml:space="preserve">
+    <value>编制人：{0}</value>
+  </data>
+  <data name="Gls_WordVersion" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="Gls_WordForbidden" xml:space="preserve">
+    <value>（禁用）</value>
+  </data>
 </root>

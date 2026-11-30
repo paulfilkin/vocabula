@@ -6421,4 +6421,253 @@
   <data name="Exm_FailedTitle" xml:space="preserve">
     <value>החיפוש נכשל</value>
   </data>
+  <data name="Gls_Menu" xml:space="preserve">
+    <value>מסמך מילון מונחים…</value>
+  </data>
+  <data name="Gls_MenuTip" xml:space="preserve">
+    <value>יוצר מילון מונחים מעוצב ב-Word ממאגר המונחים הזה, עם עמוד שער, עבור לקוח</value>
+  </data>
+  <data name="Gls_Title" xml:space="preserve">
+    <value>מסמך מילון מונחים: {0}</value>
+  </data>
+  <data name="Gls_Heading" xml:space="preserve">
+    <value>מסמך מילון מונחים</value>
+  </data>
+  <data name="Gls_Caption" xml:space="preserve">
+    <value>מסמך Word של מאגר המונחים הזה, בפריסה שתבחרו, למסירה ללקוח. פריסות נשמרות בשם ואפשר להשתמש בהן עם מאגרי מונחים אחרים.</value>
+  </data>
+  <data name="Gls_SectionLayout" xml:space="preserve">
+    <value>פריסה</value>
+  </data>
+  <data name="Gls_Layout" xml:space="preserve">
+    <value>פריסות שמורות</value>
+  </data>
+  <data name="Gls_LayoutName" xml:space="preserve">
+    <value>שם</value>
+  </data>
+  <data name="Gls_SaveLayout" xml:space="preserve">
+    <value>שמירת פריסה</value>
+  </data>
+  <data name="Gls_DeleteLayout" xml:space="preserve">
+    <value>מחיקת פריסה</value>
+  </data>
+  <data name="Gls_NewLayoutName" xml:space="preserve">
+    <value>פריסת מילון המונחים שלי</value>
+  </data>
+  <data name="Gls_LayoutSaved" xml:space="preserve">
+    <value>הפריסה {0} נשמרה.</value>
+  </data>
+  <data name="Gls_DeleteQuestion" xml:space="preserve">
+    <value>למחוק את הפריסה {0}?</value>
+  </data>
+  <data name="Gls_SectionCover" xml:space="preserve">
+    <value>עמוד שער</value>
+  </data>
+  <data name="Gls_Cover" xml:space="preserve">
+    <value>להתחיל בעמוד שער</value>
+  </data>
+  <data name="Gls_DocTitle" xml:space="preserve">
+    <value>כותרת</value>
+  </data>
+  <data name="Gls_Subtitle" xml:space="preserve">
+    <value>כותרת משנה</value>
+  </data>
+  <data name="Gls_Customer" xml:space="preserve">
+    <value>לקוח</value>
+  </data>
+  <data name="Gls_PreparedByField" xml:space="preserve">
+    <value>הוכן על ידי</value>
+  </data>
+  <data name="Gls_Date" xml:space="preserve">
+    <value>תאריך (ריק להיום)</value>
+  </data>
+  <data name="Gls_VersionField" xml:space="preserve">
+    <value>גרסה</value>
+  </data>
+  <data name="Gls_Logo" xml:space="preserve">
+    <value>לוגו או תמונה</value>
+  </data>
+  <data name="Gls_Browse" xml:space="preserve">
+    <value>עיון…</value>
+  </data>
+  <data name="Gls_LogoTitle" xml:space="preserve">
+    <value>בחירת תמונה לעמוד השער</value>
+  </data>
+  <data name="Gls_LogoFilter" xml:space="preserve">
+    <value>תמונות|*.png;*.jpg;*.jpeg;*.gif;*.bmp</value>
+  </data>
+  <data name="Gls_Introduction" xml:space="preserve">
+    <value>מבוא (שורה ריקה בין פסקאות)</value>
+  </data>
+  <data name="Gls_SectionContent" xml:space="preserve">
+    <value>תוכן</value>
+  </data>
+  <data name="Gls_Entries" xml:space="preserve">
+    <value>ערכים</value>
+  </data>
+  <data name="Gls_SortBy" xml:space="preserve">
+    <value>מיון לפי</value>
+  </data>
+  <data name="Gls_Languages" xml:space="preserve">
+    <value>שפות</value>
+  </data>
+  <data name="Gls_Fields" xml:space="preserve">
+    <value>שדות, עם התוויות שלהם</value>
+  </data>
+  <data name="Gls_FieldLabel" xml:space="preserve">
+    <value>תווית עבור {0}</value>
+  </data>
+  <data name="Gls_FieldLabelTip" xml:space="preserve">
+    <value>התווית שמוצגת לפני ערך השדה; ריק ללא תווית</value>
+  </data>
+  <data name="Gls_NoFields" xml:space="preserve">
+    <value>אין שדות במאגר המונחים.</value>
+  </data>
+  <data name="Gls_LevelEntry" xml:space="preserve">
+    <value>ערך</value>
+  </data>
+  <data name="Gls_LevelLanguage" xml:space="preserve">
+    <value>שפה</value>
+  </data>
+  <data name="Gls_LevelTerm" xml:space="preserve">
+    <value>מונח</value>
+  </data>
+  <data name="Gls_Pictures" xml:space="preserve">
+    <value>לכלול תמונות</value>
+  </data>
+  <data name="Gls_Forbidden" xml:space="preserve">
+    <value>מונחים אסורים</value>
+  </data>
+  <data name="Gls_ForbiddenMark" xml:space="preserve">
+    <value>להציג אותם עם קו חוצה וסימון</value>
+  </data>
+  <data name="Gls_ForbiddenShow" xml:space="preserve">
+    <value>להציג אותם כמו את האחרים</value>
+  </data>
+  <data name="Gls_ForbiddenLeave" xml:space="preserve">
+    <value>להשמיט אותם</value>
+  </data>
+  <data name="Gls_SectionArrangement" xml:space="preserve">
+    <value>סידור</value>
+  </data>
+  <data name="Gls_Arrangement" xml:space="preserve">
+    <value>ערכים כ</value>
+  </data>
+  <data name="Gls_Dictionary" xml:space="preserve">
+    <value>מילון: כל ערך כגוש</value>
+  </data>
+  <data name="Gls_Table" xml:space="preserve">
+    <value>טבלה: שורה לכל ערך</value>
+  </data>
+  <data name="Gls_Letters" xml:space="preserve">
+    <value>כותרות אותיות (A, B, C…)</value>
+  </data>
+  <data name="Gls_LetterPage" xml:space="preserve">
+    <value>כל אות בעמוד חדש</value>
+  </data>
+  <data name="Gls_Contents" xml:space="preserve">
+    <value>עמוד תוכן עניינים</value>
+  </data>
+  <data name="Gls_SectionFormat" xml:space="preserve">
+    <value>עיצוב</value>
+  </data>
+  <data name="Gls_PageSize" xml:space="preserve">
+    <value>גודל עמוד</value>
+  </data>
+  <data name="Gls_Letter" xml:space="preserve">
+    <value>Letter</value>
+  </data>
+  <data name="Gls_Landscape" xml:space="preserve">
+    <value>לרוחב</value>
+  </data>
+  <data name="Gls_Margins" xml:space="preserve">
+    <value>שוליים</value>
+  </data>
+  <data name="Gls_MarginValue" xml:space="preserve">
+    <value>{0} ס"מ</value>
+  </data>
+  <data name="Gls_Font" xml:space="preserve">
+    <value>גופן</value>
+  </data>
+  <data name="Gls_FontSize" xml:space="preserve">
+    <value>גודל טקסט (נקודות)</value>
+  </data>
+  <data name="Gls_TermSize" xml:space="preserve">
+    <value>גודל מונח (נקודות)</value>
+  </data>
+  <data name="Gls_Colour" xml:space="preserve">
+    <value>צבע הכותרות והמונחים</value>
+  </data>
+  <data name="Gls_ColourBlue" xml:space="preserve">
+    <value>כחול</value>
+  </data>
+  <data name="Gls_ColourTeal" xml:space="preserve">
+    <value>ירוק-כחלחל</value>
+  </data>
+  <data name="Gls_ColourOrange" xml:space="preserve">
+    <value>כתום</value>
+  </data>
+  <data name="Gls_ColourRed" xml:space="preserve">
+    <value>בורדו</value>
+  </data>
+  <data name="Gls_ColourGrey" xml:space="preserve">
+    <value>אפור</value>
+  </data>
+  <data name="Gls_ColourBlack" xml:space="preserve">
+    <value>שחור</value>
+  </data>
+  <data name="Gls_Header" xml:space="preserve">
+    <value>כותרת ולקוח בראש כל עמוד</value>
+  </data>
+  <data name="Gls_PageNumbers" xml:space="preserve">
+    <value>מספרי עמודים</value>
+  </data>
+  <data name="Gls_Preview" xml:space="preserve">
+    <value>תצוגה מקדימה: עמוד השער והערכים הראשונים</value>
+  </data>
+  <data name="Gls_PreviewMore" xml:space="preserve">
+    <value>המסמך ממשיך עם שאר הערכים.</value>
+  </data>
+  <data name="Gls_PreviewNone" xml:space="preserve">
+    <value>אין ערכים להצגה עם הבחירות האלה.</value>
+  </data>
+  <data name="Gls_Save" xml:space="preserve">
+    <value>שמירת ‎.docx…</value>
+  </data>
+  <data name="Gls_OpenAfter" xml:space="preserve">
+    <value>לפתוח לאחר השמירה</value>
+  </data>
+  <data name="Gls_SaveTitle" xml:space="preserve">
+    <value>שמירת מסמך מילון המונחים</value>
+  </data>
+  <data name="Gls_SaveFilter" xml:space="preserve">
+    <value>מסמכי Word|*.docx</value>
+  </data>
+  <data name="Gls_Saving" xml:space="preserve">
+    <value>כותב את המסמך…</value>
+  </data>
+  <data name="Gls_Saved" xml:space="preserve">
+    <value>{0} ערכים נכתבו ל-{1}.</value>
+  </data>
+  <data name="Gls_SaveFailed" xml:space="preserve">
+    <value>לא ניתן היה לכתוב את המסמך. {0}</value>
+  </data>
+  <data name="Gls_WordContents" xml:space="preserve">
+    <value>תוכן עניינים</value>
+  </data>
+  <data name="Gls_WordPage" xml:space="preserve">
+    <value>עמוד {0}</value>
+  </data>
+  <data name="Gls_WordPreparedFor" xml:space="preserve">
+    <value>הוכן עבור {0}</value>
+  </data>
+  <data name="Gls_WordPreparedBy" xml:space="preserve">
+    <value>הוכן על ידי {0}</value>
+  </data>
+  <data name="Gls_WordVersion" xml:space="preserve">
+    <value>גרסה {0}</value>
+  </data>
+  <data name="Gls_WordForbidden" xml:space="preserve">
+    <value>(לא להשתמש)</value>
+  </data>
 </root>
