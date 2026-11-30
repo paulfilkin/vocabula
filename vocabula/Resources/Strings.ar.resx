@@ -6316,4 +6316,109 @@
   <data name="Tc_ForbiddenUsed" xml:space="preserve">
     <value>استُخدم مصطلح ممنوع: {0}</value>
   </data>
+  <data name="Exm_Menu" xml:space="preserve">
+    <value>البحث في ذاكرة ترجمة…</value>
+  </data>
+  <data name="Exm_MenuTip" xml:space="preserve">
+    <value>يبحث عن المرشحات المختارة، أو التي لا ترجمة لها، في ذاكرة ترجمة على أحد خوادم MCP لديك، ويجد ترجماتها في التطابقات</value>
+  </data>
+  <data name="Exm_NoTarget" xml:space="preserve">
+    <value>اختر أولًا لغة هدف في لوحة المصادر. للمستندات، يمكن اختيار لغات قاعدة المصطلحات المختارة.</value>
+  </data>
+  <data name="Exm_NoRows" xml:space="preserve">
+    <value>لكل مرشح ترجمة. اختر المرشحات التي تريد البحث عنها.</value>
+  </data>
+  <data name="Exm_Done" xml:space="preserve">
+    <value>ذاكرة الترجمة: قُبل {0} من {1} من التطابقات من {2} من الاستدعاءات؛ أصبح لـ {3} من {4} من المرشحات ترجمة.</value>
+  </data>
+  <data name="Exm_Unread" xml:space="preserve">
+    <value>تعذّرت قراءة {0} من الإجابات كتطابقات.</value>
+  </data>
+  <data name="Exm_Failed" xml:space="preserve">
+    <value>فشل {0} من الاستدعاءات: {1}</value>
+  </data>
+  <data name="Ex_MemoryMatches" xml:space="preserve">
+    <value>تطابقات ذاكرة الترجمة ({0:N0})</value>
+  </data>
+  <data name="Ex_MemoryPlace" xml:space="preserve">
+    <value>ذاكرة الترجمة، {0}</value>
+  </data>
+  <data name="Ex_MemoryPlaceNoScore" xml:space="preserve">
+    <value>ذاكرة الترجمة</value>
+  </data>
+  <data name="Ex_FoundMemory" xml:space="preserve">
+    <value>ذاكرة الترجمة</value>
+  </data>
+  <data name="Exm_Title" xml:space="preserve">
+    <value>البحث في ذاكرة ترجمة</value>
+  </data>
+  <data name="Exm_Heading" xml:space="preserve">
+    <value>تطابقات ذاكرة الترجمة</value>
+  </data>
+  <data name="Exm_Caption" xml:space="preserve">
+    <value>تُرسل حتى ثلاثة مقاطع من كل من المرشحات الـ {0} إلى أداة بحث في ذاكرة الترجمة ({1}). تُضاف التطابقات ذات الدرجة الكافية التي تحتوي المرشح إلى الاستخراج وتُقرن كما يُقرن ملف ثنائي اللغة.</value>
+  </data>
+  <data name="Exm_Tool" xml:space="preserve">
+    <value>أداة البحث</value>
+  </data>
+  <data name="Exm_Other" xml:space="preserve">
+    <value>إعدادات أخرى (JSON)</value>
+  </data>
+  <data name="Exm_OtherHint" xml:space="preserve">
+    <value>تُرسل مع كل استدعاء، مثل ذاكرة الترجمة المراد البحث فيها.</value>
+  </data>
+  <data name="Exm_OtherRequired" xml:space="preserve">
+    <value>تحتاج الأداة أيضًا إلى: {0}. أدخلها هنا، مثل {{"name": "value"}}.</value>
+  </data>
+  <data name="Exm_OtherBadTitle" xml:space="preserve">
+    <value>تعذّرت قراءة الإعدادات الأخرى</value>
+  </data>
+  <data name="Exm_OtherBad" xml:space="preserve">
+    <value>يجب أن تكون الإعدادات الأخرى كائن JSON، مثل {"memory": "Legal EN-DE"}.</value>
+  </data>
+  <data name="Exm_Score" xml:space="preserve">
+    <value>أدنى درجة</value>
+  </data>
+  <data name="Exm_ScoreValue" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Exm_UseModel" xml:space="preserve">
+    <value>ثم دع نموذج الذكاء الاصطناعي يستخرج الترجمات</value>
+  </data>
+  <data name="Exm_UseModelTip" xml:space="preserve">
+    <value>يجد نموذج الذكاء الاصطناعي ترجمة كل مرشح في تطابقاته كما في ملف ثنائي اللغة. وتكلفته مثل خطوات النموذج الأخرى.</value>
+  </data>
+  <data name="Exm_StartTitle" xml:space="preserve">
+    <value>اختر أداة بحث</value>
+  </data>
+  <data name="Exm_NoTools" xml:space="preserve">
+    <value>لا يملك أي خادم MCP متصل أداة تقبل نصًا. أعدّ خدمة ذاكرة ترجمة في الإعدادات › خوادم MCP.</value>
+  </data>
+  <data name="Exm_NothingTitle" xml:space="preserve">
+    <value>لا شيء للبحث عنه</value>
+  </data>
+  <data name="Exm_Nothing" xml:space="preserve">
+    <value>لا مقاطع خاصة بالمرشحات لإرسالها.</value>
+  </data>
+  <data name="Exm_PreviewLine" xml:space="preserve">
+    <value>{0} من المرشحات و{1} من المقاطع، في {2} من الاستدعاءات و{3} من الأحرف، إلى {4} › {5}.</value>
+  </data>
+  <data name="Exm_LookUp" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Exm_FirstCall" xml:space="preserve">
+    <value>الاستدعاء الأول:</value>
+  </data>
+  <data name="Exm_LookingUp" xml:space="preserve">
+    <value>جارٍ البحث…</value>
+  </data>
+  <data name="Exm_LookingUpCount" xml:space="preserve">
+    <value>جارٍ البحث: الاستدعاء {0} من {1}…</value>
+  </data>
+  <data name="Exm_Cancelled" xml:space="preserve">
+    <value>أُلغي. لم يُضف شيء.</value>
+  </data>
+  <data name="Exm_FailedTitle" xml:space="preserve">
+    <value>فشل البحث</value>
+  </data>
 </root>

@@ -6343,4 +6343,109 @@ Go ahead?</value>
   <data name="Tc_ForbiddenUsed" xml:space="preserve">
     <value>Forbidden term used: {0}</value>
   </data>
+  <data name="Exm_Menu" xml:space="preserve">
+    <value>Look up in a translation memory…</value>
+  </data>
+  <data name="Exm_MenuTip" xml:space="preserve">
+    <value>Looks the chosen candidates, or those without a translation, up in a translation memory on one of your MCP servers, and finds their translations in the matches</value>
+  </data>
+  <data name="Exm_NoTarget" xml:space="preserve">
+    <value>Choose a target language in the Sources panel first. For documents, the chosen termbase's languages can be chosen.</value>
+  </data>
+  <data name="Exm_NoRows" xml:space="preserve">
+    <value>Every candidate has a translation. Choose the candidates to look up.</value>
+  </data>
+  <data name="Exm_Done" xml:space="preserve">
+    <value>Translation memory: {0} of {1} matches accepted from {2} calls; {3} of {4} candidates now have a translation.</value>
+  </data>
+  <data name="Exm_Unread" xml:space="preserve">
+    <value>{0} answers couldn't be read as matches.</value>
+  </data>
+  <data name="Exm_Failed" xml:space="preserve">
+    <value>{0} calls failed: {1}</value>
+  </data>
+  <data name="Ex_MemoryMatches" xml:space="preserve">
+    <value>Translation memory matches ({0:N0})</value>
+  </data>
+  <data name="Ex_MemoryPlace" xml:space="preserve">
+    <value>Translation memory, {0}</value>
+  </data>
+  <data name="Ex_MemoryPlaceNoScore" xml:space="preserve">
+    <value>Translation memory</value>
+  </data>
+  <data name="Ex_FoundMemory" xml:space="preserve">
+    <value>Translation memory</value>
+  </data>
+  <data name="Exm_Title" xml:space="preserve">
+    <value>Look up in a translation memory</value>
+  </data>
+  <data name="Exm_Heading" xml:space="preserve">
+    <value>Translation memory matches</value>
+  </data>
+  <data name="Exm_Caption" xml:space="preserve">
+    <value>Up to three segments of each of the {0} candidates go to a translation memory lookup tool ({1}). Matches that score enough and hold the candidate are added to the extraction and paired as a bilingual file is.</value>
+  </data>
+  <data name="Exm_Tool" xml:space="preserve">
+    <value>Lookup tool</value>
+  </data>
+  <data name="Exm_Other" xml:space="preserve">
+    <value>Other settings (JSON)</value>
+  </data>
+  <data name="Exm_OtherHint" xml:space="preserve">
+    <value>Sent with every call, such as the translation memory to search.</value>
+  </data>
+  <data name="Exm_OtherRequired" xml:space="preserve">
+    <value>The tool also needs: {0}. Give them here, such as {{"name": "value"}}.</value>
+  </data>
+  <data name="Exm_OtherBadTitle" xml:space="preserve">
+    <value>Other settings can't be read</value>
+  </data>
+  <data name="Exm_OtherBad" xml:space="preserve">
+    <value>Other settings must be a JSON object, such as {"memory": "Legal EN-DE"}.</value>
+  </data>
+  <data name="Exm_Score" xml:space="preserve">
+    <value>Lowest score</value>
+  </data>
+  <data name="Exm_ScoreValue" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Exm_UseModel" xml:space="preserve">
+    <value>Then have the AI model pick the translations out</value>
+  </data>
+  <data name="Exm_UseModelTip" xml:space="preserve">
+    <value>The AI model finds each candidate's translation in its matches, as it does in a bilingual file. It costs as the model's other steps do.</value>
+  </data>
+  <data name="Exm_StartTitle" xml:space="preserve">
+    <value>Choose a lookup tool</value>
+  </data>
+  <data name="Exm_NoTools" xml:space="preserve">
+    <value>No connected MCP server has a tool that takes a text. Set up a translation memory service in Settings › MCP servers.</value>
+  </data>
+  <data name="Exm_NothingTitle" xml:space="preserve">
+    <value>Nothing to look up</value>
+  </data>
+  <data name="Exm_Nothing" xml:space="preserve">
+    <value>The candidates have no segments of their own to send.</value>
+  </data>
+  <data name="Exm_PreviewLine" xml:space="preserve">
+    <value>{0} candidates, {1} segments, in {2} calls and {3} characters, to {4} › {5}.</value>
+  </data>
+  <data name="Exm_LookUp" xml:space="preserve">
+    <value>Look up</value>
+  </data>
+  <data name="Exm_FirstCall" xml:space="preserve">
+    <value>The first call:</value>
+  </data>
+  <data name="Exm_LookingUp" xml:space="preserve">
+    <value>Looking up…</value>
+  </data>
+  <data name="Exm_LookingUpCount" xml:space="preserve">
+    <value>Looking up: call {0} of {1}…</value>
+  </data>
+  <data name="Exm_Cancelled" xml:space="preserve">
+    <value>Cancelled. Nothing was added.</value>
+  </data>
+  <data name="Exm_FailedTitle" xml:space="preserve">
+    <value>The lookup failed</value>
+  </data>
 </root>

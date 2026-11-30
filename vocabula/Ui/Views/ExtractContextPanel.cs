@@ -72,7 +72,7 @@ public sealed class ExtractContextPanel : ContentControl
                 System.Windows.Automation.AutomationProperties.SetName(use, string.Format(Strings.Ex_UseTranslationName, s.Entry));
                 DockPanel.SetDock(use, Dock.Right);
                 line.Children.Add(use);
-                var method = s.Methods switch
+                var method = s.Methods.HasFlag(CandidateMethods.Memory) ? Strings.Ex_FoundMemory : s.Methods switch
                 {
                     CandidateMethods.Model => Strings.Ex_FoundModel,
                     CandidateMethods.Statistics => Strings.Ex_FoundStatistics,
@@ -132,10 +132,32 @@ public sealed class ExtractContextPanel : ContentControl
         }
         if (segments.Count > MaxSegments)
             _page.Children.Add(Line(string.Format(CultureInfo.CurrentCulture, Strings.Ex_MoreSegments, segments.Count - MaxSegments), "Muted"));
+
+        // Translation memory matches the term was paired on (#64), its translation marked.
+        var matches = row.Pairing?.PairedSegments.Where(s => s < session.Segments.Count && MemoryLookup.IsMatch(session.Segments[s])).ToList() ?? [];
+        if (matches.Count == 0) return;
+        _page.Children.Add(Heading(string.Format(CultureInfo.CurrentCulture, Strings.Ex_MemoryMatches, matches.Count)));
+        foreach (var index in matches.Take(MaxSegments))
+        {
+            var segment = session.Segments[index];
+            var card = new Border { BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(0, 6, 0, 6) }.Themed(Border.BorderBrushProperty, "Border");
+            var stack = new StackPanel();
+            stack.Children.Add(new TextBlock { Text = Place(segment), FontSize = 11.5, TextTrimming = TextTrimming.CharacterEllipsis }.Themed(TextBlock.ForegroundProperty, "Muted").LeftToRight());
+            stack.Children.Add(Marked(segment.Source, []).InDirection(source));
+            var taken = chosen?.FirstOrDefault(c => c.Value.Contains(index)).Key;
+            var spans = taken is null ? [] : taken.Forms.SelectMany(f => Occurrences(segment.Target ?? "", f.Form)).ToList();
+            var block = Marked(segment.Target ?? "", spans).InDirection(target);
+            block.Margin = new Thickness(0, 3, 0, 0);
+            stack.Children.Add(block);
+            card.Child = stack;
+            _page.Children.Add(card);
+        }
     }
 
     /// <summary>Where a segment is: its document and place in it.</summary>
-    private static string Place(SourceSegment segment) => string.Format(CultureInfo.CurrentCulture, Strings.Ex_SegmentPlace, segment.Document, segment.Location);
+    private static string Place(SourceSegment segment) => MemoryLookup.IsMatch(segment)
+        ? (segment.Location.Length > 0 ? string.Format(CultureInfo.CurrentCulture, Strings.Ex_MemoryPlace, segment.Location) : Strings.Ex_MemoryPlaceNoScore)
+        : string.Format(CultureInfo.CurrentCulture, Strings.Ex_SegmentPlace, segment.Document, segment.Location);
 
     private static IEnumerable<(int Start, int Length)> Occurrences(string text, string form)
     {

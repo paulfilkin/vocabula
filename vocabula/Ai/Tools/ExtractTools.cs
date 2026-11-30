@@ -230,7 +230,7 @@ public sealed class ExtractTools(ITermHost terms, IExtractHost host)
                     ["translation"] = s.Entry,
                     ["log_dice"] = s.LogDice is { } d ? Math.Round(d, 1) : null,
                     ["segments"] = s.Segments.Count,
-                    ["found_by"] = s.Methods switch { CandidateMethods.Model => "model", CandidateMethods.Statistics => "statistics", _ => "both" },
+                    ["found_by"] = s.Methods.HasFlag(CandidateMethods.Memory) ? "translation_memory" : s.Methods switch { CandidateMethods.Model => "model", CandidateMethods.Statistics => "statistics", _ => "both" },
                     ["preferred"] = s == p.Preferred,
                 }).ToArray());
                 json["segments_without_translation"] = p.Unmatched.Count;

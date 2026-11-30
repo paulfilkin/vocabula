@@ -433,8 +433,14 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         Fill(_source, sources, Session.SourceLanguage, null);
         Session.SourceLanguage = (_source.SelectedItem as ComboBoxItem)?.Tag as string;
         var targets = Session.TargetLanguages.ToList();
+        var fromSources = targets.FirstOrDefault();
+        // Documents have no targets: the termbase's other languages can be the target, for translation memory
+        // lookups (#64); none is chosen for them unless chosen.
+        if (Session.Sources.Any(s => s.Kind == SourceKind.Document) && Session.Termbase is { } termbase)
+            targets.AddRange(termbase.Indexes.Select(i => i.Locale)
+                .Where(l => !targets.Contains(l, StringComparer.OrdinalIgnoreCase) && !string.Equals(l, Session.SourceLanguage, StringComparison.OrdinalIgnoreCase)));
         if (Session.Rows.Count > 0 && Session.TargetLanguage is { } keptTarget && !targets.Contains(keptTarget, StringComparer.OrdinalIgnoreCase)) targets.Insert(0, keptTarget);
-        Fill(_target, targets, Session.TargetLanguage ?? (_singleChosen ? null : targets.FirstOrDefault()), Strings.Ex_NoTarget);
+        Fill(_target, targets, Session.TargetLanguage ?? (_singleChosen ? null : fromSources), Strings.Ex_NoTarget);
         Session.TargetLanguage = (_target.SelectedItem as ComboBoxItem)?.Tag as string;
         _quiet = false;
         ShowLanguagesSummary();

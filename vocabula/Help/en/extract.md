@@ -36,7 +36,7 @@ The Trados Studio projects list leaves out the Trados Cloud projects Studio show
 
 ### 2 Languages and termbase
 
-Choose the **Source language**, and a **Target language** to find translations, or **None** for terms in one language.  A document has no language of its own, so its source language comes from the termbase.  The **Termbase** starts as the one chosen in the Termbases workspace: terms already in it are marked, and accepted terms are added to it.  With no termbase chosen, the step says so and offers **Open termbase…** and **New termbase…**; a new termbase starts with the languages of your projects and memories.
+Choose the **Source language**, and a **Target language** to find translations, or **None** for terms in one language.  A document has no language of its own, so its source language comes from the termbase; its target language can come from the termbase too, for [translation memory matches](#translation-memory-matches).  The **Termbase** starts as the one chosen in the Termbases workspace: terms already in it are marked, and accepted terms are added to it.  With no termbase chosen, the step says so and offers **Open termbase…** and **New termbase…**; a new termbase starts with the languages of your projects and memories.
 
 The sources are read before you run: if nothing can be read in the source language, the line above **Run** says so and **Run** stays unavailable, so nothing is sent to an AI model.
 
@@ -93,6 +93,24 @@ The list shows each candidate's review state, term, translation, occurrences, th
 | Stop words… | Opens the source language's [stop words](#stop-words). |
 
 The AI model commands show their estimate and ask before they send anything.
+
+## Translation memory matches
+
+A translation memory matches whole sentences, not terms on their own, so vocabula sends the sentences a candidate occurs in.  **Look up in a translation memory…** in the Candidates panel looks up the candidates chosen, or, with none chosen, every candidate without a translation that isn't rejected.  It needs a target language, and a translation memory lookup tool on one of your MCP servers (Settings › MCP servers; see [The Assistant](assistant.md#mcp-servers)).
+
+In the window:
+
+- **Lookup tool**: the tools of your connected servers that take a text, those that look up a memory first.
+- **Text goes in**, **Source language goes in** and **Target language goes in**, and **Language codes**: which of the tool's settings take the text and the languages, guessed from its description, as in the [Translation check](translation-check.md).
+- **Other settings (JSON)**: sent with every call, such as the memory to search.  When the tool needs settings vocabula can't fill, the line under the box names them.
+- **Lowest score**: matches scoring less are left out.  A match without a score counts.
+- **Then have the AI model pick the translations out**: with an AI model set up, it finds each candidate's translation in its matches, as it does in a bilingual file, at the usual cost.
+
+**Prepare** shows what will be sent: up to three different segments of each candidate, how many calls and characters, and the first call's settings.  The service may count the calls against its limits or credits.  **Look up** sends them; **Cancel** stops.
+
+A match is kept when it holds the candidate (in any of its forms) and scores enough.  Kept matches are added to the extraction as segments of their own, and the candidates are paired on them as on a bilingual file: a candidate with two or more matches gets translations by statistics, and the AI model, when chosen, checks and adds to them.  Translations found this way say **Translation memory**, and the matches are listed in Context.  The status bar says how many matches were kept and how many candidates now have a translation.  A candidate keeps the translation it had when the matches give it none.
+
+The matches are saved with the extraction.  Running the extraction again starts without them.
 
 ## Context
 

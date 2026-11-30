@@ -104,7 +104,8 @@ Command line: `--workspace <Termbases|Convert|Extract|Cloud>`, `--theme <light|d
 `--entry-view terms|termfields|full` and `--entry-fields above|below|beside|off` its entry's layout.
 `--export-help <folder>` writes the help pages as HTML and exits.  `--definition new|multilingual|edit` opens the New termbase window or the chosen termbase's definition, `--batch change|pattern|delete` the Batch window with an example sentence, `--duplicates groups|merge` the Duplicates window, `--readiness` the Ready for AI translation window, `--translation-check` the Translation check window, `--filter edit|list` the Filter window or a filter chosen in the Terms panel, `--input-model edit|new` the Input model window or a new entry started from an example model, `--import <file>` the Import window with that file compared, `--update <file>` the Update from file window with that file compared and `--export [xml|excel|csv|txt|tbx3basic|tbx3min|tbx3core|tbx2basic|tbx2|tbx2002|utx|tmx]` the Export window, and `--extract <file>` (with `--source <code>` and
 `--extract-select <term>`) the Extract workspace with that source run by statistics, `--extract-add studio|cloud|files`
-its Add sources window on that tab, `--extract-stop-words` (with `--extract`) its Stop words window, and
+its Add sources window on that tab, `--extract-stop-words` (with `--extract`) its Stop words window, `--extract-memory` (with `--extract`) its translation
+memory lookup window, and
 `--extract-open <file>` the Extract workspace with that extraction opened, and `--convert <file>` (again for more) the
 Convert workspace with those files converted (`--convert-merge <language>` merged by a term in it, `--convert-filter
 <text>` filtered), for check pictures and reports.  `--zoom 200` zooms for one run (not saved).  `--high-contrast` uses the high-contrast palette for one run.

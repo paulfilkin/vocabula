@@ -172,10 +172,11 @@ public static class TermPairing
 
     /// <summary>
     /// Pairs the candidates, found in <paramref name="segments"/> (their occurrences index that list), with target
-    /// suggestions, in the order given.
+    /// suggestions, in the order given.  <paramref name="alsoIn"/> gives a candidate's other segments, such as its
+    /// translation memory matches (#64).
     /// </summary>
     public static List<CandidatePairing> Pair(IReadOnlyList<SourceSegment> segments, IReadOnlyList<TermCandidate> candidates,
-        CultureInfo target, PairingOptions? options = null, CancellationToken cancel = default)
+        CultureInfo target, PairingOptions? options = null, CancellationToken cancel = default, Func<TermCandidate, IEnumerable<int>>? alsoIn = null)
     {
         options ??= new PairingOptions();
         var minShared = Math.Max(1, options.MinCooccurrences);
@@ -189,7 +190,8 @@ public static class TermPairing
         Parallel.For(0, candidates.Count, new ParallelOptions { CancellationToken = cancel }, c =>
         {
             var candidate = candidates[c];
-            var paired = candidate.Occurrences.Select(o => o.Segment).Where(s => s < counts.Length && counts[s]).Distinct().Order().ToList();
+            var paired = candidate.Occurrences.Select(o => o.Segment).Concat(alsoIn?.Invoke(candidate) ?? [])
+                .Where(s => s >= 0 && s < counts.Length && counts[s]).Distinct().Order().ToList();
             result[c] = new CandidatePairing(candidate, paired,
                 paired.Count < minShared ? [] : Suggest(paired, side, texts, options.MaxSuggestions, minShared, preferLonger), minShared);
         });
