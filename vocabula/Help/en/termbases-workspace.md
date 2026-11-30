@@ -4,7 +4,7 @@ The workspace has three panels side by side: **Termbases**, **Terms** and **Term
 
 ## The Termbases panel
 
-One row for each open termbase: its name, its number of entries, ".sdltb" for an `.sdltb`, and "Not saved" when its working copy has changes not yet saved.  The plus button in the header makes a new termbase (see [New termbases and termbase definitions](termbase-definition.md)) and the folder button opens termbases; the close button on a row closes that termbase.  Right-click a row for Show termbase details, Termbase definition…, Find duplicates…, Compact…, Import…, Export…, Upload to Trados Cloud… and Close.
+One row for each open termbase: its name, its number of entries, ".sdltb" for an `.sdltb`, and "Not saved" when its working copy has changes not yet saved.  The plus button in the header makes a new termbase (see [New termbases and termbase definitions](termbase-definition.md)) and the folder button opens termbases; the close button on a row closes that termbase.  Right-click a row for Show termbase details, Termbase definition…, Find duplicates…, Ready for AI translation…, Compact…, Import…, Export…, Upload to Trados Cloud… and Close.
 
 When more than one termbase is open, **All open termbases** comes first.  Choose it to search them all at once (see [Searching](searching.md#all-open-termbases)).
 
@@ -20,7 +20,7 @@ The divider between the list and the entry can be dragged.  The button at its to
 
 ## Termbase details
 
-For the chosen termbase: its name, file and description; how many entries, languages and fields it has; each language with its number of terms; each field with its type; and any warnings about the file.  For an `.sdltb` it also says that vocabula works on a copy, whether the copy has unsaved changes, and offers **Save as .ttb…** and **Save as .sdltb…**.  **Termbase definition…** changes the termbase's languages and fields; **Find duplicates…** and **Compact…** are described in [Duplicates and compacting](duplicates-and-compacting.md), and **Import…** and **Export…** in [Importing and exporting](import-export.md).  With All open termbases chosen, it shows a section for each.
+For the chosen termbase: its name, file and description; how many entries, languages and fields it has; each language with its number of terms; each field with its type; and any warnings about the file.  For an `.sdltb` it also says that vocabula works on a copy, whether the copy has unsaved changes, and offers **Save as .ttb…** and **Save as .sdltb…**.  **Termbase definition…** changes the termbase's languages and fields; **Find duplicates…** and **Compact…** are described in [Duplicates and compacting](duplicates-and-compacting.md), **Ready for AI translation…** in [Ready for AI translation](ready-for-ai.md), and **Import…** and **Export…** in [Importing and exporting](import-export.md).  With All open termbases chosen, it shows a section for each.
 
 ## Folding, closing and bringing back panels
 

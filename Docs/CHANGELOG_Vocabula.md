@@ -2,6 +2,12 @@
 
 ## 0.1.3 - unreleased
 
+- Ready for AI translation… checks a termbase for what translation with an AI model reads besides the terms: terms
+  without a status or with one the termbase doesn't have, preferred terms without a definition, a term in several
+  entries with nothing to tell them apart, variants whose status doesn't say which to use, possible inflected forms,
+  and languages without a country or region.  Each finding opens its entries, and Change these entries… opens a batch
+  change on them.  The Assistant can run the same check (#62).
+
 - Settings › MCP servers adds RWS's Weava with one button, its address filled in, signing in with your Trados Cloud
   account and sharing the token vocabula already keeps for it, or in the browser without one.  Any server at a web
   address can sign in with a Trados Cloud account, and the MCP Helper knows Weava by name (#66).

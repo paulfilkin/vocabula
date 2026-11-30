@@ -18,7 +18,7 @@ public static class ToolGroups
     public static readonly IReadOnlyList<(string Name, string Purpose)> Optional =
     [
         (Editing, "add, change and delete entries, and change many entries at once"),
-        (Checking, "find duplicate entries and merge them, run filters, and find entries with missing terms or fields, problems or inconsistent translations"),
+        (Checking, "find duplicate entries and merge them, run filters, find entries with missing terms or fields, problems or inconsistent translations, and check a termbase is ready for AI translation"),
         (Extraction, "find candidate terms and their translations in files and Studio projects, review them and add them to a termbase"),
         (Cloud, "termbases in Trados Cloud: list, read and search them, open one to change it, save the changes, and upload a termbase"),
     ];

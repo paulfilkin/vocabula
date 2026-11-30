@@ -1300,6 +1300,22 @@ public sealed class TermsPanel : Grid
             Scope = "all",
         });
 
+    /// <summary>
+    /// The Batch window on some entries of a termbase, starting on a field (null for terms), from the Readiness window
+    /// (#62).  True when something changed.
+    /// </summary>
+    public bool OpenBatchFor(OpenTermbase open, IReadOnlyList<int> entries, string? field)
+    {
+        if (_editor is not null || open.Termbase.ReadOnly || entries.Count == 0) return false;
+        SelectTermbase(open.FilePath);
+        if (Current != open) return false;
+        var changed = false;
+        var window = new BatchWindow(open, new BatchStart { Selected = entries, Scope = "selected", Field = field, FieldChosen = field is not null },
+            _settings.UserName, (result, change) => { changed = result.Changed + result.Deleted > 0; BatchDone(open, result, change); }) { Owner = UiKit.OwnerOf(this) };
+        window.ShowDialog();
+        return changed;
+    }
+
     private void OpenBatch(BatchStart start)
     {
         if (_editor is not null || Current is not { Termbase.ReadOnly: false } open) return;

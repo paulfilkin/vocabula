@@ -517,6 +517,10 @@ public partial class MainWindow : Window, Updates.IUpdateHost
     internal Ui.DuplicatesWindow? DuplicatesWindowForCheck() =>
         TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.DuplicatesWindowFor(t) : null;
 
+    /// <summary>--readiness: the Readiness window on the chosen termbase, for check pictures (#62).</summary>
+    internal Ui.ReadinessWindow? ReadinessWindowForCheck() =>
+        TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.ReadinessWindowFor(t) : null;
+
     internal Window DefinitionWindowForCheck(string which)
     {
         var editing = which == "edit" ? TermbasesWorkspace.Selection.Current : null;

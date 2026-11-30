@@ -6022,4 +6022,160 @@ Procedere?</value>
   <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
     <value>Il filtro non è leggibile al carattere {0}: {1}</value>
   </data>
+  <data name="Rdy_Menu" xml:space="preserve">
+    <value>Pronta per la traduzione con IA…</value>
+  </data>
+  <data name="Rdy_MenuTip" xml:space="preserve">
+    <value>Controlla lo stato, le definizioni e le forme che la traduzione con un modello di IA legge oltre ai termini</value>
+  </data>
+  <data name="Rdy_Title" xml:space="preserve">
+    <value>Pronta per la traduzione con IA: {0}</value>
+  </data>
+  <data name="Rdy_Heading" xml:space="preserve">
+    <value>Pronta per la traduzione con IA</value>
+  </data>
+  <data name="Rdy_Caption" xml:space="preserve">
+    <value>I servizi di traduzione che applicano una termbase con un modello di IA leggono, oltre ai termini, il loro stato, le definizioni e le forme. Ecco i punti in cui questa termbase può dare risultati peggiori, con le voci da modificare.</value>
+  </data>
+  <data name="Rdy_Check" xml:space="preserve">
+    <value>Controlla</value>
+  </data>
+  <data name="Rdy_AmongAll" xml:space="preserve">
+    <value>tutte le voci</value>
+  </data>
+  <data name="Rdy_AmongFilter" xml:space="preserve">
+    <value>le voci di {0}</value>
+  </data>
+  <data name="Rdy_Checking" xml:space="preserve">
+    <value>Controllo in corso…</value>
+  </data>
+  <data name="Rdy_Failed" xml:space="preserve">
+    <value>Non è stato possibile completare il controllo. Il registro contiene i dettagli.</value>
+  </data>
+  <data name="Rdy_Found" xml:space="preserve">
+    <value>{0} rilievi in {1} voci controllate.</value>
+  </data>
+  <data name="Rdy_None" xml:space="preserve">
+    <value>Nessun rilievo in {0} voci controllate.</value>
+  </data>
+  <data name="Rdy_NoneTitle" xml:space="preserve">
+    <value>Niente da modificare</value>
+  </data>
+  <data name="Rdy_NoneText" xml:space="preserve">
+    <value>Ogni termine ha uno stato noto alla termbase, i termini preferiti hanno definizioni e le lingue hanno codici completi.</value>
+  </data>
+  <data name="Rdy_FieldsRead" xml:space="preserve">
+    <value>Letto come stato: {0}. Definizione: {1}. Settore: {2}.</value>
+  </data>
+  <data name="Rdy_FieldNone" xml:space="preserve">
+    <value>nessuno</value>
+  </data>
+  <data name="Rdy_Kinds" xml:space="preserve">
+    <value>Tipi di rilievo</value>
+  </data>
+  <data name="Rdy_Change" xml:space="preserve">
+    <value>Modifica queste {0} voci…</value>
+  </data>
+  <data name="Rdy_Again" xml:space="preserve">
+    <value>Controlla di nuovo</value>
+  </data>
+  <data name="Rdy_NoStatusField" xml:space="preserve">
+    <value>La termbase non ha un campo di stato, quindi nessun termine dice se va usato.</value>
+  </data>
+  <data name="Rdy_NoStatusFieldTitle" xml:space="preserve">
+    <value>Nessun campo di stato</value>
+  </data>
+  <data name="Rdy_NoStatusFieldHelp" xml:space="preserve">
+    <value>Aggiungi nella definizione della termbase un campo elenco a discesa per lo stato a livello di termine, con valori come Preferito, Ammesso e Vietato. Un campo chiamato Status, Term status o Usage status viene letto come tale.</value>
+  </data>
+  <data name="Rdy_NoStatus" xml:space="preserve">
+    <value>{1} ({0}) non ha uno stato.</value>
+  </data>
+  <data name="Rdy_NoStatusTitle" xml:space="preserve">
+    <value>Termini senza stato</value>
+  </data>
+  <data name="Rdy_NoStatusHelp" xml:space="preserve">
+    <value>Assegna uno stato a ogni termine, così il modello di IA sa se usarlo. Modifica queste voci… lo imposta per tutti in una volta.</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklist" xml:space="preserve">
+    <value>{1} ({0}) ha lo stato {2}, che non è uno dei valori del campo.</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistTitle" xml:space="preserve">
+    <value>Stato non nell'elenco a discesa</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistHelp" xml:space="preserve">
+    <value>Cambia questi valori in uno dei valori del campo di stato.</value>
+  </data>
+  <data name="Rdy_StatusNotRecognised" xml:space="preserve">
+    <value>{1} ({0}) ha lo stato {2}, che non dice se usare il termine.</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedTitle" xml:space="preserve">
+    <value>Stato non riconosciuto</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedHelp" xml:space="preserve">
+    <value>Il campo di stato è di testo. Valori come Preferito, Ammesso, Sconsigliato o Vietato dicono se usare un termine; altri no.</value>
+  </data>
+  <data name="Rdy_NoDefinitionField" xml:space="preserve">
+    <value>La termbase non ha un campo di definizione.</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldTitle" xml:space="preserve">
+    <value>Nessun campo di definizione</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldHelp" xml:space="preserve">
+    <value>Aggiungi nella definizione della termbase un campo di testo per le definizioni a livello di voce. Una definizione dice al modello di IA di quale significato tratta una voce.</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinition" xml:space="preserve">
+    <value>{1} ({0}) è preferito e la sua voce non ha una definizione.</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionTitle" xml:space="preserve">
+    <value>Termini preferiti senza definizione</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionHelp" xml:space="preserve">
+    <value>Aggiungi una definizione a queste voci, così il modello di IA capisce quando si applica il termine.</value>
+  </data>
+  <data name="Rdy_SameTermNothingApart" xml:space="preserve">
+    <value>{1} ({0}) è in {3} voci senza niente che le distingua.</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartTitle" xml:space="preserve">
+    <value>Stesso termine, nessuna distinzione</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartHelp" xml:space="preserve">
+    <value>Un termine in più voci ha bisogno in ognuna di una definizione o di un settore diverso, oppure le voci vanno unite. Trova duplicati le unisce.</value>
+  </data>
+  <data name="Rdy_VariantsNotMarked" xml:space="preserve">
+    <value>{0}: {2}, senza niente che dica quale usare.</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedTitle" xml:space="preserve">
+    <value>Varianti non contrassegnate</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedHelp" xml:space="preserve">
+    <value>Più termini in una lingua di una voce hanno lo stesso stato, o nessuno. Contrassegna quello da usare come preferito e gli altri come ammessi o vietati.</value>
+  </data>
+  <data name="Rdy_InflectedForm" xml:space="preserve">
+    <value>{1} ({0}) potrebbe essere una forma flessa di {2}.</value>
+  </data>
+  <data name="Rdy_InflectedFormTitle" xml:space="preserve">
+    <value>Possibili forme flesse</value>
+  </data>
+  <data name="Rdy_InflectedFormHelp" xml:space="preserve">
+    <value>È meglio conservare i termini nella forma base, come il singolare. Questi sono stati trovati dallo stemmer della lingua, quindi controlla ciascuno prima di modificarlo.</value>
+  </data>
+  <data name="Rdy_LanguageNoRegion" xml:space="preserve">
+    <value>{0} ha il codice {2}, senza paese o regione.</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionTitle" xml:space="preserve">
+    <value>Lingue senza regione</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionHelp" xml:space="preserve">
+    <value>Un codice completo, come EN-GB invece di EN, consente a un servizio di traduzione di abbinare la termbase alle lingue di un progetto. Scegli una lingua con paese o regione nella definizione della termbase.</value>
+  </data>
+  <data name="Asst_Tool_CheckReadiness" xml:space="preserve">
+    <value>Controlla se è pronta per la traduzione con IA</value>
+  </data>
+  <data name="Asst_ReadinessFound" xml:space="preserve">
+    <value>Rilievi: {0:N0}</value>
+  </data>
+  <data name="Asst_ReadinessHeading" xml:space="preserve">
+    <value>{0:N0} rilievi sulla preparazione alla traduzione con IA</value>
+  </data>
 </root>

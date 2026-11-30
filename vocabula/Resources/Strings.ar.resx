@@ -6022,4 +6022,160 @@
   <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
     <value>لا يمكن قراءة عامل التصفية عند الحرف {0}: {1}</value>
   </data>
+  <data name="Rdy_Menu" xml:space="preserve">
+    <value>الجاهزية للترجمة بالذكاء الاصطناعي…</value>
+  </data>
+  <data name="Rdy_MenuTip" xml:space="preserve">
+    <value>يتحقق من الحالة والتعريفات والصيغ التي تقرؤها الترجمة بنموذج الذكاء الاصطناعي إلى جانب المصطلحات</value>
+  </data>
+  <data name="Rdy_Title" xml:space="preserve">
+    <value>الجاهزية للترجمة بالذكاء الاصطناعي: {0}</value>
+  </data>
+  <data name="Rdy_Heading" xml:space="preserve">
+    <value>الجاهزية للترجمة بالذكاء الاصطناعي</value>
+  </data>
+  <data name="Rdy_Caption" xml:space="preserve">
+    <value>تقرأ خدمات الترجمة التي تطبّق قاعدة مصطلحات بنموذج الذكاء الاصطناعي حالة المصطلحات وتعريفاتها وصيغها إلى جانب المصطلحات نفسها. هذه هي المواضع التي قد تعطي فيها قاعدة المصطلحات هذه نتائج أضعف، مع المدخلات التي ينبغي تغييرها.</value>
+  </data>
+  <data name="Rdy_Check" xml:space="preserve">
+    <value>التحقق من</value>
+  </data>
+  <data name="Rdy_AmongAll" xml:space="preserve">
+    <value>كل المدخلات</value>
+  </data>
+  <data name="Rdy_AmongFilter" xml:space="preserve">
+    <value>مدخلات {0}</value>
+  </data>
+  <data name="Rdy_Checking" xml:space="preserve">
+    <value>جارٍ التحقق…</value>
+  </data>
+  <data name="Rdy_Failed" xml:space="preserve">
+    <value>تعذّر إكمال التحقق. التفاصيل في السجل.</value>
+  </data>
+  <data name="Rdy_Found" xml:space="preserve">
+    <value>{0} من الملاحظات في {1} من المدخلات التي تم التحقق منها.</value>
+  </data>
+  <data name="Rdy_None" xml:space="preserve">
+    <value>لم يُعثر على شيء في {0} من المدخلات التي تم التحقق منها.</value>
+  </data>
+  <data name="Rdy_NoneTitle" xml:space="preserve">
+    <value>لا شيء للتغيير</value>
+  </data>
+  <data name="Rdy_NoneText" xml:space="preserve">
+    <value>لكل مصطلح حالة تعرفها قاعدة المصطلحات، وللمصطلحات المفضلة تعريفات، وللغات رموز كاملة.</value>
+  </data>
+  <data name="Rdy_FieldsRead" xml:space="preserve">
+    <value>يُقرأ كحالة: {0}. التعريف: {1}. الموضوع: {2}.</value>
+  </data>
+  <data name="Rdy_FieldNone" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="Rdy_Kinds" xml:space="preserve">
+    <value>أنواع الملاحظات</value>
+  </data>
+  <data name="Rdy_Change" xml:space="preserve">
+    <value>تغيير هذه المدخلات الـ {0}…</value>
+  </data>
+  <data name="Rdy_Again" xml:space="preserve">
+    <value>التحقق مرة أخرى</value>
+  </data>
+  <data name="Rdy_NoStatusField" xml:space="preserve">
+    <value>لا يوجد في قاعدة المصطلحات حقل للحالة، لذا لا يبيّن أي مصطلح هل يُستخدم.</value>
+  </data>
+  <data name="Rdy_NoStatusFieldTitle" xml:space="preserve">
+    <value>لا يوجد حقل للحالة</value>
+  </data>
+  <data name="Rdy_NoStatusFieldHelp" xml:space="preserve">
+    <value>أضف في تعريف قاعدة المصطلحات حقل قائمة انتقاء للحالة على مستوى المصطلح، بقيم مثل مفضّل ومقبول وممنوع. يُقرأ الحقل المسمى Status أو Term status أو Usage status على أنه حقل الحالة.</value>
+  </data>
+  <data name="Rdy_NoStatus" xml:space="preserve">
+    <value>لا حالة لـ {1} ({0}).</value>
+  </data>
+  <data name="Rdy_NoStatusTitle" xml:space="preserve">
+    <value>مصطلحات بلا حالة</value>
+  </data>
+  <data name="Rdy_NoStatusHelp" xml:space="preserve">
+    <value>أعطِ كل مصطلح حالة ليعرف نموذج الذكاء الاصطناعي هل يستخدمه. يضبطها «تغيير هذه المدخلات…» للجميع دفعة واحدة.</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklist" xml:space="preserve">
+    <value>حالة {1} ({0}) هي {2}، وهي ليست من قيم الحقل.</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistTitle" xml:space="preserve">
+    <value>حالة ليست في قائمة الانتقاء</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistHelp" xml:space="preserve">
+    <value>غيّر هذه القيم إلى إحدى قيم حقل الحالة نفسه.</value>
+  </data>
+  <data name="Rdy_StatusNotRecognised" xml:space="preserve">
+    <value>حالة {1} ({0}) هي {2}، وهي لا تبيّن هل يُستخدم المصطلح.</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedTitle" xml:space="preserve">
+    <value>حالة غير مفهومة</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedHelp" xml:space="preserve">
+    <value>حقل الحالة نصي. قيم مثل مفضّل ومقبول ومهجور وممنوع تبيّن هل يُستخدم المصطلح، وغيرها لا يبيّن.</value>
+  </data>
+  <data name="Rdy_NoDefinitionField" xml:space="preserve">
+    <value>لا يوجد في قاعدة المصطلحات حقل للتعريف.</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldTitle" xml:space="preserve">
+    <value>لا يوجد حقل للتعريف</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldHelp" xml:space="preserve">
+    <value>أضف في تعريف قاعدة المصطلحات حقلًا نصيًا للتعريفات على مستوى المدخل. يخبر التعريف نموذج الذكاء الاصطناعي بالمعنى الذي يتناوله المدخل.</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinition" xml:space="preserve">
+    <value>{1} ({0}) مفضّل، ولا تعريف لمدخله.</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionTitle" xml:space="preserve">
+    <value>مصطلحات مفضّلة بلا تعريف</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionHelp" xml:space="preserve">
+    <value>أضف تعريفًا لهذه المدخلات ليتمكن نموذج الذكاء الاصطناعي من معرفة متى ينطبق المصطلح.</value>
+  </data>
+  <data name="Rdy_SameTermNothingApart" xml:space="preserve">
+    <value>{1} ({0}) موجود في {3} من المدخلات ولا شيء يميّز بينها.</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartTitle" xml:space="preserve">
+    <value>المصطلح نفسه ولا شيء يميّز</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartHelp" xml:space="preserve">
+    <value>يحتاج المصطلح الموجود في عدة مدخلات إلى تعريف أو موضوع مختلف في كل منها، أو إلى دمج المدخلات. يدمجها «البحث عن التكرارات».</value>
+  </data>
+  <data name="Rdy_VariantsNotMarked" xml:space="preserve">
+    <value>{0}: {2}، ولا شيء يبيّن أيها يُستخدم.</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedTitle" xml:space="preserve">
+    <value>متغيرات غير مميّزة</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedHelp" xml:space="preserve">
+    <value>لعدة مصطلحات في لغة من لغات المدخل الحالة نفسها أو لا حالة لها. ميّز المصطلح الذي يُستخدم بأنه مفضّل، والبقية بأنها مقبولة أو ممنوعة.</value>
+  </data>
+  <data name="Rdy_InflectedForm" xml:space="preserve">
+    <value>قد يكون {1} ({0}) صيغة مصرّفة من {2}.</value>
+  </data>
+  <data name="Rdy_InflectedFormTitle" xml:space="preserve">
+    <value>صيغ مصرّفة محتملة</value>
+  </data>
+  <data name="Rdy_InflectedFormHelp" xml:space="preserve">
+    <value>الأفضل حفظ المصطلحات بصيغتها الأساسية، كالمفرد. عُثر على هذه بأداة استخراج الجذور للغة، فتحقق من كل منها قبل تغييره.</value>
+  </data>
+  <data name="Rdy_LanguageNoRegion" xml:space="preserve">
+    <value>رمز {0} هو {2}، دون بلد أو منطقة.</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionTitle" xml:space="preserve">
+    <value>لغات بلا منطقة</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionHelp" xml:space="preserve">
+    <value>يتيح الرمز الكامل، مثل EN-GB بدلًا من EN، لخدمة الترجمة مطابقة قاعدة المصطلحات مع لغات المشروع. اختر في تعريف قاعدة المصطلحات لغة مع بلد أو منطقة.</value>
+  </data>
+  <data name="Asst_Tool_CheckReadiness" xml:space="preserve">
+    <value>التحقق من الجاهزية للترجمة بالذكاء الاصطناعي</value>
+  </data>
+  <data name="Asst_ReadinessFound" xml:space="preserve">
+    <value>الملاحظات: {0:N0}</value>
+  </data>
+  <data name="Asst_ReadinessHeading" xml:space="preserve">
+    <value>{0:N0} من الملاحظات عن الجاهزية للترجمة بالذكاء الاصطناعي</value>
+  </data>
 </root>

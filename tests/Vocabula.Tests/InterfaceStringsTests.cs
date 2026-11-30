@@ -89,6 +89,7 @@ public sealed partial class InterfaceStringsTests
         { "Eff_Place", Enum.GetNames<Terminology.Storage.DefinitionUsage.Place>() },
         { "SrcErr_", Enum.GetNames<Terminology.Extraction.SourceError>() },
         { "Cloud_Err", Enum.GetNames<Cloud.CloudProblem>() },
+        { "Rdy_", Enum.GetNames<Terminology.Storage.ReadinessKind>() },
     };
 
     [Theory]

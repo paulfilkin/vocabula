@@ -247,6 +247,13 @@ public sealed class AssistantToolTests : IDisposable
         Assert.Equal(3, noDefinition["entries_found"]!.GetValue<int>());
         Assert.Equal(0, Json((await Call("check_entries", [])).Content)["entries_with_problems"]!.GetValue<int>());
 
+        // Readiness for AI translation (#62): the fields it read, and a finding for each kind it counts.
+        var readiness = Json((await Call("check_readiness", [])).Content);
+        Assert.Equal("Status", readiness["status_field"]!.GetValue<string>());
+        Assert.Equal(_tb.EntryIds().Count, readiness["entries_checked"]!.GetValue<int>());
+        Assert.Equal(readiness["findings_found"]!.GetValue<int>(), readiness["counts"]!.AsObject().Sum(c => c.Value!.GetValue<int>()));
+        Assert.All(readiness["findings"]!.AsArray(), f => Assert.Contains(f!["kind"]!.GetValue<string>(), readiness["counts"]!.AsObject().Select(c => c.Key)));
+
         // Merging keeps the first entry, with the second's German term, and reverts.
         var merge = await Call("merge_entries", new JsonObject { ["entries"] = new JsonArray(1, 3) });
         Assert.False(merge.IsError, merge.Content);
