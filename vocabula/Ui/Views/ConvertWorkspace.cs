@@ -18,7 +18,7 @@ namespace Vocabula.Ui.Views;
 /// happens to one already there, forced bilingual output, the termbase properties, and Convert.  Log: what each file
 /// gave, saved beside the outputs.  The conversion is the library's <see cref="Converter"/>.
 /// </summary>
-public sealed class ConvertWorkspace : ContentControl
+public sealed partial class ConvertWorkspace : ContentControl
 {
     private readonly AppSettings _settings;
     private readonly Action<string> _status;
@@ -121,6 +121,7 @@ public sealed class ConvertWorkspace : ContentControl
         _format.SelectionChanged += (_, _) => { if (!_quiet) Changed(); };
         page.Children.Add(_format);
         page.Children.Add(FormatSettings());
+        page.Children.Add(FieldsSection());
 
         page.Children.Add(Heading(Strings.Cnv_Where, 12));
         page.Children.Add(_beside);
@@ -331,8 +332,12 @@ public sealed class ConvertWorkspace : ContentControl
 
     private List<string> Files => _files.Items.OfType<ListBoxItem>().Select(i => (string)i.Tag).ToList();
 
-    private void ShowFiles() =>
+    private void ShowFiles()
+    {
         _filesInfo.Text = _files.Items.Count == 0 ? Strings.Cnv_DropHint : string.Format(CultureInfo.CurrentCulture, Strings.Cnv_FileCount, _files.Items.Count);
+        // The field list takes in what is new in the files (#83).
+        SurveyFiles();
+    }
 
     // ---- choices and presets ----
 
@@ -371,6 +376,7 @@ public sealed class ConvertWorkspace : ContentControl
         SheetRowPerSynonym = _sheetRows.IsChecked == true,
         SheetGroupFields = _sheetGroup.IsChecked == true,
         SheetSeparator = _sheetSeparator.Text.Length > 0 ? _sheetSeparator.Text : "|",
+        Fields = _fieldList.Copy(),
     };
 
     private MergeMode MergeModeChosen => (_mergeMode.SelectedItem as ComboBoxItem)?.Tag as MergeMode? ?? MergeMode.Append;
@@ -404,6 +410,8 @@ public sealed class ConvertWorkspace : ContentControl
         _sheetRows.IsChecked = c.SheetRowPerSynonym;
         _sheetGroup.IsChecked = c.SheetGroupFields;
         _sheetSeparator.Text = c.SheetSeparator;
+        _fieldList = c.Fields.Copy();
+        ShowFieldsState();
         _quiet = false;
         ShowParts();
         ShowFilter();
@@ -564,6 +572,7 @@ public sealed class ConvertWorkspace : ContentControl
             User = _settings.UserName,
             Pictures = choices.Pictures,
             Sheet = new SheetOptions(choices.SheetHistory, choices.SheetRowPerSynonym, choices.SheetGroupFields, choices.SheetTags, choices.SheetSeparator),
+            Fields = choices.Fields.IsEmpty ? null : choices.Fields.Copy(),
         };
         var formatLabel = (_format.SelectedItem as ComboBoxItem)?.Content as string ?? Format.ToString();
         var log = new StringBuilder();
@@ -585,6 +594,13 @@ public sealed class ConvertWorkspace : ContentControl
                 Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogFieldsLeftOut, name, formatLabel, string.Join(", ", fields)));
         }
         Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogStart, DateTime.Now.ToString("g", CultureInfo.CurrentCulture), files.Count, formatLabel));
+        // The field list in effect (#83): what it holds and what it ignores.
+        if (!choices.Fields.IsEmpty)
+        {
+            var ignored = choices.Fields.Rows.Where(r => r.Ignore).Select(r => r.Name).ToList();
+            Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogFields, choices.Fields.Rows.Count(r => r.Kind == FieldKind.Language),
+                choices.Fields.Rows.Count(r => r.Kind != FieldKind.Language), ignored.Count == 0 ? Strings.Cnv_LogFieldsNone : string.Join(", ", ignored)));
+        }
         _cancel = new CancellationTokenSource();
         Running(true);
         var converted = 0;

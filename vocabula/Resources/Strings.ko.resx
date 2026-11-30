@@ -6997,4 +6997,118 @@
   <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
     <value>{0}: {1}에는 필드 {2}를 넣을 곳이 없어 뺐습니다.</value>
   </data>
+  <data name="Cnv_Fields" xml:space="preserve">
+    <value>언어와 필드</value>
+  </data>
+  <data name="Cnv_FieldsHint" xml:space="preserve">
+    <value>필드 목록은 파일 안의 이름으로 각 언어와 필드가 무엇인지(어떤 언어인지, 또는 필드의 수준과 내용)를 나타냅니다. 읽기와 쓰기 양방향에 쓰이므로 사전 설정 하나로 왕복 변환을 할 수 있습니다. 파일을 추가하면 새 항목이 목록에 더해집니다.</value>
+  </data>
+  <data name="Cnv_FieldsButton" xml:space="preserve">
+    <value>필드…</value>
+  </data>
+  <data name="Cnv_FieldsEmpty" xml:space="preserve">
+    <value>목록이 비어 있습니다. 파일을 있는 그대로 읽습니다.</value>
+  </data>
+  <data name="Cnv_FieldsSummary" xml:space="preserve">
+    <value>목록: 언어 {0}개, 필드 {1}개, 무시 {2}개.</value>
+  </data>
+  <data name="Cnv_FieldsPartial" xml:space="preserve">
+    <value>큰 텀베이스는 처음 {0}개 항목만 읽습니다.</value>
+  </data>
+  <data name="Cnv_FieldsReading" xml:space="preserve">
+    <value>파일을 읽는 중…</value>
+  </data>
+  <data name="Cnv_LogFields" xml:space="preserve">
+    <value>필드 목록: 언어 {0}개, 필드 {1}개. 무시: {2}.</value>
+  </data>
+  <data name="Cnv_LogFieldsNone" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="Cvf_Title" xml:space="preserve">
+    <value>언어와 필드</value>
+  </data>
+  <data name="Cvf_Hint" xml:space="preserve">
+    <value>각 행은 파일에 있는 그대로의 이름(열 제목, 언어 이름, 필드 이름)입니다. 무엇인지 지정하면 양방향으로 그대로 읽고 씁니다.</value>
+  </data>
+  <data name="Cvf_Name" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="Cvf_FieldType" xml:space="preserve">
+    <value>필드 유형</value>
+  </data>
+  <data name="Cvf_Content" xml:space="preserve">
+    <value>내용</value>
+  </data>
+  <data name="Cvf_Language" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Cvf_LanguageButton" xml:space="preserve">
+    <value>언어…</value>
+  </data>
+  <data name="Cvf_FieldTypeButton" xml:space="preserve">
+    <value>필드 유형…</value>
+  </data>
+  <data name="Cvf_ContentButton" xml:space="preserve">
+    <value>내용…</value>
+  </data>
+  <data name="Cvf_Ignore" xml:space="preserve">
+    <value>무시 켜기/끄기</value>
+  </data>
+  <data name="Cvf_Add" xml:space="preserve">
+    <value>추가…</value>
+  </data>
+  <data name="Cvf_Delete" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="Cvf_Up" xml:space="preserve">
+    <value>위로</value>
+  </data>
+  <data name="Cvf_Down" xml:space="preserve">
+    <value>아래로</value>
+  </data>
+  <data name="Cvf_Clear" xml:space="preserve">
+    <value>목록 지우기</value>
+  </data>
+  <data name="Cvf_ClearQuestion" xml:space="preserve">
+    <value>목록의 모든 행을 지우시겠습니까? 파일을 추가하면 다시 채워집니다.</value>
+  </data>
+  <data name="Cvf_IgnoredName" xml:space="preserve">
+    <value>{0}, 무시됨</value>
+  </data>
+  <data name="Cvf_KindLanguage" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Cvf_KindEntry" xml:space="preserve">
+    <value>항목 필드</value>
+  </data>
+  <data name="Cvf_KindIndex" xml:space="preserve">
+    <value>색인 필드</value>
+  </data>
+  <data name="Cvf_KindTerm" xml:space="preserve">
+    <value>용어 필드</value>
+  </data>
+  <data name="Cvf_KindSub" xml:space="preserve">
+    <value>하위 필드</value>
+  </data>
+  <data name="Cvf_AskType" xml:space="preserve">
+    <value>무엇입니까? 잘 모르면 용어 필드를 선택하십시오.</value>
+  </data>
+  <data name="Cvf_AskContent" xml:space="preserve">
+    <value>무엇이 들어 있습니까? 잘 모르면 텍스트를 선택하십시오.</value>
+  </data>
+  <data name="Cvf_PicklistValues" xml:space="preserve">
+    <value>선택 목록 값, 한 줄에 하나씩</value>
+  </data>
+  <data name="Cvf_AskLanguage" xml:space="preserve">
+    <value>어떤 언어입니까? 영어처럼 언어만 선택하거나 영어(아일랜드)처럼 지역 언어를 선택하십시오.</value>
+  </data>
+  <data name="Cvf_LanguageSearch" xml:space="preserve">
+    <value>언어 찾기</value>
+  </data>
+  <data name="Cvf_LanguageItem" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Cvf_AddName" xml:space="preserve">
+    <value>파일에 있는 그대로의 이름</value>
+  </data>
 </root>
