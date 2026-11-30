@@ -11,6 +11,8 @@
     <SolidColorBrush x:Key="BrandPressed" Color="{x:Static SystemColors.HighlightColor}" />
     <SolidColorBrush x:Key="BrandSoft" Color="{x:Static SystemColors.WindowColor}" />
     <SolidColorBrush x:Key="BrandAccent" Color="{x:Static SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="Highlight" Color="{x:Static SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="OnHighlight" Color="{x:Static SystemColors.HighlightTextColor}" />
     <SolidColorBrush x:Key="OnBrand" Color="{x:Static SystemColors.HighlightTextColor}" />
     <SolidColorBrush x:Key="SelectedEdge" Color="{x:Static SystemColors.HighlightColor}" />
 

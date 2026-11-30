@@ -41,6 +41,8 @@ public sealed class ContrastTests
         ("Warning", "WarningSoft", Text, "warnings, unsaved changes"),
         ("Warning", "Surface", Text, "warning text on panels"),
         ("Danger", "Surface", Text, "errors, Delete"),
+        ("OnHighlight", "Highlight", Text, "matches marked in text: search hits, context, duplicates"),
+        ("Highlight", "Surface", NonText, "a marked match against the panel"),
     ];
 
     public static TheoryData<string> Palettes => new() { "Light", "Dark" };

@@ -10,6 +10,9 @@
     <SolidColorBrush x:Key="BrandSoft" Color="#E0EFEE" />
     <!-- A shade darker than the mark's copper (#D97736), so the focus frame and the tab bar reach 3:1 on the window (#29). -->
     <SolidColorBrush x:Key="BrandAccent" Color="#D27334" />
+    <!-- Matches marked in text: search hits, a term in its context, a duplicate's term (#46).  The logo's orange. -->
+    <SolidColorBrush x:Key="Highlight" Color="#D27334" />
+    <SolidColorBrush x:Key="OnHighlight" Color="#14100D" />
     <SolidColorBrush x:Key="OnBrand" Color="#FFFFFF" />
     <!-- An edge on the selected list row: nothing here; the system highlight in high contrast (HighContrast.xaml). -->
     <SolidColorBrush x:Key="SelectedEdge" Color="Transparent" />

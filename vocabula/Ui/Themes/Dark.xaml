@@ -8,6 +8,9 @@
     <SolidColorBrush x:Key="BrandPressed" Color="#3E9E99" />
     <SolidColorBrush x:Key="BrandSoft" Color="#173836" />
     <SolidColorBrush x:Key="BrandAccent" Color="#E8925A" />
+    <!-- Matches marked in text: search hits, a term in its context, a duplicate's term (#46).  The logo's orange. -->
+    <SolidColorBrush x:Key="Highlight" Color="#E8925A" />
+    <SolidColorBrush x:Key="OnHighlight" Color="#14100D" />
     <SolidColorBrush x:Key="OnBrand" Color="#0B1514" />
     <!-- An edge on the selected list row: nothing here; the system highlight in high contrast (HighContrast.xaml). -->
     <SolidColorBrush x:Key="SelectedEdge" Color="Transparent" />

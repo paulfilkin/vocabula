@@ -153,7 +153,8 @@ public sealed class ExtractContextPanel : ContentControl
             if (start < at) continue;
             if (start > at) block.Inlines.Add(new Run(text[at..start]));
             var run = new Run(text.Substring(start, length)) { FontWeight = FontWeights.SemiBold };
-            run.SetResourceReference(TextElement.BackgroundProperty, "BrandSoft");
+            run.SetResourceReference(TextElement.BackgroundProperty, "Highlight");
+            run.SetResourceReference(TextElement.ForegroundProperty, "OnHighlight");
             block.Inlines.Add(run);
             at = start + length;
         }

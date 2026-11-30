@@ -31,7 +31,8 @@ public static class HitText
             if (span.Start < at || span.End > text.Length || span.Length == 0) continue;
             if (span.Start > at) block.Inlines.Add(new Run(text[at..span.Start]));
             var mark = new Run(text[span.Start..span.End]) { FontWeight = FontWeights.SemiBold };
-            mark.SetResourceReference(TextElement.BackgroundProperty, "BrandSoft");
+            mark.SetResourceReference(TextElement.BackgroundProperty, "Highlight");
+            mark.SetResourceReference(TextElement.ForegroundProperty, "OnHighlight");
             block.Inlines.Add(mark);
             at = span.End;
         }

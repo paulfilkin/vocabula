@@ -128,7 +128,7 @@ into a working copy and written only on an explicit Save as .sdltb.
     wildcards), Linguistic, Fuzzy, Full text and Pattern (9.5); a pattern with a mistake leaves the list as it is and
     says where (`Br_PatternError`).  The options button beside it (`I.Options`) opens a menu: Search in the source
     language or every language (`SearchQuery.IndexIds`), and Match accents.  Each row draws the term with the
-    matched parts marked (`HitText`: semi-bold on `BrandSoft`) and beside it how it matched: the tier for Best match
+    matched parts marked (`HitText`: semi-bold, `OnHighlight` on `Highlight`) and beside it how it matched: the tier for Best match
     and Linguistic ("exact", "word form", "starts with", "words", "contains", "similar 86%"), the score for Fuzzy, the
     field for Full text, then the language when every language is searched and the termbase across termbases;
     screen readers hear the term and that (`ListItem.ToString`).
@@ -305,7 +305,7 @@ into a working copy and written only on an explicit Save as .sdltb.
   [in any language] [ignoring case]"; exactly, ignoring case, or ignoring case and accents), and the search runs on
   opening and on each change, on a background thread with progress.  Groups on the left ("printer, English, 3
   entries", named so for screen readers); a group's entries side by side on the right, each drawn by the entry
-  renderer with the shared term marked (`BrandSoft`), with Open (the entry in the Terms panel, `TermsPanel.ShowEntry`)
+  renderer with the shared term marked (`Highlight`), with Open (the entry in the Terms panel, `TermsPanel.ShowEntry`)
   and Delete (after asking; Undo in the status bar).  **Merge these entries…** shows the differences to choose between
   (radio buttons per value, "Approved (entry 12)", each group named with its field) beside the merged entry, drawn
   again after each choice and checked with `EntryValidator`; **Merge into entry N** saves it and offers Undo
@@ -644,7 +644,10 @@ The palette comes from the Vocabula mark: deep teal `#0E6E6E` is the brand colou
 warm copper the accent (the selected tab's bar, keyboard focus frames), `#D27334` in the interface: a shade darker
 than the mark's `#D97736`, so focus frames reach 3:1 on the window (6.4).  Neutrals are tinted towards the teal.  The
 dark palette uses lighter tints of both (`#4FB3AE`, `#E8925A`) so text and marks stay readable.  Input and button
-borders (`BorderStrong`) are dark enough for 3:1 on panels in both.
+borders (`BorderStrong`) are dark enough for 3:1 on panels in both.  Matches marked in text (search hits, a term in
+its segments in Extract's Context, a duplicate's shared term) are `OnHighlight` on `Highlight`, the copper accent behind
+near-black text, which stands out at 3:1 from the panel in both palettes (#46); in high contrast, the system's
+highlight colours.
 
 **High contrast** (#29): while a Windows contrast theme is on, `HighContrast.xaml` takes the place of the palette,
 whatever theme is chosen, with Fluent's HC dictionary.  Every key there is one of Windows' system colours, so the

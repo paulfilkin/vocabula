@@ -260,7 +260,10 @@ public sealed class DuplicatesWindow : Window
             if (block is Section s) Mark(s.Blocks, term);
             else if (block is Paragraph p && new TextRange(p.ContentStart, p.ContentEnd).Text.Trim() is { } text
                      && string.Compare(text, term, CultureInfo.CurrentCulture, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) == 0)
-                p.SetResourceReference(TextElement.BackgroundProperty, "BrandSoft");
+            {
+                p.SetResourceReference(TextElement.BackgroundProperty, "Highlight");
+                p.SetResourceReference(TextElement.ForegroundProperty, "OnHighlight");
+            }
         }
     }
 
