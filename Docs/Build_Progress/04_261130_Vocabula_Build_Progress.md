@@ -4,7 +4,7 @@
 
 Read `CLAUDE.md`, `Docs/Design/TDD_Vocabula_v0_1_0.md` and this note.  #29 is on `feature/29-extract-sources-panel`
 waiting for review; after it, the natural next issue is #28 (progress and costs), whose progress card goes in the
-footer #29 made.  Look into the failing `SdltbTests` test below first.
+footer #29 made.
 
 ## Issues
 
@@ -49,11 +49,14 @@ release.
 
 ## Tests
 
-Build clean.  512 tests, 498 passed, 13 skipped, 1 failed:
-`SdltbTests.Converting_gives_the_same_entries_and_terms_as_Studios_migration` with test data set.  The difference is
-the name in an entry's history: the test expects "multifarious" and the conversion gives "glossaryconverter".  #29
-doesn't touch the library or the tests, so it is the test data (or the test's expectation) that changed; not yet
-looked into.
+Build clean.  With test data: 512 tests, 499 passed, 13 skipped, none failed.
+
+`SdltbTests.Converting_gives_the_same_entries_and_terms_as_Studios_migration` failed at first.  It compares
+vocabula's conversion of each `.sdltb` with Studio's own migration in `Vocabula-TestData\migrated\`, and two of
+those references had been opened and edited in vocabula: `dog breed names.ttb` (entry 1 changed by "multifarious" on
+28 November) and `Sample.ttb` (24 entries changed by "paul" on 29 November).  The library was not at fault.  There was
+no clean copy, so both were migrated again in Studio on 30 November, and every `.ttb` in `migrated\` is now read-only
+(the file attribute).  Use copies, such as those in `C:\Users\Public\Documents\vocabula\`, for trying things out.
 
 ## Hand checks
 
