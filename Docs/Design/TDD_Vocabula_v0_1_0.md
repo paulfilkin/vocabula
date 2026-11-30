@@ -758,6 +758,17 @@ library's `Converter` (9.19), one file at a time on a background thread.
   the separator (the Export window's own strings where they are the same); a muted note for MultiTerm XML (pictures in
   its folder), termbases (pictures inside) and UTX, TMX and TBX-Core (terms only); kept in `ConvertChoices` and
   presets.
+  Languages and fields (#83, `ConvertWorkspace.Fields.cs`): a line saying what the field list holds (languages,
+  fields, ignored; a note when a large termbase was read in part) and Fields…, which opens `ConvertFieldsWindow`.  When
+  the file list changes, `Converter.Survey` runs in the background (300 ms later, the last one cancelled; the list given
+  so headings are read by it) and `FieldList.AddFound` adds what is new, saving the choices.  The list is
+  `ConvertChoices.Fields` (`Copy` clones it for presets); the log starts with what it holds and the names ignored.
+  The Fields window (`Ui/Views/ConvertFieldsWindow.cs`), as Glossary Converter's field list: a list (Name, Field type,
+  Content, Language; ignored rows struck through and named so), with Language… (a searchable list of the languages
+  Windows knows, neutral and regional, by name and code), Field type… (Language, Entry, Index, Term, Sub-field), Content…
+  (Boolean, Date, Media, Number, Picklist, Text, with the picklist's values one on each line), Ignore on/off, Add… (a
+  name and a field type; a language then asks which), Delete (also the Delete key), Move up, Move down and Clear the
+  list (asks).  It works on a copy; OK keeps it.  `--convert-fields` with `--convert` shows it for check pictures.
   Bilingual output with source and target (code or name; UTX ticks and locks it); Termbase properties (name,
   description, copyright) for .ttb, .sdltb and MultiTerm XML; Merge the files into one (#57) with how (keep every
   entry, combine by a term in a language, by an entry field's value), the language or field, regional varieties as one,
@@ -774,7 +785,8 @@ library's `Converter` (9.19), one file at a time on a background thread.
 - `--convert <file>` (again for more files) converts them with the choices as they are, for check pictures;
   `--convert-merge <language>` merges them by a term in it (regional varieties as one) and `--convert-filter <text>`
   filters them (#57).  Merged, the log has a line per file (read, left out, left out by the filter) and one for the
-  output (combined, failed, written).
+  output (combined, failed, written).  With `--convert-fields` the files are added and read and the Fields window shown
+  on their list instead (#83).
 
 ## 5. Theme
 
@@ -1869,6 +1881,31 @@ every format it writes by the same readers and writers as import and export:
   among them, attached to the combined entries as they go into the merged termbase.  Not carried: pictures into a
   master termbase.  `ConvertedFile.Pictures`, `PicturesLeftOut` (UTX, TMX and TBX-Core, or pictures not wanted) and
   `FieldsLeftOut` (the fields UTX, TMX and TBX-Core have no place for).
+- **Field list** (#83, `Exchange/FieldList.cs`), as Glossary Converter keeps one: `FieldListRow`s, each a name as it is
+  in the files, a `FieldKind` (Language, EntryField, IndexField, TermField, SubField), a content `FieldType` with its
+  picklist values, a language code for a language (neutral or regional), and Ignore; their order is a spreadsheet's
+  column order.  Names are never changed, so one list reads and writes and a round trip needs nothing reversed.
+  `Definition()`: the list as a definition (languages by name with their codes, fields with their types at their
+  levels, a sub-field inside the field above it), which `Spreadsheet.Guess` and `ToConcepts` and the other readers read
+  a file by: a heading named in the list as a language holds that language's terms, a field heading its level and type.
+  `Apply(entry)`: ignored languages and fields left out, a language given its code, a field at another level moved
+  there (up once, a value already there not repeated; down to each language or term).  `ApplyTypes(definition, entries,
+  original)`: the list's types and picklist values (a picklist without values takes the entries'), or for fields it
+  doesn't name the type in the termbase they came from.  `ColumnOrder()` and `LanguageOrder` give
+  `SheetWriteOptions.Order` and `.Languages`.  `ConvertOptions.Fields`: a file is read by the list's definition (and the
+  spreadsheet separator chosen), its entries put through `Apply`, pictures attached for fields with files in the
+  `media_` folder or that the list says are Media, the definition made and `ApplyTypes`; a termbase's entries are read
+  from its copy with their pictures, filtered, put through the list into a new working copy (its codes, description and
+  copyright kept); a merge puts every file's entries through it before they combine.  `AddFound(survey)` adds the
+  languages and fields not in the list, rows already there unchanged.  `Converter.Survey(inputs, options)`: each file
+  read as Convert reads it (a termbase's first `SurveyLimit`, 20,000, entries; `Partial`), surveyed
+  (`FieldList.Survey`: languages and fields in the order met, entries using each, three examples, the termbase's type or
+  one guessed: yes/no, number, date, a picklist when at most twelve short values are used twice each on average, Media
+  from a `media_` folder, else text) and combined; a file that can't be read is passed over.
+- Tests (`FieldListTests`): a survey and the list filled from it, rows already there kept; headings read as the list
+  says (a heading as a language with its code, a picklist with its values, an ignored field left out); one list for a
+  CSV to a termbase, to Excel and back, nothing changed; columns in the list's order; a field moved by the list; the
+  list as JSON.
 - Tests (`ConvertPicturesTests`): pictures beside Excel, CSV, TBX v3 Basic, TBX v2 and MultiTerm XML outputs and back
   into a termbase; termbase to termbase; two pictures of one name, the input untouched; pictures not wanted and UTX's
   left-out pictures and fields; a merge of two files with a picture of one name each; spreadsheet settings and

@@ -146,6 +146,13 @@ public static class Pictures
         return count;
     }
 
+    /// <summary>The fields of entries that have a picture attached and not yet stored: after a mapping, the picture fields by their new names (#83).</summary>
+    public static IReadOnlySet<string> FieldsAttached(IEnumerable<Entry> entries) =>
+        entries.SelectMany(e => e.Xml.Descendants("descripGrp"))
+            .Where(g => g.Annotation<StoredFile>() is not null)
+            .Select(g => new Field(g).Type)
+            .ToHashSet(StringComparer.Ordinal);
+
     /// <summary>
     /// Pictures gathered from several inputs for a merge (#81): each under a name unique among them, so entries combined
     /// from different files still find their own.

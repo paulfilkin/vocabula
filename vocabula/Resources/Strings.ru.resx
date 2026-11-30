@@ -6997,4 +6997,118 @@
   <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
     <value>{0}: в {1} нет места для полей {2}; они опущены.</value>
   </data>
+  <data name="Cnv_Fields" xml:space="preserve">
+    <value>Языки и поля</value>
+  </data>
+  <data name="Cnv_FieldsHint" xml:space="preserve">
+    <value>Список полей указывает, чем является каждый язык и каждое поле ваших файлов, по их именам в файлах: язык и какой именно или поле с его уровнем и содержимым. Он действует в обе стороны, при чтении и при записи, поэтому один набор параметров подходит для преобразования туда и обратно. При добавлении файлов в список добавляется новое из них.</value>
+  </data>
+  <data name="Cnv_FieldsButton" xml:space="preserve">
+    <value>Поля…</value>
+  </data>
+  <data name="Cnv_FieldsEmpty" xml:space="preserve">
+    <value>Список пуст: файлы читаются как есть.</value>
+  </data>
+  <data name="Cnv_FieldsSummary" xml:space="preserve">
+    <value>В списке: языков {0}, полей {1}, пропускается {2}.</value>
+  </data>
+  <data name="Cnv_FieldsPartial" xml:space="preserve">
+    <value>Из большой терминологической базы читаются первые {0} записей.</value>
+  </data>
+  <data name="Cnv_FieldsReading" xml:space="preserve">
+    <value>Чтение файлов…</value>
+  </data>
+  <data name="Cnv_LogFields" xml:space="preserve">
+    <value>Список полей: языков {0}, полей {1}; пропускаются: {2}.</value>
+  </data>
+  <data name="Cnv_LogFieldsNone" xml:space="preserve">
+    <value>нет</value>
+  </data>
+  <data name="Cvf_Title" xml:space="preserve">
+    <value>Языки и поля</value>
+  </data>
+  <data name="Cvf_Hint" xml:space="preserve">
+    <value>Каждая строка содержит имя в том виде, в каком оно есть в ваших файлах: заголовок столбца, название языка или поля. Укажите, что это, и оно будет так читаться и записываться в обе стороны.</value>
+  </data>
+  <data name="Cvf_Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Cvf_FieldType" xml:space="preserve">
+    <value>Вид поля</value>
+  </data>
+  <data name="Cvf_Content" xml:space="preserve">
+    <value>Содержимое</value>
+  </data>
+  <data name="Cvf_Language" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Cvf_LanguageButton" xml:space="preserve">
+    <value>Язык…</value>
+  </data>
+  <data name="Cvf_FieldTypeButton" xml:space="preserve">
+    <value>Вид поля…</value>
+  </data>
+  <data name="Cvf_ContentButton" xml:space="preserve">
+    <value>Содержимое…</value>
+  </data>
+  <data name="Cvf_Ignore" xml:space="preserve">
+    <value>Пропускать: вкл./выкл.</value>
+  </data>
+  <data name="Cvf_Add" xml:space="preserve">
+    <value>Добавить…</value>
+  </data>
+  <data name="Cvf_Delete" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Cvf_Up" xml:space="preserve">
+    <value>Вверх</value>
+  </data>
+  <data name="Cvf_Down" xml:space="preserve">
+    <value>Вниз</value>
+  </data>
+  <data name="Cvf_Clear" xml:space="preserve">
+    <value>Очистить список</value>
+  </data>
+  <data name="Cvf_ClearQuestion" xml:space="preserve">
+    <value>Удалить все строки из списка? При добавлении файлов он заполнится снова.</value>
+  </data>
+  <data name="Cvf_IgnoredName" xml:space="preserve">
+    <value>{0}, пропускается</value>
+  </data>
+  <data name="Cvf_KindLanguage" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Cvf_KindEntry" xml:space="preserve">
+    <value>Поле записи</value>
+  </data>
+  <data name="Cvf_KindIndex" xml:space="preserve">
+    <value>Поле индекса</value>
+  </data>
+  <data name="Cvf_KindTerm" xml:space="preserve">
+    <value>Поле термина</value>
+  </data>
+  <data name="Cvf_KindSub" xml:space="preserve">
+    <value>Подполе</value>
+  </data>
+  <data name="Cvf_AskType" xml:space="preserve">
+    <value>Что это? Если не уверены, выберите «Поле термина».</value>
+  </data>
+  <data name="Cvf_AskContent" xml:space="preserve">
+    <value>Что в нём содержится? Если не уверены, выберите «Текст».</value>
+  </data>
+  <data name="Cvf_PicklistValues" xml:space="preserve">
+    <value>Значения списка выбора, по одному в строке</value>
+  </data>
+  <data name="Cvf_AskLanguage" xml:space="preserve">
+    <value>Какой это язык? Выберите язык без уточнения, например английский, или региональный, например английский (Ирландия).</value>
+  </data>
+  <data name="Cvf_LanguageSearch" xml:space="preserve">
+    <value>Найти язык</value>
+  </data>
+  <data name="Cvf_LanguageItem" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Cvf_AddName" xml:space="preserve">
+    <value>Имя в том виде, как оно есть в файлах</value>
+  </data>
 </root>

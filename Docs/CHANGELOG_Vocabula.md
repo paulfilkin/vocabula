@@ -2,6 +2,11 @@
 
 ## 0.1.4 - unreleased
 
+- Convert has a field list, as Glossary Converter does: what each language and field of the files is, by its name in
+  them, filled in as files are added.  Fields… sets each one's field type (language, entry, index, term or
+  sub-field), content (with picklist values), the language a heading stands for (neutral or regional), whether it is
+  ignored, and the column order.  The list works both ways and is kept with presets, so one preset converts a termbase
+  to a spreadsheet and back (#83).
 - Settings could stop saving for the rest of a session after vocabula was closed while maximised, or before it was
   first closed, so choices such as Convert presets could be lost.  Settings now always save, and the window keeps its
   last real position and size (#85).

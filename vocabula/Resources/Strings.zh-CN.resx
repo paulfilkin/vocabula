@@ -6997,4 +6997,118 @@
   <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
     <value>{0}：{1} 无法容纳字段 {2}，因此已省略。</value>
   </data>
+  <data name="Cnv_Fields" xml:space="preserve">
+    <value>语言和字段</value>
+  </data>
+  <data name="Cnv_FieldsHint" xml:space="preserve">
+    <value>字段列表按文件中的名称说明每种语言和每个字段是什么：哪种语言，或字段的级别和内容。它在读取和写入两个方向都适用，因此一个预设即可完成往返转换。添加文件时会把其中的新内容加入列表。</value>
+  </data>
+  <data name="Cnv_FieldsButton" xml:space="preserve">
+    <value>字段…</value>
+  </data>
+  <data name="Cnv_FieldsEmpty" xml:space="preserve">
+    <value>列表为空：按原样读取文件。</value>
+  </data>
+  <data name="Cnv_FieldsSummary" xml:space="preserve">
+    <value>列表中：{0} 种语言，{1} 个字段，忽略 {2} 个。</value>
+  </data>
+  <data name="Cnv_FieldsPartial" xml:space="preserve">
+    <value>大型术语库只读取前 {0} 个条目。</value>
+  </data>
+  <data name="Cnv_FieldsReading" xml:space="preserve">
+    <value>正在读取文件…</value>
+  </data>
+  <data name="Cnv_LogFields" xml:space="preserve">
+    <value>字段列表：{0} 种语言，{1} 个字段；忽略：{2}。</value>
+  </data>
+  <data name="Cnv_LogFieldsNone" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Cvf_Title" xml:space="preserve">
+    <value>语言和字段</value>
+  </data>
+  <data name="Cvf_Hint" xml:space="preserve">
+    <value>每一行都是文件中原样的名称：列标题、语言名称或字段名称。指定它是什么，读取和写入时都会照此处理。</value>
+  </data>
+  <data name="Cvf_Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Cvf_FieldType" xml:space="preserve">
+    <value>字段类型</value>
+  </data>
+  <data name="Cvf_Content" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Cvf_Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Cvf_LanguageButton" xml:space="preserve">
+    <value>语言…</value>
+  </data>
+  <data name="Cvf_FieldTypeButton" xml:space="preserve">
+    <value>字段类型…</value>
+  </data>
+  <data name="Cvf_ContentButton" xml:space="preserve">
+    <value>内容…</value>
+  </data>
+  <data name="Cvf_Ignore" xml:space="preserve">
+    <value>忽略 开/关</value>
+  </data>
+  <data name="Cvf_Add" xml:space="preserve">
+    <value>添加…</value>
+  </data>
+  <data name="Cvf_Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Cvf_Up" xml:space="preserve">
+    <value>上移</value>
+  </data>
+  <data name="Cvf_Down" xml:space="preserve">
+    <value>下移</value>
+  </data>
+  <data name="Cvf_Clear" xml:space="preserve">
+    <value>清空列表</value>
+  </data>
+  <data name="Cvf_ClearQuestion" xml:space="preserve">
+    <value>要删除列表中的所有行吗？添加文件时会重新填充。</value>
+  </data>
+  <data name="Cvf_IgnoredName" xml:space="preserve">
+    <value>{0}，已忽略</value>
+  </data>
+  <data name="Cvf_KindLanguage" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Cvf_KindEntry" xml:space="preserve">
+    <value>条目字段</value>
+  </data>
+  <data name="Cvf_KindIndex" xml:space="preserve">
+    <value>索引字段</value>
+  </data>
+  <data name="Cvf_KindTerm" xml:space="preserve">
+    <value>术语字段</value>
+  </data>
+  <data name="Cvf_KindSub" xml:space="preserve">
+    <value>子字段</value>
+  </data>
+  <data name="Cvf_AskType" xml:space="preserve">
+    <value>它是什么？如不确定，请选择术语字段。</value>
+  </data>
+  <data name="Cvf_AskContent" xml:space="preserve">
+    <value>它包含什么？如不确定，请选择文本。</value>
+  </data>
+  <data name="Cvf_PicklistValues" xml:space="preserve">
+    <value>挑选表值，每行一个</value>
+  </data>
+  <data name="Cvf_AskLanguage" xml:space="preserve">
+    <value>这是哪种语言？可以选择单独的语言（如英语），也可以选择地区语言（如英语（爱尔兰））。</value>
+  </data>
+  <data name="Cvf_LanguageSearch" xml:space="preserve">
+    <value>查找语言</value>
+  </data>
+  <data name="Cvf_LanguageItem" xml:space="preserve">
+    <value>{0}（{1}）</value>
+  </data>
+  <data name="Cvf_AddName" xml:space="preserve">
+    <value>名称，与文件中一致</value>
+  </data>
 </root>

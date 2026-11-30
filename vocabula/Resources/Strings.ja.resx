@@ -6997,4 +6997,118 @@
   <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
     <value>{0}: {1} にはフィールド {2} を入れる場所がないため、省きました。</value>
   </data>
+  <data name="Cnv_Fields" xml:space="preserve">
+    <value>言語とフィールド</value>
+  </data>
+  <data name="Cnv_FieldsHint" xml:space="preserve">
+    <value>フィールド リストは、ファイル内の名前ごとに、各言語とフィールドが何であるか (どの言語か、またはフィールドのレベルと内容) を示します。読み込みと書き出しの両方向で使われるため、1 つのプリセットで往復変換ができます。ファイルを追加すると、新しいものがリストに加わります。</value>
+  </data>
+  <data name="Cnv_FieldsButton" xml:space="preserve">
+    <value>フィールド…</value>
+  </data>
+  <data name="Cnv_FieldsEmpty" xml:space="preserve">
+    <value>リストは空です。ファイルはそのまま読み込まれます。</value>
+  </data>
+  <data name="Cnv_FieldsSummary" xml:space="preserve">
+    <value>リスト: 言語 {0} 個、フィールド {1} 個、無視 {2} 個。</value>
+  </data>
+  <data name="Cnv_FieldsPartial" xml:space="preserve">
+    <value>大きな用語ベースは最初の {0} 件のエントリを読み込みます。</value>
+  </data>
+  <data name="Cnv_FieldsReading" xml:space="preserve">
+    <value>ファイルを読み込んでいます…</value>
+  </data>
+  <data name="Cnv_LogFields" xml:space="preserve">
+    <value>フィールド リスト: 言語 {0} 個、フィールド {1} 個。無視: {2}。</value>
+  </data>
+  <data name="Cnv_LogFieldsNone" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Cvf_Title" xml:space="preserve">
+    <value>言語とフィールド</value>
+  </data>
+  <data name="Cvf_Hint" xml:space="preserve">
+    <value>各行は、ファイル内のままの名前 (列見出し、言語名、フィールド名) です。それが何かを指定すると、両方向でそのとおりに読み込まれ、書き出されます。</value>
+  </data>
+  <data name="Cvf_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Cvf_FieldType" xml:space="preserve">
+    <value>フィールドの種類</value>
+  </data>
+  <data name="Cvf_Content" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Cvf_Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Cvf_LanguageButton" xml:space="preserve">
+    <value>言語…</value>
+  </data>
+  <data name="Cvf_FieldTypeButton" xml:space="preserve">
+    <value>フィールドの種類…</value>
+  </data>
+  <data name="Cvf_ContentButton" xml:space="preserve">
+    <value>内容…</value>
+  </data>
+  <data name="Cvf_Ignore" xml:space="preserve">
+    <value>無視のオン/オフ</value>
+  </data>
+  <data name="Cvf_Add" xml:space="preserve">
+    <value>追加…</value>
+  </data>
+  <data name="Cvf_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Cvf_Up" xml:space="preserve">
+    <value>上へ</value>
+  </data>
+  <data name="Cvf_Down" xml:space="preserve">
+    <value>下へ</value>
+  </data>
+  <data name="Cvf_Clear" xml:space="preserve">
+    <value>リストをクリア</value>
+  </data>
+  <data name="Cvf_ClearQuestion" xml:space="preserve">
+    <value>リストからすべての行を削除しますか? ファイルを追加すると再び入力されます。</value>
+  </data>
+  <data name="Cvf_IgnoredName" xml:space="preserve">
+    <value>{0}、無視</value>
+  </data>
+  <data name="Cvf_KindLanguage" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Cvf_KindEntry" xml:space="preserve">
+    <value>エントリ フィールド</value>
+  </data>
+  <data name="Cvf_KindIndex" xml:space="preserve">
+    <value>インデックス フィールド</value>
+  </data>
+  <data name="Cvf_KindTerm" xml:space="preserve">
+    <value>用語フィールド</value>
+  </data>
+  <data name="Cvf_KindSub" xml:space="preserve">
+    <value>サブフィールド</value>
+  </data>
+  <data name="Cvf_AskType" xml:space="preserve">
+    <value>これは何ですか? 分からない場合は用語フィールドを選んでください。</value>
+  </data>
+  <data name="Cvf_AskContent" xml:space="preserve">
+    <value>何が入りますか? 分からない場合はテキストを選んでください。</value>
+  </data>
+  <data name="Cvf_PicklistValues" xml:space="preserve">
+    <value>属性値リストの値 (1 行に 1 つ)</value>
+  </data>
+  <data name="Cvf_AskLanguage" xml:space="preserve">
+    <value>どの言語ですか? 英語のような言語単体、または英語 (アイルランド) のような地域の言語を選んでください。</value>
+  </data>
+  <data name="Cvf_LanguageSearch" xml:space="preserve">
+    <value>言語を検索</value>
+  </data>
+  <data name="Cvf_LanguageItem" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Cvf_AddName" xml:space="preserve">
+    <value>ファイル内のままの名前</value>
+  </data>
 </root>

@@ -60,6 +60,9 @@ public sealed class SheetWriteOptions
     /// without them a heading is the language's or field's name alone, and reading guesses (#81).
     /// </summary>
     public bool Tags { get; set; } = true;
+
+    /// <summary>The field columns' order, as <see cref="Spreadsheet.FieldOrder"/> gives it; null for the entries' own (#83: the field list's).</summary>
+    public Dictionary<string, int>? Order { get; set; }
 }
 
 /// <summary>
@@ -401,7 +404,7 @@ public static class Spreadsheet
         IProgress<double>? progress = null, CancellationToken cancel = default)
     {
         var list = ids ?? termbase.EntryIds();
-        var layout = Layout(termbase.Definition, options, FieldOrder(list.Take(1000).Select(termbase.GetEntry).OfType<Entry>()));
+        var layout = Layout(termbase.Definition, options, options.Order ?? FieldOrder(list.Take(1000).Select(termbase.GetEntry).OfType<Entry>()));
         var full = Path.GetFullPath(path);
         var temp = full + ".part";
         var written = 0;
