@@ -70,8 +70,7 @@ into a working copy and written only on an explicit Save as .sdltb.
   notice (when there is one), the Assistant button, the language button (6.1), the Settings button (a cog, 4.2) and
   the menu button.  Each has a tooltip and a name for screen readers.  Below 1240 px wide the Assistant and update
   buttons show their icons only, and below 1140 px the workspace tabs do too, with their names as tooltips.
-- **Workspaces**, in tab order: Termbases, Convert, Extract, Cloud.  Convert is a placeholder showing what it will
-  do (`UiKit.EmptyState`) until its phase builds it; Extract is 4.5, Cloud 13.2.  The workspace open at exit is reopened at
+- **Workspaces**, in tab order: Termbases, Convert, Extract, Cloud.  Convert is 4.6, Extract 4.5, Cloud 13.2.  The workspace open at exit is reopened at
   start-up; "Browse", the workspace before the Termbases panels (#28), is read as Termbases.
 - **Termbases workspace** (`Ui/Views/TermbasesWorkspace.cs`): three folding panels (4.1).  The termbase chosen in
   the first (`Ui/TermbaseSelection.cs`: one termbase, "All open termbases", or none) is the one the other two show;
@@ -2509,8 +2508,8 @@ copy as the interface does.
 - Changing the type of a field entries use, and moving a used field to another level (its values would have to move
   in every entry).
 - Import and export definitions as catalogue objects, and more than one layout (new termbases get two filters, #53).
-  Import and export themselves are MultiTerm XML (9.15) and spreadsheets (9.16), and updating from a changed file is
-  9.17; other formats are #83 to #85.
+  Import and export themselves are MultiTerm XML (9.15), spreadsheets (9.16) and TBX, UTX and TMX (9.18), and
+  updating from a changed file is 9.17.
   For comparison, a new termbase in MultiTerm 19 gets six layouts, one filter ("Source contains synonyms"), no input models, three import
   definitions (default, synchronise on entry number, synchronise on term) and seven export definitions (MultiTerm
   XML, MultiTerm 5, HTML, RTF dictionary, tab-delimited, a term list and TBX).  Whether Studio's
@@ -2518,5 +2517,7 @@ copy as the interface does.
 - Entry views the person defines (which fields, which languages), saved by name: left out of #31 until its views
   are in use.
 - Reading `.sdltb` directly through the 64-bit Access driver (3).
-- The rest of Phases 1 to 9 of the plan: conversion and Trados Cloud (13), each with its help pages (11) and
-  its tools for the Assistant (12).  Translated help pages, and the help online.
+- Translated help pages, and the help online.
+- The change history (9.23, #20): keeping the text after a change as well, so another program's change shows its own
+  before and after; and whether Trados Studio writes history dates in UTC where Vocabula and MultiTerm write local
+  time.
