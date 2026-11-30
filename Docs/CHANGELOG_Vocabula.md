@@ -7,19 +7,6 @@
   sign-in or a key, imported from Claude Desktop, Claude Code, Cursor or VS Code, or set up with the MCP Helper, which
   looks a server up in the MCP Registry and explains its setup.  Each tool can be allowed, asked about or switched
   off, and the Assistant finds a server's tools when not all of them fit in one request (#22).
-
-- vocabula's window fits the monitor it is moved to.  On a monitor with higher display scaling it used to keep its
-  size and spread onto the monitors beside it; it is now made no larger than the monitor and kept inside its edges,
-  and the same happens at start-up when the size remembered no longer fits (#26).
-
-- Opening a large termbase shows its progress in a row of the Termbases panel: reading the file (or downloading it,
-  when it is a OneDrive file kept online only), copying the tables, building the index, building the terms and
-  opening, with a bar and a button that stops it and leaves nothing behind.  Opening a second file with the same
-  name asks first, and two open termbases with the same name show their folders (#30).
-
-- The Termbases panel and Termbase details now update their entry and term counts after entries are added, changed
-  or deleted, whether in the editor, by a batch change, import, merging duplicates, Extract or the Assistant (#27).
-
 - The Extract workspace's Sources panel is now three numbered steps: Sources, Languages and termbase, and Options.
   Each folds to a one-line summary, and a step that needs something opens itself.  Run, the estimate, the progress
   and the cost stay in view below them.  Add sources… opens a window with a tab each for Trados Studio projects,
@@ -29,6 +16,15 @@
   time taken, and the tokens and cost against the estimate.  Without a price for the model, the card and the
   Assistant say so and offer Set prices.  The Assistant's busy line shows how long a request has taken and, while it
   runs an extraction, the step under way (#28).
+- Opening a large termbase shows its progress in a row of the Termbases panel: reading the file (or downloading it,
+  when it is a OneDrive file kept online only), copying the tables, building the index, building the terms and
+  opening, with a bar and a button that stops it and leaves nothing behind.  Opening a second file with the same
+  name asks first, and two open termbases with the same name show their folders (#30).
+- vocabula's window fits the monitor it is moved to.  On a monitor with higher display scaling it used to keep its
+  size and spread onto the monitors beside it; it is now made no larger than the monitor and kept inside its edges,
+  and the same happens at start-up when the size remembered no longer fits (#26).
+- The Termbases panel and Termbase details now update their entry and term counts after entries are added, changed
+  or deleted, whether in the editor, by a batch change, import, merging duplicates, Extract or the Assistant (#27).
 
 ## 0.1.1 - 29 November 2026
 
