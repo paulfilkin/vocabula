@@ -16,6 +16,8 @@ Settings › General › **Termbase files** shows what opens each kind of file n
 
 A `.ttb` is the SQLite termbase Trados Studio uses.  vocabula works on it directly: every saved entry is written to the file at once, and there is nothing else to save.
 
+A `.ttb` that can't be written, such as one with the Windows read-only attribute, opens read-only: you can search and read it, but not change its entries or definition.  To change it, clear the attribute in the file's Properties and open it again.
+
 Other programs can have the same file open.  When another program changes an entry you are editing, vocabula asks before writing over it (see [Editing entries](editing.md#changes-by-other-programs)).
 
 ## .sdltb termbases

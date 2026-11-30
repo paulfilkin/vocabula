@@ -1,5 +1,11 @@
 # Vocabula changelog
 
+## 0.1.5 - unreleased
+
+- A `.ttb` with the read-only attribute opened as if it could be changed, and saving its definition or an entry
+  stopped with "attempt to write a readonly database".  A `.ttb` that can't be written now opens read-only, with its
+  changes unavailable.
+
 ## 0.1.4 - 30 November 2026
 
 - Convert has a field list, as Glossary Converter does: what each language and field of the files is, by its name in
