@@ -6955,4 +6955,13 @@ Continuer ?</value>
   <data name="Hist_CountOne" xml:space="preserve">
     <value>1 modification</value>
   </data>
+  <data name="Rdy_ChangeValue" xml:space="preserve">
+    <value>Modifier « {0} » dans {1} fiches…</value>
+  </data>
+  <data name="Rdy_ChangeOne" xml:space="preserve">
+    <value>Modifier cette fiche…</value>
+  </data>
+  <data name="Rdy_ChangeValueOne" xml:space="preserve">
+    <value>Modifier « {0} » dans 1 fiche…</value>
+  </data>
 </root>

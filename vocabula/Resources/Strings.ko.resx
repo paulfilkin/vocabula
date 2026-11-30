@@ -6955,4 +6955,13 @@
   <data name="Hist_CountOne" xml:space="preserve">
     <value>변경 1건</value>
   </data>
+  <data name="Rdy_ChangeValue" xml:space="preserve">
+    <value>항목 {1}개의 “{0}” 변경…</value>
+  </data>
+  <data name="Rdy_ChangeOne" xml:space="preserve">
+    <value>이 항목 변경…</value>
+  </data>
+  <data name="Rdy_ChangeValueOne" xml:space="preserve">
+    <value>항목 1개의 “{0}” 변경…</value>
+  </data>
 </root>

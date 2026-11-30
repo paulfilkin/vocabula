@@ -6955,4 +6955,13 @@
   <data name="Hist_CountOne" xml:space="preserve">
     <value>1 项更改</value>
   </data>
+  <data name="Rdy_ChangeValue" xml:space="preserve">
+    <value>更改 {1} 个条目中的“{0}”…</value>
+  </data>
+  <data name="Rdy_ChangeOne" xml:space="preserve">
+    <value>更改此条目…</value>
+  </data>
+  <data name="Rdy_ChangeValueOne" xml:space="preserve">
+    <value>更改 1 个条目中的“{0}”…</value>
+  </data>
 </root>

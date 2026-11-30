@@ -6955,4 +6955,13 @@
   <data name="Hist_CountOne" xml:space="preserve">
     <value>تغيير واحد</value>
   </data>
+  <data name="Rdy_ChangeValue" xml:space="preserve">
+    <value>تغيير «{0}» في {1} من المدخلات…</value>
+  </data>
+  <data name="Rdy_ChangeOne" xml:space="preserve">
+    <value>تغيير هذا المدخل…</value>
+  </data>
+  <data name="Rdy_ChangeValueOne" xml:space="preserve">
+    <value>تغيير «{0}» في مدخل واحد…</value>
+  </data>
 </root>

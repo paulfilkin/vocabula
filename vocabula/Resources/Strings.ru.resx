@@ -6955,4 +6955,13 @@
   <data name="Hist_CountOne" xml:space="preserve">
     <value>1 изменение</value>
   </data>
+  <data name="Rdy_ChangeValue" xml:space="preserve">
+    <value>Изменить «{0}» в записях: {1}…</value>
+  </data>
+  <data name="Rdy_ChangeOne" xml:space="preserve">
+    <value>Изменить эту запись…</value>
+  </data>
+  <data name="Rdy_ChangeValueOne" xml:space="preserve">
+    <value>Изменить «{0}» в 1 записи…</value>
+  </data>
 </root>

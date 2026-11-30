@@ -207,7 +207,7 @@ public sealed class TermbasesWorkspace : ContentControl
     internal ReadinessWindow ReadinessWindowFor(OpenTermbase t) =>
         new(t,
             id => { Bring(_termsPanel); Terms.ShowEntry(t, id); },
-            (entries, field) => Terms.OpenBatchFor(t, entries, field),
+            (entries, start) => Terms.OpenBatchFor(t, entries, start),
             () => EditDefinition(t),
             _settings.BrowseSource, _settings.BrowseTarget)
         { Owner = UiKit.OwnerOf(this) };

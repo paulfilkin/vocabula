@@ -27,6 +27,6 @@ The kinds of finding are listed on the left with their counts.  Choose one, and 
 
 ## Changing the entries
 
-**Change these entries…** opens the [Batch window](batch-changes.md) on the entries of the kind chosen, starting on the field concerned: the status field for findings about status and variants, the definition field for missing definitions.  When the batch change has run, the check runs again, and the status bar offers **Undo**.  For findings about the termbase as a whole, **Termbase definition…** opens its definition.
+For terms without a status, **Change these entries…** opens the [Batch window](batch-changes.md) on their entries, ready to add a status to the terms that have none; the statuses already there stay as they are.  For a status value that isn't one to use, **Change "value" in N entries…** opens it ready to change that value, and only that value, to one you choose.  Variants, missing definitions, terms in several entries and inflected forms need a decision for each entry, so open their entries from the list instead.  When a batch change has run, the check runs again, and the status bar offers **Undo**.  For findings about the termbase as a whole, **Termbase definition…** opens its definition.
 
 The [Assistant](assistant.md) can run the same check when you ask whether a termbase is ready for AI translation.
