@@ -538,6 +538,7 @@ public sealed class ExtractCandidatesPanel : ContentControl
         if (entries.Count == 0) return;
         try
         {
+            using var source = TermbaseHistory.From(ChangeSource.Extract);
             var (_, undo) = open.Termbase.AddEntries(entries.Select(e => e.Entry).ToList(), _workspace.Settings.UserName);
             foreach (var (row, _) in entries) row.State = ReviewState.Added;
             _offerUndo(open, undo, string.Format(CultureInfo.CurrentCulture, Strings.Ex_Added, entries.Count, LanguageManager.Data(open.Summary.Name)));

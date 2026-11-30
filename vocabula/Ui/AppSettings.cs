@@ -35,6 +35,26 @@ public sealed class AppSettings
     /// <summary>The name written into the history of entries this person creates and changes.</summary>
     public string UserName { get; set; } = Environment.UserName;
 
+    /// <summary>How long .ttb termbases keep their change history (#20): everything, days or changes per entry.</summary>
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public Terminology.Storage.HistoryKeepKind HistoryKeep { get; set; } = Terminology.Storage.HistoryKeepKind.All;
+
+    public int HistoryKeepDays { get; set; } = 365;
+    public int HistoryKeepVersions { get; set; } = 20;
+
+    /// <summary>How the History window groups changes by date (#20).</summary>
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public Terminology.Storage.HistoryGrouping HistoryGroup { get; set; } = Terminology.Storage.HistoryGrouping.Day;
+
+    /// <summary>The keeping chosen, for the termbases.</summary>
+    [JsonIgnore]
+    public Terminology.Storage.HistoryKeeping HistoryKeeping => HistoryKeep switch
+    {
+        Terminology.Storage.HistoryKeepKind.Days => new(HistoryKeep, Math.Max(1, HistoryKeepDays)),
+        Terminology.Storage.HistoryKeepKind.Versions => new(HistoryKeep, Math.Max(1, HistoryKeepVersions)),
+        _ => Terminology.Storage.HistoryKeeping.All,
+    };
+
     // ---- Browse workspace: what was chosen last time ----
     public string? BrowseTermbase { get; set; }
     public string? BrowseSource { get; set; }

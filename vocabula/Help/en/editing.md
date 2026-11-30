@@ -7,6 +7,7 @@ The entry toolbar in the Terms panel has **New** (Ctrl+N), **Edit** (F2), **Dupl
 - **Duplicate** opens a copy of the entry shown as a new entry.
 - **Delete** deletes the entry shown, after asking.  Del in the terms list does the same; with several entries selected, it opens a [batch change](batch-changes.md) to delete them.
 - **Batch…** changes or deletes many entries at once (see [Batch changes](batch-changes.md)).
+- **Changes** shows the entry's change history, in a `.ttb` termbase (see [Change history](change-history.md)).
 
 While an entry is being edited, the list, the toolbar and the Termbases panel are locked, so the termbase can't change underneath it.
 

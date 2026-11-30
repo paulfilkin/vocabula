@@ -6670,4 +6670,289 @@
   <data name="Gls_WordForbidden" xml:space="preserve">
     <value>(使用禁止)</value>
   </data>
+  <data name="Hist_Menu" xml:space="preserve">
+    <value>変更履歴…</value>
+  </data>
+  <data name="Hist_MenuTip" xml:space="preserve">
+    <value>vocabula がこの用語ベースで行った追加、変更、削除: 誰が、いつ、何を変更したか。</value>
+  </data>
+  <data name="Hist_EntryButton" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="Hist_EntryButtonTip" xml:space="preserve">
+    <value>このエントリの変更履歴: vocabula で誰が、いつ変更し、何が変わったか。</value>
+  </data>
+  <data name="Hist_Title" xml:space="preserve">
+    <value>変更履歴: {0}</value>
+  </data>
+  <data name="Hist_EntryTitle" xml:space="preserve">
+    <value>エントリ {0} の変更履歴: {1}</value>
+  </data>
+  <data name="Hist_Caption" xml:space="preserve">
+    <value>vocabula が行った変更 (新しい順)。選ぶと変更内容が表示されます。復元すると、エントリはその変更前の状態に戻ります。他のプログラムでの変更は記録されません。</value>
+  </data>
+  <data name="Hist_From" xml:space="preserve">
+    <value>開始日</value>
+  </data>
+  <data name="Hist_To" xml:space="preserve">
+    <value>終了日</value>
+  </data>
+  <data name="Hist_Person" xml:space="preserve">
+    <value>ユーザー</value>
+  </data>
+  <data name="Hist_Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Hist_Field" xml:space="preserve">
+    <value>フィールド</value>
+  </data>
+  <data name="Hist_Anyone" xml:space="preserve">
+    <value>すべてのユーザー</value>
+  </data>
+  <data name="Hist_AnyLanguage" xml:space="preserve">
+    <value>すべての言語</value>
+  </data>
+  <data name="Hist_AnyField" xml:space="preserve">
+    <value>すべてのフィールド</value>
+  </data>
+  <data name="Hist_Count" xml:space="preserve">
+    <value>{0} 件の変更</value>
+  </data>
+  <data name="Hist_CountLimited" xml:space="preserve">
+    <value>最新の {0} 件の変更</value>
+  </data>
+  <data name="Hist_None" xml:space="preserve">
+    <value>まだ変更は記録されていません。vocabula は今後の変更を記録します。</value>
+  </data>
+  <data name="Hist_NoneFound" xml:space="preserve">
+    <value>一致する変更はありません。</value>
+  </data>
+  <data name="Hist_List" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="Hist_Added" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Hist_Changed" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="Hist_Deleted" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Hist_SrcEditing" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Hist_SrcBatch" xml:space="preserve">
+    <value>一括変更</value>
+  </data>
+  <data name="Hist_SrcImport" xml:space="preserve">
+    <value>インポート</value>
+  </data>
+  <data name="Hist_SrcUpdate" xml:space="preserve">
+    <value>ファイルから更新</value>
+  </data>
+  <data name="Hist_SrcUndo" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="Hist_SrcRestore" xml:space="preserve">
+    <value>復元</value>
+  </data>
+  <data name="Hist_SrcDefinition" xml:space="preserve">
+    <value>定義の変更</value>
+  </data>
+  <data name="Hist_SrcAssistant" xml:space="preserve">
+    <value>アシスタント</value>
+  </data>
+  <data name="Hist_SrcDuplicates" xml:space="preserve">
+    <value>重複</value>
+  </data>
+  <data name="Hist_SrcExtract" xml:space="preserve">
+    <value>抽出</value>
+  </data>
+  <data name="Hist_RowWhat" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Hist_RowEntry" xml:space="preserve">
+    <value>エントリ {0}: {1}</value>
+  </data>
+  <data name="Hist_RowWho" xml:space="preserve">
+    <value>{0}、{1}</value>
+  </data>
+  <data name="Hist_Heading" xml:space="preserve">
+    <value>{0} ({1}、{2})</value>
+  </data>
+  <data name="Hist_Via" xml:space="preserve">
+    <value>{1} · {0}</value>
+  </data>
+  <data name="Hist_Outside" xml:space="preserve">
+    <value>この変更の後に別のプログラムがこのエントリを変更したため、変更後の内容にはその変更も含まれます。</value>
+  </data>
+  <data name="Hist_NoDifferences" xml:space="preserve">
+    <value>エントリ自体の履歴以外は変更されていません。</value>
+  </data>
+  <data name="Hist_Differences" xml:space="preserve">
+    <value>変更内容</value>
+  </data>
+  <data name="Hist_Where" xml:space="preserve">
+    <value>場所</value>
+  </data>
+  <data name="Hist_Before" xml:space="preserve">
+    <value>変更前</value>
+  </data>
+  <data name="Hist_After" xml:space="preserve">
+    <value>変更後</value>
+  </data>
+  <data name="Hist_EntryLevel" xml:space="preserve">
+    <value>エントリ</value>
+  </data>
+  <data name="Hist_Restore" xml:space="preserve">
+    <value>変更前に復元</value>
+  </data>
+  <data name="Hist_RestoreTip" xml:space="preserve">
+    <value>エントリをこの変更前の状態に戻します (新しい変更として記録)。</value>
+  </data>
+  <data name="Hist_RestoreQuestion" xml:space="preserve">
+    <value>エントリ {0} ({1}) をこの変更前の状態に戻しますか? 復元も変更として記録されます。</value>
+  </data>
+  <data name="Hist_OpenEntry" xml:space="preserve">
+    <value>用語パネルに表示</value>
+  </data>
+  <data name="Hist_Export" xml:space="preserve">
+    <value>エクスポート…</value>
+  </data>
+  <data name="Hist_ExportFilter" xml:space="preserve">
+    <value>Excel ブック (*.xlsx)|*.xlsx|CSV ファイル (*.csv)|*.csv|Web ページ (*.html)|*.html</value>
+  </data>
+  <data name="Hist_Exported" xml:space="preserve">
+    <value>{0} 件の変更を {1} にエクスポートしました。</value>
+  </data>
+  <data name="Hist_ExportFailed" xml:space="preserve">
+    <value>変更をエクスポートできませんでした: {0}</value>
+  </data>
+  <data name="Hist_ColWhen" xml:space="preserve">
+    <value>日時</value>
+  </data>
+  <data name="Hist_ColPerson" xml:space="preserve">
+    <value>ユーザー</value>
+  </data>
+  <data name="Hist_ColChange" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="Hist_ColSource" xml:space="preserve">
+    <value>変更元</value>
+  </data>
+  <data name="Hist_ColEntry" xml:space="preserve">
+    <value>エントリ</value>
+  </data>
+  <data name="Hist_ColTerm" xml:space="preserve">
+    <value>用語</value>
+  </data>
+  <data name="Hist_Keeping" xml:space="preserve">
+    <value>変更履歴</value>
+  </data>
+  <data name="Hist_KeepAll" xml:space="preserve">
+    <value>すべての変更を保持</value>
+  </data>
+  <data name="Hist_KeepDays" xml:space="preserve">
+    <value>変更を {0} 日間保持</value>
+  </data>
+  <data name="Hist_KeepDaysChoice" xml:space="preserve">
+    <value>変更を指定した日数保持</value>
+  </data>
+  <data name="Hist_KeepDaysCount" xml:space="preserve">
+    <value>日数</value>
+  </data>
+  <data name="Hist_KeepVersions" xml:space="preserve">
+    <value>各エントリの最新 {0} 件の変更を保持</value>
+  </data>
+  <data name="Hist_KeepVersionsChoice" xml:space="preserve">
+    <value>エントリごとに指定した件数の変更を保持</value>
+  </data>
+  <data name="Hist_KeepVersionsCount" xml:space="preserve">
+    <value>エントリごとの変更件数</value>
+  </data>
+  <data name="Hist_KeepingNote" xml:space="preserve">
+    <value>vocabula は、.ttb 用語ベースに加えた変更 (誰が、いつ、何を変更したか) をファイル内に記録します。他のプログラムでの変更は記録されず、.sdltb 用語ベースには変更履歴がありません。</value>
+  </data>
+  <data name="Hist_OpenEntryTip" xml:space="preserve">
+    <value>このエントリの現在の内容をメイン ウィンドウの用語パネルに表示し、そのウィンドウを前面に出します。</value>
+  </data>
+  <data name="Hist_OutsideBy" xml:space="preserve">
+    <value>この変更の後に別のプログラムがこのエントリを変更しました (最終変更: {0}、{1})。変更後の内容にはその変更も含まれます。</value>
+  </data>
+  <data name="Hist_GroupBy" xml:space="preserve">
+    <value>グループ化</value>
+  </data>
+  <data name="Hist_GroupNone" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Hist_GroupDay" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="Hist_GroupWeek" xml:space="preserve">
+    <value>週</value>
+  </data>
+  <data name="Hist_GroupMonth" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="Hist_GroupYear" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="Hist_Today" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="Hist_Yesterday" xml:space="preserve">
+    <value>昨日</value>
+  </data>
+  <data name="Hist_ThisWeek" xml:space="preserve">
+    <value>今週</value>
+  </data>
+  <data name="Hist_WeekOf" xml:space="preserve">
+    <value>{0} からの週</value>
+  </data>
+  <data name="Hist_GroupHeading" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Hist_GroupOpenName" xml:space="preserve">
+    <value>{0}、{1} 件の変更、展開</value>
+  </data>
+  <data name="Hist_GroupFoldedName" xml:space="preserve">
+    <value>{0}、{1} 件の変更、折りたたみ</value>
+  </data>
+  <data name="Hist_GroupOpen" xml:space="preserve">
+    <value>左方向キーまたは Enter で折りたたみます。</value>
+  </data>
+  <data name="Hist_GroupFolded" xml:space="preserve">
+    <value>右方向キーまたは Enter で展開します。</value>
+  </data>
+  <data name="Hist_NoBefore" xml:space="preserve">
+    <value>(新規)</value>
+  </data>
+  <data name="Hist_NoAfter" xml:space="preserve">
+    <value>(削除)</value>
+  </data>
+  <data name="Hist_RowOutside" xml:space="preserve">
+    <value>その後、別のプログラムで変更: {0}、{1}</value>
+  </data>
+  <data name="Hist_RowOutsideUnknown" xml:space="preserve">
+    <value>その後、別のプログラムで変更</value>
+  </data>
+  <data name="Hist_RowOutsideDeleted" xml:space="preserve">
+    <value>その後、別のプログラムで削除</value>
+  </data>
+  <data name="Hist_OutsideDeleted" xml:space="preserve">
+    <value>この変更の後に別のプログラムがこのエントリを削除しました。</value>
+  </data>
+  <data name="Hist_OutsideOnly" xml:space="preserve">
+    <value>別のプログラムで変更</value>
+  </data>
+  <data name="Hist_OutsideOnlyTip" xml:space="preserve">
+    <value>その後に Trados Studio などの別のプログラムがエントリを変更または削除した変更だけを表示します。</value>
+  </data>
+  <data name="Hist_ColOutside" xml:space="preserve">
+    <value>その後、別のプログラムで変更</value>
+  </data>
+  <data name="Hist_CountOne" xml:space="preserve">
+    <value>1 件の変更</value>
+  </data>
 </root>

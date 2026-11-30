@@ -100,7 +100,7 @@ public partial class App : Application
             {
                 window.HideVersion();
                 // With --definition, the picture or report is of the definition window instead.
-                if (args.Definition is null && args.Batch is null && args.Duplicates is null && !args.Readiness && !args.TranslationCheck && !args.ExtractMemory && !args.Glossary && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null && args.Update is null && !args.ExtractStopWords) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
+                if (args.Definition is null && args.Batch is null && args.Duplicates is null && !args.Readiness && !args.TranslationCheck && !args.ExtractMemory && !args.Glossary && args.History is null && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null && args.Update is null && !args.ExtractStopWords) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
             }
             window.Show();
             var opening = window.OpenAtStartAsync(args.Files, showTermbases: args.Workspace is null, edit: args.Edit, search: args.Search, all: args.All, source: args.Source);
@@ -109,6 +109,7 @@ public partial class App : Application
             if (args.Duplicates is { } duplicates) _ = ShowDuplicatesAsync(window, opening, duplicates, args, output);
             if (args.Readiness) _ = ShowReadinessAsync(window, opening, args, output);
             if (args.Glossary) _ = ShowGlossaryAsync(window, opening, args, output);
+            if (args.History is { } history) _ = ShowHistoryAsync(window, opening, history == "entry", args, output);
             if (args.TranslationCheck) _ = ShowTranslationCheckAsync(window, opening, args, output);
             if (args.Filter is { } filter) _ = ShowFilterAsync(window, opening, filter, args, output);
             if (args.InputModel is { } model) _ = ShowInputModelAsync(window, opening, model, args, output);
@@ -219,6 +220,15 @@ public partial class App : Application
     {
         await opening;
         if (main.TranslationCheckWindowForCheck() is not { } window) return;
+        if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
+        window.Show();
+    }
+
+    /// <summary>--history termbase|entry: the History window on the chosen termbase or the entry shown, for check pictures (#20).</summary>
+    private static async Task ShowHistoryAsync(Vocabula.MainWindow main, Task opening, bool entry, CommandLine args, string? output)
+    {
+        await opening;
+        if (main.HistoryWindowForCheck(entry) is not { } window) return;
         if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
         window.Show();
     }
@@ -384,6 +394,9 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
     /// <summary><c>--glossary</c>: the Glossary document window, for check pictures (#18).</summary>
     public bool Glossary { get; init; }
 
+    /// <summary><c>--history termbase|entry</c>: the History window, for check pictures (#20).</summary>
+    public string? History { get; init; }
+
     /// <summary><c>--filter edit|list</c>: the Filter window, or a filter chosen in the Terms panel, for check pictures (#53).</summary>
     public string? Filter { get; init; }
 
@@ -437,6 +450,7 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
         var translationCheck = false;
         var extractMemory = false;
         var glossary = false;
+        string? history = null;
         string? search = null, source = null, language = null, report = null;
         double? zoom = null;
         EntryViewKind? entryView = null;
@@ -464,6 +478,7 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                 case "--translation-check": translationCheck = true; break;
                 case "--extract-memory": extractMemory = true; break;
                 case "--glossary": glossary = true; break;
+                case "--history" when next is "termbase" or "entry": history = a[++i]; break;
                 case "--filter" when next is "edit" or "list": filter = a[++i]; break;
                 case "--input-model" when next is "edit" or "new": inputModel = a[++i]; break;
                 case "--workspace" when next is not null: workspace = a[++i]; break;
@@ -509,6 +524,6 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                     break;
             }
         }
-        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Readiness = readiness, TranslationCheck = translationCheck, ExtractMemory = extractMemory, Glossary = glossary, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, ExtractAdd = extractAdd, ExtractStopWords = extractStopWords, ExtractOpen = extractOpen, Convert = convert, ConvertMerge = convertMerge, ConvertFilter = convertFilter, Import = import, Update = update, Export = export, ExportFormat = exportFormat };
+        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Readiness = readiness, TranslationCheck = translationCheck, ExtractMemory = extractMemory, Glossary = glossary, History = history, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, ExtractAdd = extractAdd, ExtractStopWords = extractStopWords, ExtractOpen = extractOpen, Convert = convert, ConvertMerge = convertMerge, ConvertFilter = convertFilter, Import = import, Update = update, Export = export, ExportFormat = exportFormat };
     }
 }

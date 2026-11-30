@@ -34,6 +34,7 @@ public sealed partial class TtbTermbase
             try
             {
                 using var tx = _connection.BeginTransaction();
+                using var recording = Recording(ChangeSource.Import, user, now);
                 foreach (var change in comparison.Changes)
                 {
                     cancel.ThrowIfCancellationRequested();
@@ -122,6 +123,7 @@ public sealed partial class TtbTermbase
             try
             {
                 using var tx = _connection.BeginTransaction();
+                using var recording = Recording(ChangeSource.Update, user, now);
                 foreach (var change in comparison.Changes.Where(take.Contains))
                 {
                     cancel.ThrowIfCancellationRequested();

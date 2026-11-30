@@ -214,7 +214,7 @@ public sealed class BatchTests : IDisposable
         var english = tb.Indexes.Single(i => i.Name == "English").Id;
         Assert.Empty(tb.Search(new SearchQuery("the colour", english)));
 
-        tb.UndoBatch(result.Undo);
+        tb.UndoBatch(result.Undo, "Tester");
         Assert.Equal("the colour", E(tb, 2).Language("English")!.Terms.Single().Text);
         Assert.Single(tb.Search(new SearchQuery("the colour", english)));
         Assert.Equal(3, tb.EntryCount);
@@ -226,7 +226,7 @@ public sealed class BatchTests : IDisposable
         using var tb = Termbase();
         var before = tb.EntryIds().Select(id => tb.GetStoredText(id)).ToList();
         var result = tb.RunBatch(BatchScope.All, new BatchChange(BatchVerb.Change, null, new BatchMatch(MatchMode.Contains, "colour"), "color"), "bob", cancel: Cancel);
-        tb.UndoBatch(result.Undo);
+        tb.UndoBatch(result.Undo, "Tester");
         Assert.Equal(before, tb.EntryIds().Select(id => tb.GetStoredText(id)));
         var english = tb.Indexes.Single(i => i.Name == "English").Id;
         Assert.Equal(["colour printer"], tb.Search(new SearchQuery("colour p", english)).Select(h => h.Term));
@@ -240,7 +240,7 @@ public sealed class BatchTests : IDisposable
         var e = E(tb, 1);
         e.AddField("Subject", "More");
         tb.UpdateEntry(e, "cy");
-        var ex = Assert.Throws<TermbaseException>(() => tb.UndoBatch(result.Undo));
+        var ex = Assert.Throws<TermbaseException>(() => tb.UndoBatch(result.Undo, "Tester"));
         Assert.Equal(TermbaseError.BatchChangedSince, ex.Error);
         Assert.Equal("color printer", E(tb, 1).Language("English")!.Terms.Single().Text);
     }
@@ -315,7 +315,7 @@ public sealed class BatchTests : IDisposable
         var result = tb.RunBatch(BatchScope.All, change, "timing", cancel: Cancel);
         var runTime = watch.Elapsed;
         watch.Restart();
-        tb.UndoBatch(result.Undo);
+        tb.UndoBatch(result.Undo, "Tester");
         var undoTime = watch.Elapsed;
         Assert.Equal(preview.Changes, result.Changed);
         if (Environment.GetEnvironmentVariable("VOCABULA_TESTOUT") is { Length: > 0 } outDir)

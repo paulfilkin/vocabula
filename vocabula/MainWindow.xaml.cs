@@ -527,6 +527,12 @@ public partial class MainWindow : Window, Updates.IUpdateHost
     internal Ui.TranslationCheckWindow? TranslationCheckWindowForCheck() =>
         TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.TranslationCheckWindowFor(t) : null;
 
+    /// <summary>--history: the History window on the chosen termbase, or the entry the Terms panel shows, for check pictures (#20).</summary>
+    internal Ui.HistoryWindow? HistoryWindowForCheck(bool entry) =>
+        TermbasesWorkspace.Selection.Current is not { } t ? null
+        : entry ? (TermbasesWorkspace.Terms.ShownEntryId is { } id ? TermbasesWorkspace.HistoryWindowFor(t, id) : null)
+        : TermbasesWorkspace.HistoryWindowFor(t);
+
     /// <summary>--glossary: the Glossary document window on the chosen termbase, for check pictures (#18).</summary>
     internal Ui.GlossaryWindow? GlossaryWindowForCheck() =>
         TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.GlossaryWindowFor(t) : null;
@@ -729,6 +735,8 @@ public partial class MainWindow : Window, Updates.IUpdateHost
         _settings.Save();
         // The entry view's layout may have changed on its page (#31).
         if (ok) TermbasesWorkspace.Terms.LayoutChanged();
+        // How long change history is kept may have changed (#20).
+        if (ok) _ = Termbases.ApplyHistoryKeepingAsync();
         // The Assistant's model and tool policies may have changed on its page (TDD 12).
         if (ok) AssistantSettingsChanged();
         // The Trados Cloud accounts may have changed (#17).

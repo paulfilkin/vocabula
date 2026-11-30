@@ -25,6 +25,7 @@ public sealed partial class TtbTermbase
             try
             {
                 using var tx = _connection.BeginTransaction();
+                using var recording = Recording(ChangeSource.Editing, user, now);
                 foreach (var entry in entries)
                     ids.Add(AddInside(entry, user, now, undo));
                 tx.Commit();
@@ -53,6 +54,7 @@ public sealed partial class TtbTermbase
             try
             {
                 using var tx = _connection.BeginTransaction();
+                using var recording = Recording(ChangeSource.Editing, user, now);
                 foreach (var (entry, expected) in entries)
                 {
                     if (entry.Id <= 0) throw new ArgumentException("An entry has no number; add it instead.", nameof(entries));

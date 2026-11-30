@@ -8,6 +8,7 @@ Settings that are chosen where they are used stay there: the workspace, the pane
 
 - **Theme**: Match Windows, Light or Dark.  The theme shows at once while you choose, so you can judge it.  When a Windows contrast theme is on, vocabula follows it whatever is chosen here.
 - **Name for entry history**: written into the history of the entries you create and change.  Windows' user name to begin with.
+- **Change history**: how long `.ttb` termbases keep the changes vocabula records: every change, a number of days, or a number of changes for each entry.  See [Change history](change-history.md).
 - **Termbase files**: which program opens `.ttb` and `.sdltb` files, and **Use vocabula** to make it vocabula.  This changes Windows' setting at once, not on OK.  See [Opening and saving termbases](opening-and-saving.md#double-clicking-a-termbase).
 
 ## Zoom

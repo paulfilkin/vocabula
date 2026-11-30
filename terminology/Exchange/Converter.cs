@@ -193,7 +193,7 @@ public static class Converter
                     if (options.Filter is { } filter)
                     {
                         var drop = source.EntryIds().Where(id => source.GetEntry(id) is { } e && !filter.Matches(e)).ToList();
-                        if (drop.Count > 0) source.DeleteEntries(drop, null, cancel);
+                        if (drop.Count > 0) source.DeleteEntries(drop, "", null, cancel);
                         filtered = drop.Count;
                     }
                 }
@@ -386,6 +386,8 @@ public static class Converter
         {
             if (sdltb) TtbTermbase.ImportSdltb(master, temp, null, cancel);
             using var tb = TtbTermbase.Open(sdltb ? temp : master);
+            // A master .ttb is the person's own file, so the merge goes into its change history (#20).
+            tb.RecordHistory = !sdltb;
             var language = merge.Mode == MergeMode.Term ? Spreadsheet.LanguageOf(merge.Language, tb.Definition) : null;
             var importOptions = language is not null ? new ImportOptions(ImportMatch.Term, language) : new ImportOptions(ImportMatch.AddAsNew);
             foreach (var e in entries) e.Id = 0;

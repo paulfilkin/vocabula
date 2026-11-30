@@ -229,7 +229,7 @@ public sealed class OpenTermbases(AppSettings settings) : IDisposable
         _ = ShowLaterAsync(opening);
         try
         {
-            var open = IsSdltb(full) ? await OpenSdltbAsync(full, report, keepChanges, opening.Token) : await OpenTtbAsync(full, report, opening.Token);
+            var open = IsSdltb(full) ? await OpenSdltbAsync(full, report, keepChanges, opening.Token) : await OpenTtbAsync(full, settings.HistoryKeeping, report, opening.Token);
             Log.Info($"Opened termbase {System.IO.Path.GetFileName(full)}: {open.Summary.EntryCount} entries, {open.Summary.Languages.Count} languages.");
             Add(open);
             AddRecent(full);
@@ -254,17 +254,49 @@ public sealed class OpenTermbases(AppSettings settings) : IDisposable
         if (Opening.Contains(opening)) opening.Show();
     }
 
-    private static async Task<OpenTermbase> OpenTtbAsync(string full, IProgress<OpenProgress> progress, CancellationToken cancel)
+    /// <summary>
+    /// Opens a .ttb the person chose.  Its changes go into its change history (#20), kept as the settings say; working
+    /// copies of .sdltb and Trados Cloud termbases have none.
+    /// </summary>
+    private static async Task<OpenTermbase> OpenTtbAsync(string full, HistoryKeeping keeping, IProgress<OpenProgress> progress, CancellationToken cancel)
     {
         progress.Report(new OpenProgress(OpenStage.Opening, 0, 0));
         cancel.ThrowIfCancellationRequested();
-        var (tb, summary) = await Task.Run(() => OpenAndSummarise(full));
+        var (tb, summary) = await Task.Run(() =>
+        {
+            var opened = OpenAndSummarise(full);
+            opened.Item1.RecordHistory = true;
+            KeepHistory(opened.Item1, keeping);
+            return opened;
+        });
         if (cancel.IsCancellationRequested)
         {
             tb.Dispose();
             cancel.ThrowIfCancellationRequested();
         }
         return new OpenTermbase(tb, summary);
+    }
+
+    /// <summary>Applies the keeping chosen to a termbase's change history (#20); a termbase another program is busy with is left for next time.</summary>
+    private static void KeepHistory(TtbTermbase tb, HistoryKeeping keeping)
+    {
+        tb.HistoryKeeping = keeping;
+        try
+        {
+            if (tb.PruneHistory() is > 0 and var gone) Log.Info($"Removed {gone} changes from the history of {System.IO.Path.GetFileName(tb.FilePath)}, as kept.");
+        }
+        catch (Microsoft.Data.Sqlite.SqliteException ex)
+        {
+            Log.Warn($"The change history of {System.IO.Path.GetFileName(tb.FilePath)} was not trimmed: {ex.Message}");
+        }
+    }
+
+    /// <summary>The keeping chosen in Settings, applied to the open termbases that record their changes (#20).</summary>
+    public Task ApplyHistoryKeepingAsync()
+    {
+        var keeping = settings.HistoryKeeping;
+        var termbases = Items.Select(i => i.Termbase).Where(t => t.RecordHistory).ToList();
+        return Task.Run(() => { foreach (var tb in termbases) KeepHistory(tb, keeping); });
     }
 
     private static (TtbTermbase, TermbaseSummary) OpenAndSummarise(string ttb)

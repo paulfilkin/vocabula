@@ -6670,4 +6670,289 @@
   <data name="Gls_WordForbidden" xml:space="preserve">
     <value>(לא להשתמש)</value>
   </data>
+  <data name="Hist_Menu" xml:space="preserve">
+    <value>היסטוריית שינויים…</value>
+  </data>
+  <data name="Hist_MenuTip" xml:space="preserve">
+    <value>ההוספות, השינויים והמחיקות ש-vocabula ביצע במאגר המונחים הזה: מי, מתי ומה השתנה.</value>
+  </data>
+  <data name="Hist_EntryButton" xml:space="preserve">
+    <value>שינויים</value>
+  </data>
+  <data name="Hist_EntryButtonTip" xml:space="preserve">
+    <value>היסטוריית השינויים של הערך הזה: מי שינה אותו ב-vocabula, מתי ומה השתנה.</value>
+  </data>
+  <data name="Hist_Title" xml:space="preserve">
+    <value>היסטוריית שינויים: {0}</value>
+  </data>
+  <data name="Hist_EntryTitle" xml:space="preserve">
+    <value>היסטוריית השינויים של ערך {0}: {1}</value>
+  </data>
+  <data name="Hist_Caption" xml:space="preserve">
+    <value>שינויים ש-vocabula ביצע, החדשים קודם. בחרו שינוי כדי לראות מה השתנה; שחזור מחזיר את הערך למצבו לפניו. שינויים שבוצעו בתוכניות אחרות אינם נרשמים.</value>
+  </data>
+  <data name="Hist_From" xml:space="preserve">
+    <value>מתאריך</value>
+  </data>
+  <data name="Hist_To" xml:space="preserve">
+    <value>עד תאריך</value>
+  </data>
+  <data name="Hist_Person" xml:space="preserve">
+    <value>משתמש</value>
+  </data>
+  <data name="Hist_Language" xml:space="preserve">
+    <value>שפה</value>
+  </data>
+  <data name="Hist_Field" xml:space="preserve">
+    <value>שדה</value>
+  </data>
+  <data name="Hist_Anyone" xml:space="preserve">
+    <value>כל המשתמשים</value>
+  </data>
+  <data name="Hist_AnyLanguage" xml:space="preserve">
+    <value>כל השפות</value>
+  </data>
+  <data name="Hist_AnyField" xml:space="preserve">
+    <value>כל השדות</value>
+  </data>
+  <data name="Hist_Count" xml:space="preserve">
+    <value>{0} שינויים</value>
+  </data>
+  <data name="Hist_CountLimited" xml:space="preserve">
+    <value>{0} השינויים האחרונים</value>
+  </data>
+  <data name="Hist_None" xml:space="preserve">
+    <value>עדיין לא נרשמו שינויים. vocabula רושם אותם מעכשיו.</value>
+  </data>
+  <data name="Hist_NoneFound" xml:space="preserve">
+    <value>אין שינויים תואמים.</value>
+  </data>
+  <data name="Hist_List" xml:space="preserve">
+    <value>שינויים</value>
+  </data>
+  <data name="Hist_Added" xml:space="preserve">
+    <value>נוסף</value>
+  </data>
+  <data name="Hist_Changed" xml:space="preserve">
+    <value>שונה</value>
+  </data>
+  <data name="Hist_Deleted" xml:space="preserve">
+    <value>נמחק</value>
+  </data>
+  <data name="Hist_SrcEditing" xml:space="preserve">
+    <value>עריכה</value>
+  </data>
+  <data name="Hist_SrcBatch" xml:space="preserve">
+    <value>שינוי באצווה</value>
+  </data>
+  <data name="Hist_SrcImport" xml:space="preserve">
+    <value>ייבוא</value>
+  </data>
+  <data name="Hist_SrcUpdate" xml:space="preserve">
+    <value>עדכון מקובץ</value>
+  </data>
+  <data name="Hist_SrcUndo" xml:space="preserve">
+    <value>ביטול פעולה</value>
+  </data>
+  <data name="Hist_SrcRestore" xml:space="preserve">
+    <value>שחזור</value>
+  </data>
+  <data name="Hist_SrcDefinition" xml:space="preserve">
+    <value>שינוי הגדרה</value>
+  </data>
+  <data name="Hist_SrcAssistant" xml:space="preserve">
+    <value>עוזר</value>
+  </data>
+  <data name="Hist_SrcDuplicates" xml:space="preserve">
+    <value>כפילויות</value>
+  </data>
+  <data name="Hist_SrcExtract" xml:space="preserve">
+    <value>חילוץ</value>
+  </data>
+  <data name="Hist_RowWhat" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Hist_RowEntry" xml:space="preserve">
+    <value>ערך {0}: {1}</value>
+  </data>
+  <data name="Hist_RowWho" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Hist_Heading" xml:space="preserve">
+    <value>{0} על ידי {1}, {2}</value>
+  </data>
+  <data name="Hist_Via" xml:space="preserve">
+    <value>{1} · {0}</value>
+  </data>
+  <data name="Hist_Outside" xml:space="preserve">
+    <value>תוכנית אחרת שינתה את הערך אחרי השינוי הזה, ולכן הגרסה שאחריו כוללת גם את השינויים האלה.</value>
+  </data>
+  <data name="Hist_NoDifferences" xml:space="preserve">
+    <value>דבר לא השתנה מלבד ההיסטוריה של הערך עצמו.</value>
+  </data>
+  <data name="Hist_Differences" xml:space="preserve">
+    <value>מה השתנה</value>
+  </data>
+  <data name="Hist_Where" xml:space="preserve">
+    <value>מיקום</value>
+  </data>
+  <data name="Hist_Before" xml:space="preserve">
+    <value>לפני</value>
+  </data>
+  <data name="Hist_After" xml:space="preserve">
+    <value>אחרי</value>
+  </data>
+  <data name="Hist_EntryLevel" xml:space="preserve">
+    <value>ערך</value>
+  </data>
+  <data name="Hist_Restore" xml:space="preserve">
+    <value>שחזור למצב הקודם</value>
+  </data>
+  <data name="Hist_RestoreTip" xml:space="preserve">
+    <value>מחזיר את הערך למצבו לפני השינוי הזה, כשינוי חדש.</value>
+  </data>
+  <data name="Hist_RestoreQuestion" xml:space="preserve">
+    <value>להחזיר את ערך {0} ({1}) למצבו לפני השינוי הזה? גם השחזור נרשם כשינוי.</value>
+  </data>
+  <data name="Hist_OpenEntry" xml:space="preserve">
+    <value>הצגה בחלונית המונחים</value>
+  </data>
+  <data name="Hist_Export" xml:space="preserve">
+    <value>ייצוא…</value>
+  </data>
+  <data name="Hist_ExportFilter" xml:space="preserve">
+    <value>חוברת עבודה של Excel (*.xlsx)|*.xlsx|קובץ CSV (*.csv)|*.csv|דף אינטרנט (*.html)|*.html</value>
+  </data>
+  <data name="Hist_Exported" xml:space="preserve">
+    <value>{0} שינויים יוצאו אל {1}.</value>
+  </data>
+  <data name="Hist_ExportFailed" xml:space="preserve">
+    <value>לא ניתן היה לייצא את השינויים: {0}</value>
+  </data>
+  <data name="Hist_ColWhen" xml:space="preserve">
+    <value>מתי</value>
+  </data>
+  <data name="Hist_ColPerson" xml:space="preserve">
+    <value>משתמש</value>
+  </data>
+  <data name="Hist_ColChange" xml:space="preserve">
+    <value>שינוי</value>
+  </data>
+  <data name="Hist_ColSource" xml:space="preserve">
+    <value>בוצע ב</value>
+  </data>
+  <data name="Hist_ColEntry" xml:space="preserve">
+    <value>ערך</value>
+  </data>
+  <data name="Hist_ColTerm" xml:space="preserve">
+    <value>מונח</value>
+  </data>
+  <data name="Hist_Keeping" xml:space="preserve">
+    <value>היסטוריית שינויים</value>
+  </data>
+  <data name="Hist_KeepAll" xml:space="preserve">
+    <value>שמירת כל השינויים</value>
+  </data>
+  <data name="Hist_KeepDays" xml:space="preserve">
+    <value>שמירת שינויים למשך {0} ימים</value>
+  </data>
+  <data name="Hist_KeepDaysChoice" xml:space="preserve">
+    <value>שמירת שינויים למספר ימים</value>
+  </data>
+  <data name="Hist_KeepDaysCount" xml:space="preserve">
+    <value>מספר ימים</value>
+  </data>
+  <data name="Hist_KeepVersions" xml:space="preserve">
+    <value>שמירת {0} השינויים האחרונים של כל ערך</value>
+  </data>
+  <data name="Hist_KeepVersionsChoice" xml:space="preserve">
+    <value>שמירת מספר שינויים לכל ערך</value>
+  </data>
+  <data name="Hist_KeepVersionsCount" xml:space="preserve">
+    <value>מספר שינויים לכל ערך</value>
+  </data>
+  <data name="Hist_KeepingNote" xml:space="preserve">
+    <value>vocabula רושם בתוך הקובץ את השינויים שהוא מבצע במאגרי מונחים מסוג ‎.ttb: מי, מתי ומה השתנה. שינויים שבוצעו בתוכניות אחרות אינם נרשמים, ולמאגרי מונחים מסוג ‎.sdltb אין היסטוריית שינויים.</value>
+  </data>
+  <data name="Hist_OpenEntryTip" xml:space="preserve">
+    <value>מציג את הערך כפי שהוא עכשיו בחלונית המונחים של החלון הראשי, ומביא את החלון לחזית.</value>
+  </data>
+  <data name="Hist_OutsideBy" xml:space="preserve">
+    <value>תוכנית אחרת שינתה את הערך אחרי השינוי הזה: שונה לאחרונה על ידי {0}, {1}. הגרסה שאחריו כוללת גם את השינויים האלה.</value>
+  </data>
+  <data name="Hist_GroupBy" xml:space="preserve">
+    <value>קיבוץ לפי</value>
+  </data>
+  <data name="Hist_GroupNone" xml:space="preserve">
+    <value>ללא</value>
+  </data>
+  <data name="Hist_GroupDay" xml:space="preserve">
+    <value>יום</value>
+  </data>
+  <data name="Hist_GroupWeek" xml:space="preserve">
+    <value>שבוע</value>
+  </data>
+  <data name="Hist_GroupMonth" xml:space="preserve">
+    <value>חודש</value>
+  </data>
+  <data name="Hist_GroupYear" xml:space="preserve">
+    <value>שנה</value>
+  </data>
+  <data name="Hist_Today" xml:space="preserve">
+    <value>היום</value>
+  </data>
+  <data name="Hist_Yesterday" xml:space="preserve">
+    <value>אתמול</value>
+  </data>
+  <data name="Hist_ThisWeek" xml:space="preserve">
+    <value>השבוע</value>
+  </data>
+  <data name="Hist_WeekOf" xml:space="preserve">
+    <value>השבוע שמתחיל ב-{0}</value>
+  </data>
+  <data name="Hist_GroupHeading" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Hist_GroupOpenName" xml:space="preserve">
+    <value>{0}, {1} שינויים, פתוח</value>
+  </data>
+  <data name="Hist_GroupFoldedName" xml:space="preserve">
+    <value>{0}, {1} שינויים, מקופל</value>
+  </data>
+  <data name="Hist_GroupOpen" xml:space="preserve">
+    <value>חץ שמאלה או Enter מקפלים.</value>
+  </data>
+  <data name="Hist_GroupFolded" xml:space="preserve">
+    <value>חץ ימינה או Enter פותחים.</value>
+  </data>
+  <data name="Hist_NoBefore" xml:space="preserve">
+    <value>(חדש)</value>
+  </data>
+  <data name="Hist_NoAfter" xml:space="preserve">
+    <value>(הוסר)</value>
+  </data>
+  <data name="Hist_RowOutside" xml:space="preserve">
+    <value>לאחר מכן שונה בתוכנית אחרת: {0}, {1}</value>
+  </data>
+  <data name="Hist_RowOutsideUnknown" xml:space="preserve">
+    <value>לאחר מכן שונה בתוכנית אחרת</value>
+  </data>
+  <data name="Hist_RowOutsideDeleted" xml:space="preserve">
+    <value>לאחר מכן נמחק בתוכנית אחרת</value>
+  </data>
+  <data name="Hist_OutsideDeleted" xml:space="preserve">
+    <value>תוכנית אחרת מחקה את הערך אחרי השינוי הזה.</value>
+  </data>
+  <data name="Hist_OutsideOnly" xml:space="preserve">
+    <value>שונו בתוכנית אחרת</value>
+  </data>
+  <data name="Hist_OutsideOnlyTip" xml:space="preserve">
+    <value>רק שינויים שאחריהם תוכנית אחרת, כמו Trados Studio, שינתה או מחקה את הערך.</value>
+  </data>
+  <data name="Hist_ColOutside" xml:space="preserve">
+    <value>לאחר מכן שונה בתוכנית אחרת</value>
+  </data>
+  <data name="Hist_CountOne" xml:space="preserve">
+    <value>שינוי אחד</value>
+  </data>
 </root>

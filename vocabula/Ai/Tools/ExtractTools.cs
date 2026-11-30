@@ -667,7 +667,7 @@ public sealed class ExtractTools(ITermHost terms, IExtractHost host)
                 {
                     try
                     {
-                        t.Termbase.UndoBatch(undo);
+                        t.Termbase.UndoBatch(undo, terms.UserName);
                         foreach (var row in added) row.State = ReviewState.Accepted;
                         terms.AfterWrite(t);
                         host.Refresh();

@@ -348,6 +348,25 @@ into a working copy and written only on an explicit Save as .sdltb.
   Save .docx… writes it (`GlossaryDocx.Write`) off the interface thread and opens it.  The document's words (Contents,
   Page {0}, Prepared for {0}, Prepared by {0}, Version {0}, the forbidden mark) are interface strings (`Gls_Word*`).
   `--glossary` shows it with its preview for check pictures.
+- **Change history** (`Ui/HistoryWindow.cs`, #20, 9.23): a window beside the main window, for a termbase (Change
+  history… in the Termbase details panel and a row's right-click, for termbases that record) or one entry (Changes in
+  the Terms panel's entry toolbar).  The termbase's has filters (From and To `DatePicker`s, Person from
+  `HistoryUsers`, Language and Field from the definition, Changed in another program for `OutsideOnly`), each applied as
+  it changes.  Group by (None, Day, Week, Month, Year; `AppSettings.HistoryGroup`, Day to begin with) puts headings in
+  the list by `HistoryGroups.Start` (the week from the region's first day): Today, Yesterday or the day (`D`), This week
+  or Week of the first day, the month (`Y`), the year, each with its count.  The newest group is open and the others
+  folded; a heading folds and opens by click, Enter, Space, Left and Right (mirrored right to left), its automation name
+  saying open or folded, and the states are kept while the list is filled again.  The list on the left (the newest
+  5,000), newest first: the kind (added in the brand colour, deleted in the danger colour) and where it was done, the
+  entry (termbase only), who and when, and a line in the warning colour with the warning icon when another program
+  changed or deleted the entry after it (`HistoryRecord.Outside`).  An empty Before or After cell says (new) or
+  (removed) in the muted colour.  On the right the chosen change: a grid of Where, Before and After from
+  `EntryDiff` over its versions, a note when another program changed the entry in between (with the user and date of the
+  entry-level modification in the version after it, when that isn't this change's own), Restore as before (asks, then
+  `RestoreEntry` off the interface thread and the Terms panel refreshed) and Show in Terms panel (shows the entry and
+  activates the main window).  The window is placed over the main window and then made a window of its own (no owner,
+  a taskbar button), so the main window can come in front of it; it closes with vocabula.  Export… writes the list
+  through `TableExport`, a row per difference.  `--history termbase|entry` shows it for check pictures.
 - **Import…** (`Ui/ImportWindow.cs`, #81): beside the main window, not while an entry is being edited.  The file (typed
   or chosen, `.xml`); the entries in it added as new (the default, since another termbase's numbers mean nothing here),
   matched on entry number, or matched on a term in a chosen language; for those that match, Merge, Overwrite or Leave
@@ -980,6 +999,7 @@ Vocabula aims at WCAG 2.2 level AA, read for a desktop program as WCAG2ICT does 
 | `--translation-check` | For check pictures and reports: the Translation check window on the chosen termbase (#63) |
 | `--extract-memory` | With `--extract`: the translation memory lookup window on the candidates without a translation (#64) |
 | `--glossary` | For check pictures and reports: the Glossary document window on the chosen termbase with its preview (#18) |
+| `--history termbase\|entry` | For check pictures and reports: the History window on the chosen termbase, or on the entry the Terms panel shows (#20) |
 | `--batch change\|pattern\|delete` | For check pictures and reports: the Batch window on the chosen termbase with an example sentence (terms containing "e" to "E", a pattern with a group, deleting entries whose terms start with "a") and its preview |
 | `--definition new\|multilingual\|edit` | For check pictures and reports: the New termbase window (from the glossary or the multilingual template) or the chosen termbase's definition, with the first field of each level open |
 | `--entry-view terms\|termfields\|full`, `--entry-fields above\|below\|beside\|off` | The entry view's layout (4), for check pictures; in an ordinary run it is kept like a choice in the toolbar |
@@ -1106,6 +1126,7 @@ None means the code shows instead (4).
 - `GetFile` reads a file stored for a multimedia field: `mtBlobs.Blob` is a small XML wrapper whose first child
   holds the file as base64, and `Name` is its extension.
 - History dates are local time, `yyyy-MM-ddTHH:mm:ss`.
+- Every write method above also records the change in the change history when `RecordHistory` is on (9.23).
 
 ### 9.5 Browsing and search (`Search/`, `Storage/TtbTermbase.Search.cs`)
 
@@ -1739,8 +1760,8 @@ the import comparison (9.15).
   removed.  Number and entry history are the termbase's.  `TermbaseImport.Compare` takes it as `coverage` and compares
   the covered entry with the stored one.
 - **`EntryDiff.Between(before, after)`**: the differences for the review, as `EntryDifference` records: a term added or
-  removed (by language), and a field added, removed or changed (entry, language or term level, with the values before
-  and after).  No interface text; the window words them.
+  removed (by language), with its fields (#20), and a field added, removed or changed (entry, language or term level,
+  with the values before and after).  No interface text; the window words them.  The change history uses it too (9.23).
 - **`ApplyUpdate(comparison, accepted, deletions, user)`**: one transaction.  The accepted `New` entries are added and
   the accepted `Changed` ones written through `UpdateInside` against the stored text the comparison saw; the chosen
   entries only in the termbase are deleted, each checked against the text the review showed and for a lock.  Anything
@@ -1939,6 +1960,56 @@ document's own words come in a `GlossaryWords`.
   document valid by `OpenXmlValidator` with its cover, sections, TOC, letters, terms, right to left, the forbidden
   mark, fields, pictures, header, footer, settings and styles; a table document valid, its rows and page set-up, no
   header, footer or settings; letters and `Clone`.
+
+### 9.23 Change history (`Storage/History.cs`, `Storage/TtbTermbase.History.cs`, `Exchange/TableExport.cs`, #20)
+
+Every add, change and delete Vocabula makes in a `.ttb`, recorded in the file in a table of Vocabula's own, in the same
+transaction as the change, so a write that fails or is stopped records nothing.
+
+- **When**: `TtbTermbase.RecordHistory`, off unless turned on.  The application turns it on for the `.ttb` files people
+  open (`OpenTermbases.OpenTtbAsync`), not for the working copies of `.sdltb` and Trados Cloud termbases, nor for the
+  termbases conversions make; Convert's merge into a master `.ttb` records.  Changes other programs make aren't seen.
+- **The table** `vocabulaHistory`, made on the first recorded change (`CREATE TABLE IF NOT EXISTS`, with indexes on
+  entry and number, and on time): number, entry, kind (`HistoryKind`: 1 added, 2 changed, 3 deleted), source
+  (`ChangeSource`, by number: editing, batch, import, update from file, undo, restore, definition change, Assistant,
+  duplicates, Extract), user, time (local, `yyyy-MM-ddTHH:mm:ss`), the entry's first term (after the change, before it for
+  a delete), the languages and fields it touched (tab-separated with a tab at each end, for `instr` filters), the
+  entry's stored text before the change (none for an add) and a fingerprint of its text after (the first eight bytes of
+  its SHA-256; none for a delete).  The text after a change is the text before the entry's next recorded change, or the
+  entry as stored now, so an add costs no text and an import of many entries stays small.
+- **Recording**: each write method starts a change (`Recording`: user, time, source) inside its lock and transaction;
+  `WriteEntry` reads the stored text before writing and records an add or a change, and `DeleteRows` (now used by every
+  delete, `DeleteEntry` and a definition change's included) records a delete.  `UndoBatch` writes back the exact stored
+  text and records that.  The source is the method's own, unless the caller set one with `TermbaseHistory.From` on its
+  asynchronous flow (the Assistant's tool runs, Extract's add, Duplicates' delete).  `DeleteEntry`, `DeleteEntries` and
+  `UndoBatch` take the user.  A change that alters nothing but the entry's own history (`transacGrp`) isn't listed; the
+  last change's fingerprint moves on instead.  The touched languages and fields come from `EntryDiff.Between` (9.17).
+- **Changes by other programs**: a column `Outside` (added to a table made without it) is set on the entry's last
+  change when Vocabula records a new one and the stored text before it doesn't match that change's fingerprint.
+  `History` returns each record's `Outside` (`HistoryOutside`: the user and time of the entry-level modification in the
+  version after it, when that isn't the change's own, and whether the entry was deleted): for a marked change from the
+  next change's text before, for an entry's newest change from the entry as stored now.  `OutsideOnly` lists only
+  those (marked changes and each entry's newest, then checked).
+- **Reading**: `History(HistoryQuery)` (one entry, or from and to days inclusive, user, language, field, changes by other
+  programs only; newest first, limited); `HistoryUsers`; `GetHistoryVersions(id)`: the text before and after, and `ChangedOutside` when the text
+  after doesn't match the fingerprint (another program changed the entry in between).
+- **Restoring** (`RestoreEntry(id, text, user)`): one transaction, recorded as a restore; the entry gets the old text
+  with a modification by the user, or, deleted since, is added again under its number.  Refused when another program
+  has it locked.  Files are not kept in the history, so a field pointing at a file removed since keeps its name only.
+- **Keeping** (`HistoryKeeping`: all, days, changes per entry; `AppSettings.HistoryKeep`, `HistoryKeepDays`,
+  `HistoryKeepVersions`, Settings › General): applied as changes are recorded (an entry's oldest past the number; older
+  than the days, once per write) and by `PruneHistory` when a termbase opens and when the setting changes.
+- **Grouping** (`HistoryGroups.Start(time, grouping, firstDay)`): the start of the day, week (from the first day given),
+  month or year a time falls in, for the window's headings.
+- **Exporting** (`TableExport.Write`): a table by the file's extension, `.xlsx` through the spreadsheet writer (one sheet
+  named after the title), `.csv`, or an HTML page with the interface language and direction.  The headings and cells come
+  worded from the application.
+- Tests (`HistoryTests`): nothing recorded with recording off; add, change and delete with their versions and touched
+  languages and fields; a failed write records nothing; a save that changes nothing; another program's change noticed;
+  batch, undo, the Assistant and a definition change as sources; changes followed by another program's change or delete,
+  with who and when, and the filter for them; an old table given its `Outside` column; restore, also after a delete;
+  keeping by changes and by days; the filters; the date groups; the export as HTML, CSV and a valid workbook.
+- To check by hand: that Studio opens and works on a `.ttb` with the table.
 
 ## 10. Updates
 

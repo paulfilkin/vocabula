@@ -6670,4 +6670,289 @@
   <data name="Gls_WordForbidden" xml:space="preserve">
     <value>(لا تستخدم)</value>
   </data>
+  <data name="Hist_Menu" xml:space="preserve">
+    <value>سجل التغييرات…</value>
+  </data>
+  <data name="Hist_MenuTip" xml:space="preserve">
+    <value>ما أضافه vocabula وغيّره وحذفه في قاعدة المصطلحات هذه: من ومتى وما الذي تغيّر.</value>
+  </data>
+  <data name="Hist_EntryButton" xml:space="preserve">
+    <value>التغييرات</value>
+  </data>
+  <data name="Hist_EntryButtonTip" xml:space="preserve">
+    <value>سجل تغييرات هذا المدخل: من غيّره في vocabula ومتى وما الذي تغيّر.</value>
+  </data>
+  <data name="Hist_Title" xml:space="preserve">
+    <value>سجل التغييرات: {0}</value>
+  </data>
+  <data name="Hist_EntryTitle" xml:space="preserve">
+    <value>سجل تغييرات المدخل {0}: {1}</value>
+  </data>
+  <data name="Hist_Caption" xml:space="preserve">
+    <value>التغييرات التي أجراها vocabula، الأحدث أولًا. اختر تغييرًا لترى ما تغيّر؛ يعيد الاستعادة المدخل كما كان قبله. لا تُسجَّل التغييرات التي تُجرى في برامج أخرى.</value>
+  </data>
+  <data name="Hist_From" xml:space="preserve">
+    <value>من</value>
+  </data>
+  <data name="Hist_To" xml:space="preserve">
+    <value>إلى</value>
+  </data>
+  <data name="Hist_Person" xml:space="preserve">
+    <value>الشخص</value>
+  </data>
+  <data name="Hist_Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Hist_Field" xml:space="preserve">
+    <value>الحقل</value>
+  </data>
+  <data name="Hist_Anyone" xml:space="preserve">
+    <value>أي شخص</value>
+  </data>
+  <data name="Hist_AnyLanguage" xml:space="preserve">
+    <value>أي لغة</value>
+  </data>
+  <data name="Hist_AnyField" xml:space="preserve">
+    <value>أي حقل</value>
+  </data>
+  <data name="Hist_Count" xml:space="preserve">
+    <value>{0} من التغييرات</value>
+  </data>
+  <data name="Hist_CountLimited" xml:space="preserve">
+    <value>أحدث {0} من التغييرات</value>
+  </data>
+  <data name="Hist_None" xml:space="preserve">
+    <value>لم تُسجَّل أي تغييرات بعد. يسجّلها vocabula من الآن فصاعدًا.</value>
+  </data>
+  <data name="Hist_NoneFound" xml:space="preserve">
+    <value>لا توجد تغييرات مطابقة.</value>
+  </data>
+  <data name="Hist_List" xml:space="preserve">
+    <value>التغييرات</value>
+  </data>
+  <data name="Hist_Added" xml:space="preserve">
+    <value>أُضيف</value>
+  </data>
+  <data name="Hist_Changed" xml:space="preserve">
+    <value>غُيِّر</value>
+  </data>
+  <data name="Hist_Deleted" xml:space="preserve">
+    <value>حُذف</value>
+  </data>
+  <data name="Hist_SrcEditing" xml:space="preserve">
+    <value>التحرير</value>
+  </data>
+  <data name="Hist_SrcBatch" xml:space="preserve">
+    <value>تغيير دفعي</value>
+  </data>
+  <data name="Hist_SrcImport" xml:space="preserve">
+    <value>الاستيراد</value>
+  </data>
+  <data name="Hist_SrcUpdate" xml:space="preserve">
+    <value>التحديث من ملف</value>
+  </data>
+  <data name="Hist_SrcUndo" xml:space="preserve">
+    <value>التراجع</value>
+  </data>
+  <data name="Hist_SrcRestore" xml:space="preserve">
+    <value>الاستعادة</value>
+  </data>
+  <data name="Hist_SrcDefinition" xml:space="preserve">
+    <value>تغيير التعريف</value>
+  </data>
+  <data name="Hist_SrcAssistant" xml:space="preserve">
+    <value>المساعد</value>
+  </data>
+  <data name="Hist_SrcDuplicates" xml:space="preserve">
+    <value>التكرارات</value>
+  </data>
+  <data name="Hist_SrcExtract" xml:space="preserve">
+    <value>استخراج</value>
+  </data>
+  <data name="Hist_RowWhat" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Hist_RowEntry" xml:space="preserve">
+    <value>المدخل {0}: {1}</value>
+  </data>
+  <data name="Hist_RowWho" xml:space="preserve">
+    <value>{0}، {1}</value>
+  </data>
+  <data name="Hist_Heading" xml:space="preserve">
+    <value>{0} بواسطة {1}، {2}</value>
+  </data>
+  <data name="Hist_Via" xml:space="preserve">
+    <value>{1} · {0}</value>
+  </data>
+  <data name="Hist_Outside" xml:space="preserve">
+    <value>غيّر برنامج آخر هذا المدخل بعد هذا التغيير، لذا تتضمن النسخة التي بعده تلك التغييرات أيضًا.</value>
+  </data>
+  <data name="Hist_NoDifferences" xml:space="preserve">
+    <value>لم يتغيّر شيء سوى سجل المدخل نفسه.</value>
+  </data>
+  <data name="Hist_Differences" xml:space="preserve">
+    <value>ما الذي تغيّر</value>
+  </data>
+  <data name="Hist_Where" xml:space="preserve">
+    <value>الموضع</value>
+  </data>
+  <data name="Hist_Before" xml:space="preserve">
+    <value>قبل</value>
+  </data>
+  <data name="Hist_After" xml:space="preserve">
+    <value>بعد</value>
+  </data>
+  <data name="Hist_EntryLevel" xml:space="preserve">
+    <value>المدخل</value>
+  </data>
+  <data name="Hist_Restore" xml:space="preserve">
+    <value>استعادة كما كان</value>
+  </data>
+  <data name="Hist_RestoreTip" xml:space="preserve">
+    <value>يعيد المدخل كما كان قبل هذا التغيير، كتغيير جديد.</value>
+  </data>
+  <data name="Hist_RestoreQuestion" xml:space="preserve">
+    <value>هل تريد إعادة المدخل {0} ({1}) كما كان قبل هذا التغيير؟ تُسجَّل الاستعادة كتغيير أيضًا.</value>
+  </data>
+  <data name="Hist_OpenEntry" xml:space="preserve">
+    <value>العرض في لوحة المصطلحات</value>
+  </data>
+  <data name="Hist_Export" xml:space="preserve">
+    <value>تصدير…</value>
+  </data>
+  <data name="Hist_ExportFilter" xml:space="preserve">
+    <value>مصنف Excel (*.xlsx)|*.xlsx|ملف CSV (*.csv)|*.csv|صفحة ويب (*.html)|*.html</value>
+  </data>
+  <data name="Hist_Exported" xml:space="preserve">
+    <value>صُدِّر {0} من التغييرات إلى {1}.</value>
+  </data>
+  <data name="Hist_ExportFailed" xml:space="preserve">
+    <value>تعذّر تصدير التغييرات: {0}</value>
+  </data>
+  <data name="Hist_ColWhen" xml:space="preserve">
+    <value>متى</value>
+  </data>
+  <data name="Hist_ColPerson" xml:space="preserve">
+    <value>الشخص</value>
+  </data>
+  <data name="Hist_ColChange" xml:space="preserve">
+    <value>التغيير</value>
+  </data>
+  <data name="Hist_ColSource" xml:space="preserve">
+    <value>أُجري في</value>
+  </data>
+  <data name="Hist_ColEntry" xml:space="preserve">
+    <value>المدخل</value>
+  </data>
+  <data name="Hist_ColTerm" xml:space="preserve">
+    <value>المصطلح</value>
+  </data>
+  <data name="Hist_Keeping" xml:space="preserve">
+    <value>سجل التغييرات</value>
+  </data>
+  <data name="Hist_KeepAll" xml:space="preserve">
+    <value>الاحتفاظ بكل التغييرات</value>
+  </data>
+  <data name="Hist_KeepDays" xml:space="preserve">
+    <value>الاحتفاظ بالتغييرات لمدة {0} يومًا</value>
+  </data>
+  <data name="Hist_KeepDaysChoice" xml:space="preserve">
+    <value>الاحتفاظ بالتغييرات لعدد من الأيام</value>
+  </data>
+  <data name="Hist_KeepDaysCount" xml:space="preserve">
+    <value>عدد الأيام</value>
+  </data>
+  <data name="Hist_KeepVersions" xml:space="preserve">
+    <value>الاحتفاظ بآخر {0} من تغييرات كل مدخل</value>
+  </data>
+  <data name="Hist_KeepVersionsChoice" xml:space="preserve">
+    <value>الاحتفاظ بعدد من التغييرات لكل مدخل</value>
+  </data>
+  <data name="Hist_KeepVersionsCount" xml:space="preserve">
+    <value>عدد التغييرات لكل مدخل</value>
+  </data>
+  <data name="Hist_KeepingNote" xml:space="preserve">
+    <value>يسجّل vocabula داخل الملف التغييرات التي يجريها على قواعد مصطلحات .ttb: من ومتى وما الذي تغيّر. لا تُسجَّل التغييرات التي تُجرى في برامج أخرى، ولا تحتفظ قواعد مصطلحات .sdltb بسجل للتغييرات.</value>
+  </data>
+  <data name="Hist_OpenEntryTip" xml:space="preserve">
+    <value>يعرض هذا المدخل كما هو الآن في لوحة المصطلحات في النافذة الرئيسية، ويجلب تلك النافذة إلى الأمام.</value>
+  </data>
+  <data name="Hist_OutsideBy" xml:space="preserve">
+    <value>غيّر برنامج آخر هذا المدخل بعد هذا التغيير: آخر تغيير بواسطة {0}، {1}. تتضمن النسخة التي بعده تلك التغييرات أيضًا.</value>
+  </data>
+  <data name="Hist_GroupBy" xml:space="preserve">
+    <value>التجميع حسب</value>
+  </data>
+  <data name="Hist_GroupNone" xml:space="preserve">
+    <value>بلا</value>
+  </data>
+  <data name="Hist_GroupDay" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Hist_GroupWeek" xml:space="preserve">
+    <value>الأسبوع</value>
+  </data>
+  <data name="Hist_GroupMonth" xml:space="preserve">
+    <value>الشهر</value>
+  </data>
+  <data name="Hist_GroupYear" xml:space="preserve">
+    <value>السنة</value>
+  </data>
+  <data name="Hist_Today" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Hist_Yesterday" xml:space="preserve">
+    <value>أمس</value>
+  </data>
+  <data name="Hist_ThisWeek" xml:space="preserve">
+    <value>هذا الأسبوع</value>
+  </data>
+  <data name="Hist_WeekOf" xml:space="preserve">
+    <value>أسبوع {0}</value>
+  </data>
+  <data name="Hist_GroupHeading" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Hist_GroupOpenName" xml:space="preserve">
+    <value>{0}، {1} من التغييرات، مفتوح</value>
+  </data>
+  <data name="Hist_GroupFoldedName" xml:space="preserve">
+    <value>{0}، {1} من التغييرات، مطوي</value>
+  </data>
+  <data name="Hist_GroupOpen" xml:space="preserve">
+    <value>يطويه السهم الأيسر أو Enter.</value>
+  </data>
+  <data name="Hist_GroupFolded" xml:space="preserve">
+    <value>يفتحه السهم الأيمن أو Enter.</value>
+  </data>
+  <data name="Hist_NoBefore" xml:space="preserve">
+    <value>(جديد)</value>
+  </data>
+  <data name="Hist_NoAfter" xml:space="preserve">
+    <value>(أُزيل)</value>
+  </data>
+  <data name="Hist_RowOutside" xml:space="preserve">
+    <value>ثم غُيِّر في برنامج آخر: {0}، {1}</value>
+  </data>
+  <data name="Hist_RowOutsideUnknown" xml:space="preserve">
+    <value>ثم غُيِّر في برنامج آخر</value>
+  </data>
+  <data name="Hist_RowOutsideDeleted" xml:space="preserve">
+    <value>ثم حُذف في برنامج آخر</value>
+  </data>
+  <data name="Hist_OutsideDeleted" xml:space="preserve">
+    <value>حذف برنامج آخر هذا المدخل بعد هذا التغيير.</value>
+  </data>
+  <data name="Hist_OutsideOnly" xml:space="preserve">
+    <value>غُيِّرت في برنامج آخر</value>
+  </data>
+  <data name="Hist_OutsideOnlyTip" xml:space="preserve">
+    <value>التغييرات التي غيّر بعدها برنامج آخر، مثل Trados Studio، المدخل أو حذفه فقط.</value>
+  </data>
+  <data name="Hist_ColOutside" xml:space="preserve">
+    <value>ثم غُيِّر في برنامج آخر</value>
+  </data>
+  <data name="Hist_CountOne" xml:space="preserve">
+    <value>تغيير واحد</value>
+  </data>
 </root>

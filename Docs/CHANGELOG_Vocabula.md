@@ -2,6 +2,14 @@
 
 ## 0.1.3 - unreleased
 
+- Change history: vocabula records every entry it adds, changes or deletes in a .ttb termbase, with who, when and
+  what changed, inside the file.  Changes in the Terms panel shows an entry's changes, and Change history… in Termbase
+  details the termbase's, filtered by dates, person, language and field.  Each change shows its values before and
+  after side by side, and Restore as before puts the entry back.  The list exports as Excel, CSV or HTML, and Settings
+  › General says how long changes are kept.  The list can be grouped by day, week, month or year, and a change after
+  which another program, such as Trados Studio, changed the entry is flagged, with a filter for those.  .sdltb
+  termbases keep no change history (#20).
+
 - Glossary document… makes a Word (.docx) glossary of a termbase, or a filter's entries, for a customer: a cover page
   with title, customer, date, version, logo and introduction; the languages, fields and labels you choose; a
   dictionary or a table, with letter headings and a contents page; and the page, fonts, sizes and colour.  A preview

@@ -300,6 +300,7 @@ public sealed partial class TtbTermbase
     private void RewriteEntries(DefinitionChanges changes, string? user)
     {
         var now = DateTime.Now;
+        using var recording = Recording(ChangeSource.Definition, user, now);
         var after = 0L;
         while (true)
         {
@@ -318,10 +319,7 @@ public sealed partial class TtbTermbase
                 {
                     if (Scalar<long>(_connection, "SELECT COUNT(*) FROM mtLocks WHERE ConceptId = $id", ("$id", id)) > 0)
                         throw new TermbaseException(TermbaseError.EntryLocked, id.ToString(CultureInfo.InvariantCulture));
-                    Execute(_connection, "DELETE FROM mtTerms WHERE ConceptId = $id", ("$id", id));
-                    Execute(_connection, "DELETE FROM mtBlobs WHERE ConceptId = $id AND ObjectId > 0", ("$id", id));
-                    Execute(_connection, "DELETE FROM mtFieldsValues WHERE EntryId = $id", ("$id", id));
-                    Execute(_connection, "DELETE FROM mtConcepts WHERE ConceptId = $id", ("$id", id));
+                    DeleteRows(id);
                     continue;
                 }
                 entry.Id = (int)id;

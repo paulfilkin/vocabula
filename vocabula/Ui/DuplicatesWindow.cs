@@ -273,7 +273,11 @@ public sealed class DuplicatesWindow : Window
             return;
         try
         {
-            var result = await Task.Run(() => Tb.DeleteEntries([id]));
+            var result = await Task.Run(() =>
+            {
+                using var source = TermbaseHistory.From(ChangeSource.Duplicates);
+                return Tb.DeleteEntries([id], _user);
+            });
             Log.Info($"Deleted duplicate entry {id} in {System.IO.Path.GetFileName(_open.Path)}.");
             _offerUndo(result.Undo, string.Format(CultureInfo.CurrentCulture, Strings.Dup_Deleted, id));
         }

@@ -137,7 +137,7 @@ public sealed class DuplicateTests : IDisposable
         var german = tb.Indexes.Single(i => i.Name == "German").Id;
         Assert.Equal([1], tb.Search(new SearchQuery("Drucker", german)).Select(h => h.EntryId));
 
-        tb.UndoBatch(undo);
+        tb.UndoBatch(undo, "Tester");
         Assert.Equal(before, tb.EntryIds().Select(id => tb.GetStoredText(id)));
         Assert.Equal([2], tb.Search(new SearchQuery("Drucker", german)).Select(h => h.EntryId));
         Assert.Equal([1, 2, 3], tb.GetFile(tb.GetEntry(2)!.Fields.Single(f => f.Type == "Image").MultimediaId!.Value)!.Data);
@@ -171,7 +171,7 @@ public sealed class DuplicateTests : IDisposable
             var e = Make(new string('x', 200), ("English", "EN-GB", $"term {i:000}", null));
             tb.AddEntry(e, "ann");
         }
-        tb.DeleteEntries(Enumerable.Range(1, 380), cancel: Cancel);
+        tb.DeleteEntries(Enumerable.Range(1, 380), "Tester", cancel: Cancel);
         tb.Checkpoint();
         var info = tb.CompactInfo();
         Assert.True(info.Free > 0, $"free {info.Free}");

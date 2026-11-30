@@ -29,6 +29,11 @@ public sealed partial class SettingsWindow : Window
     private readonly RadioButton _themeLight = new() { Content = Strings.Opt_ThemeLight, GroupName = "theme" };
     private readonly RadioButton _themeDark = new() { Content = Strings.Opt_ThemeDark, GroupName = "theme" };
     private readonly TextBox _userName = new() { MaxLength = 100 };
+    private readonly RadioButton _keepAll = new() { Content = Strings.Hist_KeepAll, GroupName = "historyKeep" };
+    private readonly RadioButton _keepDays = new() { GroupName = "historyKeep" };
+    private readonly RadioButton _keepVersions = new() { GroupName = "historyKeep" };
+    private readonly TextBox _keepDaysCount = new() { Width = 64, MaxLength = 5, VerticalAlignment = VerticalAlignment.Center };
+    private readonly TextBox _keepVersionsCount = new() { Width = 64, MaxLength = 5, VerticalAlignment = VerticalAlignment.Center };
     private readonly RadioButton _automaticCheck = new() { Content = Strings.Opt_CheckAtStart, GroupName = "updateCheck" };
     private readonly RadioButton _manualCheck = new() { Content = Strings.Opt_CheckManually, GroupName = "updateCheck" };
     private readonly RadioButton _stableChannel = new() { Content = Strings.Opt_Stable, GroupName = "updateChannel" };
@@ -237,8 +242,48 @@ public sealed partial class SettingsWindow : Window
         nameLabel.TextWrapping = TextWrapping.Wrap;
         page.Children.Add(nameLabel);
         page.Children.Add(_userName);
+        page.Children.Add(HistorySection());
         page.Children.Add(FileTypesSection());
         return page;
+    }
+
+    /// <summary>
+    /// Change history (#20): how long .ttb termbases keep the changes vocabula records, everything, a number of days or a
+    /// number of changes per entry.  Kept by OK and applied to the open termbases.
+    /// </summary>
+    private FrameworkElement HistorySection()
+    {
+        var section = new StackPanel();
+        section.Children.Add(Label(Strings.Hist_Keeping, 18));
+        _keepDaysCount.Text = _settings.HistoryKeepDays.ToString(CultureInfo.CurrentCulture);
+        _keepVersionsCount.Text = _settings.HistoryKeepVersions.ToString(CultureInfo.CurrentCulture);
+        System.Windows.Automation.AutomationProperties.SetName(_keepDaysCount, Strings.Hist_KeepDaysCount);
+        System.Windows.Automation.AutomationProperties.SetName(_keepVersionsCount, Strings.Hist_KeepVersionsCount);
+        // "Keep for [365] days": the number inside the sentence, the sentence split at its placeholder.
+        static FrameworkElement Choice(RadioButton button, string sentence, string name, TextBox count)
+        {
+            var parts = sentence.Split("{0}");
+            button.Content = parts[0].TrimEnd();
+            System.Windows.Automation.AutomationProperties.SetName(button, name);
+            var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 2, 0, 0) };
+            row.Children.Add(button);
+            count.Margin = new Thickness(6, 0, 6, 0);
+            count.GotKeyboardFocus += (_, _) => button.IsChecked = true;
+            row.Children.Add(count);
+            if (parts.Length > 1) row.Children.Add(new TextBlock { Text = parts[1].Trim(), VerticalAlignment = VerticalAlignment.Center });
+            return row;
+        }
+        section.Children.Add(_keepAll);
+        section.Children.Add(Choice(_keepDays, Strings.Hist_KeepDays, Strings.Hist_KeepDaysChoice, _keepDaysCount));
+        section.Children.Add(Choice(_keepVersions, Strings.Hist_KeepVersions, Strings.Hist_KeepVersionsChoice, _keepVersionsCount));
+        (_settings.HistoryKeep switch
+        {
+            Terminology.Storage.HistoryKeepKind.Days => _keepDays,
+            Terminology.Storage.HistoryKeepKind.Versions => _keepVersions,
+            _ => _keepAll,
+        }).IsChecked = true;
+        section.Children.Add(Note(Strings.Hist_KeepingNote));
+        return section;
     }
 
     /// <summary>
@@ -611,6 +656,11 @@ public sealed partial class SettingsWindow : Window
     {
         _settings.Theme = _themeLight.IsChecked == true ? ThemeChoice.Light : _themeDark.IsChecked == true ? ThemeChoice.Dark : ThemeChoice.System;
         if (_userName.Text.Trim() is { Length: > 0 } name) _settings.UserName = name;
+        _settings.HistoryKeep = _keepDays.IsChecked == true ? Terminology.Storage.HistoryKeepKind.Days
+            : _keepVersions.IsChecked == true ? Terminology.Storage.HistoryKeepKind.Versions
+            : Terminology.Storage.HistoryKeepKind.All;
+        if (int.TryParse(_keepDaysCount.Text, NumberStyles.Integer, CultureInfo.CurrentCulture, out var days) && days > 0) _settings.HistoryKeepDays = days;
+        if (int.TryParse(_keepVersionsCount.Text, NumberStyles.Integer, CultureInfo.CurrentCulture, out var versions) && versions > 0) _settings.HistoryKeepVersions = versions;
         if (SelectedZoom is { } zoom) _settings.Zoom = zoom;
         _settings.FollowTextSize = _followTextSize.IsChecked == true;
 

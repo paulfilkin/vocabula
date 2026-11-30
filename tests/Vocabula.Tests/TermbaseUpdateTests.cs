@@ -119,7 +119,7 @@ public sealed class TermbaseUpdateTests : IDisposable
         Assert.Null(tb.GetStoredText(3));
         Assert.Equal(2, tb.EntryCount);
 
-        tb.UndoBatch(result.Undo);
+        tb.UndoBatch(result.Undo, "Tester");
         Assert.Equal(before, tb.EntryIds().ToDictionary(id => id, id => tb.GetStoredText(id)!));
     }
 
