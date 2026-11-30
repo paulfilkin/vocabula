@@ -635,6 +635,19 @@ the model with its cost; results are kept in an extraction file (#49, below).
   removed, in `ExtractOptions.StopWords` by two-letter code) and takes out of the list the candidates not yet reviewed
   that start or end with a stop word now (`RemoveStopWordRows`).  `--extract-stop-words` with `--extract` shows the
   window for check pictures.
+- **Translation memory matches** (`ExtractMemoryWindow`, #64, 9.14): Look up in a translation memory… in the Candidates
+  panel, for the rows chosen or every row without a translation that isn't rejected; it needs a target language (for
+  document sources, the termbase's other languages are offered as targets, none chosen by default).  The window, modal:
+  the connected servers' tools that take a text (`McpMemory.Rank`), the parameters guessed (`McpTranslation.Guess`) and
+  the code form, other settings as a JSON object with the tool's required settings still unfilled named under it
+  (`McpMemory.Unfilled`), the lowest score (70 by default) and the AI model's step (on when a model is ready and its
+  targets step is on).  Prepare shows the plan (`McpMemory.Plan`: candidates, segments, calls, characters, the first
+  call's arguments) and the note on limits or credits; Look up sends it with progress and Cancel and closes with the
+  outcome, which the panel adds through `ExtractWorkspace.Busy` (`ExtractionSession.AddMemoryMatchesAsync`) and reports
+  in the status bar (matches kept and read, calls, candidates translated, answers not read, calls failed).  Context
+  lists a row's match segments (Translation memory, the score) with the translation taken marked, and a suggestion from
+  them says Translation memory.  The hub is the Assistant's (`ExtractWorkspace.McpHub`).  `--extract-memory` with
+  `--extract` shows the window for check pictures.
 - **The footer**: the estimate reads the sources in the
   background and shows `EstimateRun` (candidates exactly; targets and base forms by `RoughEstimate` from the
   segments' average length).  Run becomes Stop.  Below it, the progress card (`ExtractProgressCard`, #28), shown
@@ -954,6 +967,7 @@ Vocabula aims at WCAG 2.2 level AA, read for a desktop program as WCAG2ICT does 
 | `--duplicates groups\|merge` | For check pictures and reports: the Duplicates window on the chosen termbase with its groups found, and with `merge` the first group's merge |
 | `--readiness` | For check pictures and reports: the Ready for AI translation window on the chosen termbase, checked (#62) |
 | `--translation-check` | For check pictures and reports: the Translation check window on the chosen termbase (#63) |
+| `--extract-memory` | With `--extract`: the translation memory lookup window on the candidates without a translation (#64) |
 | `--batch change\|pattern\|delete` | For check pictures and reports: the Batch window on the chosen termbase with an example sentence (terms containing "e" to "E", a pattern with a group, deleting entries whose terms start with "a") and its preview |
 | `--definition new\|multilingual\|edit` | For check pictures and reports: the New termbase window (from the glossary or the multilingual template) or the chosen termbase's definition, with the first field of each level open |
 | `--entry-view terms\|termfields\|full`, `--entry-fields above\|below\|beside\|off` | The entry view's layout (4), for check pictures; in an ordinary run it is kept like a choice in the toolbar |
@@ -1590,6 +1604,24 @@ The AI model steps (`vocabula/Ai/Extraction/`, no WPF; the checks in the library
 - Tests (`ExtractionModelTests`, with a scripted model): terms checked and joined, temperature refused, JSON as text,
   targets checked and applied, a target of the model's own, base forms, definitions, the estimate, the running cost
   and the limit, stopping, sampling and batches, costs, the checks.
+
+- **Translation memory matches** (`Extraction/MemoryLookup.cs`, `Ai/Mcp/McpMemory.cs`, #64): a candidate's segments
+  to send (`SegmentsToSend`: up to three different texts, spread through its occurrences, never a match segment); a
+  `MemoryMatch` (source, target, score 0 to 100) accepted when its score is at least the lowest (no score counts), it has
+  a target, and its source holds one of the candidate's forms as whole words (anywhere in unspaced scripts) or, with
+  the language's stemmer, word by word by stems.  `AddMatches` appends each different source and target as a segment
+  (`Document` = `MemoryLookup.Document`, `Location` the score) and gives each candidate's match segments; `Pair` runs
+  `TermPairing.Pair` with them (its `alsoIn`) over all the segments' targets and marks suggestions taken in a match
+  segment `CandidateMethods.Memory` (`Mark`, again after the model's step).  `ExtractionSession.AddMemoryMatchesAsync`
+  pairs the rows on their matches (a row keeps its pairing when the matches give no preferred translation), runs the
+  model's targets step on them when chosen, compares with the termbase, and counts the rows translated; a run removes
+  the match segments first.  The matches are saved with the extraction's segments (#49).  `McpMemory`: `Rank`
+  ("memory", "_tm", then "lookup", "concordance", "fuzzy"), `Unfilled`, `PerCall` (50 where the text parameter takes a
+  list, otherwise 1), `Other`, `Arguments` (other settings, then the text or texts and languages), `Plan` (each text
+  once), `ReadMatches` (any JSON object with a source and a target under the usual names, strings, string lists or
+  objects with a text, a score as a number or "92%", a share up to 1 as a percentage; null for an answer that isn't
+  JSON) and `LookupAsync` (the calls in turn, a failed call noted and the others going on, then each candidate's matches
+  from the calls its segments went in).  Tests: `MemoryLookupTests`.
 
 ### 9.15 MultiTerm XML, definition files and importing (`Exchange/`, `Storage/TtbTermbase.Import.cs`, #81)
 

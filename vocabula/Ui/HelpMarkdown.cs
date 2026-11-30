@@ -160,6 +160,7 @@ public static class HelpTopics
     public const string InputModels = "input-models";
     public const string Assistant = "assistant";
     public const string Extract = "extract";
+    public const string ExtractMemory = "extract#translation-memory-matches";
     public const string Convert = "convert";
     public const string Cloud = "cloud";
     public const string ImportExport = "import-export";

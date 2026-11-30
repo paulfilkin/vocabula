@@ -441,6 +441,8 @@ public sealed class ExtractionSession(AssistantSettings assistant, ExtractOption
             _readAgain = false;
             ChangedSources = [];
         }
+        // Translation memory matches (#64) belong to the run they were looked up for.
+        _segments.RemoveAll(MemoryLookup.IsMatch);
         var source = SourceCulture;
         var target = TargetCulture;
         progress?.Report((RunStage.Reading, 0, 0));
@@ -699,6 +701,37 @@ public sealed class ExtractionSession(AssistantSettings assistant, ExtractOption
         reports.Add(await Model.FindBaseFormsAsync(rows.Select(r => r.Candidate).ToList(), pairings.Count > 0 ? pairings : null,
             SourceCulture, TargetCulture, Stage(progress, RunStage.ModelBaseForms), cancel));
         return reports;
+    }
+
+    /// <summary>
+    /// Translation memory matches for rows (#64): the accepted matches become segments at the end, the rows are paired
+    /// on them (a row keeps its pairing when the matches give it no translation), and, when <paramref name="useModel"/>
+    /// and a model is ready, the model's targets step runs on the rows paired with matches.  Returns the model's report,
+    /// or null when it didn't run, and how many rows got a translation.
+    /// </summary>
+    public async Task<(StepReport? Report, int Translated)> AddMemoryMatchesAsync(IReadOnlyList<CandidateRow> rows,
+        IReadOnlyList<(TermCandidate Candidate, MemoryMatch Match)> accepted, bool useModel, IProgress<(RunStage Stage, int Done, int Total)>? progress,
+        CancellationToken cancel)
+    {
+        if (TargetCulture is not { } target || accepted.Count == 0) return (null, 0);
+        var matches = MemoryLookup.AddMatches(_segments, accepted);
+        var looked = rows.Where(r => matches.ContainsKey(r.Candidate)).ToList();
+        var options = new PairingOptions { Segments = Options.Segments, MaxWords = Math.Clamp(Options.MaxWords, 1, 6) };
+        var pairings = await Task.Run(() => MemoryLookup.Pair(_segments, looked.Select(r => r.Candidate).ToList(), matches, target, options, cancel), cancel);
+        for (var i = 0; i < looked.Count; i++)
+            if (looked[i].Pairing is not { Preferred: not null } || pairings[i].Preferred is not null) looked[i].Pairing = pairings[i];
+        StepReport? report = null;
+        var forModel = looked.Select(r => r.Pairing).OfType<CandidatePairing>().Where(p => p.PairedSegments.Count > 0).ToList();
+        if (useModel && ModelReady && forModel.Count > 0)
+        {
+            Plan = [RunStage.ModelTargets];
+            Model ??= NewModel();
+            report = await Model.FindTargetsAsync(forModel, _segments, SourceCulture, target, Stage(progress, RunStage.ModelTargets), cancel);
+            Reports.Add(report);
+            MemoryLookup.Mark(forModel, _segments);
+        }
+        CompareTargets(looked.Select(r => r.Pairing).OfType<CandidatePairing>().ToList(), target);
+        return (report, looked.Count(r => r.Pairing?.Preferred is not null));
     }
 
     /// <summary>Draft definitions for the rows chosen.</summary>

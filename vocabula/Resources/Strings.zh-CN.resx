@@ -6316,4 +6316,109 @@
   <data name="Tc_ForbiddenUsed" xml:space="preserve">
     <value>使用了禁用术语：{0}</value>
   </data>
+  <data name="Exm_Menu" xml:space="preserve">
+    <value>在翻译记忆库中查找…</value>
+  </data>
+  <data name="Exm_MenuTip" xml:space="preserve">
+    <value>在您某个 MCP 服务器的翻译记忆库中查找所选候选词（或没有译文的候选词），并从匹配中找出译文</value>
+  </data>
+  <data name="Exm_NoTarget" xml:space="preserve">
+    <value>请先在“来源”面板中选择目标语言。对于文档，可选择所选术语库的语言。</value>
+  </data>
+  <data name="Exm_NoRows" xml:space="preserve">
+    <value>所有候选词都有译文。请选择要查找的候选词。</value>
+  </data>
+  <data name="Exm_Done" xml:space="preserve">
+    <value>翻译记忆库：{2} 次调用中采纳了 {1} 个匹配中的 {0} 个；现在 {4} 个候选词中有 {3} 个有译文。</value>
+  </data>
+  <data name="Exm_Unread" xml:space="preserve">
+    <value>{0} 个回答无法读取为匹配。</value>
+  </data>
+  <data name="Exm_Failed" xml:space="preserve">
+    <value>{0} 次调用失败：{1}</value>
+  </data>
+  <data name="Ex_MemoryMatches" xml:space="preserve">
+    <value>翻译记忆库匹配（{0:N0}）</value>
+  </data>
+  <data name="Ex_MemoryPlace" xml:space="preserve">
+    <value>翻译记忆库，{0}</value>
+  </data>
+  <data name="Ex_MemoryPlaceNoScore" xml:space="preserve">
+    <value>翻译记忆库</value>
+  </data>
+  <data name="Ex_FoundMemory" xml:space="preserve">
+    <value>翻译记忆库</value>
+  </data>
+  <data name="Exm_Title" xml:space="preserve">
+    <value>在翻译记忆库中查找</value>
+  </data>
+  <data name="Exm_Heading" xml:space="preserve">
+    <value>翻译记忆库匹配</value>
+  </data>
+  <data name="Exm_Caption" xml:space="preserve">
+    <value>{0} 个候选词中每个最多 3 个句段将发送到翻译记忆库查找工具（{1}）。分数足够且包含候选词的匹配会添加到提取中，并像双语文件一样配对。</value>
+  </data>
+  <data name="Exm_Tool" xml:space="preserve">
+    <value>查找工具</value>
+  </data>
+  <data name="Exm_Other" xml:space="preserve">
+    <value>其他设置 (JSON)</value>
+  </data>
+  <data name="Exm_OtherHint" xml:space="preserve">
+    <value>随每次调用发送，例如要搜索的翻译记忆库。</value>
+  </data>
+  <data name="Exm_OtherRequired" xml:space="preserve">
+    <value>该工具还需要：{0}。请在此处提供，例如 {{"name": "value"}}。</value>
+  </data>
+  <data name="Exm_OtherBadTitle" xml:space="preserve">
+    <value>无法读取其他设置</value>
+  </data>
+  <data name="Exm_OtherBad" xml:space="preserve">
+    <value>其他设置必须是 JSON 对象，例如 {"memory": "Legal EN-DE"}。</value>
+  </data>
+  <data name="Exm_Score" xml:space="preserve">
+    <value>最低分数</value>
+  </data>
+  <data name="Exm_ScoreValue" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Exm_UseModel" xml:space="preserve">
+    <value>然后让 AI 模型挑出译文</value>
+  </data>
+  <data name="Exm_UseModelTip" xml:space="preserve">
+    <value>AI 模型会像在双语文件中一样，在匹配中找出每个候选词的译文。费用与模型的其他步骤相同。</value>
+  </data>
+  <data name="Exm_StartTitle" xml:space="preserve">
+    <value>选择查找工具</value>
+  </data>
+  <data name="Exm_NoTools" xml:space="preserve">
+    <value>已连接的 MCP 服务器中没有接受文本的工具。请在“设置 › MCP 服务器”中设置翻译记忆库服务。</value>
+  </data>
+  <data name="Exm_NothingTitle" xml:space="preserve">
+    <value>没有可查找的内容</value>
+  </data>
+  <data name="Exm_Nothing" xml:space="preserve">
+    <value>候选词没有可发送的句段。</value>
+  </data>
+  <data name="Exm_PreviewLine" xml:space="preserve">
+    <value>{0} 个候选词、{1} 个句段，分 {2} 次调用、共 {3} 个字符，发送到 {4} › {5}。</value>
+  </data>
+  <data name="Exm_LookUp" xml:space="preserve">
+    <value>查找</value>
+  </data>
+  <data name="Exm_FirstCall" xml:space="preserve">
+    <value>第一次调用：</value>
+  </data>
+  <data name="Exm_LookingUp" xml:space="preserve">
+    <value>正在查找…</value>
+  </data>
+  <data name="Exm_LookingUpCount" xml:space="preserve">
+    <value>正在查找：第 {0} 次调用，共 {1} 次…</value>
+  </data>
+  <data name="Exm_Cancelled" xml:space="preserve">
+    <value>已取消。未添加任何内容。</value>
+  </data>
+  <data name="Exm_FailedTitle" xml:space="preserve">
+    <value>查找失败</value>
+  </data>
 </root>

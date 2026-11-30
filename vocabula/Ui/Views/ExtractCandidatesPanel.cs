@@ -138,6 +138,11 @@ public sealed class ExtractCandidatesPanel : ContentControl
         Command(Strings.Ex_AskModel, "Assistant", "Extract.AskModel", Strings.Ex_AskModelTip, async () => await AskModel(definitions: false));
         Command(Strings.Ex_Definitions, "Assistant", "Extract.Definitions", Strings.Ex_DefinitionsTip, async () => await AskModel(definitions: true));
         Command(Strings.Ex_AddAccepted, "Plus", "Extract.Add", Strings.Ex_AddAcceptedTip, AddAccepted);
+        // Translation memory matches for candidates without a translation (#64).
+        var memory = UiKit.Button("GhostButton", Strings.Exm_Menu, async (_, _) => await LookUpMemory(), icon: "Language", tooltip: Strings.Exm_MenuTip);
+        memory.Margin = new Thickness(0, 0, 4, 4);
+        _commands.Add(memory);
+        toolbar.Children.Add(memory);
         var stopWords = UiKit.Button("GhostButton", Strings.Ex_StopWordsEdit, (_, _) => workspace.EditStopWords(), icon: "Options");
         stopWords.Margin = new Thickness(0, 0, 4, 4);
         stopWords.ToolTip = Strings.Ex_StopWordsTip;
@@ -456,6 +461,53 @@ public sealed class ExtractCandidatesPanel : ContentControl
             var reports = definitions ? [await Session.DraftDefinitionsAsync(rows, progress, cancel)] : await Session.AskAboutAsync(rows, progress, cancel);
             _workspace.SetStatus(string.Join("  ", reports.Select(ExtractionTexts.Report)));
         });
+        _workspace.Refresh();
+    }
+
+    /// <summary>The rows a lookup is for: those chosen, otherwise every row without a translation that isn't rejected.</summary>
+    private List<CandidateRow> MemoryRows()
+    {
+        var chosen = Chosen().Select(v => v.Row).ToList();
+        return chosen.Count > 0 ? chosen : Session.Rows.Where(r => r.Target is null && r.State != ReviewState.Rejected).ToList();
+    }
+
+    /// <summary>The lookup window for the rows, or null (with the reason told) when there is no target or nothing to look up.</summary>
+    internal ExtractMemoryWindow? MemoryWindow()
+    {
+        if (Session.TargetLanguage is null)
+        {
+            Tell(Strings.Exm_NoTarget);
+            return null;
+        }
+        var rows = MemoryRows();
+        if (rows.Count == 0)
+        {
+            Tell(Strings.Exm_NoRows);
+            return null;
+        }
+        return _workspace.McpHub?.Invoke() is { } hub ? new ExtractMemoryWindow(Session, hub, rows) { Owner = UiKit.OwnerOf(this) } : null;
+    }
+
+    /// <summary>
+    /// Look up in a translation memory (#64): the window sends the rows' segments, and the matches accepted are added
+    /// to the extraction and paired, with the AI model's step when chosen; the status bar says what it gave.
+    /// </summary>
+    public async Task LookUpMemory()
+    {
+        if (_workspace.IsBusy || MemoryWindow() is not { } window) return;
+        if (window.ShowDialog() != true || window.Outcome is not { } outcome || window.Sent is not { } sent) return;
+        var rows = sent.Candidates.Select(c => c.Candidate).ToHashSet();
+        var looked = Session.Rows.Where(r => rows.Contains(r.Candidate)).ToList();
+        var translated = 0;
+        await _workspace.Busy([], async (progress, cancel) =>
+        {
+            (_, translated) = await Session.AddMemoryMatchesAsync(looked, outcome.Accepted, window.UseModel, progress, cancel);
+        });
+        string N(int n) => n.ToString("N0", CultureInfo.CurrentCulture);
+        var text = string.Format(CultureInfo.CurrentCulture, Strings.Exm_Done, N(outcome.Accepted.Count), N(outcome.MatchesRead), N(sent.Calls), N(translated), N(looked.Count));
+        if (outcome.Unread > 0) text += " " + string.Format(CultureInfo.CurrentCulture, Strings.Exm_Unread, N(outcome.Unread));
+        if (outcome.Failed.Count > 0) text += " " + string.Format(CultureInfo.CurrentCulture, Strings.Exm_Failed, N(outcome.Failed.Count), outcome.Failed[0]);
+        _workspace.SetStatus(text);
         _workspace.Refresh();
     }
 

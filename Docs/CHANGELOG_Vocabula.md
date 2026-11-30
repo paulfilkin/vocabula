@@ -2,6 +2,12 @@
 
 ## 0.1.3 - unreleased
 
+- Look up in a translation memory… in the Extract workspace sends the sentences of candidates without a translation
+  to a translation memory lookup tool on one of your MCP servers.  Matches that hold the candidate and score enough are
+  added to the extraction and paired as a bilingual file is, with the AI model's step when chosen, and the
+  translations found say Translation memory.  A document's target language can now be one of the termbase's
+  languages (#64).
+
 - Translation check… sends a short text made from a termbase's entries through a translation tool of one of your MCP
   servers and checks the translation: for each term and target language, whether the preferred term was used, in
   another form, an admitted one instead, none, or a forbidden one.  It shows what will be sent first, since the

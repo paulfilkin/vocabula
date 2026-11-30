@@ -6316,4 +6316,109 @@ Continuer ?</value>
   <data name="Tc_ForbiddenUsed" xml:space="preserve">
     <value>Terme interdit utilisé : {0}</value>
   </data>
+  <data name="Exm_Menu" xml:space="preserve">
+    <value>Rechercher dans une mémoire de traduction…</value>
+  </data>
+  <data name="Exm_MenuTip" xml:space="preserve">
+    <value>Recherche les candidats choisis, ou ceux sans traduction, dans une mémoire de traduction de l'un de vos serveurs MCP, et trouve leurs traductions dans les correspondances</value>
+  </data>
+  <data name="Exm_NoTarget" xml:space="preserve">
+    <value>Choisissez d'abord une langue cible dans le panneau Sources. Pour des documents, les langues de la base terminologique choisie peuvent être choisies.</value>
+  </data>
+  <data name="Exm_NoRows" xml:space="preserve">
+    <value>Tous les candidats ont une traduction. Choisissez les candidats à rechercher.</value>
+  </data>
+  <data name="Exm_Done" xml:space="preserve">
+    <value>Mémoire de traduction : {0} correspondances sur {1} acceptées en {2} appels ; {3} candidats sur {4} ont maintenant une traduction.</value>
+  </data>
+  <data name="Exm_Unread" xml:space="preserve">
+    <value>{0} réponses n'ont pas pu être lues comme des correspondances.</value>
+  </data>
+  <data name="Exm_Failed" xml:space="preserve">
+    <value>{0} appels ont échoué : {1}</value>
+  </data>
+  <data name="Ex_MemoryMatches" xml:space="preserve">
+    <value>Correspondances de mémoire de traduction ({0:N0})</value>
+  </data>
+  <data name="Ex_MemoryPlace" xml:space="preserve">
+    <value>Mémoire de traduction, {0}</value>
+  </data>
+  <data name="Ex_MemoryPlaceNoScore" xml:space="preserve">
+    <value>Mémoire de traduction</value>
+  </data>
+  <data name="Ex_FoundMemory" xml:space="preserve">
+    <value>Mémoire de traduction</value>
+  </data>
+  <data name="Exm_Title" xml:space="preserve">
+    <value>Rechercher dans une mémoire de traduction</value>
+  </data>
+  <data name="Exm_Heading" xml:space="preserve">
+    <value>Correspondances de mémoire de traduction</value>
+  </data>
+  <data name="Exm_Caption" xml:space="preserve">
+    <value>Jusqu'à trois segments de chacun des {0} candidats vont à un outil de recherche en mémoire de traduction ({1}). Les correspondances au score suffisant qui contiennent le candidat sont ajoutées à l'extraction et appariées comme un fichier bilingue.</value>
+  </data>
+  <data name="Exm_Tool" xml:space="preserve">
+    <value>Outil de recherche</value>
+  </data>
+  <data name="Exm_Other" xml:space="preserve">
+    <value>Autres paramètres (JSON)</value>
+  </data>
+  <data name="Exm_OtherHint" xml:space="preserve">
+    <value>Envoyés à chaque appel, par exemple la mémoire de traduction à interroger.</value>
+  </data>
+  <data name="Exm_OtherRequired" xml:space="preserve">
+    <value>L'outil a aussi besoin de : {0}. Indiquez-les ici, par exemple {{"name": "value"}}.</value>
+  </data>
+  <data name="Exm_OtherBadTitle" xml:space="preserve">
+    <value>Les autres paramètres sont illisibles</value>
+  </data>
+  <data name="Exm_OtherBad" xml:space="preserve">
+    <value>Les autres paramètres doivent être un objet JSON, par exemple {"memory": "Legal EN-DE"}.</value>
+  </data>
+  <data name="Exm_Score" xml:space="preserve">
+    <value>Score minimal</value>
+  </data>
+  <data name="Exm_ScoreValue" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="Exm_UseModel" xml:space="preserve">
+    <value>Puis faire extraire les traductions par le modèle d'IA</value>
+  </data>
+  <data name="Exm_UseModelTip" xml:space="preserve">
+    <value>Le modèle d'IA trouve la traduction de chaque candidat dans ses correspondances, comme dans un fichier bilingue. Cela coûte comme les autres étapes du modèle.</value>
+  </data>
+  <data name="Exm_StartTitle" xml:space="preserve">
+    <value>Choisissez un outil de recherche</value>
+  </data>
+  <data name="Exm_NoTools" xml:space="preserve">
+    <value>Aucun serveur MCP connecté n'a d'outil qui accepte un texte. Configurez un service de mémoire de traduction dans Paramètres › Serveurs MCP.</value>
+  </data>
+  <data name="Exm_NothingTitle" xml:space="preserve">
+    <value>Rien à rechercher</value>
+  </data>
+  <data name="Exm_Nothing" xml:space="preserve">
+    <value>Les candidats n'ont aucun segment propre à envoyer.</value>
+  </data>
+  <data name="Exm_PreviewLine" xml:space="preserve">
+    <value>{0} candidats, {1} segments, en {2} appels et {3} caractères, vers {4} › {5}.</value>
+  </data>
+  <data name="Exm_LookUp" xml:space="preserve">
+    <value>Rechercher</value>
+  </data>
+  <data name="Exm_FirstCall" xml:space="preserve">
+    <value>Le premier appel :</value>
+  </data>
+  <data name="Exm_LookingUp" xml:space="preserve">
+    <value>Recherche…</value>
+  </data>
+  <data name="Exm_LookingUpCount" xml:space="preserve">
+    <value>Recherche : appel {0} sur {1}…</value>
+  </data>
+  <data name="Exm_Cancelled" xml:space="preserve">
+    <value>Annulé. Rien n'a été ajouté.</value>
+  </data>
+  <data name="Exm_FailedTitle" xml:space="preserve">
+    <value>La recherche a échoué</value>
+  </data>
 </root>

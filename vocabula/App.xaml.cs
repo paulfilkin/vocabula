@@ -100,7 +100,7 @@ public partial class App : Application
             {
                 window.HideVersion();
                 // With --definition, the picture or report is of the definition window instead.
-                if (args.Definition is null && args.Batch is null && args.Duplicates is null && !args.Readiness && !args.TranslationCheck && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null && args.Update is null && !args.ExtractStopWords) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
+                if (args.Definition is null && args.Batch is null && args.Duplicates is null && !args.Readiness && !args.TranslationCheck && !args.ExtractMemory && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null && args.Update is null && !args.ExtractStopWords) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
             }
             window.Show();
             var opening = window.OpenAtStartAsync(args.Files, showTermbases: args.Workspace is null, edit: args.Edit, search: args.Search, all: args.All, source: args.Source);
@@ -114,6 +114,7 @@ public partial class App : Application
             if (args.ExtractOpen is { } extraction) ScreenshotRunner.Hold(ShowExtractOpenAsync(window, opening, extraction));
             if (args.Convert.Count > 0) ScreenshotRunner.Hold(ShowConvertAsync(window, opening, args.Convert, args.ConvertMerge, args.ConvertFilter));
             if (args.Extract is { } extract && args.ExtractStopWords) _ = ShowExtractStopWordsAsync(window, opening, extract, args, output);
+            if (args.Extract is { } lookup && args.ExtractMemory) _ = ShowExtractMemoryAsync(window, opening, lookup, args, output);
             else if (args.Extract is { } extracting) ScreenshotRunner.Hold(ShowExtractAsync(window, opening, extracting, args.ExtractSelect, args.Source));
             if (args.Import is not null || args.Export) _ = ShowExchangeAsync(window, opening, args, output);
             if (args.Update is { } update) _ = ShowUpdateAsync(window, opening, update, args, output);
@@ -153,6 +154,16 @@ public partial class App : Application
     }
 
     /// <summary>--extract with --extract-stop-words: the source run, then the Stop words window on its language, for check pictures (#47).</summary>
+    /// <summary>--extract-memory: the translation memory lookup window on the extraction's candidates, for check pictures (#64).</summary>
+    private static async Task ShowExtractMemoryAsync(Vocabula.MainWindow main, Task opening, string path, CommandLine args, string? output)
+    {
+        await opening;
+        await main.ExtractForCheck(path, args.ExtractSelect, args.Source);
+        if (main.MemoryWindowForCheck() is not { } window) return;
+        if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
+        window.Show();
+    }
+
     private static async Task ShowExtractStopWordsAsync(Vocabula.MainWindow main, Task opening, string path, CommandLine args, string? output)
     {
         await opening;
@@ -356,6 +367,9 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
     /// <summary><c>--translation-check</c>: the Translation check window, for check pictures (#63).</summary>
     public bool TranslationCheck { get; init; }
 
+    /// <summary><c>--extract-memory</c> (with <c>--extract</c>): the translation memory lookup window, for check pictures (#64).</summary>
+    public bool ExtractMemory { get; init; }
+
     /// <summary><c>--filter edit|list</c>: the Filter window, or a filter chosen in the Terms panel, for check pictures (#53).</summary>
     public string? Filter { get; init; }
 
@@ -407,6 +421,7 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
         var all = false;
         var readiness = false;
         var translationCheck = false;
+        var extractMemory = false;
         string? search = null, source = null, language = null, report = null;
         double? zoom = null;
         EntryViewKind? entryView = null;
@@ -432,6 +447,7 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                 case "--duplicates" when next is "groups" or "merge": duplicates = a[++i]; break;
                 case "--readiness": readiness = true; break;
                 case "--translation-check": translationCheck = true; break;
+                case "--extract-memory": extractMemory = true; break;
                 case "--filter" when next is "edit" or "list": filter = a[++i]; break;
                 case "--input-model" when next is "edit" or "new": inputModel = a[++i]; break;
                 case "--workspace" when next is not null: workspace = a[++i]; break;
@@ -477,6 +493,6 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                     break;
             }
         }
-        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Readiness = readiness, TranslationCheck = translationCheck, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, ExtractAdd = extractAdd, ExtractStopWords = extractStopWords, ExtractOpen = extractOpen, Convert = convert, ConvertMerge = convertMerge, ConvertFilter = convertFilter, Import = import, Update = update, Export = export, ExportFormat = exportFormat };
+        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Readiness = readiness, TranslationCheck = translationCheck, ExtractMemory = extractMemory, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, ExtractAdd = extractAdd, ExtractStopWords = extractStopWords, ExtractOpen = extractOpen, Convert = convert, ConvertMerge = convertMerge, ConvertFilter = convertFilter, Import = import, Update = update, Export = export, ExportFormat = exportFormat };
     }
 }

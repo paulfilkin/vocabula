@@ -76,6 +76,12 @@ public sealed class ExtractWorkspace : ContentControl
     /// <summary>The termbase chosen in the Termbases workspace, which Extract starts with; set by the main window.</summary>
     public Func<OpenTermbase?>? CurrentTermbase { get; set; }
 
+    /// <summary>The other MCP servers' hub (#22), for translation memory lookups (#64); the main window gives it.</summary>
+    public Func<Ai.Mcp.McpHub>? McpHub { get; set; }
+
+    /// <summary>--extract-memory: the lookup window on the candidates without a translation, for check pictures (#64).</summary>
+    internal Window? MemoryWindowForCheck() => Candidates.MemoryWindow();
+
     /// <summary>Open a termbase with the file dialog, as the Termbases workspace does; set by the main window.</summary>
     public Func<Task>? OpenTermbase { get; set; }
 

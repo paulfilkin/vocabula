@@ -6316,4 +6316,109 @@ Fortfahren?</value>
   <data name="Tc_ForbiddenUsed" xml:space="preserve">
     <value>Verbotener Terminus verwendet: {0}</value>
   </data>
+  <data name="Exm_Menu" xml:space="preserve">
+    <value>In Translation Memory nachschlagen…</value>
+  </data>
+  <data name="Exm_MenuTip" xml:space="preserve">
+    <value>Schlägt die ausgewählten Kandidaten oder die ohne Übersetzung in einem Translation Memory auf einem Ihrer MCP-Server nach und findet ihre Übersetzungen in den Treffern</value>
+  </data>
+  <data name="Exm_NoTarget" xml:space="preserve">
+    <value>Wählen Sie zuerst im Bereich Quellen eine Zielsprache. Für Dokumente stehen die Sprachen der gewählten Terminologiedatenbank zur Wahl.</value>
+  </data>
+  <data name="Exm_NoRows" xml:space="preserve">
+    <value>Jeder Kandidat hat eine Übersetzung. Wählen Sie die Kandidaten aus, die nachgeschlagen werden sollen.</value>
+  </data>
+  <data name="Exm_Done" xml:space="preserve">
+    <value>Translation Memory: {0} von {1} Treffern aus {2} Aufrufen übernommen; {3} von {4} Kandidaten haben jetzt eine Übersetzung.</value>
+  </data>
+  <data name="Exm_Unread" xml:space="preserve">
+    <value>{0} Antworten konnten nicht als Treffer gelesen werden.</value>
+  </data>
+  <data name="Exm_Failed" xml:space="preserve">
+    <value>{0} Aufrufe fehlgeschlagen: {1}</value>
+  </data>
+  <data name="Ex_MemoryMatches" xml:space="preserve">
+    <value>Translation-Memory-Treffer ({0:N0})</value>
+  </data>
+  <data name="Ex_MemoryPlace" xml:space="preserve">
+    <value>Translation Memory, {0}</value>
+  </data>
+  <data name="Ex_MemoryPlaceNoScore" xml:space="preserve">
+    <value>Translation Memory</value>
+  </data>
+  <data name="Ex_FoundMemory" xml:space="preserve">
+    <value>Translation Memory</value>
+  </data>
+  <data name="Exm_Title" xml:space="preserve">
+    <value>In Translation Memory nachschlagen</value>
+  </data>
+  <data name="Exm_Heading" xml:space="preserve">
+    <value>Translation-Memory-Treffer</value>
+  </data>
+  <data name="Exm_Caption" xml:space="preserve">
+    <value>Bis zu drei Segmente jedes der {0} Kandidaten gehen an ein Nachschlagewerkzeug für Translation Memorys ({1}). Treffer mit ausreichendem Wert, die den Kandidaten enthalten, werden der Extraktion hinzugefügt und wie eine zweisprachige Datei gepaart.</value>
+  </data>
+  <data name="Exm_Tool" xml:space="preserve">
+    <value>Nachschlagewerkzeug</value>
+  </data>
+  <data name="Exm_Other" xml:space="preserve">
+    <value>Weitere Einstellungen (JSON)</value>
+  </data>
+  <data name="Exm_OtherHint" xml:space="preserve">
+    <value>Wird mit jedem Aufruf gesendet, etwa das zu durchsuchende Translation Memory.</value>
+  </data>
+  <data name="Exm_OtherRequired" xml:space="preserve">
+    <value>Das Werkzeug braucht außerdem: {0}. Geben Sie sie hier an, etwa {{"name": "value"}}.</value>
+  </data>
+  <data name="Exm_OtherBadTitle" xml:space="preserve">
+    <value>Weitere Einstellungen nicht lesbar</value>
+  </data>
+  <data name="Exm_OtherBad" xml:space="preserve">
+    <value>Weitere Einstellungen müssen ein JSON-Objekt sein, etwa {"memory": "Legal EN-DE"}.</value>
+  </data>
+  <data name="Exm_Score" xml:space="preserve">
+    <value>Niedrigster Wert</value>
+  </data>
+  <data name="Exm_ScoreValue" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="Exm_UseModel" xml:space="preserve">
+    <value>Danach das KI-Modell die Übersetzungen heraussuchen lassen</value>
+  </data>
+  <data name="Exm_UseModelTip" xml:space="preserve">
+    <value>Das KI-Modell findet die Übersetzung jedes Kandidaten in seinen Treffern wie in einer zweisprachigen Datei. Es kostet wie die anderen Schritte des Modells.</value>
+  </data>
+  <data name="Exm_StartTitle" xml:space="preserve">
+    <value>Nachschlagewerkzeug wählen</value>
+  </data>
+  <data name="Exm_NoTools" xml:space="preserve">
+    <value>Kein verbundener MCP-Server hat ein Werkzeug, das einen Text annimmt. Richten Sie unter Einstellungen › MCP-Server einen Translation-Memory-Dienst ein.</value>
+  </data>
+  <data name="Exm_NothingTitle" xml:space="preserve">
+    <value>Nichts nachzuschlagen</value>
+  </data>
+  <data name="Exm_Nothing" xml:space="preserve">
+    <value>Die Kandidaten haben keine eigenen Segmente zum Senden.</value>
+  </data>
+  <data name="Exm_PreviewLine" xml:space="preserve">
+    <value>{0} Kandidaten, {1} Segmente, in {2} Aufrufen mit {3} Zeichen an {4} › {5}.</value>
+  </data>
+  <data name="Exm_LookUp" xml:space="preserve">
+    <value>Nachschlagen</value>
+  </data>
+  <data name="Exm_FirstCall" xml:space="preserve">
+    <value>Der erste Aufruf:</value>
+  </data>
+  <data name="Exm_LookingUp" xml:space="preserve">
+    <value>Wird nachgeschlagen…</value>
+  </data>
+  <data name="Exm_LookingUpCount" xml:space="preserve">
+    <value>Nachschlagen: Aufruf {0} von {1}…</value>
+  </data>
+  <data name="Exm_Cancelled" xml:space="preserve">
+    <value>Abgebrochen. Es wurde nichts hinzugefügt.</value>
+  </data>
+  <data name="Exm_FailedTitle" xml:space="preserve">
+    <value>Das Nachschlagen ist fehlgeschlagen</value>
+  </data>
 </root>

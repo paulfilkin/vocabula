@@ -12,6 +12,8 @@ public enum CandidateMethods
     None = 0,
     Statistics = 1,
     Model = 2,
+    /// <summary>A target found in translation memory matches (#64).</summary>
+    Memory = 4,
 }
 
 /// <summary>Where a candidate occurs: the segment's place in the list extracted from, and the span of its source text.</summary>

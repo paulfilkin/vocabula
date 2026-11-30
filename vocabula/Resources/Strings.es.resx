@@ -6316,4 +6316,109 @@ No se puede deshacer.</value>
   <data name="Tc_ForbiddenUsed" xml:space="preserve">
     <value>Usado un término prohibido: {0}</value>
   </data>
+  <data name="Exm_Menu" xml:space="preserve">
+    <value>Buscar en una memoria de traducción…</value>
+  </data>
+  <data name="Exm_MenuTip" xml:space="preserve">
+    <value>Busca los candidatos elegidos, o los que no tienen traducción, en una memoria de traducción de uno de sus servidores MCP y encuentra sus traducciones en las coincidencias</value>
+  </data>
+  <data name="Exm_NoTarget" xml:space="preserve">
+    <value>Elija primero un idioma de destino en el panel Fuentes. Para documentos, pueden elegirse los idiomas de la base de datos terminológica elegida.</value>
+  </data>
+  <data name="Exm_NoRows" xml:space="preserve">
+    <value>Todos los candidatos tienen traducción. Elija los candidatos que buscar.</value>
+  </data>
+  <data name="Exm_Done" xml:space="preserve">
+    <value>Memoria de traducción: {0} de {1} coincidencias aceptadas de {2} llamadas; {3} de {4} candidatos tienen ahora traducción.</value>
+  </data>
+  <data name="Exm_Unread" xml:space="preserve">
+    <value>{0} respuestas no se han podido leer como coincidencias.</value>
+  </data>
+  <data name="Exm_Failed" xml:space="preserve">
+    <value>{0} llamadas han fallado: {1}</value>
+  </data>
+  <data name="Ex_MemoryMatches" xml:space="preserve">
+    <value>Coincidencias de memoria de traducción ({0:N0})</value>
+  </data>
+  <data name="Ex_MemoryPlace" xml:space="preserve">
+    <value>Memoria de traducción, {0}</value>
+  </data>
+  <data name="Ex_MemoryPlaceNoScore" xml:space="preserve">
+    <value>Memoria de traducción</value>
+  </data>
+  <data name="Ex_FoundMemory" xml:space="preserve">
+    <value>Memoria de traducción</value>
+  </data>
+  <data name="Exm_Title" xml:space="preserve">
+    <value>Buscar en una memoria de traducción</value>
+  </data>
+  <data name="Exm_Heading" xml:space="preserve">
+    <value>Coincidencias de memoria de traducción</value>
+  </data>
+  <data name="Exm_Caption" xml:space="preserve">
+    <value>Hasta tres segmentos de cada uno de los {0} candidatos van a una herramienta de búsqueda en memoria de traducción ({1}). Las coincidencias con puntuación suficiente que contienen el candidato se añaden a la extracción y se emparejan como un archivo bilingüe.</value>
+  </data>
+  <data name="Exm_Tool" xml:space="preserve">
+    <value>Herramienta de búsqueda</value>
+  </data>
+  <data name="Exm_Other" xml:space="preserve">
+    <value>Otros ajustes (JSON)</value>
+  </data>
+  <data name="Exm_OtherHint" xml:space="preserve">
+    <value>Se envían con cada llamada, como la memoria de traducción en la que buscar.</value>
+  </data>
+  <data name="Exm_OtherRequired" xml:space="preserve">
+    <value>La herramienta también necesita: {0}. Indíquelos aquí, como {{"name": "value"}}.</value>
+  </data>
+  <data name="Exm_OtherBadTitle" xml:space="preserve">
+    <value>No se pueden leer los otros ajustes</value>
+  </data>
+  <data name="Exm_OtherBad" xml:space="preserve">
+    <value>Los otros ajustes deben ser un objeto JSON, como {"memory": "Legal EN-DE"}.</value>
+  </data>
+  <data name="Exm_Score" xml:space="preserve">
+    <value>Puntuación mínima</value>
+  </data>
+  <data name="Exm_ScoreValue" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="Exm_UseModel" xml:space="preserve">
+    <value>Después, que el modelo de IA extraiga las traducciones</value>
+  </data>
+  <data name="Exm_UseModelTip" xml:space="preserve">
+    <value>El modelo de IA encuentra la traducción de cada candidato en sus coincidencias, como en un archivo bilingüe. Cuesta lo mismo que los otros pasos del modelo.</value>
+  </data>
+  <data name="Exm_StartTitle" xml:space="preserve">
+    <value>Elija una herramienta de búsqueda</value>
+  </data>
+  <data name="Exm_NoTools" xml:space="preserve">
+    <value>Ningún servidor MCP conectado tiene una herramienta que acepte un texto. Configure un servicio de memoria de traducción en Configuración › Servidores MCP.</value>
+  </data>
+  <data name="Exm_NothingTitle" xml:space="preserve">
+    <value>Nada que buscar</value>
+  </data>
+  <data name="Exm_Nothing" xml:space="preserve">
+    <value>Los candidatos no tienen segmentos propios que enviar.</value>
+  </data>
+  <data name="Exm_PreviewLine" xml:space="preserve">
+    <value>{0} candidatos, {1} segmentos, en {2} llamadas y {3} caracteres, a {4} › {5}.</value>
+  </data>
+  <data name="Exm_LookUp" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="Exm_FirstCall" xml:space="preserve">
+    <value>La primera llamada:</value>
+  </data>
+  <data name="Exm_LookingUp" xml:space="preserve">
+    <value>Buscando…</value>
+  </data>
+  <data name="Exm_LookingUpCount" xml:space="preserve">
+    <value>Buscando: llamada {0} de {1}…</value>
+  </data>
+  <data name="Exm_Cancelled" xml:space="preserve">
+    <value>Cancelado. No se ha añadido nada.</value>
+  </data>
+  <data name="Exm_FailedTitle" xml:space="preserve">
+    <value>La búsqueda ha fallado</value>
+  </data>
 </root>

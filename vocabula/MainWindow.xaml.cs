@@ -60,6 +60,7 @@ public partial class MainWindow : Window, Updates.IUpdateHost
             });
         // The translation check (#63) uses the Assistant's MCP servers, connected when first needed.
         TermbasesWorkspace.McpHub = () => Assistant.Hub;
+        ExtractWorkspace.McpHub = () => Assistant.Hub;
         TermbasesWorkspace.UploadToCloud = async t =>
         {
             Navigate("Cloud");
@@ -162,6 +163,9 @@ public partial class MainWindow : Window, Updates.IUpdateHost
 
     /// <summary>--extract-stop-words: the Stop words window of the Extract workspace's source language, for check pictures (#47).</summary>
     internal Window StopWordsWindowForCheck() => ExtractWorkspace.StopWordsWindowForCheck();
+
+    /// <summary>--extract-memory: the translation memory lookup window, for check pictures (#64).</summary>
+    internal Window? MemoryWindowForCheck() => ExtractWorkspace.MemoryWindowForCheck();
 
     /// <summary>--extract-add: the Extract workspace with its Add sources window on a tab, for check pictures (#29).</summary>
     internal Window ExtractAddWindowForCheck(string tab)

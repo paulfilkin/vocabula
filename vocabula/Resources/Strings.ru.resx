@@ -6316,4 +6316,109 @@
   <data name="Tc_ForbiddenUsed" xml:space="preserve">
     <value>Использован запрещённый термин: {0}</value>
   </data>
+  <data name="Exm_Menu" xml:space="preserve">
+    <value>Найти в памяти переводов…</value>
+  </data>
+  <data name="Exm_MenuTip" xml:space="preserve">
+    <value>Ищет выбранных кандидатов или кандидатов без перевода в памяти переводов на одном из ваших серверов MCP и находит их переводы в совпадениях</value>
+  </data>
+  <data name="Exm_NoTarget" xml:space="preserve">
+    <value>Сначала выберите целевой язык на панели «Источники». Для документов можно выбрать языки выбранной терминологической базы.</value>
+  </data>
+  <data name="Exm_NoRows" xml:space="preserve">
+    <value>У всех кандидатов есть перевод. Выберите кандидатов для поиска.</value>
+  </data>
+  <data name="Exm_Done" xml:space="preserve">
+    <value>Память переводов: принято совпадений {0} из {1} за {2} вызовов; теперь перевод есть у {3} из {4} кандидатов.</value>
+  </data>
+  <data name="Exm_Unread" xml:space="preserve">
+    <value>Не удалось прочитать как совпадения ответов: {0}.</value>
+  </data>
+  <data name="Exm_Failed" xml:space="preserve">
+    <value>Вызовов с ошибкой: {0}. {1}</value>
+  </data>
+  <data name="Ex_MemoryMatches" xml:space="preserve">
+    <value>Совпадения из памяти переводов ({0:N0})</value>
+  </data>
+  <data name="Ex_MemoryPlace" xml:space="preserve">
+    <value>Память переводов, {0}</value>
+  </data>
+  <data name="Ex_MemoryPlaceNoScore" xml:space="preserve">
+    <value>Память переводов</value>
+  </data>
+  <data name="Ex_FoundMemory" xml:space="preserve">
+    <value>Память переводов</value>
+  </data>
+  <data name="Exm_Title" xml:space="preserve">
+    <value>Поиск в памяти переводов</value>
+  </data>
+  <data name="Exm_Heading" xml:space="preserve">
+    <value>Совпадения из памяти переводов</value>
+  </data>
+  <data name="Exm_Caption" xml:space="preserve">
+    <value>До трёх сегментов каждого из кандидатов ({0}) отправляются в инструмент поиска по памяти переводов ({1}). Совпадения с достаточной оценкой, содержащие кандидата, добавляются в извлечение и сопоставляются, как двуязычный файл.</value>
+  </data>
+  <data name="Exm_Tool" xml:space="preserve">
+    <value>Инструмент поиска</value>
+  </data>
+  <data name="Exm_Other" xml:space="preserve">
+    <value>Другие параметры (JSON)</value>
+  </data>
+  <data name="Exm_OtherHint" xml:space="preserve">
+    <value>Отправляются с каждым вызовом, например память переводов для поиска.</value>
+  </data>
+  <data name="Exm_OtherRequired" xml:space="preserve">
+    <value>Инструменту также нужны: {0}. Укажите их здесь, например {{"name": "value"}}.</value>
+  </data>
+  <data name="Exm_OtherBadTitle" xml:space="preserve">
+    <value>Не удаётся прочитать другие параметры</value>
+  </data>
+  <data name="Exm_OtherBad" xml:space="preserve">
+    <value>Другие параметры должны быть объектом JSON, например {"memory": "Legal EN-DE"}.</value>
+  </data>
+  <data name="Exm_Score" xml:space="preserve">
+    <value>Наименьшая оценка</value>
+  </data>
+  <data name="Exm_ScoreValue" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="Exm_UseModel" xml:space="preserve">
+    <value>Затем модель ИИ выберет переводы</value>
+  </data>
+  <data name="Exm_UseModelTip" xml:space="preserve">
+    <value>Модель ИИ находит перевод каждого кандидата в его совпадениях, как в двуязычном файле. Это стоит как другие шаги модели.</value>
+  </data>
+  <data name="Exm_StartTitle" xml:space="preserve">
+    <value>Выберите инструмент поиска</value>
+  </data>
+  <data name="Exm_NoTools" xml:space="preserve">
+    <value>Ни у одного подключённого сервера MCP нет инструмента, принимающего текст. Настройте службу памяти переводов в разделе «Параметры › Серверы MCP».</value>
+  </data>
+  <data name="Exm_NothingTitle" xml:space="preserve">
+    <value>Нечего искать</value>
+  </data>
+  <data name="Exm_Nothing" xml:space="preserve">
+    <value>У кандидатов нет собственных сегментов для отправки.</value>
+  </data>
+  <data name="Exm_PreviewLine" xml:space="preserve">
+    <value>Кандидатов: {0}, сегментов: {1}, вызовов: {2}, символов: {3}, получатель: {4} › {5}.</value>
+  </data>
+  <data name="Exm_LookUp" xml:space="preserve">
+    <value>Найти</value>
+  </data>
+  <data name="Exm_FirstCall" xml:space="preserve">
+    <value>Первый вызов:</value>
+  </data>
+  <data name="Exm_LookingUp" xml:space="preserve">
+    <value>Поиск…</value>
+  </data>
+  <data name="Exm_LookingUpCount" xml:space="preserve">
+    <value>Поиск: вызов {0} из {1}…</value>
+  </data>
+  <data name="Exm_Cancelled" xml:space="preserve">
+    <value>Отменено. Ничего не добавлено.</value>
+  </data>
+  <data name="Exm_FailedTitle" xml:space="preserve">
+    <value>Поиск не удался</value>
+  </data>
 </root>
