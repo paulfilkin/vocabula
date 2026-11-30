@@ -6997,4 +6997,118 @@
   <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
     <value>{0}: אין ב-{1} מקום לשדות {2}; הם הושמטו.</value>
   </data>
+  <data name="Cnv_Fields" xml:space="preserve">
+    <value>שפות ושדות</value>
+  </data>
+  <data name="Cnv_FieldsHint" xml:space="preserve">
+    <value>רשימת השדות מציינת מהי כל שפה וכל שדה בקבצים שלכם, לפי שמם בהם: שפה ואיזו, או שדה עם הרמה והתוכן שלו. היא פועלת בשני הכיוונים, בקריאת קבצים ובכתיבתם, כך שהגדרה קבועה אחת מספיקה להלוך ושוב. הוספת קבצים מוסיפה לרשימה את מה שחדש בהם.</value>
+  </data>
+  <data name="Cnv_FieldsButton" xml:space="preserve">
+    <value>שדות…</value>
+  </data>
+  <data name="Cnv_FieldsEmpty" xml:space="preserve">
+    <value>הרשימה ריקה: הקבצים נקראים כפי שהם.</value>
+  </data>
+  <data name="Cnv_FieldsSummary" xml:space="preserve">
+    <value>ברשימה: {0} שפות ו-{1} שדות, {2} מתעלמים מהם.</value>
+  </data>
+  <data name="Cnv_FieldsPartial" xml:space="preserve">
+    <value>ממאגר מונחים גדול נקראים {0} הערכים הראשונים.</value>
+  </data>
+  <data name="Cnv_FieldsReading" xml:space="preserve">
+    <value>קורא את הקבצים…</value>
+  </data>
+  <data name="Cnv_LogFields" xml:space="preserve">
+    <value>רשימת שדות: {0} שפות ו-{1} שדות; מתעלמים: {2}.</value>
+  </data>
+  <data name="Cnv_LogFieldsNone" xml:space="preserve">
+    <value>אין</value>
+  </data>
+  <data name="Cvf_Title" xml:space="preserve">
+    <value>שפות ושדות</value>
+  </data>
+  <data name="Cvf_Hint" xml:space="preserve">
+    <value>כל שורה היא שם כפי שהוא מופיע בקבצים: כותרת עמודה, שם שפה או שם שדה. ציינו מה הוא, והוא ייקרא וייכתב כך, בשני הכיוונים.</value>
+  </data>
+  <data name="Cvf_Name" xml:space="preserve">
+    <value>שם</value>
+  </data>
+  <data name="Cvf_FieldType" xml:space="preserve">
+    <value>סוג שדה</value>
+  </data>
+  <data name="Cvf_Content" xml:space="preserve">
+    <value>תוכן</value>
+  </data>
+  <data name="Cvf_Language" xml:space="preserve">
+    <value>שפה</value>
+  </data>
+  <data name="Cvf_LanguageButton" xml:space="preserve">
+    <value>שפה…</value>
+  </data>
+  <data name="Cvf_FieldTypeButton" xml:space="preserve">
+    <value>סוג שדה…</value>
+  </data>
+  <data name="Cvf_ContentButton" xml:space="preserve">
+    <value>תוכן…</value>
+  </data>
+  <data name="Cvf_Ignore" xml:space="preserve">
+    <value>התעלמות כן/לא</value>
+  </data>
+  <data name="Cvf_Add" xml:space="preserve">
+    <value>הוספה…</value>
+  </data>
+  <data name="Cvf_Delete" xml:space="preserve">
+    <value>מחיקה</value>
+  </data>
+  <data name="Cvf_Up" xml:space="preserve">
+    <value>למעלה</value>
+  </data>
+  <data name="Cvf_Down" xml:space="preserve">
+    <value>למטה</value>
+  </data>
+  <data name="Cvf_Clear" xml:space="preserve">
+    <value>ניקוי הרשימה</value>
+  </data>
+  <data name="Cvf_ClearQuestion" xml:space="preserve">
+    <value>להסיר את כל השורות מהרשימה? הוספת קבצים תמלא אותה שוב.</value>
+  </data>
+  <data name="Cvf_IgnoredName" xml:space="preserve">
+    <value>{0}, מתעלמים</value>
+  </data>
+  <data name="Cvf_KindLanguage" xml:space="preserve">
+    <value>שפה</value>
+  </data>
+  <data name="Cvf_KindEntry" xml:space="preserve">
+    <value>שדה ערך</value>
+  </data>
+  <data name="Cvf_KindIndex" xml:space="preserve">
+    <value>שדה אינדקס</value>
+  </data>
+  <data name="Cvf_KindTerm" xml:space="preserve">
+    <value>שדה מונח</value>
+  </data>
+  <data name="Cvf_KindSub" xml:space="preserve">
+    <value>תת-שדה</value>
+  </data>
+  <data name="Cvf_AskType" xml:space="preserve">
+    <value>מה זה? אם אינכם בטוחים, בחרו שדה מונח.</value>
+  </data>
+  <data name="Cvf_AskContent" xml:space="preserve">
+    <value>מה הוא מכיל? אם אינכם בטוחים, בחרו טקסט.</value>
+  </data>
+  <data name="Cvf_PicklistValues" xml:space="preserve">
+    <value>ערכי רשימת הבחירה, אחד בכל שורה</value>
+  </data>
+  <data name="Cvf_AskLanguage" xml:space="preserve">
+    <value>איזו שפה זו? בחרו שפה לבדה, כמו אנגלית, או שפה אזורית, כמו אנגלית (אירלנד).</value>
+  </data>
+  <data name="Cvf_LanguageSearch" xml:space="preserve">
+    <value>חיפוש שפה</value>
+  </data>
+  <data name="Cvf_LanguageItem" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Cvf_AddName" xml:space="preserve">
+    <value>השם כפי שהוא בקבצים</value>
+  </data>
 </root>

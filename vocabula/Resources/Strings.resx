@@ -7024,4 +7024,118 @@ Go ahead?</value>
   <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
     <value>{0}: {1} has no place for the fields {2}; they are left out.</value>
   </data>
+  <data name="Cnv_Fields" xml:space="preserve">
+    <value>Languages and fields</value>
+  </data>
+  <data name="Cnv_FieldsHint" xml:space="preserve">
+    <value>The field list says what each language and field of your files is, by its name in them: a language and which one, or a field, its level and content. It works both ways, reading files and writing them, so one preset does a round trip. Adding files adds what is new in them.</value>
+  </data>
+  <data name="Cnv_FieldsButton" xml:space="preserve">
+    <value>Fields…</value>
+  </data>
+  <data name="Cnv_FieldsEmpty" xml:space="preserve">
+    <value>The list is empty: files are read as they are.</value>
+  </data>
+  <data name="Cnv_FieldsSummary" xml:space="preserve">
+    <value>In the list: {0} languages and {1} fields, {2} ignored.</value>
+  </data>
+  <data name="Cnv_FieldsPartial" xml:space="preserve">
+    <value>A large termbase is read for its first {0} entries.</value>
+  </data>
+  <data name="Cnv_FieldsReading" xml:space="preserve">
+    <value>Reading the files…</value>
+  </data>
+  <data name="Cnv_LogFields" xml:space="preserve">
+    <value>Field list: {0} languages and {1} fields; ignored: {2}.</value>
+  </data>
+  <data name="Cnv_LogFieldsNone" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="Cvf_Title" xml:space="preserve">
+    <value>Languages and fields</value>
+  </data>
+  <data name="Cvf_Hint" xml:space="preserve">
+    <value>Each row is a name as it is in your files: a column heading, a language's name, a field's name. Say what it is, and it is read and written that way, in both directions.</value>
+  </data>
+  <data name="Cvf_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Cvf_FieldType" xml:space="preserve">
+    <value>Field type</value>
+  </data>
+  <data name="Cvf_Content" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="Cvf_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Cvf_LanguageButton" xml:space="preserve">
+    <value>Language…</value>
+  </data>
+  <data name="Cvf_FieldTypeButton" xml:space="preserve">
+    <value>Field type…</value>
+  </data>
+  <data name="Cvf_ContentButton" xml:space="preserve">
+    <value>Content…</value>
+  </data>
+  <data name="Cvf_Ignore" xml:space="preserve">
+    <value>Ignore on/off</value>
+  </data>
+  <data name="Cvf_Add" xml:space="preserve">
+    <value>Add…</value>
+  </data>
+  <data name="Cvf_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Cvf_Up" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="Cvf_Down" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="Cvf_Clear" xml:space="preserve">
+    <value>Clear the list</value>
+  </data>
+  <data name="Cvf_ClearQuestion" xml:space="preserve">
+    <value>Remove every row from the list? Adding files fills it again.</value>
+  </data>
+  <data name="Cvf_IgnoredName" xml:space="preserve">
+    <value>{0}, ignored</value>
+  </data>
+  <data name="Cvf_KindLanguage" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Cvf_KindEntry" xml:space="preserve">
+    <value>Entry field</value>
+  </data>
+  <data name="Cvf_KindIndex" xml:space="preserve">
+    <value>Index field</value>
+  </data>
+  <data name="Cvf_KindTerm" xml:space="preserve">
+    <value>Term field</value>
+  </data>
+  <data name="Cvf_KindSub" xml:space="preserve">
+    <value>Sub-field</value>
+  </data>
+  <data name="Cvf_AskType" xml:space="preserve">
+    <value>What is it? If you're not sure, choose Term field.</value>
+  </data>
+  <data name="Cvf_AskContent" xml:space="preserve">
+    <value>What does it hold? If you're not sure, choose Text.</value>
+  </data>
+  <data name="Cvf_PicklistValues" xml:space="preserve">
+    <value>Picklist values, one on each line</value>
+  </data>
+  <data name="Cvf_AskLanguage" xml:space="preserve">
+    <value>Which language is it? Choose a language on its own, such as English, or a regional one, such as English (Ireland).</value>
+  </data>
+  <data name="Cvf_LanguageSearch" xml:space="preserve">
+    <value>Find a language</value>
+  </data>
+  <data name="Cvf_LanguageItem" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Cvf_AddName" xml:space="preserve">
+    <value>Name, as it is in the files</value>
+  </data>
 </root>

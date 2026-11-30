@@ -6997,4 +6997,118 @@
   <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
     <value>{0}: لا مكان في {1} للحقول {2}؛ لذا تُركت.</value>
   </data>
+  <data name="Cnv_Fields" xml:space="preserve">
+    <value>اللغات والحقول</value>
+  </data>
+  <data name="Cnv_FieldsHint" xml:space="preserve">
+    <value>تبيّن قائمة الحقول ماهية كل لغة وكل حقل في ملفاتك، باسمه فيها: لغة وأيّ لغة هي، أو حقل ومستواه ومحتواه. وهي تعمل في الاتجاهين، عند قراءة الملفات وكتابتها، لذا يكفي إعداد مسبق واحد للذهاب والعودة. عند إضافة ملفات يُضاف ما فيها من جديد.</value>
+  </data>
+  <data name="Cnv_FieldsButton" xml:space="preserve">
+    <value>الحقول…</value>
+  </data>
+  <data name="Cnv_FieldsEmpty" xml:space="preserve">
+    <value>القائمة فارغة: تُقرأ الملفات كما هي.</value>
+  </data>
+  <data name="Cnv_FieldsSummary" xml:space="preserve">
+    <value>في القائمة: {0} من اللغات و{1} من الحقول، يُتجاهل منها {2}.</value>
+  </data>
+  <data name="Cnv_FieldsPartial" xml:space="preserve">
+    <value>تُقرأ أول {0} من مدخلات قاعدة المصطلحات الكبيرة.</value>
+  </data>
+  <data name="Cnv_FieldsReading" xml:space="preserve">
+    <value>جارٍ قراءة الملفات…</value>
+  </data>
+  <data name="Cnv_LogFields" xml:space="preserve">
+    <value>قائمة الحقول: {0} من اللغات و{1} من الحقول؛ المتجاهَل: {2}.</value>
+  </data>
+  <data name="Cnv_LogFieldsNone" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="Cvf_Title" xml:space="preserve">
+    <value>اللغات والحقول</value>
+  </data>
+  <data name="Cvf_Hint" xml:space="preserve">
+    <value>كل صف اسم كما هو في ملفاتك: عنوان عمود أو اسم لغة أو اسم حقل. حدّد ما هو، فيُقرأ ويُكتب على هذا النحو في الاتجاهين.</value>
+  </data>
+  <data name="Cvf_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Cvf_FieldType" xml:space="preserve">
+    <value>نوع الحقل</value>
+  </data>
+  <data name="Cvf_Content" xml:space="preserve">
+    <value>المحتوى</value>
+  </data>
+  <data name="Cvf_Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Cvf_LanguageButton" xml:space="preserve">
+    <value>اللغة…</value>
+  </data>
+  <data name="Cvf_FieldTypeButton" xml:space="preserve">
+    <value>نوع الحقل…</value>
+  </data>
+  <data name="Cvf_ContentButton" xml:space="preserve">
+    <value>المحتوى…</value>
+  </data>
+  <data name="Cvf_Ignore" xml:space="preserve">
+    <value>التجاهل تشغيل/إيقاف</value>
+  </data>
+  <data name="Cvf_Add" xml:space="preserve">
+    <value>إضافة…</value>
+  </data>
+  <data name="Cvf_Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Cvf_Up" xml:space="preserve">
+    <value>إلى الأعلى</value>
+  </data>
+  <data name="Cvf_Down" xml:space="preserve">
+    <value>إلى الأسفل</value>
+  </data>
+  <data name="Cvf_Clear" xml:space="preserve">
+    <value>إفراغ القائمة</value>
+  </data>
+  <data name="Cvf_ClearQuestion" xml:space="preserve">
+    <value>هل تريد إزالة كل الصفوف من القائمة؟ تُملأ من جديد عند إضافة ملفات.</value>
+  </data>
+  <data name="Cvf_IgnoredName" xml:space="preserve">
+    <value>{0}، متجاهَل</value>
+  </data>
+  <data name="Cvf_KindLanguage" xml:space="preserve">
+    <value>لغة</value>
+  </data>
+  <data name="Cvf_KindEntry" xml:space="preserve">
+    <value>حقل مدخل</value>
+  </data>
+  <data name="Cvf_KindIndex" xml:space="preserve">
+    <value>حقل فهرس</value>
+  </data>
+  <data name="Cvf_KindTerm" xml:space="preserve">
+    <value>حقل مصطلح</value>
+  </data>
+  <data name="Cvf_KindSub" xml:space="preserve">
+    <value>حقل فرعي</value>
+  </data>
+  <data name="Cvf_AskType" xml:space="preserve">
+    <value>ما هو؟ إن لم تكن متأكدًا فاختر حقل مصطلح.</value>
+  </data>
+  <data name="Cvf_AskContent" xml:space="preserve">
+    <value>ماذا يحتوي؟ إن لم تكن متأكدًا فاختر نص.</value>
+  </data>
+  <data name="Cvf_PicklistValues" xml:space="preserve">
+    <value>قيم قائمة الانتقاء، قيمة في كل سطر</value>
+  </data>
+  <data name="Cvf_AskLanguage" xml:space="preserve">
+    <value>ما اللغة؟ اختر لغة بمفردها مثل الإنجليزية، أو لغة إقليمية مثل الإنجليزية (أيرلندا).</value>
+  </data>
+  <data name="Cvf_LanguageSearch" xml:space="preserve">
+    <value>البحث عن لغة</value>
+  </data>
+  <data name="Cvf_LanguageItem" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Cvf_AddName" xml:space="preserve">
+    <value>الاسم كما هو في الملفات</value>
+  </data>
 </root>

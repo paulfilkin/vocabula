@@ -6997,4 +6997,118 @@ Procedere?</value>
   <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
     <value>{0}: {1} non ha posto per i campi {2}; vengono omessi.</value>
   </data>
+  <data name="Cnv_Fields" xml:space="preserve">
+    <value>Lingue e campi</value>
+  </data>
+  <data name="Cnv_FieldsHint" xml:space="preserve">
+    <value>L'elenco dei campi dice cos'è ogni lingua e ogni campo dei tuoi file, per il nome che ha in essi: una lingua e quale, o un campo con il suo livello e contenuto. Vale in entrambe le direzioni, in lettura e in scrittura, così un preset fa andata e ritorno. Aggiungendo file vi si aggiunge ciò che hanno di nuovo.</value>
+  </data>
+  <data name="Cnv_FieldsButton" xml:space="preserve">
+    <value>Campi…</value>
+  </data>
+  <data name="Cnv_FieldsEmpty" xml:space="preserve">
+    <value>L'elenco è vuoto: i file vengono letti così come sono.</value>
+  </data>
+  <data name="Cnv_FieldsSummary" xml:space="preserve">
+    <value>Nell'elenco: {0} lingue e {1} campi, {2} ignorati.</value>
+  </data>
+  <data name="Cnv_FieldsPartial" xml:space="preserve">
+    <value>Di una termbase grande vengono lette le prime {0} voci.</value>
+  </data>
+  <data name="Cnv_FieldsReading" xml:space="preserve">
+    <value>Lettura dei file…</value>
+  </data>
+  <data name="Cnv_LogFields" xml:space="preserve">
+    <value>Elenco dei campi: {0} lingue e {1} campi; ignorati: {2}.</value>
+  </data>
+  <data name="Cnv_LogFieldsNone" xml:space="preserve">
+    <value>nessuno</value>
+  </data>
+  <data name="Cvf_Title" xml:space="preserve">
+    <value>Lingue e campi</value>
+  </data>
+  <data name="Cvf_Hint" xml:space="preserve">
+    <value>Ogni riga è un nome così come appare nei tuoi file: un'intestazione di colonna, il nome di una lingua o di un campo. Indica che cos'è e verrà letto e scritto così, in entrambe le direzioni.</value>
+  </data>
+  <data name="Cvf_Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Cvf_FieldType" xml:space="preserve">
+    <value>Tipo di campo</value>
+  </data>
+  <data name="Cvf_Content" xml:space="preserve">
+    <value>Contenuto</value>
+  </data>
+  <data name="Cvf_Language" xml:space="preserve">
+    <value>Lingua</value>
+  </data>
+  <data name="Cvf_LanguageButton" xml:space="preserve">
+    <value>Lingua…</value>
+  </data>
+  <data name="Cvf_FieldTypeButton" xml:space="preserve">
+    <value>Tipo di campo…</value>
+  </data>
+  <data name="Cvf_ContentButton" xml:space="preserve">
+    <value>Contenuto…</value>
+  </data>
+  <data name="Cvf_Ignore" xml:space="preserve">
+    <value>Ignora sì/no</value>
+  </data>
+  <data name="Cvf_Add" xml:space="preserve">
+    <value>Aggiungi…</value>
+  </data>
+  <data name="Cvf_Delete" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="Cvf_Up" xml:space="preserve">
+    <value>Sposta su</value>
+  </data>
+  <data name="Cvf_Down" xml:space="preserve">
+    <value>Sposta giù</value>
+  </data>
+  <data name="Cvf_Clear" xml:space="preserve">
+    <value>Svuota l'elenco</value>
+  </data>
+  <data name="Cvf_ClearQuestion" xml:space="preserve">
+    <value>Rimuovere tutte le righe dall'elenco? Aggiungendo file si riempie di nuovo.</value>
+  </data>
+  <data name="Cvf_IgnoredName" xml:space="preserve">
+    <value>{0}, ignorato</value>
+  </data>
+  <data name="Cvf_KindLanguage" xml:space="preserve">
+    <value>Lingua</value>
+  </data>
+  <data name="Cvf_KindEntry" xml:space="preserve">
+    <value>Campo della voce</value>
+  </data>
+  <data name="Cvf_KindIndex" xml:space="preserve">
+    <value>Campo dell'indice</value>
+  </data>
+  <data name="Cvf_KindTerm" xml:space="preserve">
+    <value>Campo del termine</value>
+  </data>
+  <data name="Cvf_KindSub" xml:space="preserve">
+    <value>Sottocampo</value>
+  </data>
+  <data name="Cvf_AskType" xml:space="preserve">
+    <value>Che cos'è? Se non sei sicuro, scegli Campo del termine.</value>
+  </data>
+  <data name="Cvf_AskContent" xml:space="preserve">
+    <value>Che cosa contiene? Se non sei sicuro, scegli Testo.</value>
+  </data>
+  <data name="Cvf_PicklistValues" xml:space="preserve">
+    <value>Valori dell'elenco a discesa, uno per riga</value>
+  </data>
+  <data name="Cvf_AskLanguage" xml:space="preserve">
+    <value>Quale lingua è? Scegli una lingua da sola, come l'inglese, o una regionale, come inglese (Irlanda).</value>
+  </data>
+  <data name="Cvf_LanguageSearch" xml:space="preserve">
+    <value>Cerca una lingua</value>
+  </data>
+  <data name="Cvf_LanguageItem" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Cvf_AddName" xml:space="preserve">
+    <value>Nome, così come appare nei file</value>
+  </data>
 </root>

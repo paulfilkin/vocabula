@@ -38,7 +38,15 @@ public sealed class ConvertChoices
     public bool SheetGroupFields { get; set; }
     public string SheetSeparator { get; set; } = "|";
 
-    public ConvertChoices Copy() => (ConvertChoices)MemberwiseClone();
+    /// <summary>The field list (#83): what each language and field of the files is, by its name in them.</summary>
+    public FieldList Fields { get; set; } = new();
+
+    public ConvertChoices Copy()
+    {
+        var copy = (ConvertChoices)MemberwiseClone();
+        copy.Fields = Fields.Copy();
+        return copy;
+    }
 }
 
 /// <summary>A named set of choices.</summary>
