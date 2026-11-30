@@ -10,7 +10,8 @@ namespace Vocabula.Ai.Tools;
 
 /// <summary>
 /// The tools that check a termbase (the checking group, TDD 12): duplicates and merging them, filters, entries missing a
-/// term or a field, entries with problems, and source terms translated differently in different entries.  Long lists
+/// term or a field, entries with problems, source terms translated differently in different entries, and readiness for
+/// AI translation (#62).  Long lists
 /// are drawn in the pane; the model gets the first of them and the counts.
 /// </summary>
 public sealed partial class TermTools
@@ -19,7 +20,7 @@ public sealed partial class TermTools
     private const int ChecksForModel = 50;
 
     private IEnumerable<AssistantTool> CheckTools() =>
-        [FindDuplicates(), MergeEntries(), RunFilter(), FindMissing(), CheckEntries(), FindInconsistencies()];
+        [FindDuplicates(), MergeEntries(), RunFilter(), FindMissing(), CheckEntries(), FindInconsistencies(), CheckReadiness()];
 
     /// <summary>Every entry of a termbase (or those given), read 500 at a time off the interface thread.</summary>
     private static IEnumerable<Entry> AllEntries(TtbTermbase termbase, IReadOnlyCollection<int>? only, CancellationToken cancel)
@@ -290,6 +291,68 @@ public sealed partial class TermTools
             return new ToolOutcome(Json(json), Summary: string.Format(CultureInfo.CurrentCulture, Strings.Asst_EntriesFound, found.Count))
             {
                 Show = rows.Count == 0 ? null : new EntryList(string.Format(CultureInfo.CurrentCulture, Strings.Asst_ProblemsHeading, found.Count), rows),
+            };
+        },
+    };
+
+    // ---- check_readiness ----
+
+    /// <summary>A kind of readiness finding as the model reads it (snake case).</summary>
+    private static string KindName(ReadinessKind kind) =>
+        string.Concat(kind.ToString().Select((c, i) => i > 0 && char.IsUpper(c) ? "_" + char.ToLowerInvariant(c) : char.ToLowerInvariant(c).ToString()));
+
+    /// <summary>A kind of readiness finding's title, for the pane.</summary>
+    private static string KindTitle(ReadinessKind kind) => kind switch
+    {
+        ReadinessKind.NoStatusField => Strings.Rdy_NoStatusFieldTitle,
+        ReadinessKind.NoStatus => Strings.Rdy_NoStatusTitle,
+        ReadinessKind.StatusNotInPicklist => Strings.Rdy_StatusNotInPicklistTitle,
+        ReadinessKind.StatusNotRecognised => Strings.Rdy_StatusNotRecognisedTitle,
+        ReadinessKind.NoDefinitionField => Strings.Rdy_NoDefinitionFieldTitle,
+        ReadinessKind.ApprovedNoDefinition => Strings.Rdy_ApprovedNoDefinitionTitle,
+        ReadinessKind.SameTermNothingApart => Strings.Rdy_SameTermNothingApartTitle,
+        ReadinessKind.VariantsNotMarked => Strings.Rdy_VariantsNotMarkedTitle,
+        ReadinessKind.InflectedForm => Strings.Rdy_InflectedFormTitle,
+        _ => Strings.Rdy_LanguageNoRegionTitle,
+    };
+
+    private AssistantTool CheckReadiness() => new()
+    {
+        Name = "check_readiness",
+        Title = () => Strings.Asst_Tool_CheckReadiness,
+        Description = "Checks a termbase is ready for translation services that apply it with an AI model, which read each term's status, the definitions and the forms besides the term pairs. Finds: no status field; terms with no status, or one outside the picklist or not saying whether to use the term; no definition field; preferred terms whose entry has no definition; a term in several entries with nothing (definition, subject) to tell them apart; several terms in a language of an entry whose status doesn't say which to use; terms that look like inflected forms of another term (by the language's stemmer, so only possible); languages whose code has no country or region. Gives counts by kind and the first findings. The person sees every finding in a list.",
+        Schema = Schema.Object(("termbase", TermbaseArg, false)),
+        Group = ToolGroups.Checking,
+        Run = async (args, cancel) =>
+        {
+            var (t, problem) = Find(args);
+            if (t is null) return Error(problem!);
+            var report = await Task.Run(() => t.Termbase.CheckReadiness(cancel: cancel), cancel);
+            var counts = new JsonObject();
+            foreach (var g in report.Findings.GroupBy(f => f.Kind)) counts[KindName(g.Key)] = g.Count();
+            var json = new JsonObject
+            {
+                ["entries_checked"] = report.Entries,
+                ["status_field"] = report.StatusField,
+                ["definition_field"] = report.DefinitionField,
+                ["subject_field"] = report.SubjectField,
+                ["findings_found"] = report.Findings.Count,
+                ["counts"] = counts,
+                ["findings"] = new JsonArray(report.Findings.Take(ChecksForModel).Select(f =>
+                {
+                    var o = new JsonObject { ["kind"] = KindName(f.Kind) };
+                    if (f.Language is not null) o["language"] = f.Language;
+                    if (f.Term is not null) o["term"] = f.Term;
+                    if (f.Values.Length > 0) o["value"] = f.Values[0];
+                    if (f.Entries.Count > 0) o["entries"] = new JsonArray(f.Entries.Select(e => (JsonNode)e).ToArray());
+                    return (JsonNode)o;
+                }).ToArray()),
+            };
+            var rows = report.Findings.Where(f => f.Entries.Count > 0).Take(MaxHits)
+                .Select(f => new EntryRow(t.Id, t.Name, f.Entries[0], f.Term ?? "", f.Language is null ? KindTitle(f.Kind) : $"{KindTitle(f.Kind)} · {AssistantText.Data(f.Language)}")).ToList();
+            return new ToolOutcome(Json(json), Summary: string.Format(CultureInfo.CurrentCulture, Strings.Asst_ReadinessFound, report.Findings.Count))
+            {
+                Show = rows.Count == 0 ? null : new EntryList(string.Format(CultureInfo.CurrentCulture, Strings.Asst_ReadinessHeading, report.Findings.Count), rows),
             };
         },
     };

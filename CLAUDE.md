@@ -41,7 +41,7 @@ Vocabula must install and run on a machine with neither product installed.
 │  │                         MessageDialog (the message box), AccessibilityReport (TDD 6.4),
 │  │                         TermbaseDefinitionWindow and TermbaseTemplates (new termbases and definitions, #50),
 │  │                         LanguageFlag and Flags/ (the flags beside languages, drawn from flag-icons, #54),
-│  │                         BatchWindow (batch changes, #51), DuplicatesWindow (duplicates, #52),
+│  │                         BatchWindow (batch changes, #51), DuplicatesWindow (duplicates, #52), ReadinessWindow (ready for AI translation, #62),
 │  │                         FilterWindow (filters, #53), InputModelWindow (input models, #65),
 │  │                         ImportWindow and ExportWindow (MultiTerm XML and spreadsheets, #81, #82),
 │  │                         AssistantPane and SettingsWindow.Assistant (the Assistant, #18), Views/Extract* (the
@@ -101,7 +101,7 @@ Command line: `--workspace <Termbases|Convert|Extract|Cloud>`, `--theme <light|d
 `--language <code>` (de, ja, ar…, not saved), `--noautoupdate`, and termbase file paths to open.
 `--edit`, `--search text`, `--source name` and `--all` set up the Terms panel for check pictures (TDD 8), and
 `--entry-view terms|termfields|full` and `--entry-fields above|below|beside|off` its entry's layout.
-`--export-help <folder>` writes the help pages as HTML and exits.  `--definition new|multilingual|edit` opens the New termbase window or the chosen termbase's definition, `--batch change|pattern|delete` the Batch window with an example sentence, `--duplicates groups|merge` the Duplicates window, `--filter edit|list` the Filter window or a filter chosen in the Terms panel, `--input-model edit|new` the Input model window or a new entry started from an example model, `--import <file>` the Import window with that file compared, `--update <file>` the Update from file window with that file compared and `--export [xml|excel|csv|txt|tbx3basic|tbx3min|tbx3core|tbx2basic|tbx2|tbx2002|utx|tmx]` the Export window, and `--extract <file>` (with `--source <code>` and
+`--export-help <folder>` writes the help pages as HTML and exits.  `--definition new|multilingual|edit` opens the New termbase window or the chosen termbase's definition, `--batch change|pattern|delete` the Batch window with an example sentence, `--duplicates groups|merge` the Duplicates window, `--readiness` the Ready for AI translation window, `--filter edit|list` the Filter window or a filter chosen in the Terms panel, `--input-model edit|new` the Input model window or a new entry started from an example model, `--import <file>` the Import window with that file compared, `--update <file>` the Update from file window with that file compared and `--export [xml|excel|csv|txt|tbx3basic|tbx3min|tbx3core|tbx2basic|tbx2|tbx2002|utx|tmx]` the Export window, and `--extract <file>` (with `--source <code>` and
 `--extract-select <term>`) the Extract workspace with that source run by statistics, `--extract-add studio|cloud|files`
 its Add sources window on that tab, `--extract-stop-words` (with `--extract`) its Stop words window, and
 `--extract-open <file>` the Extract workspace with that extraction opened, and `--convert <file>` (again for more) the

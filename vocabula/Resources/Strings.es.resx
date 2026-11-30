@@ -6022,4 +6022,160 @@ No se puede deshacer.</value>
   <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
     <value>El filtro no se puede leer en el carácter {0}: {1}</value>
   </data>
+  <data name="Rdy_Menu" xml:space="preserve">
+    <value>Lista para la traducción con IA…</value>
+  </data>
+  <data name="Rdy_MenuTip" xml:space="preserve">
+    <value>Comprueba el estado, las definiciones y las formas que la traducción con un modelo de IA lee además de los términos</value>
+  </data>
+  <data name="Rdy_Title" xml:space="preserve">
+    <value>Lista para la traducción con IA: {0}</value>
+  </data>
+  <data name="Rdy_Heading" xml:space="preserve">
+    <value>Lista para la traducción con IA</value>
+  </data>
+  <data name="Rdy_Caption" xml:space="preserve">
+    <value>Los servicios de traducción que aplican una base de datos terminológica con un modelo de IA leen, además de los términos, su estado, definiciones y formas. Estos son los puntos en los que esta base de datos terminológica puede dar peores resultados, con las entradas que cambiar.</value>
+  </data>
+  <data name="Rdy_Check" xml:space="preserve">
+    <value>Comprobar</value>
+  </data>
+  <data name="Rdy_AmongAll" xml:space="preserve">
+    <value>todas las entradas</value>
+  </data>
+  <data name="Rdy_AmongFilter" xml:space="preserve">
+    <value>las entradas de {0}</value>
+  </data>
+  <data name="Rdy_Checking" xml:space="preserve">
+    <value>Comprobando…</value>
+  </data>
+  <data name="Rdy_Failed" xml:space="preserve">
+    <value>No se ha podido completar la comprobación. El registro tiene los detalles.</value>
+  </data>
+  <data name="Rdy_Found" xml:space="preserve">
+    <value>{0} hallazgos en {1} entradas comprobadas.</value>
+  </data>
+  <data name="Rdy_None" xml:space="preserve">
+    <value>No se ha encontrado nada en {0} entradas comprobadas.</value>
+  </data>
+  <data name="Rdy_NoneTitle" xml:space="preserve">
+    <value>Nada que cambiar</value>
+  </data>
+  <data name="Rdy_NoneText" xml:space="preserve">
+    <value>Cada término tiene un estado que la base de datos terminológica conoce, los términos preferidos tienen definiciones y los idiomas tienen códigos completos.</value>
+  </data>
+  <data name="Rdy_FieldsRead" xml:space="preserve">
+    <value>Leído como estado: {0}. Definición: {1}. Materia: {2}.</value>
+  </data>
+  <data name="Rdy_FieldNone" xml:space="preserve">
+    <value>ninguno</value>
+  </data>
+  <data name="Rdy_Kinds" xml:space="preserve">
+    <value>Tipos de hallazgo</value>
+  </data>
+  <data name="Rdy_Change" xml:space="preserve">
+    <value>Cambiar estas {0} entradas…</value>
+  </data>
+  <data name="Rdy_Again" xml:space="preserve">
+    <value>Volver a comprobar</value>
+  </data>
+  <data name="Rdy_NoStatusField" xml:space="preserve">
+    <value>La base de datos terminológica no tiene campo de estado, así que ningún término indica si debe usarse.</value>
+  </data>
+  <data name="Rdy_NoStatusFieldTitle" xml:space="preserve">
+    <value>Sin campo de estado</value>
+  </data>
+  <data name="Rdy_NoStatusFieldHelp" xml:space="preserve">
+    <value>Añada en la definición de la base de datos terminológica un campo de lista de selección para el estado en el nivel de término, con valores como Preferido, Admitido y Prohibido. Un campo llamado Status, Term status o Usage status se lee como tal.</value>
+  </data>
+  <data name="Rdy_NoStatus" xml:space="preserve">
+    <value>{1} ({0}) no tiene estado.</value>
+  </data>
+  <data name="Rdy_NoStatusTitle" xml:space="preserve">
+    <value>Términos sin estado</value>
+  </data>
+  <data name="Rdy_NoStatusHelp" xml:space="preserve">
+    <value>Asigne un estado a cada término para que el modelo de IA sepa si debe usarlo. Cambiar estas entradas… lo asigna a todos a la vez.</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklist" xml:space="preserve">
+    <value>{1} ({0}) tiene el estado {2}, que no es uno de los valores del campo.</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistTitle" xml:space="preserve">
+    <value>Estado fuera de la lista de selección</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistHelp" xml:space="preserve">
+    <value>Cambie estos valores por uno de los valores del propio campo de estado.</value>
+  </data>
+  <data name="Rdy_StatusNotRecognised" xml:space="preserve">
+    <value>{1} ({0}) tiene el estado {2}, que no indica si debe usarse el término.</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedTitle" xml:space="preserve">
+    <value>Estado no reconocido</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedHelp" xml:space="preserve">
+    <value>El campo de estado es de texto. Valores como Preferido, Admitido, Desaconsejado o Prohibido indican si debe usarse un término; otros no.</value>
+  </data>
+  <data name="Rdy_NoDefinitionField" xml:space="preserve">
+    <value>La base de datos terminológica no tiene campo de definición.</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldTitle" xml:space="preserve">
+    <value>Sin campo de definición</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldHelp" xml:space="preserve">
+    <value>Añada en la definición de la base de datos terminológica un campo de texto para definiciones en el nivel de entrada. Una definición indica al modelo de IA a qué significado se refiere una entrada.</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinition" xml:space="preserve">
+    <value>{1} ({0}) es preferido y su entrada no tiene definición.</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionTitle" xml:space="preserve">
+    <value>Términos preferidos sin definición</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionHelp" xml:space="preserve">
+    <value>Añada una definición a estas entradas para que el modelo de IA sepa cuándo se aplica el término.</value>
+  </data>
+  <data name="Rdy_SameTermNothingApart" xml:space="preserve">
+    <value>{1} ({0}) está en {3} entradas sin nada que las distinga.</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartTitle" xml:space="preserve">
+    <value>Mismo término, nada que distinga</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartHelp" xml:space="preserve">
+    <value>Un término en varias entradas necesita en cada una una definición o materia distinta, o fusionar las entradas. Buscar duplicados las fusiona.</value>
+  </data>
+  <data name="Rdy_VariantsNotMarked" xml:space="preserve">
+    <value>{0}: {2}, sin nada que indique cuál usar.</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedTitle" xml:space="preserve">
+    <value>Variantes sin marcar</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedHelp" xml:space="preserve">
+    <value>Varios términos de un idioma de una entrada tienen el mismo estado, o ninguno. Marque el que debe usarse como preferido y los demás como admitidos o prohibidos.</value>
+  </data>
+  <data name="Rdy_InflectedForm" xml:space="preserve">
+    <value>{1} ({0}) puede ser una forma flexionada de {2}.</value>
+  </data>
+  <data name="Rdy_InflectedFormTitle" xml:space="preserve">
+    <value>Posibles formas flexionadas</value>
+  </data>
+  <data name="Rdy_InflectedFormHelp" xml:space="preserve">
+    <value>Lo mejor es guardar los términos en su forma base, como el singular. Estos se han encontrado con el lematizador del idioma, así que compruebe cada uno antes de cambiarlo.</value>
+  </data>
+  <data name="Rdy_LanguageNoRegion" xml:space="preserve">
+    <value>{0} tiene el código {2}, sin país ni región.</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionTitle" xml:space="preserve">
+    <value>Idiomas sin región</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionHelp" xml:space="preserve">
+    <value>Un código completo, como EN-GB en lugar de EN, permite a un servicio de traducción hacer coincidir la base de datos terminológica con los idiomas de un proyecto. Elija un idioma con país o región en la definición de la base de datos terminológica.</value>
+  </data>
+  <data name="Asst_Tool_CheckReadiness" xml:space="preserve">
+    <value>Comprobar si está lista para la traducción con IA</value>
+  </data>
+  <data name="Asst_ReadinessFound" xml:space="preserve">
+    <value>Hallazgos: {0:N0}</value>
+  </data>
+  <data name="Asst_ReadinessHeading" xml:space="preserve">
+    <value>{0:N0} hallazgos sobre la preparación para la traducción con IA</value>
+  </data>
 </root>

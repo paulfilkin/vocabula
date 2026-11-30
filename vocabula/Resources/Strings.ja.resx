@@ -6022,4 +6022,160 @@
   <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
     <value>フィルターの {0} 文字目を読み取れません: {1}</value>
   </data>
+  <data name="Rdy_Menu" xml:space="preserve">
+    <value>AI 翻訳の準備…</value>
+  </data>
+  <data name="Rdy_MenuTip" xml:space="preserve">
+    <value>AI モデルによる翻訳が用語以外に読むステータス、定義、語形を確認します</value>
+  </data>
+  <data name="Rdy_Title" xml:space="preserve">
+    <value>AI 翻訳の準備: {0}</value>
+  </data>
+  <data name="Rdy_Heading" xml:space="preserve">
+    <value>AI 翻訳の準備</value>
+  </data>
+  <data name="Rdy_Caption" xml:space="preserve">
+    <value>AI モデルで用語ベースを適用する翻訳サービスは、用語だけでなくそのステータス、定義、語形も読みます。この用語ベースで結果が弱くなる可能性がある箇所と、変更するエントリを示します。</value>
+  </data>
+  <data name="Rdy_Check" xml:space="preserve">
+    <value>確認対象:</value>
+  </data>
+  <data name="Rdy_AmongAll" xml:space="preserve">
+    <value>すべてのエントリ</value>
+  </data>
+  <data name="Rdy_AmongFilter" xml:space="preserve">
+    <value>{0} のエントリ</value>
+  </data>
+  <data name="Rdy_Checking" xml:space="preserve">
+    <value>確認しています…</value>
+  </data>
+  <data name="Rdy_Failed" xml:space="preserve">
+    <value>確認を完了できませんでした。詳細はログにあります。</value>
+  </data>
+  <data name="Rdy_Found" xml:space="preserve">
+    <value>確認した {1} 個のエントリで {0} 件の指摘。</value>
+  </data>
+  <data name="Rdy_None" xml:space="preserve">
+    <value>確認した {0} 個のエントリで指摘はありません。</value>
+  </data>
+  <data name="Rdy_NoneTitle" xml:space="preserve">
+    <value>変更するものはありません</value>
+  </data>
+  <data name="Rdy_NoneText" xml:space="preserve">
+    <value>すべての用語に用語ベースが認識するステータスがあり、推奨用語には定義があり、言語には完全なコードがあります。</value>
+  </data>
+  <data name="Rdy_FieldsRead" xml:space="preserve">
+    <value>ステータスとして読む: {0}。定義: {1}。分野: {2}。</value>
+  </data>
+  <data name="Rdy_FieldNone" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Rdy_Kinds" xml:space="preserve">
+    <value>指摘の種類</value>
+  </data>
+  <data name="Rdy_Change" xml:space="preserve">
+    <value>これら {0} 個のエントリを変更…</value>
+  </data>
+  <data name="Rdy_Again" xml:space="preserve">
+    <value>もう一度確認</value>
+  </data>
+  <data name="Rdy_NoStatusField" xml:space="preserve">
+    <value>用語ベースにステータス フィールドがないため、使用すべきかを示す用語がありません。</value>
+  </data>
+  <data name="Rdy_NoStatusFieldTitle" xml:space="preserve">
+    <value>ステータス フィールドなし</value>
+  </data>
+  <data name="Rdy_NoStatusFieldHelp" xml:space="preserve">
+    <value>用語ベースの定義で、用語レベルにステータス用の属性値リスト フィールドを追加し、推奨、許容、禁止などの値を設定します。Status、Term status、Usage status という名前のフィールドはステータスとして読まれます。</value>
+  </data>
+  <data name="Rdy_NoStatus" xml:space="preserve">
+    <value>{1} ({0}) にステータスがありません。</value>
+  </data>
+  <data name="Rdy_NoStatusTitle" xml:space="preserve">
+    <value>ステータスのない用語</value>
+  </data>
+  <data name="Rdy_NoStatusHelp" xml:space="preserve">
+    <value>AI モデルが使用すべきか判断できるよう、各用語にステータスを付けてください。[これらのエントリを変更…] で一度にすべてに設定できます。</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklist" xml:space="preserve">
+    <value>{1} ({0}) のステータス {2} は、フィールドの値にありません。</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistTitle" xml:space="preserve">
+    <value>属性値リストにないステータス</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistHelp" xml:space="preserve">
+    <value>これらの値をステータス フィールド自体の値のいずれかに変更してください。</value>
+  </data>
+  <data name="Rdy_StatusNotRecognised" xml:space="preserve">
+    <value>{1} ({0}) のステータス {2} は、用語を使用すべきかを示していません。</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedTitle" xml:space="preserve">
+    <value>解釈できないステータス</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedHelp" xml:space="preserve">
+    <value>ステータス フィールドはテキストです。推奨、許容、非推奨、禁止などの値は用語を使用すべきかを示しますが、それ以外は示しません。</value>
+  </data>
+  <data name="Rdy_NoDefinitionField" xml:space="preserve">
+    <value>用語ベースに定義フィールドがありません。</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldTitle" xml:space="preserve">
+    <value>定義フィールドなし</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldHelp" xml:space="preserve">
+    <value>用語ベースの定義で、エントリ レベルに定義用のテキスト フィールドを追加してください。定義は、エントリがどの意味を扱うかを AI モデルに伝えます。</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinition" xml:space="preserve">
+    <value>{1} ({0}) は推奨用語ですが、エントリに定義がありません。</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionTitle" xml:space="preserve">
+    <value>定義のない推奨用語</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionHelp" xml:space="preserve">
+    <value>AI モデルが用語の適用場面を判断できるよう、これらのエントリに定義を追加してください。</value>
+  </data>
+  <data name="Rdy_SameTermNothingApart" xml:space="preserve">
+    <value>{1} ({0}) は、区別する情報のない {3} 個のエントリにあります。</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartTitle" xml:space="preserve">
+    <value>同じ用語で区別なし</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartHelp" xml:space="preserve">
+    <value>複数のエントリにある用語には、エントリごとに異なる定義や分野が必要です。そうでなければエントリを統合します。[重複を検索] で統合できます。</value>
+  </data>
+  <data name="Rdy_VariantsNotMarked" xml:space="preserve">
+    <value>{0}: {2}。どれを使用すべきかを示す情報がありません。</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedTitle" xml:space="preserve">
+    <value>区別されていない異形</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedHelp" xml:space="preserve">
+    <value>エントリのある言語の複数の用語が同じステータスか、ステータスなしです。使用する用語を推奨、その他を許容または禁止にしてください。</value>
+  </data>
+  <data name="Rdy_InflectedForm" xml:space="preserve">
+    <value>{1} ({0}) は {2} の活用形の可能性があります。</value>
+  </data>
+  <data name="Rdy_InflectedFormTitle" xml:space="preserve">
+    <value>活用形の可能性</value>
+  </data>
+  <data name="Rdy_InflectedFormHelp" xml:space="preserve">
+    <value>用語は単数形などの基本形で持つのが最適です。これらは言語の語幹処理で見つかったものなので、変更する前に一つずつ確認してください。</value>
+  </data>
+  <data name="Rdy_LanguageNoRegion" xml:space="preserve">
+    <value>{0} のコードは {2} で、国または地域がありません。</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionTitle" xml:space="preserve">
+    <value>地域のない言語</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionHelp" xml:space="preserve">
+    <value>EN ではなく EN-GB のような完全なコードにすると、翻訳サービスが用語ベースをプロジェクトの言語に対応付けられます。用語ベースの定義で国または地域のある言語を選択してください。</value>
+  </data>
+  <data name="Asst_Tool_CheckReadiness" xml:space="preserve">
+    <value>AI 翻訳の準備を確認</value>
+  </data>
+  <data name="Asst_ReadinessFound" xml:space="preserve">
+    <value>指摘: {0:N0}</value>
+  </data>
+  <data name="Asst_ReadinessHeading" xml:space="preserve">
+    <value>AI 翻訳の準備に関する指摘 {0:N0} 件</value>
+  </data>
 </root>

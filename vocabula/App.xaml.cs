@@ -100,13 +100,14 @@ public partial class App : Application
             {
                 window.HideVersion();
                 // With --definition, the picture or report is of the definition window instead.
-                if (args.Definition is null && args.Batch is null && args.Duplicates is null && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null && args.Update is null && !args.ExtractStopWords) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
+                if (args.Definition is null && args.Batch is null && args.Duplicates is null && !args.Readiness && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null && args.Update is null && !args.ExtractStopWords) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
             }
             window.Show();
             var opening = window.OpenAtStartAsync(args.Files, showTermbases: args.Workspace is null, edit: args.Edit, search: args.Search, all: args.All, source: args.Source);
             if (args.Definition is { } which) _ = ShowDefinitionAsync(window, opening, which, args, output);
             if (args.Batch is { } batch) _ = ShowBatchAsync(window, opening, batch, args, output);
             if (args.Duplicates is { } duplicates) _ = ShowDuplicatesAsync(window, opening, duplicates, args, output);
+            if (args.Readiness) _ = ShowReadinessAsync(window, opening, args, output);
             if (args.Filter is { } filter) _ = ShowFilterAsync(window, opening, filter, args, output);
             if (args.InputModel is { } model) _ = ShowInputModelAsync(window, opening, model, args, output);
             if (args.ExtractOpen is { } extraction) ScreenshotRunner.Hold(ShowExtractOpenAsync(window, opening, extraction));
@@ -196,6 +197,16 @@ public partial class App : Application
         if (main.DuplicatesWindowForCheck() is not { } window) return;
         await window.Find();
         if (which == "merge") window.ShowFirstMerge();
+        if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
+        window.Show();
+    }
+
+    /// <summary>--readiness: the Readiness window on the chosen termbase, checked, for check pictures (#62).</summary>
+    private static async Task ShowReadinessAsync(Vocabula.MainWindow main, Task opening, CommandLine args, string? output)
+    {
+        await opening;
+        if (main.ReadinessWindowForCheck() is not { } window) return;
+        await window.Check();
         if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
         window.Show();
     }
@@ -329,6 +340,9 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
     /// <summary><c>--duplicates groups|merge</c>: the Duplicates window, for check pictures (#52).</summary>
     public string? Duplicates { get; init; }
 
+    /// <summary><c>--readiness</c>: the Readiness window, for check pictures (#62).</summary>
+    public bool Readiness { get; init; }
+
     /// <summary><c>--filter edit|list</c>: the Filter window, or a filter chosen in the Terms panel, for check pictures (#53).</summary>
     public string? Filter { get; init; }
 
@@ -378,6 +392,7 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
         var assistant = false;
         var edit = false;
         var all = false;
+        var readiness = false;
         string? search = null, source = null, language = null, report = null;
         double? zoom = null;
         EntryViewKind? entryView = null;
@@ -401,6 +416,7 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                 case "--definition" when next is "new" or "multilingual" or "edit": definition = a[++i]; break;
                 case "--batch" when next is "change" or "pattern" or "delete": batch = a[++i]; break;
                 case "--duplicates" when next is "groups" or "merge": duplicates = a[++i]; break;
+                case "--readiness": readiness = true; break;
                 case "--filter" when next is "edit" or "list": filter = a[++i]; break;
                 case "--input-model" when next is "edit" or "new": inputModel = a[++i]; break;
                 case "--workspace" when next is not null: workspace = a[++i]; break;
@@ -446,6 +462,6 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                     break;
             }
         }
-        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, ExtractAdd = extractAdd, ExtractStopWords = extractStopWords, ExtractOpen = extractOpen, Convert = convert, ConvertMerge = convertMerge, ConvertFilter = convertFilter, Import = import, Update = update, Export = export, ExportFormat = exportFormat };
+        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Readiness = readiness, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, ExtractAdd = extractAdd, ExtractStopWords = extractStopWords, ExtractOpen = extractOpen, Convert = convert, ConvertMerge = convertMerge, ConvertFilter = convertFilter, Import = import, Update = update, Export = export, ExportFormat = exportFormat };
     }
 }

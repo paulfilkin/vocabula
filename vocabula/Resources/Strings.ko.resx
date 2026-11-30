@@ -6022,4 +6022,160 @@
   <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
     <value>필터의 {0}번째 문자를 읽을 수 없습니다: {1}</value>
   </data>
+  <data name="Rdy_Menu" xml:space="preserve">
+    <value>AI 번역 준비…</value>
+  </data>
+  <data name="Rdy_MenuTip" xml:space="preserve">
+    <value>AI 모델 번역이 용어 외에 읽는 상태, 정의, 어형을 확인합니다</value>
+  </data>
+  <data name="Rdy_Title" xml:space="preserve">
+    <value>AI 번역 준비: {0}</value>
+  </data>
+  <data name="Rdy_Heading" xml:space="preserve">
+    <value>AI 번역 준비</value>
+  </data>
+  <data name="Rdy_Caption" xml:space="preserve">
+    <value>AI 모델로 텀베이스를 적용하는 번역 서비스는 용어뿐 아니라 상태, 정의, 어형도 읽습니다. 이 텀베이스에서 결과가 약해질 수 있는 곳과 변경할 항목입니다.</value>
+  </data>
+  <data name="Rdy_Check" xml:space="preserve">
+    <value>확인 대상:</value>
+  </data>
+  <data name="Rdy_AmongAll" xml:space="preserve">
+    <value>모든 항목</value>
+  </data>
+  <data name="Rdy_AmongFilter" xml:space="preserve">
+    <value>{0}의 항목</value>
+  </data>
+  <data name="Rdy_Checking" xml:space="preserve">
+    <value>확인하는 중…</value>
+  </data>
+  <data name="Rdy_Failed" xml:space="preserve">
+    <value>확인을 완료할 수 없습니다. 자세한 내용은 로그에 있습니다.</value>
+  </data>
+  <data name="Rdy_Found" xml:space="preserve">
+    <value>확인한 항목 {1}개에서 {0}건 발견.</value>
+  </data>
+  <data name="Rdy_None" xml:space="preserve">
+    <value>확인한 항목 {0}개에서 발견된 것이 없습니다.</value>
+  </data>
+  <data name="Rdy_NoneTitle" xml:space="preserve">
+    <value>변경할 것이 없습니다</value>
+  </data>
+  <data name="Rdy_NoneText" xml:space="preserve">
+    <value>모든 용어에 텀베이스가 아는 상태가 있고, 선호 용어에 정의가 있으며, 언어에 전체 코드가 있습니다.</value>
+  </data>
+  <data name="Rdy_FieldsRead" xml:space="preserve">
+    <value>상태로 읽음: {0}. 정의: {1}. 분야: {2}.</value>
+  </data>
+  <data name="Rdy_FieldNone" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="Rdy_Kinds" xml:space="preserve">
+    <value>발견 유형</value>
+  </data>
+  <data name="Rdy_Change" xml:space="preserve">
+    <value>이 항목 {0}개 변경…</value>
+  </data>
+  <data name="Rdy_Again" xml:space="preserve">
+    <value>다시 확인</value>
+  </data>
+  <data name="Rdy_NoStatusField" xml:space="preserve">
+    <value>텀베이스에 상태 필드가 없어서 어떤 용어도 사용 여부를 알려 주지 않습니다.</value>
+  </data>
+  <data name="Rdy_NoStatusFieldTitle" xml:space="preserve">
+    <value>상태 필드 없음</value>
+  </data>
+  <data name="Rdy_NoStatusFieldHelp" xml:space="preserve">
+    <value>텀베이스 정의에서 용어 수준에 상태용 선택 목록 필드를 추가하고 선호, 허용, 금지 같은 값을 넣으세요. Status, Term status, Usage status라는 이름의 필드는 상태로 읽힙니다.</value>
+  </data>
+  <data name="Rdy_NoStatus" xml:space="preserve">
+    <value>{1}({0})에 상태가 없습니다.</value>
+  </data>
+  <data name="Rdy_NoStatusTitle" xml:space="preserve">
+    <value>상태가 없는 용어</value>
+  </data>
+  <data name="Rdy_NoStatusHelp" xml:space="preserve">
+    <value>AI 모델이 사용 여부를 알 수 있도록 각 용어에 상태를 지정하세요. '이 항목 변경…'으로 한 번에 모두 지정할 수 있습니다.</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklist" xml:space="preserve">
+    <value>{1}({0})의 상태 {2}은(는) 필드의 값이 아닙니다.</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistTitle" xml:space="preserve">
+    <value>선택 목록에 없는 상태</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistHelp" xml:space="preserve">
+    <value>이 값을 상태 필드의 값 중 하나로 바꾸세요.</value>
+  </data>
+  <data name="Rdy_StatusNotRecognised" xml:space="preserve">
+    <value>{1}({0})의 상태 {2}은(는) 용어 사용 여부를 알려 주지 않습니다.</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedTitle" xml:space="preserve">
+    <value>알 수 없는 상태</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedHelp" xml:space="preserve">
+    <value>상태 필드가 텍스트입니다. 선호, 허용, 비권장, 금지 같은 값은 용어 사용 여부를 알려 주지만 다른 값은 그렇지 않습니다.</value>
+  </data>
+  <data name="Rdy_NoDefinitionField" xml:space="preserve">
+    <value>텀베이스에 정의 필드가 없습니다.</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldTitle" xml:space="preserve">
+    <value>정의 필드 없음</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldHelp" xml:space="preserve">
+    <value>텀베이스 정의에서 항목 수준에 정의용 텍스트 필드를 추가하세요. 정의는 항목이 어떤 의미인지 AI 모델에 알려 줍니다.</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinition" xml:space="preserve">
+    <value>{1}({0})은(는) 선호 용어이지만 항목에 정의가 없습니다.</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionTitle" xml:space="preserve">
+    <value>정의가 없는 선호 용어</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionHelp" xml:space="preserve">
+    <value>AI 모델이 용어가 적용되는 경우를 알 수 있도록 이 항목에 정의를 추가하세요.</value>
+  </data>
+  <data name="Rdy_SameTermNothingApart" xml:space="preserve">
+    <value>{1}({0})이(가) 구별할 정보가 없는 항목 {3}개에 있습니다.</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartTitle" xml:space="preserve">
+    <value>같은 용어, 구별 없음</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartHelp" xml:space="preserve">
+    <value>여러 항목에 있는 용어는 항목마다 다른 정의나 분야가 있어야 하며, 그렇지 않으면 항목을 병합해야 합니다. '중복 찾기'로 병합할 수 있습니다.</value>
+  </data>
+  <data name="Rdy_VariantsNotMarked" xml:space="preserve">
+    <value>{0}: {2}, 어느 것을 사용할지 알려 주는 정보가 없습니다.</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedTitle" xml:space="preserve">
+    <value>표시되지 않은 변형</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedHelp" xml:space="preserve">
+    <value>항목의 한 언어에 있는 여러 용어가 같은 상태이거나 상태가 없습니다. 사용할 용어를 선호로, 나머지를 허용 또는 금지로 표시하세요.</value>
+  </data>
+  <data name="Rdy_InflectedForm" xml:space="preserve">
+    <value>{1}({0})은(는) {2}의 굴절형일 수 있습니다.</value>
+  </data>
+  <data name="Rdy_InflectedFormTitle" xml:space="preserve">
+    <value>굴절형일 수 있는 용어</value>
+  </data>
+  <data name="Rdy_InflectedFormHelp" xml:space="preserve">
+    <value>용어는 단수형 같은 기본형으로 두는 것이 가장 좋습니다. 이 용어들은 언어의 어간 추출로 찾은 것이므로 바꾸기 전에 하나씩 확인하세요.</value>
+  </data>
+  <data name="Rdy_LanguageNoRegion" xml:space="preserve">
+    <value>{0}의 코드는 {2}이며 국가나 지역이 없습니다.</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionTitle" xml:space="preserve">
+    <value>지역이 없는 언어</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionHelp" xml:space="preserve">
+    <value>EN 대신 EN-GB 같은 전체 코드를 쓰면 번역 서비스가 텀베이스를 프로젝트의 언어에 맞출 수 있습니다. 텀베이스 정의에서 국가나 지역이 있는 언어를 선택하세요.</value>
+  </data>
+  <data name="Asst_Tool_CheckReadiness" xml:space="preserve">
+    <value>AI 번역 준비 확인</value>
+  </data>
+  <data name="Asst_ReadinessFound" xml:space="preserve">
+    <value>발견: {0:N0}</value>
+  </data>
+  <data name="Asst_ReadinessHeading" xml:space="preserve">
+    <value>AI 번역 준비에 관한 발견 {0:N0}건</value>
+  </data>
 </root>

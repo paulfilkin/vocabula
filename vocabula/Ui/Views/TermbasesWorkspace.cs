@@ -25,7 +25,7 @@ public sealed class TermbasesWorkspace : ContentControl
         Actions = new TermbaseActions(termbases, status, () => UiKit.OwnerOf(this));
         Terms = new TermsPanel(termbases, Selection, settings, status);
         // Upload to Trados Cloud (#17) goes through the Cloud workspace, which the main window gives.
-        var tools = new TermbaseTools(EditDefinition, FindDuplicates, t => Actions.Compact(t), t => UploadToCloud?.Invoke(t), Import, Export, UpdateFromFile);
+        var tools = new TermbaseTools(EditDefinition, FindDuplicates, t => Actions.Compact(t), t => UploadToCloud?.Invoke(t), Import, Export, UpdateFromFile, CheckReadiness);
         Details = new TermbaseDetailsPanel(termbases, Selection, Actions, tools);
         _settings = settings;
         _status = status;
@@ -145,6 +145,28 @@ public sealed class TermbasesWorkspace : ContentControl
         new(t, _settings.UserName,
             id => { Bring(_termsPanel); Terms.ShowEntry(t, id); },
             (undo, text) => Terms.OfferUndo(t, undo, text),
+            _settings.BrowseSource, _settings.BrowseTarget)
+        { Owner = UiKit.OwnerOf(this) };
+
+    /// <summary>
+    /// Ready for AI translation (#62): the Readiness window for a termbase, beside the main window; Open shows an entry in
+    /// the Terms panel, and Change these entries… opens the Batch window on them.  Not while an entry is being edited.
+    /// </summary>
+    public void CheckReadiness(OpenTermbase t)
+    {
+        if (Terms.IsEditing)
+        {
+            MessageDialog.Show(Window.GetWindow(this), Strings.Def_FinishEditing, Strings.App_Name, MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
+            return;
+        }
+        ReadinessWindowFor(t).Show();
+    }
+
+    internal ReadinessWindow ReadinessWindowFor(OpenTermbase t) =>
+        new(t,
+            id => { Bring(_termsPanel); Terms.ShowEntry(t, id); },
+            (entries, field) => Terms.OpenBatchFor(t, entries, field),
+            () => EditDefinition(t),
             _settings.BrowseSource, _settings.BrowseTarget)
         { Owner = UiKit.OwnerOf(this) };
 

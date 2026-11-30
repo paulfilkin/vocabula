@@ -6022,4 +6022,160 @@ Fortfahren?</value>
   <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
     <value>Der Filter ist an Zeichen {0} nicht lesbar: {1}</value>
   </data>
+  <data name="Rdy_Menu" xml:space="preserve">
+    <value>Bereit für KI-Übersetzung…</value>
+  </data>
+  <data name="Rdy_MenuTip" xml:space="preserve">
+    <value>Prüft Status, Definitionen und Formen, die eine Übersetzung mit einem KI-Modell neben den Termini liest</value>
+  </data>
+  <data name="Rdy_Title" xml:space="preserve">
+    <value>Bereit für KI-Übersetzung: {0}</value>
+  </data>
+  <data name="Rdy_Heading" xml:space="preserve">
+    <value>Bereit für KI-Übersetzung</value>
+  </data>
+  <data name="Rdy_Caption" xml:space="preserve">
+    <value>Übersetzungsdienste, die eine Terminologiedatenbank mit einem KI-Modell anwenden, lesen neben den Termini auch deren Status, Definitionen und Formen. Hier sind die Stellen, an denen diese Terminologiedatenbank schwächere Ergebnisse liefern kann, mit den zu ändernden Einträgen.</value>
+  </data>
+  <data name="Rdy_Check" xml:space="preserve">
+    <value>Prüfen:</value>
+  </data>
+  <data name="Rdy_AmongAll" xml:space="preserve">
+    <value>alle Einträge</value>
+  </data>
+  <data name="Rdy_AmongFilter" xml:space="preserve">
+    <value>die Einträge von {0}</value>
+  </data>
+  <data name="Rdy_Checking" xml:space="preserve">
+    <value>Wird geprüft…</value>
+  </data>
+  <data name="Rdy_Failed" xml:space="preserve">
+    <value>Die Prüfung konnte nicht abgeschlossen werden. Einzelheiten stehen im Protokoll.</value>
+  </data>
+  <data name="Rdy_Found" xml:space="preserve">
+    <value>{0} Befunde in {1} geprüften Einträgen.</value>
+  </data>
+  <data name="Rdy_None" xml:space="preserve">
+    <value>Nichts gefunden in {0} geprüften Einträgen.</value>
+  </data>
+  <data name="Rdy_NoneTitle" xml:space="preserve">
+    <value>Nichts zu ändern</value>
+  </data>
+  <data name="Rdy_NoneText" xml:space="preserve">
+    <value>Jeder Terminus hat einen Status, den die Terminologiedatenbank kennt, bevorzugte Termini haben Definitionen, und die Sprachen haben vollständige Codes.</value>
+  </data>
+  <data name="Rdy_FieldsRead" xml:space="preserve">
+    <value>Als Status gelesen: {0}. Definition: {1}. Sachgebiet: {2}.</value>
+  </data>
+  <data name="Rdy_FieldNone" xml:space="preserve">
+    <value>keines</value>
+  </data>
+  <data name="Rdy_Kinds" xml:space="preserve">
+    <value>Arten von Befunden</value>
+  </data>
+  <data name="Rdy_Change" xml:space="preserve">
+    <value>Diese {0} Einträge ändern…</value>
+  </data>
+  <data name="Rdy_Again" xml:space="preserve">
+    <value>Erneut prüfen</value>
+  </data>
+  <data name="Rdy_NoStatusField" xml:space="preserve">
+    <value>Die Terminologiedatenbank hat kein Statusfeld, daher sagt kein Terminus, ob er verwendet werden soll.</value>
+  </data>
+  <data name="Rdy_NoStatusFieldTitle" xml:space="preserve">
+    <value>Kein Statusfeld</value>
+  </data>
+  <data name="Rdy_NoStatusFieldHelp" xml:space="preserve">
+    <value>Fügen Sie in der Definition der Terminologiedatenbank auf Terminusebene ein Picklistenfeld für den Status hinzu, mit Werten wie Bevorzugt, Zugelassen und Verboten. Ein Feld namens Status, Term status oder Usage status wird als solches gelesen.</value>
+  </data>
+  <data name="Rdy_NoStatus" xml:space="preserve">
+    <value>{1} ({0}) hat keinen Status.</value>
+  </data>
+  <data name="Rdy_NoStatusTitle" xml:space="preserve">
+    <value>Termini ohne Status</value>
+  </data>
+  <data name="Rdy_NoStatusHelp" xml:space="preserve">
+    <value>Geben Sie jedem Terminus einen Status, damit das KI-Modell weiß, ob er verwendet werden soll. Diese Einträge ändern… setzt ihn für alle auf einmal.</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklist" xml:space="preserve">
+    <value>{1} ({0}) hat den Status {2}, der keiner der Werte des Felds ist.</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistTitle" xml:space="preserve">
+    <value>Status nicht in der Pickliste</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistHelp" xml:space="preserve">
+    <value>Ändern Sie diese Werte in einen der Werte des Statusfelds.</value>
+  </data>
+  <data name="Rdy_StatusNotRecognised" xml:space="preserve">
+    <value>{1} ({0}) hat den Status {2}, der nicht sagt, ob der Terminus verwendet werden soll.</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedTitle" xml:space="preserve">
+    <value>Status nicht verständlich</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedHelp" xml:space="preserve">
+    <value>Das Statusfeld ist ein Textfeld. Werte wie Bevorzugt, Zugelassen, Veraltet oder Verboten sagen, ob ein Terminus verwendet werden soll; andere nicht.</value>
+  </data>
+  <data name="Rdy_NoDefinitionField" xml:space="preserve">
+    <value>Die Terminologiedatenbank hat kein Definitionsfeld.</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldTitle" xml:space="preserve">
+    <value>Kein Definitionsfeld</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldHelp" xml:space="preserve">
+    <value>Fügen Sie in der Definition der Terminologiedatenbank auf Eintragsebene ein Textfeld für Definitionen hinzu. Eine Definition sagt dem KI-Modell, um welche Bedeutung es in einem Eintrag geht.</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinition" xml:space="preserve">
+    <value>{1} ({0}) ist bevorzugt, aber sein Eintrag hat keine Definition.</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionTitle" xml:space="preserve">
+    <value>Bevorzugte Termini ohne Definition</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionHelp" xml:space="preserve">
+    <value>Fügen Sie diesen Einträgen eine Definition hinzu, damit das KI-Modell erkennt, wann der Terminus gilt.</value>
+  </data>
+  <data name="Rdy_SameTermNothingApart" xml:space="preserve">
+    <value>{1} ({0}) steht in {3} Einträgen, die sich durch nichts unterscheiden.</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartTitle" xml:space="preserve">
+    <value>Gleicher Terminus, kein Unterschied</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartHelp" xml:space="preserve">
+    <value>Ein Terminus in mehreren Einträgen braucht in jedem eine unterschiedliche Definition oder ein unterschiedliches Sachgebiet, oder die Einträge werden zusammengeführt. Duplikate suchen führt sie zusammen.</value>
+  </data>
+  <data name="Rdy_VariantsNotMarked" xml:space="preserve">
+    <value>{0}: {2}, ohne Angabe, welcher verwendet werden soll.</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedTitle" xml:space="preserve">
+    <value>Varianten nicht gekennzeichnet</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedHelp" xml:space="preserve">
+    <value>Mehrere Termini in einer Sprache eines Eintrags haben denselben Status oder keinen. Kennzeichnen Sie den zu verwendenden als bevorzugt und die anderen als zugelassen oder verboten.</value>
+  </data>
+  <data name="Rdy_InflectedForm" xml:space="preserve">
+    <value>{1} ({0}) ist möglicherweise eine flektierte Form von {2}.</value>
+  </data>
+  <data name="Rdy_InflectedFormTitle" xml:space="preserve">
+    <value>Mögliche flektierte Formen</value>
+  </data>
+  <data name="Rdy_InflectedFormHelp" xml:space="preserve">
+    <value>Termini werden am besten in ihrer Grundform gespeichert, etwa im Singular. Diese wurden über die Stammformreduktion der Sprache gefunden; prüfen Sie daher jeden, bevor Sie ihn ändern.</value>
+  </data>
+  <data name="Rdy_LanguageNoRegion" xml:space="preserve">
+    <value>{0} hat den Code {2}, ohne Land oder Region.</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionTitle" xml:space="preserve">
+    <value>Sprachen ohne Region</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionHelp" xml:space="preserve">
+    <value>Ein vollständiger Code, etwa EN-GB statt EN, lässt einen Übersetzungsdienst die Terminologiedatenbank den Sprachen eines Projekts zuordnen. Wählen Sie in der Definition der Terminologiedatenbank eine Sprache mit Land oder Region.</value>
+  </data>
+  <data name="Asst_Tool_CheckReadiness" xml:space="preserve">
+    <value>Bereitschaft für KI-Übersetzung prüfen</value>
+  </data>
+  <data name="Asst_ReadinessFound" xml:space="preserve">
+    <value>Befunde: {0:N0}</value>
+  </data>
+  <data name="Asst_ReadinessHeading" xml:space="preserve">
+    <value>{0:N0} Befunde zur Bereitschaft für KI-Übersetzung</value>
+  </data>
 </root>

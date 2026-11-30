@@ -111,8 +111,10 @@ public sealed class TermbaseDetailsPanel : ContentControl
             // Update from a changed file (#15).
             var update = UiKit.Button("SecondaryButton", Strings.Upf_Menu, (_, _) => _tools.UpdateFromFile(t), icon: "Update");
             update.IsEnabled = !t.Termbase.ReadOnly;
+            // Ready for AI translation (#62).
+            var readiness = UiKit.Button("SecondaryButton", Strings.Rdy_Menu, (_, _) => _tools.CheckReadiness(t), icon: "Check", tooltip: Strings.Rdy_MenuTip);
             var tools = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
-            foreach (var b in new[] { definition, duplicates, compact, import, update, export })
+            foreach (var b in new[] { definition, duplicates, readiness, compact, import, update, export })
             {
                 b.Margin = new Thickness(0, 0, 8, 8);
                 tools.Children.Add(b);

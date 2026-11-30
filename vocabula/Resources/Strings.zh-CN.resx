@@ -6022,4 +6022,160 @@
   <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
     <value>无法读取筛选的第 {0} 个字符：{1}</value>
   </data>
+  <data name="Rdy_Menu" xml:space="preserve">
+    <value>AI 翻译准备…</value>
+  </data>
+  <data name="Rdy_MenuTip" xml:space="preserve">
+    <value>检查 AI 模型翻译除术语外还会读取的状态、定义和词形</value>
+  </data>
+  <data name="Rdy_Title" xml:space="preserve">
+    <value>AI 翻译准备：{0}</value>
+  </data>
+  <data name="Rdy_Heading" xml:space="preserve">
+    <value>AI 翻译准备</value>
+  </data>
+  <data name="Rdy_Caption" xml:space="preserve">
+    <value>使用 AI 模型应用术语库的翻译服务除了术语外，还会读取术语的状态、定义和词形。以下是此术语库可能导致结果变差的地方，以及需要更改的条目。</value>
+  </data>
+  <data name="Rdy_Check" xml:space="preserve">
+    <value>检查</value>
+  </data>
+  <data name="Rdy_AmongAll" xml:space="preserve">
+    <value>所有条目</value>
+  </data>
+  <data name="Rdy_AmongFilter" xml:space="preserve">
+    <value>{0} 的条目</value>
+  </data>
+  <data name="Rdy_Checking" xml:space="preserve">
+    <value>正在检查…</value>
+  </data>
+  <data name="Rdy_Failed" xml:space="preserve">
+    <value>无法完成检查。详细信息见日志。</value>
+  </data>
+  <data name="Rdy_Found" xml:space="preserve">
+    <value>在检查的 {1} 个条目中有 {0} 项发现。</value>
+  </data>
+  <data name="Rdy_None" xml:space="preserve">
+    <value>在检查的 {0} 个条目中未发现问题。</value>
+  </data>
+  <data name="Rdy_NoneTitle" xml:space="preserve">
+    <value>无需更改</value>
+  </data>
+  <data name="Rdy_NoneText" xml:space="preserve">
+    <value>每个术语都有术语库认可的状态，首选术语有定义，语言有完整代码。</value>
+  </data>
+  <data name="Rdy_FieldsRead" xml:space="preserve">
+    <value>作为状态读取：{0}。定义：{1}。主题：{2}。</value>
+  </data>
+  <data name="Rdy_FieldNone" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Rdy_Kinds" xml:space="preserve">
+    <value>发现类型</value>
+  </data>
+  <data name="Rdy_Change" xml:space="preserve">
+    <value>更改这 {0} 个条目…</value>
+  </data>
+  <data name="Rdy_Again" xml:space="preserve">
+    <value>重新检查</value>
+  </data>
+  <data name="Rdy_NoStatusField" xml:space="preserve">
+    <value>术语库没有状态字段，因此没有术语说明是否应使用。</value>
+  </data>
+  <data name="Rdy_NoStatusFieldTitle" xml:space="preserve">
+    <value>没有状态字段</value>
+  </data>
+  <data name="Rdy_NoStatusFieldHelp" xml:space="preserve">
+    <value>在术语库定义中于术语级别添加一个用于状态的挑选表字段，值如“首选”“允许”和“禁用”。名为 Status、Term status 或 Usage status 的字段会被读作状态。</value>
+  </data>
+  <data name="Rdy_NoStatus" xml:space="preserve">
+    <value>{1}（{0}）没有状态。</value>
+  </data>
+  <data name="Rdy_NoStatusTitle" xml:space="preserve">
+    <value>没有状态的术语</value>
+  </data>
+  <data name="Rdy_NoStatusHelp" xml:space="preserve">
+    <value>为每个术语设置状态，让 AI 模型知道是否使用它。“更改这些条目…”可一次为所有术语设置。</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklist" xml:space="preserve">
+    <value>{1}（{0}）的状态为 {2}，不是该字段的值之一。</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistTitle" xml:space="preserve">
+    <value>状态不在挑选表中</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistHelp" xml:space="preserve">
+    <value>将这些值改为状态字段自身的值之一。</value>
+  </data>
+  <data name="Rdy_StatusNotRecognised" xml:space="preserve">
+    <value>{1}（{0}）的状态为 {2}，无法说明是否应使用该术语。</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedTitle" xml:space="preserve">
+    <value>无法识别的状态</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedHelp" xml:space="preserve">
+    <value>状态字段是文本字段。“首选”“允许”“不推荐”或“禁用”等值能说明是否使用术语，其他值则不能。</value>
+  </data>
+  <data name="Rdy_NoDefinitionField" xml:space="preserve">
+    <value>术语库没有定义字段。</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldTitle" xml:space="preserve">
+    <value>没有定义字段</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldHelp" xml:space="preserve">
+    <value>在术语库定义中于条目级别添加一个用于定义的文本字段。定义告诉 AI 模型条目所指的含义。</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinition" xml:space="preserve">
+    <value>{1}（{0}）是首选术语，但其条目没有定义。</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionTitle" xml:space="preserve">
+    <value>没有定义的首选术语</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionHelp" xml:space="preserve">
+    <value>为这些条目添加定义，让 AI 模型能判断术语何时适用。</value>
+  </data>
+  <data name="Rdy_SameTermNothingApart" xml:space="preserve">
+    <value>{1}（{0}）出现在 {3} 个无法区分的条目中。</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartTitle" xml:space="preserve">
+    <value>术语相同且无法区分</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartHelp" xml:space="preserve">
+    <value>出现在多个条目中的术语需要每个条目都有不同的定义或主题，否则应合并这些条目。“查找重复项”可合并它们。</value>
+  </data>
+  <data name="Rdy_VariantsNotMarked" xml:space="preserve">
+    <value>{0}：{2}，没有说明应使用哪一个。</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedTitle" xml:space="preserve">
+    <value>未标记的变体</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedHelp" xml:space="preserve">
+    <value>条目中某种语言的多个术语状态相同或都没有状态。将要使用的术语标为首选，其他标为允许或禁用。</value>
+  </data>
+  <data name="Rdy_InflectedForm" xml:space="preserve">
+    <value>{1}（{0}）可能是 {2} 的屈折形式。</value>
+  </data>
+  <data name="Rdy_InflectedFormTitle" xml:space="preserve">
+    <value>可能的屈折形式</value>
+  </data>
+  <data name="Rdy_InflectedFormHelp" xml:space="preserve">
+    <value>术语最好以基本形式保存，例如单数。这些是通过该语言的词干提取找到的，更改前请逐一检查。</value>
+  </data>
+  <data name="Rdy_LanguageNoRegion" xml:space="preserve">
+    <value>{0} 的代码为 {2}，没有国家或地区。</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionTitle" xml:space="preserve">
+    <value>没有地区的语言</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionHelp" xml:space="preserve">
+    <value>完整代码（例如 EN-GB 而不是 EN）可让翻译服务将术语库与项目语言匹配。请在术语库定义中选择带国家或地区的语言。</value>
+  </data>
+  <data name="Asst_Tool_CheckReadiness" xml:space="preserve">
+    <value>检查 AI 翻译准备情况</value>
+  </data>
+  <data name="Asst_ReadinessFound" xml:space="preserve">
+    <value>发现：{0:N0}</value>
+  </data>
+  <data name="Asst_ReadinessHeading" xml:space="preserve">
+    <value>关于 AI 翻译准备的 {0:N0} 项发现</value>
+  </data>
 </root>

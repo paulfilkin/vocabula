@@ -311,6 +311,18 @@ into a working copy and written only on an explicit Save as .sdltb.
   again after each choice and checked with `EntryValidator`; **Merge into entry N** saves it and offers Undo
   (`TermsPanel.OfferUndo`, shared with batch changes).  `--duplicates groups|merge` shows it for check pictures and
   the accessibility report.
+- **Ready for AI translation** (`Ui/ReadinessWindow.cs`, #62, 9.20): a window beside the main window (owned, not
+  modal) for one termbase, not while an entry is being edited; read-only termbases too, with changing switched off.
+  Ready for AI translation… in the Termbase details panel and a row's right-click.  The check runs on opening, on Check
+  again and on choosing a filter's entries (when the termbase has filters), on a background thread with progress.  A
+  line counts the findings and says which fields were read as status, definition and subject.  The kinds found on the
+  left with their counts (`Rdy_<kind>Title`); the chosen kind on the right: what it means and what to do
+  (`Rdy_<kind>Help`), and its findings (`Rdy_<kind>`: {0} the language, {1} the term, {2} the value, {3} how many
+  entries), each with up to six entry numbers that open the entry in the Terms panel.  **Change these N entries…**
+  opens the Batch window on the kind's entries (`TermsPanel.OpenBatchFor`, scope "selected"), starting on the status
+  field (status and variants) or the definition field (missing definitions, same term with nothing apart), terms
+  otherwise; after a change the check runs again and the status bar offers Undo.  Findings about the termbase as a
+  whole offer Termbase definition….  `--readiness` shows it for check pictures and reports.
 - **Import…** (`Ui/ImportWindow.cs`, #81): beside the main window, not while an entry is being edited.  The file (typed
   or chosen, `.xml`); the entries in it added as new (the default, since another termbase's numbers mean nothing here),
   matched on entry number, or matched on a term in a chosen language; for those that match, Merge, Overwrite or Leave
@@ -926,6 +938,7 @@ Vocabula aims at WCAG 2.2 level AA, read for a desktop program as WCAG2ICT does 
 | `--filter edit\|list` | For check pictures and reports: the Filter window on the chosen termbase with an example filter and its count, or the first filter chosen in the Terms panel |
 | `--import <file>`, `--export [xml\|excel\|csv\|txt]` | For check pictures and reports: the Import window on the chosen termbase with that file compared, or the Export window in that format (#81, #82) |
 | `--duplicates groups\|merge` | For check pictures and reports: the Duplicates window on the chosen termbase with its groups found, and with `merge` the first group's merge |
+| `--readiness` | For check pictures and reports: the Ready for AI translation window on the chosen termbase, checked (#62) |
 | `--batch change\|pattern\|delete` | For check pictures and reports: the Batch window on the chosen termbase with an example sentence (terms containing "e" to "E", a pattern with a group, deleting entries whose terms start with "a") and its preview |
 | `--definition new\|multilingual\|edit` | For check pictures and reports: the New termbase window (from the glossary or the multilingual template) or the chosen termbase's definition, with the first field of each level open |
 | `--entry-view terms\|termfields\|full`, `--entry-fields above\|below\|beside\|off` | The entry view's layout (4), for check pictures; in an ordinary run it is kept like a choice in the toolbar |
@@ -1778,6 +1791,34 @@ every format it writes by the same readers and writers as import and export:
 - Tests (`ConvertMergeFilterTests`): conditions by each path and operator, `*any*`, `*none*`, dates; precedence and
   brackets; mistakes and their places; files merged as they are, by term and by field; regional varieties as one;
   into a master termbase; the filter in a conversion, a termbase's conversion and a merge.
+
+### 9.20 Readiness for AI translation (`Storage/Readiness.cs`, #62)
+
+Translation services that apply a termbase with an AI model read each term's status, the definitions and the term
+forms besides the term pairs.  `TtbTermbase.CheckReadiness(among, progress, cancel)` reads every entry (or a filter's)
+a page at a time and gives a `ReadinessReport`: the fields taken as status, definition and subject (by name,
+`DataCategories.OfField`: administrativeStatus, definition, subjectField), the findings in the order of their kinds,
+and the entries checked.  No interface text: a `ReadinessFinding` is a `ReadinessKind`, the language and term (null
+for the termbase as a whole), the entries and the values, worded by the application (`Rdy_<kind>`; a test checks every
+kind has its string).
+
+- **LanguageNoRegion**: a language whose code is no culture or a neutral one (`EN`, not `EN-GB`).
+- **NoStatusField** and **NoDefinitionField**: once each, for the termbase, instead of a finding for every term.
+- **NoStatus**: a term without a status value.  **StatusNotInPicklist**: a value outside the status field's picklist.
+  **StatusNotRecognised**: with a text status field, a value that means none of preferred, admitted, deprecated or
+  superseded (`DataCategories.ToPicklist`).
+- **ApprovedNoDefinition**: a term whose status means preferred, with no definition on its entry, its language or
+  itself.
+- **SameTermNothingApart**: from `FindDuplicates` ignoring case, the entries of a group whose definitions and
+  subjects (entry, language and term levels, ignoring case) are the same as another's, none counting as the same.
+- **VariantsNotMarked**: a language of an entry with several terms whose statuses all mean the same, or none, so
+  nothing says which to use.
+- **InflectedForm**: in a language with a Snowball stemmer, a term whose last word is another term's plus an ending of
+  one or two letters with the same stem (printers beside printer), in any entry; the base form is the value.  Possible
+  only: the help says to check each.
+- Tests (`ReadinessTests`): each kind on a termbase made for it and none on a ready entry, a termbase without status
+  or definition fields, a text status field read by meaning, and checking only some entries.  `AssistantToolTests`
+  call `check_readiness`.
 
 ## 10. Updates
 

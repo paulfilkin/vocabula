@@ -6049,4 +6049,160 @@ Go ahead?</value>
   <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
     <value>The filter can't be read at character {0}: {1}</value>
   </data>
+  <data name="Rdy_Menu" xml:space="preserve">
+    <value>Ready for AI translation…</value>
+  </data>
+  <data name="Rdy_MenuTip" xml:space="preserve">
+    <value>Checks the status, definitions and forms that translation with an AI model reads besides the terms</value>
+  </data>
+  <data name="Rdy_Title" xml:space="preserve">
+    <value>Ready for AI translation: {0}</value>
+  </data>
+  <data name="Rdy_Heading" xml:space="preserve">
+    <value>Ready for AI translation</value>
+  </data>
+  <data name="Rdy_Caption" xml:space="preserve">
+    <value>Translation services that apply a termbase with an AI model read the terms' status, definitions and forms as well as the terms. These are the places where this termbase may give weaker results, with the entries to change.</value>
+  </data>
+  <data name="Rdy_Check" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="Rdy_AmongAll" xml:space="preserve">
+    <value>all entries</value>
+  </data>
+  <data name="Rdy_AmongFilter" xml:space="preserve">
+    <value>the entries of {0}</value>
+  </data>
+  <data name="Rdy_Checking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="Rdy_Failed" xml:space="preserve">
+    <value>The check couldn't be completed. The log has the details.</value>
+  </data>
+  <data name="Rdy_Found" xml:space="preserve">
+    <value>{0} findings in {1} entries checked.</value>
+  </data>
+  <data name="Rdy_None" xml:space="preserve">
+    <value>Nothing found in {0} entries checked.</value>
+  </data>
+  <data name="Rdy_NoneTitle" xml:space="preserve">
+    <value>Nothing to change</value>
+  </data>
+  <data name="Rdy_NoneText" xml:space="preserve">
+    <value>Every term has a status the termbase knows, preferred terms have definitions, and the languages have full codes.</value>
+  </data>
+  <data name="Rdy_FieldsRead" xml:space="preserve">
+    <value>Read as status: {0}. Definition: {1}. Subject: {2}.</value>
+  </data>
+  <data name="Rdy_FieldNone" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="Rdy_Kinds" xml:space="preserve">
+    <value>Kinds of finding</value>
+  </data>
+  <data name="Rdy_Change" xml:space="preserve">
+    <value>Change these {0} entries…</value>
+  </data>
+  <data name="Rdy_Again" xml:space="preserve">
+    <value>Check again</value>
+  </data>
+  <data name="Rdy_NoStatusField" xml:space="preserve">
+    <value>The termbase has no status field, so no term says whether to use it.</value>
+  </data>
+  <data name="Rdy_NoStatusFieldTitle" xml:space="preserve">
+    <value>No status field</value>
+  </data>
+  <data name="Rdy_NoStatusFieldHelp" xml:space="preserve">
+    <value>Add a picklist field for status at term level in the termbase's definition, with values such as Preferred, Admitted and Forbidden. A field named Status, Term status or Usage status is read as one.</value>
+  </data>
+  <data name="Rdy_NoStatus" xml:space="preserve">
+    <value>{1} ({0}) has no status.</value>
+  </data>
+  <data name="Rdy_NoStatusTitle" xml:space="preserve">
+    <value>Terms without a status</value>
+  </data>
+  <data name="Rdy_NoStatusHelp" xml:space="preserve">
+    <value>Give each term a status, so the AI model knows whether to use it. Change these entries… sets one on all of them at once.</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklist" xml:space="preserve">
+    <value>{1} ({0}) has the status {2}, which isn't one of the field's values.</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistTitle" xml:space="preserve">
+    <value>Status not in the picklist</value>
+  </data>
+  <data name="Rdy_StatusNotInPicklistHelp" xml:space="preserve">
+    <value>Change these values to one of the status field's own values.</value>
+  </data>
+  <data name="Rdy_StatusNotRecognised" xml:space="preserve">
+    <value>{1} ({0}) has the status {2}, which doesn't say whether to use the term.</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedTitle" xml:space="preserve">
+    <value>Status not understood</value>
+  </data>
+  <data name="Rdy_StatusNotRecognisedHelp" xml:space="preserve">
+    <value>The status field is text. Values such as Preferred, Admitted, Deprecated or Forbidden say whether to use a term; others don't.</value>
+  </data>
+  <data name="Rdy_NoDefinitionField" xml:space="preserve">
+    <value>The termbase has no definition field.</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldTitle" xml:space="preserve">
+    <value>No definition field</value>
+  </data>
+  <data name="Rdy_NoDefinitionFieldHelp" xml:space="preserve">
+    <value>Add a text field for definitions at entry level in the termbase's definition. A definition tells the AI model which meaning an entry is about.</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinition" xml:space="preserve">
+    <value>{1} ({0}) is preferred, and its entry has no definition.</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionTitle" xml:space="preserve">
+    <value>Preferred terms without a definition</value>
+  </data>
+  <data name="Rdy_ApprovedNoDefinitionHelp" xml:space="preserve">
+    <value>Add a definition to these entries, so the AI model can tell when the term applies.</value>
+  </data>
+  <data name="Rdy_SameTermNothingApart" xml:space="preserve">
+    <value>{1} ({0}) is in {3} entries with nothing to tell them apart.</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartTitle" xml:space="preserve">
+    <value>Same term, nothing apart</value>
+  </data>
+  <data name="Rdy_SameTermNothingApartHelp" xml:space="preserve">
+    <value>A term in several entries needs a definition or subject in each that differs, or the entries merged. Find duplicates merges them.</value>
+  </data>
+  <data name="Rdy_VariantsNotMarked" xml:space="preserve">
+    <value>{0}: {2}, with nothing to say which to use.</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedTitle" xml:space="preserve">
+    <value>Variants not marked</value>
+  </data>
+  <data name="Rdy_VariantsNotMarkedHelp" xml:space="preserve">
+    <value>Several terms in a language of an entry have the same status, or none. Mark the one to use as preferred, and the others as admitted or forbidden.</value>
+  </data>
+  <data name="Rdy_InflectedForm" xml:space="preserve">
+    <value>{1} ({0}) may be an inflected form of {2}.</value>
+  </data>
+  <data name="Rdy_InflectedFormTitle" xml:space="preserve">
+    <value>Possible inflected forms</value>
+  </data>
+  <data name="Rdy_InflectedFormHelp" xml:space="preserve">
+    <value>Terms are best held in their base form, such as the singular. These were found by the language's stemmer, so check each one before changing it.</value>
+  </data>
+  <data name="Rdy_LanguageNoRegion" xml:space="preserve">
+    <value>{0} has the code {2}, without a country or region.</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionTitle" xml:space="preserve">
+    <value>Languages without a region</value>
+  </data>
+  <data name="Rdy_LanguageNoRegionHelp" xml:space="preserve">
+    <value>A full code, such as EN-GB rather than EN, lets a translation service match the termbase to a project's languages. Choose a language with a country or region in the termbase's definition.</value>
+  </data>
+  <data name="Asst_Tool_CheckReadiness" xml:space="preserve">
+    <value>Check readiness for AI translation</value>
+  </data>
+  <data name="Asst_ReadinessFound" xml:space="preserve">
+    <value>Findings: {0:N0}</value>
+  </data>
+  <data name="Asst_ReadinessHeading" xml:space="preserve">
+    <value>{0:N0} findings on readiness for AI translation</value>
+  </data>
 </root>
