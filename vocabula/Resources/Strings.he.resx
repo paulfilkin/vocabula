@@ -6955,4 +6955,13 @@
   <data name="Hist_CountOne" xml:space="preserve">
     <value>שינוי אחד</value>
   </data>
+  <data name="Rdy_ChangeValue" xml:space="preserve">
+    <value>שינוי „{0}” ב-{1} ערכים…</value>
+  </data>
+  <data name="Rdy_ChangeOne" xml:space="preserve">
+    <value>שינוי הערך הזה…</value>
+  </data>
+  <data name="Rdy_ChangeValueOne" xml:space="preserve">
+    <value>שינוי „{0}” בערך אחד…</value>
+  </data>
 </root>

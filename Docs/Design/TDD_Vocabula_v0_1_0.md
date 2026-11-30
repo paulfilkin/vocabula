@@ -318,10 +318,13 @@ into a working copy and written only on an explicit Save as .sdltb.
   line counts the findings and says which fields were read as status, definition and subject.  The kinds found on the
   left with their counts (`Rdy_<kind>Title`); the chosen kind on the right: what it means and what to do
   (`Rdy_<kind>Help`), and its findings (`Rdy_<kind>`: {0} the language, {1} the term, {2} the value, {3} how many
-  entries), each with up to six entry numbers that open the entry in the Terms panel.  **Change these N entries…**
-  opens the Batch window on the kind's entries (`TermsPanel.OpenBatchFor`, scope "selected"), starting on the status
-  field (status and variants) or the definition field (missing definitions, same term with nothing apart), terms
-  otherwise; after a change the check runs again and the status bar offers Undo.  Findings about the termbase as a
+  entries), each with up to six entry numbers that open the entry in the Terms panel.  The batch changes a kind offers
+  (`BatchesFor`, #78) open the Batch window on their entries (`TermsPanel.OpenBatchFor` with a `BatchStart`, scope
+  "selected"): Terms without a status, **Change these N entries…** adding the status field where it is missing; a
+  status not in the list or not recognised, **Change "value" in N entries…** for each value, changing the status field
+  where it is exactly that value.  Variants, missing definitions, a term in several entries and inflected forms need a
+  decision for each entry, so they offer no batch change, only their entries.  After a change the check runs again
+  and the status bar offers Undo.  Findings about the termbase as a
   whole offer Termbase definition….  `--readiness` shows it for check pictures and reports.
 - **Translation check** (`Ui/TranslationCheckWindow.cs`, #63, 9.21): a window beside the main window for one termbase,
   not while an entry is being edited.  Translation check… in the Termbase details panel and a row's right-click.  On the

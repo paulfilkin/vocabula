@@ -1,5 +1,14 @@
 # Vocabula changelog
 
+## 0.1.4 - unreleased
+
+- Converting a read-only termbase stopped with "Access to the path … is denied": Convert's copy of it was read-only
+  too.  The copy is now writable, and removing temporary files never stops a conversion (#76).
+- Ready for AI translation: Change these entries… for terms without a status opened a batch change that changed
+  nothing.  It now adds a status where one is missing and keeps the others; a status value not in the list gets a
+  button of its own that changes only that value; and findings that need a decision for each entry, such as variants
+  and missing definitions, no longer offer a batch change (#78).
+
 ## 0.1.3 - 30 November 2026
 
 - Change history: vocabula records every entry it adds, changes or deletes in a .ttb termbase, with who, when and

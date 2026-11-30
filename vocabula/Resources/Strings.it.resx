@@ -6955,4 +6955,13 @@ Procedere?</value>
   <data name="Hist_CountOne" xml:space="preserve">
     <value>1 modifica</value>
   </data>
+  <data name="Rdy_ChangeValue" xml:space="preserve">
+    <value>Modifica «{0}» in {1} voci…</value>
+  </data>
+  <data name="Rdy_ChangeOne" xml:space="preserve">
+    <value>Modifica questa voce…</value>
+  </data>
+  <data name="Rdy_ChangeValueOne" xml:space="preserve">
+    <value>Modifica «{0}» in 1 voce…</value>
+  </data>
 </root>

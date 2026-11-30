@@ -6955,4 +6955,13 @@
   <data name="Hist_CountOne" xml:space="preserve">
     <value>1 件の変更</value>
   </data>
+  <data name="Rdy_ChangeValue" xml:space="preserve">
+    <value>{1} 件のエントリの「{0}」を変更…</value>
+  </data>
+  <data name="Rdy_ChangeOne" xml:space="preserve">
+    <value>このエントリを変更…</value>
+  </data>
+  <data name="Rdy_ChangeValueOne" xml:space="preserve">
+    <value>1 件のエントリの「{0}」を変更…</value>
+  </data>
 </root>

@@ -20,7 +20,7 @@ public sealed class ReadinessWindow : Window
 {
     private readonly OpenTermbase _open;
     private readonly Action<int> _showEntry;
-    private readonly Func<IReadOnlyList<int>, string?, bool> _changeEntries;
+    private readonly Func<IReadOnlyList<int>, BatchStart, bool> _changeEntries;
     private readonly Action _editDefinition;
     private readonly string? _source, _target;
     private TtbTermbase Tb => _open.Termbase;
@@ -34,9 +34,9 @@ public sealed class ReadinessWindow : Window
     private CancellationTokenSource? _checking;
     private ReadinessReport? _report;
 
-    /// <param name="changeEntries">Opens the Batch window on the entries, starting on the field (null for terms); true when something changed.</param>
+    /// <param name="changeEntries">Opens the Batch window on the entries, starting on the change given; true when something changed.</param>
     /// <param name="source">The source language a filter's Source stands for (the Terms panel's), and <paramref name="target"/> its Target.</param>
-    public ReadinessWindow(OpenTermbase open, Action<int> showEntry, Func<IReadOnlyList<int>, string?, bool> changeEntries, Action editDefinition,
+    public ReadinessWindow(OpenTermbase open, Action<int> showEntry, Func<IReadOnlyList<int>, BatchStart, bool> changeEntries, Action editDefinition,
         string? source = null, string? target = null)
     {
         _open = open;
@@ -200,13 +200,37 @@ public sealed class ReadinessWindow : Window
     internal static string Describe(ReadinessFinding f) => string.Format(CultureInfo.CurrentCulture, Text("Rdy_" + f.Kind),
         LanguageManager.Data(f.Language ?? ""), LanguageManager.Data(f.Term ?? ""), LanguageManager.Data(f.Values.FirstOrDefault() ?? ""), f.Entries.Count);
 
-    /// <summary>The field a batch change of a kind's entries starts on: status, definition, or null for terms.</summary>
-    private string? FieldFor(ReadinessKind kind) => kind switch
+    /// <summary>
+    /// The batch changes a kind's findings offer (#78), each with its button's text and entries: terms without a status
+    /// get one added where it is missing; a status value that isn't one to use is changed where it is exactly that value,
+    /// one button per value.  Variants, definitions, terms in several entries and inflected forms need a decision for each
+    /// entry, so they offer none: each finding opens its entries.
+    /// </summary>
+    private List<(string Label, IReadOnlyList<int> Entries, BatchStart Start)> BatchesFor(ReadinessKind kind, IReadOnlyList<ReadinessFinding> findings)
     {
-        ReadinessKind.NoStatus or ReadinessKind.StatusNotInPicklist or ReadinessKind.StatusNotRecognised or ReadinessKind.VariantsNotMarked => _report?.StatusField,
-        ReadinessKind.ApprovedNoDefinition or ReadinessKind.SameTermNothingApart => _report?.DefinitionField,
-        _ => null,
-    };
+        static string N(int n) => n.ToString("N0", CultureInfo.CurrentCulture);
+        var list = new List<(string, IReadOnlyList<int>, BatchStart)>();
+        if (_report?.StatusField is not { } status) return list;
+        switch (kind)
+        {
+            case ReadinessKind.NoStatus:
+            {
+                var entries = findings.SelectMany(f => f.Entries).Distinct().ToList();
+                list.Add((entries.Count == 1 ? Strings.Rdy_ChangeOne : string.Format(CultureInfo.CurrentCulture, Strings.Rdy_Change, N(entries.Count)), entries,
+                    new BatchStart { Verb = BatchVerb.Add, Field = status }));
+                break;
+            }
+            case ReadinessKind.StatusNotInPicklist or ReadinessKind.StatusNotRecognised:
+                foreach (var value in findings.GroupBy(f => f.Values.FirstOrDefault() ?? "", StringComparer.Ordinal).Where(g => g.Key.Length > 0))
+                {
+                    var entries = value.SelectMany(f => f.Entries).Distinct().ToList();
+                    list.Add((string.Format(CultureInfo.CurrentCulture, entries.Count == 1 ? Strings.Rdy_ChangeValueOne : Strings.Rdy_ChangeValue, LanguageManager.Data(value.Key), N(entries.Count)), entries,
+                        new BatchStart { Verb = BatchVerb.Change, Field = status, Match = new BatchMatch(MatchMode.Exactly, value.Key, MatchCase: true) }));
+                }
+                break;
+        }
+        return list;
+    }
 
     // ---- a kind: what it means and its findings ----
 
@@ -221,11 +245,15 @@ public sealed class ReadinessWindow : Window
         var entries = findings.SelectMany(f => f.Entries).Distinct().ToList();
         if (entries.Count > 0)
         {
-            var change = UiKit.Button("PrimaryButton", string.Format(CultureInfo.CurrentCulture, Strings.Rdy_Change, entries.Count.ToString("N0", CultureInfo.CurrentCulture)),
-                async (_, _) => { if (_changeEntries(entries, FieldFor(kind))) await Check(); }, icon: "Edit");
-            change.IsEnabled = !Tb.ReadOnly;
-            change.HorizontalAlignment = HorizontalAlignment.Left;
-            top.Children.Add(change);
+            var batches = new WrapPanel();
+            foreach (var (label, some, start) in BatchesFor(kind, findings))
+            {
+                var change = UiKit.Button("PrimaryButton", label, async (_, _) => { if (_changeEntries(some, start)) await Check(); }, icon: "Edit");
+                change.IsEnabled = !Tb.ReadOnly;
+                change.Margin = new Thickness(0, 0, 8, 6);
+                batches.Children.Add(change);
+            }
+            if (batches.Children.Count > 0) top.Children.Add(batches);
         }
         else
         {

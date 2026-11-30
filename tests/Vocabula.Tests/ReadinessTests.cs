@@ -96,6 +96,30 @@ public sealed class ReadinessTests : IDisposable
     }
 
     [Fact]
+    public void The_batches_the_status_findings_start_fix_them_and_nothing_else()
+    {
+        using var tb = TtbTermbase.Create(Path.Combine(_folder, "B.ttb"), Definition());
+        var mixed = tb.AddEntry(Make("Toner", null, ("English", "EN-GB", "toner", null), ("German", "DE", "Toner", "Forbidden")), "test");
+        var other = tb.AddEntry(Make("Paper", null, ("English", "EN-GB", "paper", "Preferred"), ("German", "DE", "Papier", "Approved")), "test");
+        var report = tb.CheckReadiness(cancel: Cancel);
+        var missing = report.Findings.Where(f => f.Kind == ReadinessKind.NoStatus).SelectMany(f => f.Entries).Distinct().ToList();
+        var wrong = report.Findings.Single(f => f.Kind == ReadinessKind.StatusNotInPicklist);
+
+        // No status: added where it is missing (#78), the status already there kept.
+        tb.RunBatch(BatchScope.Of(missing), new BatchChange(BatchVerb.Add, "Status", BatchMatch.Any, "Approved"), "test", cancel: Cancel);
+        var entry = tb.GetEntry(mixed)!;
+        Assert.Equal(["Approved"], entry.Language("English")!.Terms.Single().Fields.Select(f => f.Value));
+        Assert.Equal(["Forbidden"], entry.Language("German")!.Terms.Single().Fields.Select(f => f.Value));
+
+        // A value not in the list: changed where it is exactly that value, the others kept.
+        tb.RunBatch(BatchScope.Of(wrong.Entries), new BatchChange(BatchVerb.Change, "Status", new BatchMatch(MatchMode.Exactly, wrong.Values[0], MatchCase: true), "Approved"), "test", cancel: Cancel);
+        entry = tb.GetEntry(other)!;
+        Assert.Equal(["Approved"], entry.Language("English")!.Terms.Single().Fields.Select(f => f.Value));
+        Assert.Equal(["Approved"], entry.Language("German")!.Terms.Single().Fields.Select(f => f.Value));
+        Assert.DoesNotContain(tb.CheckReadiness(cancel: Cancel).Findings, f => f.Kind is ReadinessKind.NoStatus or ReadinessKind.StatusNotInPicklist);
+    }
+
+    [Fact]
     public void A_termbase_without_status_or_definition_fields_says_so_once()
     {
         using var tb = TtbTermbase.Create(Path.Combine(_folder, "Bare.ttb"), Definition(fields: false));

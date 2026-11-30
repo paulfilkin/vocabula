@@ -6955,4 +6955,13 @@ No se puede deshacer.</value>
   <data name="Hist_CountOne" xml:space="preserve">
     <value>1 cambio</value>
   </data>
+  <data name="Rdy_ChangeValue" xml:space="preserve">
+    <value>Cambiar «{0}» en {1} entradas…</value>
+  </data>
+  <data name="Rdy_ChangeOne" xml:space="preserve">
+    <value>Cambiar esta entrada…</value>
+  </data>
+  <data name="Rdy_ChangeValueOne" xml:space="preserve">
+    <value>Cambiar «{0}» en 1 entrada…</value>
+  </data>
 </root>
