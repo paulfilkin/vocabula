@@ -11,7 +11,8 @@ namespace Vocabula.Ui;
 /// Settings (the cog in the top bar, or Ctrl+,): Vocabula's settings, a list of pages on the left and the chosen page
 /// beside it (TDD 4.2).  General: the theme and the name written into entry history.  Zoom (TDD 4.3).  Accessibility
 /// (TDD 6.4).  Entry view: the entry toolbar's View and Layout choices (TDD 4, #31).  Updates
-/// (TDD 10): automatic or manual check, the stable or beta channel, and Check now.  Trados Cloud: the accounts (TDD 13).  The theme shows at once while chosen; OK saves
+/// (TDD 10): automatic or manual check, the stable or beta channel, and Check now.  MCP servers: other servers' tools for the
+/// Assistant (#22, TDD 12.9).  Trados Cloud: the accounts (TDD 13).  The theme shows at once while chosen; OK saves
 /// everything, Cancel puts everything back.  The window opens on the page used last time.  A page is added with
 /// <see cref="AddPage"/>.
 /// </summary>
@@ -72,9 +73,11 @@ public sealed partial class SettingsWindow : Window
 
     /// <param name="tools">The Assistant's tools, for their policies on the Assistant page (TDD 12).</param>
     /// <param name="ollama">The Assistant's Ollama server, started and stopped from the Assistant page.</param>
-    public SettingsWindow(AppSettings settings, IReadOnlyList<Ai.AssistantTool>? tools = null, Ai.OllamaServer? ollama = null)
+    /// <param name="hub">The Assistant's other MCP servers, for their state and log on the MCP servers page (#22).</param>
+    public SettingsWindow(AppSettings settings, IReadOnlyList<Ai.AssistantTool>? tools = null, Ai.OllamaServer? ollama = null, Ai.Mcp.McpHub? hub = null)
     {
         _settings = settings;
+        _hub = hub;
         _assistantTools = tools ?? [];
         _ollama = ollama;
         _themeBefore = settings.Theme;
@@ -112,6 +115,7 @@ public sealed partial class SettingsWindow : Window
         AddPage("Shortcuts", Strings.Kb_Title, "Keyboard", ShortcutsPage());
         AddPage("Updates", Strings.Opt_Updates, "Update", UpdatesPage());
         AddPage("Assistant", Strings.Assistant_Title, "Assistant", AssistantPage());
+        AddPage("McpServers", Strings.McpOpt_Title, "Options", McpPage());
         AddPage("OtherPrograms", Strings.Opt_OtherPrograms, "Link", OtherProgramsPage());
         AddPage("TradosCloud", Strings.Opt_Cloud, "Cloud", CloudPage());
         _pages.SelectedItem = _pages.Items.Cast<ListBoxItem>().FirstOrDefault(i => ((Page)i.Tag).Key == settings.SettingsPage) ?? _pages.Items[0];
@@ -633,6 +637,7 @@ public sealed partial class SettingsWindow : Window
         u.Channel = channel;
 
         ApplyAssistant();
+        ApplyMcp();
         ApplyCloud();
     }
 }

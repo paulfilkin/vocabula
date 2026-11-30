@@ -35,7 +35,47 @@ public partial class MainWindow : IAssistantHost, ITermHost, IExtractHost, IClou
             if (!AssistantOpen) ShowAssistant();
             if (_assistantPanel is { IsFolded: true } panel) panel.SetFolded(false);
         };
+        // The other MCP servers (#22): connected now, never to vocabula itself, and the pane's tools line follows them.
+        // New tokens from a browser sign-in (refreshed, or refused and forgotten) are kept.
+        session.Hub.Refuse = RefuseOwnServer;
+        Ai.Mcp.McpOAuth.TokensChanged += McpTokensChanged;
+        session.Hub.Changed += () => Dispatcher.BeginInvoke(() => _pane?.Refresh());
+        if (!_settings.ReadOnly) _ = session.Hub.ApplyAsync(_settings.Assistant.McpServers, CancellationToken.None);
         return session;
+    }
+
+    /// <summary>
+    /// A server's browser sign-in got new tokens in a working copy (the hub's or Settings'): they go into the saved server
+    /// with the same id and address, and are saved (#22).
+    /// </summary>
+    private void McpTokensChanged(Ai.Mcp.McpServerConfig changed)
+    {
+        void Keep()
+        {
+            var saved = _settings.Assistant.McpServers.FirstOrDefault(s => string.Equals(s.Id, changed.Id, StringComparison.OrdinalIgnoreCase));
+            if (saved == null || !string.Equals(saved.Url.Trim(), changed.Url.Trim(), StringComparison.OrdinalIgnoreCase)) return;
+            if (!ReferenceEquals(saved, changed)) saved.OAuth.TakeTokensFrom(changed.OAuth);
+            _settings.Save();
+        }
+        if (Dispatcher.CheckAccess()) Keep();
+        else Dispatcher.BeginInvoke(Keep);
+    }
+
+    /// <summary>
+    /// Why not to connect to an MCP server, or null: vocabula's own relay or server, which would have the Assistant
+    /// calling itself (#22, TDD 12.9).
+    /// </summary>
+    private string? RefuseOwnServer(Ai.Mcp.McpServerConfig config)
+    {
+        if (config.Transport == Ai.Mcp.McpTransportKind.Http)
+        {
+            return Uri.TryCreate(config.Url.Trim(), UriKind.Absolute, out var uri) && uri.IsLoopback && uri.Port == _settings.Assistant.Server.Port
+                ? Strings.Asst_McpRefuseSelf : null;
+        }
+        var command = System.IO.Path.GetFileNameWithoutExtension(config.Command.Trim().Trim('"'));
+        var own = System.IO.Path.GetFileNameWithoutExtension(Environment.ProcessPath ?? "vocabula");
+        return string.Equals(command, own, StringComparison.OrdinalIgnoreCase) || config.Arguments.Contains("--mcp-relay", StringComparer.OrdinalIgnoreCase)
+            ? Strings.Asst_McpRefuseSelf : null;
     }
 
     /// <summary>The Assistant panel's body: the pane, made with the session.</summary>
@@ -59,6 +99,8 @@ public partial class MainWindow : IAssistantHost, ITermHost, IExtractHost, IClou
         ApplyServer();
         if (_assistant is null) return;
         _assistant.ApplyPolicies();
+        // The other MCP servers as now set: removed or switched off ones closed, changed ones connected again (#22).
+        _ = _assistant.Hub.ApplyAsync(_settings.Assistant.McpServers, CancellationToken.None);
         _pane?.Refresh();
     }
 

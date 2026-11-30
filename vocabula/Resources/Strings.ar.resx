@@ -4675,4 +4675,829 @@
   <data name="Ex_NothingToRead" xml:space="preserve">
     <value>لا يوجد ما يُقرأ: لا تحتوي المصادر على نص باللغة المصدر، أو أن ملفاتها غير موجودة على هذا الكمبيوتر.</value>
   </data>
+  <data name="Asst_Tool_FindTools" xml:space="preserve">
+    <value>البحث عن أدوات</value>
+  </data>
+  <data name="Asst_Desc_FindTools" xml:space="preserve">
+    <value>البحث عن أدوات خوادم MCP التي تطابق "{0}".</value>
+  </data>
+  <data name="Asst_FindToolsNone" xml:space="preserve">
+    <value>لا توجد تطابقات</value>
+  </data>
+  <data name="Asst_FindToolsFound" xml:space="preserve">
+    <value>تم العثور على {0} أداة</value>
+  </data>
+  <data name="Asst_Desc_McpTool" xml:space="preserve">
+    <value>استخدام {0} على {1}.</value>
+  </data>
+  <data name="Asst_Desc_McpToolDestructive" xml:space="preserve">
+    <value>استخدام {0} على {1}. يقول الخادم إن هذا قد يحذف أو يستبدل.</value>
+  </data>
+  <data name="Asst_McpSummary" xml:space="preserve">
+    <value>{0} من {1} من خوادم MCP ({2} أداة)</value>
+  </data>
+  <data name="Asst_McpFailed" xml:space="preserve">
+    <value>فشل {0}</value>
+  </data>
+  <data name="Asst_McpRefuseSelf" xml:space="preserve">
+    <value>هذا خادم MCP الخاص بـ vocabula: سيستدعي المساعد نفسه.</value>
+  </data>
+  <data name="McpSrv_NotConnected" xml:space="preserve">
+    <value>غير متصل.</value>
+  </data>
+  <data name="McpSrv_ServerError" xml:space="preserve">
+    <value>أبلغ الخادم عن خطأ.</value>
+  </data>
+  <data name="McpSrv_NoAnswer" xml:space="preserve">
+    <value>لم يتلقَّ {0} إجابة خلال {1} ثانية.</value>
+  </data>
+  <data name="McpSrv_NoCommand" xml:space="preserve">
+    <value>لم يُعيَّن أمر لهذا الخادم.</value>
+  </data>
+  <data name="McpSrv_DidNotStart" xml:space="preserve">
+    <value>لم يبدأ {0}.</value>
+  </data>
+  <data name="McpSrv_CouldNotStart" xml:space="preserve">
+    <value>تعذّر تشغيل {0}: {1}. تحقق من الأمر، أو أدخل مساره الكامل.</value>
+  </data>
+  <data name="McpSrv_Stopped" xml:space="preserve">
+    <value>توقف الخادم (رمز الخروج {0}).</value>
+  </data>
+  <data name="McpSrv_LastMessages" xml:space="preserve">
+    <value>{0} آخر رسائله: {1}</value>
+  </data>
+  <data name="McpSrv_NotRunning" xml:space="preserve">
+    <value>الخادم لا يعمل.</value>
+  </data>
+  <data name="McpSrv_InputClosed" xml:space="preserve">
+    <value>أغلق الخادم مدخله: {0}</value>
+  </data>
+  <data name="McpSrv_BadAddress" xml:space="preserve">
+    <value>يجب أن يبدأ عنوان الخادم بـ https:// (أو http:// لهذا الحاسوب).</value>
+  </data>
+  <data name="McpSrv_SessionEnded" xml:space="preserve">
+    <value>أنهى الخادم الجلسة. اتصل مرة أخرى.</value>
+  </data>
+  <data name="McpSrv_NeedsToken" xml:space="preserve">
+    <value>يحتاج الخادم إلى رمز تسجيل دخول: أضف ترويسة Authorization.</value>
+  </data>
+  <data name="McpSrv_Answered" xml:space="preserve">
+    <value>ردّ الخادم بالحالة {0} {1}. {2}</value>
+  </data>
+  <data name="McpSrv_HostPort" xml:space="preserve">
+    <value>{0} (المنفذ {1})</value>
+  </data>
+  <data name="McpSrv_NoAnswerIn" xml:space="preserve">
+    <value>لم يستجب {0} خلال {1} ثانية. قد لا يقبل الخادم الاتصالات إلا من شبكات معينة: تحقق من العنوان، أو اسأل مسؤوله.</value>
+  </data>
+  <data name="McpSrv_HostNotFound" xml:space="preserve">
+    <value>لم يُعثر على {0}. تحقق من العنوان.</value>
+  </data>
+  <data name="McpSrv_Refused" xml:space="preserve">
+    <value>رفض {0} الاتصال. تحقق من العنوان ومن أن الخادم يعمل.</value>
+  </data>
+  <data name="McpSrv_Unreachable" xml:space="preserve">
+    <value>تعذّر الوصول إلى {0}: {1}</value>
+  </data>
+  <data name="McpSrv_StatusConnected" xml:space="preserve">
+    <value>متصل، {0} أداة</value>
+  </data>
+  <data name="McpSrv_StatusConnecting" xml:space="preserve">
+    <value>جارٍ الاتصال…</value>
+  </data>
+  <data name="McpSrv_StatusFailed" xml:space="preserve">
+    <value>فشل: {0}</value>
+  </data>
+  <data name="McpSrv_StatusNotConnected" xml:space="preserve">
+    <value>غير متصل</value>
+  </data>
+  <data name="McpSrv_StatusOff" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="McpSrv_ServerDescription" xml:space="preserve">
+    <value>{0} · البروتوكول {1}</value>
+  </data>
+  <data name="McpSrv_Cancelled" xml:space="preserve">
+    <value>أُلغي.</value>
+  </data>
+  <data name="McpSrv_SwitchedOff" xml:space="preserve">
+    <value>هذا الخادم متوقف في الإعدادات › المساعد › خوادم MCP.</value>
+  </data>
+  <data name="McpSrv_NotConnectedName" xml:space="preserve">
+    <value>{0} غير متصل: {1}</value>
+  </data>
+  <data name="McpSrv_TestOk" xml:space="preserve">
+    <value>تم الاتصال بـ {0} (البروتوكول {1}): {2} أداة.</value>
+  </data>
+  <data name="McpOpt_Title" xml:space="preserve">
+    <value>خوادم MCP</value>
+  </data>
+  <data name="McpOpt_Intro" xml:space="preserve">
+    <value>تمنح خوادم MCP المساعد أدوات إضافية إلى جانب أدوات vocabula، مثل الترجمة الآلية أو القواميس أو Trados. الخادم هو برنامج على هذا الحاسوب (أمر) أو خدمة على عنوان ويب.</value>
+  </data>
+  <data name="McpOpt_Servers" xml:space="preserve">
+    <value>الخوادم</value>
+  </data>
+  <data name="McpOpt_Helper" xml:space="preserve">
+    <value>دليل MCP…</value>
+  </data>
+  <data name="McpOpt_HelperTip" xml:space="preserve">
+    <value>البحث عن خادم وإعداده خطوة بخطوة</value>
+  </data>
+  <data name="McpOpt_Add" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="McpOpt_NewServer" xml:space="preserve">
+    <value>خادم جديد</value>
+  </data>
+  <data name="McpOpt_Import" xml:space="preserve">
+    <value>استيراد…</value>
+  </data>
+  <data name="McpOpt_Remove" xml:space="preserve">
+    <value>إزالة</value>
+  </data>
+  <data name="McpOpt_ImportHint" xml:space="preserve">
+    <value>يقرأ الاستيراد الخوادم المُعدّة لـ Claude Desktop أو Claude Code أو Cursor أو VS Code (قائمة mcpServers الخاصة بها).</value>
+  </data>
+  <data name="McpOpt_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="McpOpt_Enabled" xml:space="preserve">
+    <value>تشغيل: الاتصال وعرض أدواته</value>
+  </data>
+  <data name="McpOpt_ConnectsBy" xml:space="preserve">
+    <value>طريقة الاتصال</value>
+  </data>
+  <data name="McpOpt_TransportStdio" xml:space="preserve">
+    <value>أمر على هذا الحاسوب (stdio)</value>
+  </data>
+  <data name="McpOpt_TransportHttp" xml:space="preserve">
+    <value>عنوان ويب (Streamable HTTP)</value>
+  </data>
+  <data name="McpOpt_Command" xml:space="preserve">
+    <value>الأمر</value>
+  </data>
+  <data name="McpOpt_CommandHint" xml:space="preserve">
+    <value>مثل npx أو uvx أو node أو python، أو المسار الكامل لبرنامج.</value>
+  </data>
+  <data name="McpOpt_Arguments" xml:space="preserve">
+    <value>الوسائط</value>
+  </data>
+  <data name="McpOpt_ArgumentsHint" xml:space="preserve">
+    <value>واحد في كل سطر، مثل -y واسم الحزمة.</value>
+  </data>
+  <data name="McpOpt_Folder" xml:space="preserve">
+    <value>البدء في المجلد</value>
+  </data>
+  <data name="McpOpt_Environment" xml:space="preserve">
+    <value>البيئة</value>
+  </data>
+  <data name="McpOpt_EnvironmentHint" xml:space="preserve">
+    <value>NAME=value، واحد في كل سطر، للمفاتيح التي يحتاجها الخادم. تُحفظ القيم مشفّرة.</value>
+  </data>
+  <data name="McpOpt_Address" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="McpOpt_AddressHint" xml:space="preserve">
+    <value>https://… (أو http://localhost لهذا الحاسوب).</value>
+  </data>
+  <data name="McpOpt_HeaderSignIn" xml:space="preserve">
+    <value>تسجيل الدخول بالترويسة</value>
+  </data>
+  <data name="McpOpt_HeaderSignInHint" xml:space="preserve">
+    <value>للخوادم التي تستخدم مفتاحًا: يُنشئ ترويسة Authorization من اسم مستخدم ورمز (Basic) أو من رمز (Bearer). أو اكتب الترويسة أدناه.</value>
+  </data>
+  <data name="McpOpt_Basic" xml:space="preserve">
+    <value>Basic: اسم المستخدم والرمز</value>
+  </data>
+  <data name="McpOpt_Bearer" xml:space="preserve">
+    <value>Bearer: رمز</value>
+  </data>
+  <data name="McpOpt_UserName" xml:space="preserve">
+    <value>اسم المستخدم</value>
+  </data>
+  <data name="McpOpt_Token" xml:space="preserve">
+    <value>الرمز أو كلمة المرور</value>
+  </data>
+  <data name="McpOpt_SetHeader" xml:space="preserve">
+    <value>تعيين الترويسة</value>
+  </data>
+  <data name="McpOpt_TypeUserAndToken" xml:space="preserve">
+    <value>اكتب اسم المستخدم والرمز.</value>
+  </data>
+  <data name="McpOpt_TypeToken" xml:space="preserve">
+    <value>اكتب الرمز.</value>
+  </data>
+  <data name="McpOpt_HeaderSet" xml:space="preserve">
+    <value>تم تعيين ترويسة Authorization. اختبر الاتصال لتجربتها.</value>
+  </data>
+  <data name="McpOpt_Headers" xml:space="preserve">
+    <value>الترويسات</value>
+  </data>
+  <data name="McpOpt_HeadersHint" xml:space="preserve">
+    <value>Name: value، واحد في كل سطر. تُحفظ القيم مشفّرة.</value>
+  </data>
+  <data name="McpOpt_Timeout" xml:space="preserve">
+    <value>انتظار الإجابات</value>
+  </data>
+  <data name="McpOpt_TimeoutHint" xml:space="preserve">
+    <value>ثوانٍ.</value>
+  </data>
+  <data name="McpOpt_NewTools" xml:space="preserve">
+    <value>أدواته</value>
+  </data>
+  <data name="McpOpt_NewToolsHint" xml:space="preserve">
+    <value>سماح: يُستخدم بحرية. السؤال أولًا: توافق على كل استخدام. إيقاف: لا يُعرض على نموذج الذكاء الاصطناعي. اختيار كل أداة أدناه له الأولوية.</value>
+  </data>
+  <data name="McpOpt_AllowReadOnly" xml:space="preserve">
+    <value>السماح دون سؤال بالأدوات التي يصنّفها الخادم للقراءة فقط</value>
+  </data>
+  <data name="McpOpt_Test" xml:space="preserve">
+    <value>اختبار الاتصال</value>
+  </data>
+  <data name="McpOpt_AllowAll" xml:space="preserve">
+    <value>السماح للكل</value>
+  </data>
+  <data name="McpOpt_AskAll" xml:space="preserve">
+    <value>السؤال للكل</value>
+  </data>
+  <data name="McpOpt_Tools" xml:space="preserve">
+    <value>الأدوات</value>
+  </data>
+  <data name="McpOpt_ToolsHint" xml:space="preserve">
+    <value>اختبر الاتصال لعرض أدوات الخادم واختر لكل أداة هل يُسمح بها أم يُسأل عنها أم تُوقف.</value>
+  </data>
+  <data name="McpOpt_NoTools" xml:space="preserve">
+    <value>لا يقدّم الخادم أي أدوات.</value>
+  </data>
+  <data name="McpOpt_ToolReads" xml:space="preserve">
+    <value>يقرأ</value>
+  </data>
+  <data name="McpOpt_ToolChanges" xml:space="preserve">
+    <value>يغيّر</value>
+  </data>
+  <data name="McpOpt_ToolDeletes" xml:space="preserve">
+    <value>يحذف</value>
+  </data>
+  <data name="McpOpt_PolicyFor" xml:space="preserve">
+    <value>سياسة {0}</value>
+  </data>
+  <data name="McpOpt_KindStdio" xml:space="preserve">
+    <value>أمر</value>
+  </data>
+  <data name="McpOpt_KindHttp" xml:space="preserve">
+    <value>عنوان ويب</value>
+  </data>
+  <data name="McpOpt_NotConnectedYet" xml:space="preserve">
+    <value>لم يتصل بعد (موافق يتصل)</value>
+  </data>
+  <data name="McpOpt_RemoveAsk" xml:space="preserve">
+    <value>هل تريد إزالة {0}؟</value>
+  </data>
+  <data name="McpOpt_Filled" xml:space="preserve">
+    <value>ملأه دليل MCP. اضغط اختبار الاتصال للتحقق منه؛ موافق يحتفظ به.</value>
+  </data>
+  <data name="McpOpt_FilledSignIn" xml:space="preserve">
+    <value>ملأه دليل MCP. اضغط تسجيل الدخول ضمن تسجيل الدخول بالمتصفح، ثم اختبار الاتصال؛ موافق يحتفظ به.</value>
+  </data>
+  <data name="McpOpt_ImportTitle" xml:space="preserve">
+    <value>استيراد خوادم MCP</value>
+  </data>
+  <data name="McpOpt_ImportFilter" xml:space="preserve">
+    <value>إعدادات MCP (*.json)|*.json|كل الملفات (*.*)|*.*</value>
+  </data>
+  <data name="McpOpt_ImportFailed" xml:space="preserve">
+    <value>تعذّرت قراءة الملف: {0}</value>
+  </data>
+  <data name="McpOpt_ImportNone" xml:space="preserve">
+    <value>لا يحتوي الملف على قائمة mcpServers.</value>
+  </data>
+  <data name="McpOpt_Imported" xml:space="preserve">
+    <value>تم استيراد {0} من {1} من الخوادم. تُركت الخوادم التي توجد أسماؤها هنا بالفعل.</value>
+  </data>
+  <data name="McpOpt_Log" xml:space="preserve">
+    <value>سجل النشاط</value>
+  </data>
+  <data name="McpOpt_LogEmpty" xml:space="preserve">
+    <value>لا شيء بعد.</value>
+  </data>
+  <data name="McpOpt_CopyLog" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="McpOpt_OAuth" xml:space="preserve">
+    <value>تسجيل الدخول بالمتصفح (OAuth)</value>
+  </data>
+  <data name="McpOpt_OAuthHint" xml:space="preserve">
+    <value>للخوادم التي ترد بصفحة تسجيل دخول خاصة بها. يحدده دليل MCP عندما يطلب الخادم ذلك.</value>
+  </data>
+  <data name="McpOpt_ClientId" xml:space="preserve">
+    <value>معرّف العميل</value>
+  </data>
+  <data name="McpOpt_ClientIdHint" xml:space="preserve">
+    <value>معرّف تطبيقك من وحدة تحكم المطورين في الخدمة. اتركه فارغًا للتسجيل تلقائيًا، وهو ما لا تقبله إلا بعض الخدمات.</value>
+  </data>
+  <data name="McpOpt_ClientSecret" xml:space="preserve">
+    <value>سر العميل</value>
+  </data>
+  <data name="McpOpt_ClientSecretHint" xml:space="preserve">
+    <value>سر تطبيقك، إن كان له سر. يُحفظ مشفّرًا.</value>
+  </data>
+  <data name="McpOpt_Callback" xml:space="preserve">
+    <value>عنوان رد الاتصال</value>
+  </data>
+  <data name="McpOpt_CopyCallback" xml:space="preserve">
+    <value>نسخ عنوان رد الاتصال</value>
+  </data>
+  <data name="McpOpt_CallbackHint" xml:space="preserve">
+    <value>سجّل هذا العنوان بالضبط كعنوان إعادة التوجيه لتطبيقك. لا يستمع vocabula عليه إلا أثناء تسجيل الدخول.</value>
+  </data>
+  <data name="McpOpt_Scopes" xml:space="preserve">
+    <value>النطاقات</value>
+  </data>
+  <data name="McpOpt_ScopesHint" xml:space="preserve">
+    <value>مفصولة بمسافات. إذا تُركت فارغة، تُطلب النطاقات التي يذكرها الخادم.</value>
+  </data>
+  <data name="McpOpt_Extra" xml:space="preserve">
+    <value>معلمات إضافية</value>
+  </data>
+  <data name="McpOpt_ExtraHint" xml:space="preserve">
+    <value>name=value، واحد في كل سطر، يُضاف إلى عنوان تسجيل الدخول (تحتاج بعض الخدمات إلى token_access_type=offline لتسجيل دخول دائم).</value>
+  </data>
+  <data name="McpOpt_OAuthResource" xml:space="preserve">
+    <value>تسمية الخادم في تسجيل الدخول (المعلمة resource)؛ ألغِ التحديد فقط إذا رفضته الخدمة</value>
+  </data>
+  <data name="McpOpt_SignIn" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="McpOpt_SignOut" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="McpOpt_StopWaiting" xml:space="preserve">
+    <value>إيقاف الانتظار</value>
+  </data>
+  <data name="McpOpt_Waiting" xml:space="preserve">
+    <value>في انتظار المتصفح: سجّل الدخول هناك واسمح لـ vocabula.</value>
+  </data>
+  <data name="McpOpt_StoppedWaiting" xml:space="preserve">
+    <value>تم إيقاف انتظار المتصفح.</value>
+  </data>
+  <data name="McpOpt_NotSignedIn" xml:space="preserve">
+    <value>لم يتم تسجيل الدخول.</value>
+  </data>
+  <data name="McpOpt_SignedIn" xml:space="preserve">
+    <value>تم تسجيل الدخول.</value>
+  </data>
+  <data name="McpOpt_SignedInUntil" xml:space="preserve">
+    <value>تم تسجيل الدخول؛ الرمز صالح حتى {0}.</value>
+  </data>
+  <data name="McpOpt_Renewed" xml:space="preserve">
+    <value>يُجدَّد تلقائيًا.</value>
+  </data>
+  <data name="McpOpt_NotRenewed" xml:space="preserve">
+    <value>سجّل الدخول مرة أخرى عند انتهاء صلاحيته (لا يوجد رمز تحديث).</value>
+  </data>
+  <data name="McpOpt_Scopes2" xml:space="preserve">
+    <value>النطاقات: {0}</value>
+  </data>
+  <data name="McpOpt_SignedInTest" xml:space="preserve">
+    <value>تم تسجيل الدخول. يعرض اختبار الاتصال أدواته؛ موافق يحتفظ بتسجيل الدخول.</value>
+  </data>
+  <data name="Mcp_SignInUnreachable" xml:space="preserve">
+    <value>تعذر الوصول إلى {0} لبدء تسجيل الدخول: {1}</value>
+  </data>
+  <data name="Mcp_TypeAddressFirst" xml:space="preserve">
+    <value>اكتب عنوان الخادم أولاً.</value>
+  </data>
+  <data name="Mcp_CallbackNotLocal" xml:space="preserve">
+    <value>يجب أن يكون عنوان رد الاتصال على هذا الحاسوب وأن يتضمن منفذًا، مثل {0}.</value>
+  </data>
+  <data name="Mcp_NoPkce" xml:space="preserve">
+    <value>لا يوفر {0} ميزة PKCE مع S256، التي يتطلبها تسجيل الدخول في MCP.</value>
+  </data>
+  <data name="Mcp_SignInTimedOut" xml:space="preserve">
+    <value>لم يعد المتصفح خلال {0} دقائق. سجّل الدخول مرة أخرى.</value>
+  </data>
+  <data name="Mcp_SignInRefused" xml:space="preserve">
+    <value>تم رفض تسجيل الدخول: {0}.</value>
+  </data>
+  <data name="Mcp_SignInRefusedDescribed" xml:space="preserve">
+    <value>تم رفض تسجيل الدخول: {0} ({1}).</value>
+  </data>
+  <data name="Mcp_SignInCheckClient" xml:space="preserve">
+    <value>تحقق من معرّف العميل ومن أن عنوان رد الاتصال مسجَّل في التطبيق كما هو معروض تمامًا.</value>
+  </data>
+  <data name="Mcp_StateMismatch" xml:space="preserve">
+    <value>لم تطابق إجابة تسجيل الدخول الطلب (state)، لذا رُفضت. سجّل الدخول مرة أخرى.</value>
+  </data>
+  <data name="Mcp_NoCode" xml:space="preserve">
+    <value>لم تتضمن إجابة تسجيل الدخول رمز تفويض.</value>
+  </data>
+  <data name="Mcp_NoRegistration" xml:space="preserve">
+    <value>لا يسجّل {0} التطبيقات تلقائيًا. أنشئ تطبيقًا في وحدة تحكم المطورين الخاصة بالخدمة، وسجّل {1} عنوانًا لإعادة التوجيه له، ثم أدخل معرّف العميل الخاص به (والسر).</value>
+  </data>
+  <data name="Mcp_RegistrationRefused" xml:space="preserve">
+    <value>لم يسجّل {0} vocabula تلقائيًا ({1}). تسمح خدمات كثيرة بذلك للتطبيقات التي تعرفها فقط: أنشئ تطبيقك الخاص في وحدة تحكم المطورين الخاصة بالخدمة، وسجّل {2} عنوانًا لإعادة التوجيه له، ثم أدخل معرّف العميل الخاص به (والسر).</value>
+  </data>
+  <data name="Mcp_TokenServiceUnreachable" xml:space="preserve">
+    <value>تعذر الوصول إلى خدمة تسجيل الدخول: {0}</value>
+  </data>
+  <data name="Mcp_TokenRefused" xml:space="preserve">
+    <value>رفضت خدمة تسجيل الدخول طلب الرمز المميز: {0}.</value>
+  </data>
+  <data name="Mcp_TokenRefusedDescribed" xml:space="preserve">
+    <value>رفضت خدمة تسجيل الدخول طلب الرمز المميز: {0} ({1}).</value>
+  </data>
+  <data name="Mcp_SignInNeeded" xml:space="preserve">
+    <value>يحتاج {0} إلى تسجيل دخولك: الإعدادات › المساعد › خوادم MCP › {0} › تسجيل الدخول.</value>
+  </data>
+  <data name="Mcp_SignInAsked" xml:space="preserve">
+    <value>يطلب {0} تسجيل الدخول. إذا كان تسجيل الدخول يتم عبر المتصفح، فحدد «تسجيل الدخول باستخدام المتصفح» له في الإعدادات › المساعد › خوادم MCP واضغط تسجيل الدخول. وإلا فأضف ترويسة Authorization.</value>
+  </data>
+  <data name="Mcp_PortInUse" xml:space="preserve">
+    <value>المنفذ {0} على هذا الحاسوب مستخدم ({1})، لذا لا يستطيع المتصفح العودة إليه. اختر عنوانًا آخر لرد الاتصال وسجّله في التطبيق.</value>
+  </data>
+  <data name="Mcp_PortNotOpened" xml:space="preserve">
+    <value>تعذر فتح المنفذ {0} على هذا الحاسوب لتسجيل الدخول.</value>
+  </data>
+  <data name="Mcp_PageTitle" xml:space="preserve">
+    <value>تسجيل الدخول إلى vocabula</value>
+  </data>
+  <data name="Mcp_PageSignedIn" xml:space="preserve">
+    <value>تم تسجيل الدخول</value>
+  </data>
+  <data name="Mcp_PageNotCompleted" xml:space="preserve">
+    <value>لم يكتمل تسجيل الدخول</value>
+  </data>
+  <data name="Mcp_PageServiceSaid" xml:space="preserve">
+    <value>ردّت الخدمة: {0}. يمكنك إغلاق علامة التبويب هذه والعودة إلى vocabula.</value>
+  </data>
+  <data name="Mcp_PageReturn" xml:space="preserve">
+    <value>يمكنك إغلاق علامة التبويب هذه والعودة إلى vocabula.</value>
+  </data>
+  <data name="Mcp_PageNotFound" xml:space="preserve">
+    <value>غير موجود.</value>
+  </data>
+  <data name="Mcp_KindWebAddress" xml:space="preserve">
+    <value>عنوان الويب</value>
+  </data>
+  <data name="Mcp_KindRunsHere" xml:space="preserve">
+    <value>يعمل هنا ({0})</value>
+  </data>
+  <data name="Mcp_KindNone" xml:space="preserve">
+    <value>لا توجد تفاصيل اتصال</value>
+  </data>
+  <data name="Mcp_RegistryAnswered" xml:space="preserve">
+    <value>أجاب MCP Registry بـ {0} {1}.</value>
+  </data>
+  <data name="Mcp_OwnAddressTitle" xml:space="preserve">
+    <value>{0} (عنوانه الخاص)</value>
+  </data>
+  <data name="Mcp_OwnAddressDescription" xml:space="preserve">
+    <value>عُثر عليه في {0}، وهو عنوان MCP الخاص بالشركة. غير مدرج في MCP Registry.</value>
+  </data>
+  <data name="Mcp_NoName" xml:space="preserve">
+    <value>(بلا اسم)</value>
+  </data>
+  <data name="Mcp_SourceOwnAddress" xml:space="preserve">
+    <value>عُثر عليه في عنوان MCP الخاص بالشركة</value>
+  </data>
+  <data name="Mcp_SourceRegistry" xml:space="preserve">
+    <value>MCP Registry: {0}</value>
+  </data>
+  <data name="Mcp_SourceAddress" xml:space="preserve">
+    <value>العنوان الذي أدخلته</value>
+  </data>
+  <data name="Mcp_SourcePasted" xml:space="preserve">
+    <value>التكوين الذي لصقته</value>
+  </data>
+  <data name="Mcp_HelpAddressPart" xml:space="preserve">
+    <value>جزء من عنوان الخادم.</value>
+  </data>
+  <data name="Mcp_AccessTokenLabel" xml:space="preserve">
+    <value>رمز الوصول</value>
+  </data>
+  <data name="Mcp_HelpTokenGiven" xml:space="preserve">
+    <value>الرمز الذي تمنحك إياه الخدمة.</value>
+  </data>
+  <data name="Mcp_HelpPasteToken" xml:space="preserve">
+    <value>الصق الرمز وحده: تُضاف «Bearer» قبله.</value>
+  </data>
+  <data name="Mcp_HelpHeaderValue" xml:space="preserve">
+    <value>قيمة الترويسة {0}.</value>
+  </data>
+  <data name="Mcp_HelpGoesIntoHeader" xml:space="preserve">
+    <value>يوضع في الترويسة {0}.</value>
+  </data>
+  <data name="Mcp_HelpArgument" xml:space="preserve">
+    <value>قيمة يبدأ بها البرنامج.</value>
+  </data>
+  <data name="Mcp_HelpGoesIntoSetting" xml:space="preserve">
+    <value>يوضع في الإعداد {0}.</value>
+  </data>
+  <data name="Mcp_HelpGoesInto" xml:space="preserve">
+    <value>يوضع في {0}.</value>
+  </data>
+  <data name="Mcp_NoteConnectsHttp" xml:space="preserve">
+    <value>يتصل بـ {0} عبر الويب (Streamable HTTP).</value>
+  </data>
+  <data name="Mcp_NoteConnectsWeb" xml:space="preserve">
+    <value>يتصل بـ {0} عبر الويب.</value>
+  </data>
+  <data name="Mcp_NoteNotStdio" xml:space="preserve">
+    <value>تعمل هذه الحزمة عبر {0}. يشغّلها vocabula كبرنامج ويتواصل معها مباشرة، وقد لا ينجح ذلك. راجع وثائقها.</value>
+  </data>
+  <data name="Mcp_NoteSseOnly" xml:space="preserve">
+    <value>لا يقدم هذا الخادم إلا اتصال SSE القديم ({0})، الذي لا يدعمه vocabula. ابحث في وثائقه عن عنوان Streamable HTTP: غالبًا ما يكون العنوان نفسه منتهيًا بـ /mcp بدلاً من /sse.</value>
+  </data>
+  <data name="Mcp_NoteNoDetails" xml:space="preserve">
+    <value>لا يذكر السجل أي عنوان أو حزمة لهذا الخادم. راجع وثائقه.</value>
+  </data>
+  <data name="Mcp_NoteRunsHere" xml:space="preserve">
+    <value>يعمل على هذا الحاسوب: {0}.</value>
+  </data>
+  <data name="Mcp_NoteInstalled" xml:space="preserve">
+    <value>{0} مثبّت على هذا الحاسوب.</value>
+  </data>
+  <data name="Mcp_NoteNotInstalled" xml:space="preserve">
+    <value>{0} غير مثبّت على هذا الحاسوب. ثبّت {1} أولاً، ثم أعد تشغيل vocabula.</value>
+  </data>
+  <data name="Mcp_GetNode" xml:space="preserve">
+    <value>Node.js (nodejs.org، مثبّت LTS)</value>
+  </data>
+  <data name="Mcp_GetUv" xml:space="preserve">
+    <value>uv (docs.astral.sh/uv، أمر PowerShell واحد)</value>
+  </data>
+  <data name="Mcp_GetDocker" xml:space="preserve">
+    <value>Docker Desktop (docker.com)</value>
+  </data>
+  <data name="Mcp_GetDotnet" xml:space="preserve">
+    <value>.NET 10 SDK (dot.net)</value>
+  </data>
+  <data name="Mcp_GetPython" xml:space="preserve">
+    <value>Python (python.org)</value>
+  </data>
+  <data name="Mcp_NoteManyServers" xml:space="preserve">
+    <value>يحتوي التكوين على {0} من الخوادم. هذا هو الأول، {1}. لإضافتها كلها، استخدم استيراد… في الإعدادات › المساعد › خوادم MCP.</value>
+  </data>
+  <data name="Mcp_NoteOpen" xml:space="preserve">
+    <value>أجاب العنوان دون تسجيل دخول.</value>
+  </data>
+  <data name="Mcp_NoteBrowserSignIn" xml:space="preserve">
+    <value>يتم تسجيل الدخول عبر المتصفح ({0}). بعد ملء الإعدادات، اضغط تسجيل الدخول ووافق على vocabula هناك.</value>
+  </data>
+  <data name="Mcp_ItsSignInService" xml:space="preserve">
+    <value>خدمة تسجيل الدخول الخاصة به</value>
+  </data>
+  <data name="Mcp_NoteOwnApp" xml:space="preserve">
+    <value>لا تسجّل خدمة تسجيل الدخول الخاصة به التطبيقات تلقائيًا، لذا تحتاج إلى تطبيق خاص بك هناك. أنشئ تطبيقًا في إعدادات المطورين الخاصة بالخدمة، وأضف عنوان رد الاتصال المعروض أدناه عنوانًا لإعادة التوجيه له، ثم أدخل معرّف العميل الخاص به (والسر).</value>
+  </data>
+  <data name="Mcp_NoteAutoRegister" xml:space="preserve">
+    <value>يمكن لخدمة تسجيل الدخول الخاصة به تسجيل vocabula تلقائيًا. إذا أفاد تسجيل الدخول بأنها لن تفعل ذلك (بعض الخدمات لا تسمح بذلك إلا للتطبيقات التي تعرفها)، فأنشئ تطبيقك الخاص هناك وأدخل معرّف العميل والسر الخاصين به في مربعي معرّف العميل وسر العميل.</value>
+  </data>
+  <data name="Mcp_NoteDropbox" xml:space="preserve">
+    <value>لا يُبقي Dropbox تسجيل الدخول قائمًا إلا عند طلب ذلك (token_access_type=offline). يطلب vocabula ذلك.</value>
+  </data>
+  <data name="Mcp_NoteTokenInstead" xml:space="preserve">
+    <value>يمكنه أيضًا تسجيل الدخول عبر المتصفح. يستخدم هذا الإعداد الرمز أدناه بدلاً من ذلك.</value>
+  </data>
+  <data name="Mcp_NoteNeedsToken" xml:space="preserve">
+    <value>يطلب مفتاحًا أو رمزًا مميزًا. أنشئ واحدًا في إعدادات الحساب أو المطورين الخاصة بالخدمة، ثم أدخله أدناه.</value>
+  </data>
+  <data name="Mcp_ClientIdLabel" xml:space="preserve">
+    <value>معرّف العميل لتطبيقك</value>
+  </data>
+  <data name="Mcp_ClientIdHelp" xml:space="preserve">
+    <value>من التطبيق الذي أنشأته في إعدادات المطورين الخاصة بالخدمة.</value>
+  </data>
+  <data name="Mcp_ClientSecretLabel" xml:space="preserve">
+    <value>سر العميل لتطبيقك</value>
+  </data>
+  <data name="Mcp_ClientSecretHelp" xml:space="preserve">
+    <value>اتركه فارغًا إذا لم يكن للتطبيق سر.</value>
+  </data>
+  <data name="Mcp_TokenOrKeyLabel" xml:space="preserve">
+    <value>رمز الوصول أو مفتاح API</value>
+  </data>
+  <data name="Mcp_TokenOrKeyHelp" xml:space="preserve">
+    <value>يُرسَل بالصيغة Authorization: Bearer &lt;token&gt;. إذا ذكرت وثائق الخدمة ترويسة أخرى، فغيّرها في الإعدادات › المساعد › خوادم MCP بعد ملء الإعدادات.</value>
+  </data>
+  <data name="Mcp_NoteNotMcp" xml:space="preserve">
+    <value>لم يُجب العنوان كخادم MCP: {0} قد تكون صفحة وثائق وليست عنوان الخادم.</value>
+  </data>
+  <data name="Mcp_NoteUnreachable" xml:space="preserve">
+    <value>تعذر الوصول إلى العنوان: {0}</value>
+  </data>
+  <data name="Mcp_ProbeEventStream" xml:space="preserve">
+    <value>أجاب العنوان بتدفق أحداث.</value>
+  </data>
+  <data name="Mcp_ProbeInitialise" xml:space="preserve">
+    <value>أجاب العنوان على طلب تهيئة MCP.</value>
+  </data>
+  <data name="Mcp_ProbeWebPage" xml:space="preserve">
+    <value>أجاب العنوان بصفحة ويب.</value>
+  </data>
+  <data name="Mcp_ProbeAnsweredWith" xml:space="preserve">
+    <value>أجاب العنوان بـ {0} مع {1}.</value>
+  </data>
+  <data name="Mcp_ProbeBrowser" xml:space="preserve">
+    <value>طلب العنوان تسجيل الدخول عبر المتصفح.</value>
+  </data>
+  <data name="Mcp_ProbeAnswered" xml:space="preserve">
+    <value>أجاب العنوان بـ {0} {1}.</value>
+  </data>
+  <data name="Mcp_ProbeAnsweredMcp" xml:space="preserve">
+    <value>أجاب العنوان على طلب MCP بـ {0} {1}.</value>
+  </data>
+  <data name="McpHelp_Title" xml:space="preserve">
+    <value>دليل MCP</value>
+  </data>
+  <data name="McpHelp_Intro" xml:space="preserve">
+    <value>أخبرني بخادم MCP الذي تريد إضافته. سأبحث عنه في MCP Registry، وأتحقق من طريقة تسجيل الدخول، وأشرح ما يجب فعله في ذلك المنتج، وأطلب التفاصيل اللازمة، ثم أملأ الإعدادات نيابةً عنك.</value>
+  </data>
+  <data name="McpHelp_QueryName" xml:space="preserve">
+    <value>اسم الخادم أو عنوانه أو إعداداته</value>
+  </data>
+  <data name="McpHelp_QueryHint" xml:space="preserve">
+    <value>اسم (Canva أو GitHub أو Atlassian أو Notion...)، أو عنوان الويب للخادم، أو صفحة وثائقه، أو مقتطف إعدادات من تعليماته (الجزء الذي يحتوي على "mcpServers").</value>
+  </data>
+  <data name="McpHelp_LookUp" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="McpHelp_Fill" xml:space="preserve">
+    <value>ملء الإعدادات</value>
+  </data>
+  <data name="McpHelp_AskTitle" xml:space="preserve">
+    <value>اسأل الدليل</value>
+  </data>
+  <data name="McpHelp_AskHint" xml:space="preserve">
+    <value>أي شيء غير واضح في الخطوات، أو خطوة لم تنجح كما هو موصوف.</value>
+  </data>
+  <data name="McpHelp_SuggestSimpler" xml:space="preserve">
+    <value>اشرح الخطوات بشكل أبسط</value>
+  </data>
+  <data name="McpHelp_SuggestWhere" xml:space="preserve">
+    <value>أين أجد ما يجب أن أدخله؟</value>
+  </data>
+  <data name="McpHelp_SuggestSignIn" xml:space="preserve">
+    <value>ماذا لو لم ينجح تسجيل الدخول؟</value>
+  </data>
+  <data name="McpHelp_Ask" xml:space="preserve">
+    <value>اسأل</value>
+  </data>
+  <data name="McpHelp_EnterTip" xml:space="preserve">
+    <value>Enter للسؤال؛ Shift+Enter لبدء سطر جديد</value>
+  </data>
+  <data name="McpHelp_FollowUpName" xml:space="preserve">
+    <value>سؤال عن الخطوات</value>
+  </data>
+  <data name="McpHelp_WhichOne" xml:space="preserve">
+    <value>أيّها تقصد؟</value>
+  </data>
+  <data name="McpHelp_Copy" xml:space="preserve">
+    <value>نسخ التعليمات</value>
+  </data>
+  <data name="McpHelp_CopyTip" xml:space="preserve">
+    <value>نسخ الملاحظات والخطوات وأسئلتك مع إجاباتها بتنسيقها، للصقها في بريد إلكتروني أو مستند</value>
+  </data>
+  <data name="McpHelp_Instructions" xml:space="preserve">
+    <value>التعليمات</value>
+  </data>
+  <data name="McpHelp_PleaseWait" xml:space="preserve">
+    <value>يُرجى الانتظار، أعمل على ذلك. قد يستغرق الأمر دقيقة.</value>
+  </data>
+  <data name="McpHelp_TypeFirst" xml:space="preserve">
+    <value>اكتب أولاً اسم الخادم أو عنوانه أو إعداداته.</value>
+  </data>
+  <data name="McpHelp_LookingUp" xml:space="preserve">
+    <value>جارٍ البحث عن {0}…</value>
+  </data>
+  <data name="McpHelp_BadConfig" xml:space="preserve">
+    <value>تعذّرت قراءة هذه الإعدادات: الصق جزء "mcpServers" كاملاً مع الأقواس المعقوصة.</value>
+  </data>
+  <data name="McpHelp_CheckingSignIn" xml:space="preserve">
+    <value>جارٍ التحقق من طريقة تسجيل الدخول في {0}…</value>
+  </data>
+  <data name="McpHelp_Checking" xml:space="preserve">
+    <value>جارٍ التحقق من {0}…</value>
+  </data>
+  <data name="McpHelp_Reading" xml:space="preserve">
+    <value>جارٍ قراءة {0}…</value>
+  </data>
+  <data name="McpHelp_LookingUpRegistry" xml:space="preserve">
+    <value>جارٍ البحث عن "{0}" في MCP Registry…</value>
+  </data>
+  <data name="McpHelp_RegistryUnreachable" xml:space="preserve">
+    <value>تعذّر الوصول إلى MCP Registry ({0}).</value>
+  </data>
+  <data name="McpHelp_Matches" xml:space="preserve">
+    <value>تطابق {0} خوادم في MCP Registry. اختير الأقرب؛ اختر غيره إن لم يكن المطلوب.</value>
+  </data>
+  <data name="McpHelp_KindWeb" xml:space="preserve">
+    <value>عنوان ويب</value>
+  </data>
+  <data name="McpHelp_KindPackage" xml:space="preserve">
+    <value>يعمل هنا ({0})</value>
+  </data>
+  <data name="McpHelp_KindNone" xml:space="preserve">
+    <value>لا توجد تفاصيل اتصال</value>
+  </data>
+  <data name="McpHelp_GettingReady" xml:space="preserve">
+    <value>جارٍ تجهيز {0}…</value>
+  </data>
+  <data name="McpHelp_NotPublisher" xml:space="preserve">
+    <value>نشره {0} وليس {1} نفسها: تمر بياناتك في {1} عبر خدمتهم، فتأكد من أنك تثق بهم. اختر إدخالاً آخر إن وُجد إدخال من {1}.</value>
+  </data>
+  <data name="McpHelp_ReadingDocs" xml:space="preserve">
+    <value>جارٍ قراءة وثائقه…</value>
+  </data>
+  <data name="McpHelp_NotFound" xml:space="preserve">
+    <value>لم أجد هذا الخادم في MCP Registry. أدخل عنوان خادم MCP الخاص به (ينتهي غالباً بـ /mcp)، أو الصق الإعدادات من تعليماته. بعد إعداد نموذج ذكاء اصطناعي في الإعدادات › المساعد يمكنني أيضاً قراءة وثائقه نيابةً عنك.</value>
+  </data>
+  <data name="McpHelp_NotFoundAtAddress" xml:space="preserve">
+    <value>لم أجد هذا الخادم في MCP Registry ولا على ذلك العنوان. أدخل عنوان خادم MCP الخاص به (ينتهي غالباً بـ /mcp)، أو الصق الإعدادات من تعليماته. بعد إعداد نموذج ذكاء اصطناعي في الإعدادات › المساعد يمكنني أيضاً قراءة وثائقه نيابةً عنك.</value>
+  </data>
+  <data name="McpHelp_FindingOut" xml:space="preserve">
+    <value>أبحث عمّا يمكنني معرفته عنه…</value>
+  </data>
+  <data name="McpHelp_ModelNamedAddress" xml:space="preserve">
+    <value>ذكر نموذج الذكاء الاصطناعي هذا العنوان، وهو يستجيب بوصفه خادم MCP.</value>
+  </data>
+  <data name="McpHelp_SuggestedDidntAnswer" xml:space="preserve">
+    <value>العنوان الذي اقترحه نموذج الذكاء الاصطناعي، {0}، لم يستجب بوصفه خادم MCP: {1}</value>
+  </data>
+  <data name="McpHelp_SuggestedSource" xml:space="preserve">
+    <value>اقترحه نموذج الذكاء الاصطناعي؛ تحقق منه في الوثائق</value>
+  </data>
+  <data name="McpHelp_RunsHere" xml:space="preserve">
+    <value>يعمل على هذا الحاسوب: {0}.</value>
+  </data>
+  <data name="McpHelp_NoAddress" xml:space="preserve">
+    <value>لم أجد عنواناً يستجيب بوصفه خادم MCP. أدخله، أو مقتطف إعدادات، في الأعلى.</value>
+  </data>
+  <data name="McpHelp_SetUpModel" xml:space="preserve">
+    <value>أعدّ نموذج ذكاء اصطناعي في الإعدادات › المساعد وسأشرح أيضاً، خطوة بخطوة، ما يجب فعله في المنتج.</value>
+  </data>
+  <data name="McpHelp_AnswerThenFill" xml:space="preserve">
+    <value>أجب عن الأسئلة أدناه، ثم اضغط ملء الإعدادات.</value>
+  </data>
+  <data name="McpHelp_PressFill" xml:space="preserve">
+    <value>اضغط ملء الإعدادات عندما تكون جاهزاً.</value>
+  </data>
+  <data name="McpHelp_WritingSteps" xml:space="preserve">
+    <value>جارٍ كتابة الخطوات لك…</value>
+  </data>
+  <data name="McpHelp_WritingStepsBody" xml:space="preserve">
+    <value>أكتبها الآن. ستظهر هنا بعد قليل.</value>
+  </data>
+  <data name="McpHelp_Callback" xml:space="preserve">
+    <value>عنوان رد الاتصال (سجّله في تطبيقك الخاص إن احتجت إلى تطبيق): {0}</value>
+  </data>
+  <data name="McpHelp_WhatToDo" xml:space="preserve">
+    <value>ما يجب فعله</value>
+  </data>
+  <data name="McpHelp_CopyHeading" xml:space="preserve">
+    <value>إعداد {0} في vocabula</value>
+  </data>
+  <data name="McpHelp_CopyHeadingNoName" xml:space="preserve">
+    <value>إعداد خادم MCP في vocabula</value>
+  </data>
+  <data name="McpHelp_CopyQuestion" xml:space="preserve">
+    <value>السؤال:</value>
+  </data>
+  <data name="McpHelp_ClipboardBusy" xml:space="preserve">
+    <value>يستخدم برنامج آخر الحافظة. أعد المحاولة بعد قليل.</value>
+  </data>
+  <data name="McpHelp_Copied" xml:space="preserve">
+    <value>نُسخت التعليمات. الصقها في بريد إلكتروني أو مستند.</value>
+  </data>
+  <data name="McpHelp_AnswerName" xml:space="preserve">
+    <value>إجابة الدليل</value>
+  </data>
+  <data name="McpHelp_DetailsToEnter" xml:space="preserve">
+    <value>التفاصيل المطلوب إدخالها</value>
+  </data>
+  <data name="McpHelp_Optional" xml:space="preserve">
+    <value>{0} (اختياري)</value>
+  </data>
+  <data name="McpHelp_HelpEncrypted" xml:space="preserve">
+    <value>{0} يُحفظ مشفّراً.</value>
+  </data>
+  <data name="McpHelp_OutOfRoom" xml:space="preserve">
+    <value>نفدت المساحة من نموذج الذكاء الاصطناعي قبل أن يجيب. ارفع أطول إجابة في الإعدادات › المساعد، أو اسأل مرة أخرى أدناه.</value>
+  </data>
+  <data name="McpHelp_NoAnswer" xml:space="preserve">
+    <value>لم يقدّم نموذج الذكاء الاصطناعي إجابة. اسأل مرة أخرى أدناه.</value>
+  </data>
+  <data name="McpHelp_ModelFailed" xml:space="preserve">
+    <value>تعذّر سؤال نموذج الذكاء الاصطناعي: {0}</value>
+  </data>
+  <data name="McpHelp_ModelFailedNotes" xml:space="preserve">
+    <value>تعذّر سؤال نموذج الذكاء الاصطناعي. الملاحظات أعلاه لا تزال سارية.</value>
+  </data>
+  <data name="McpHelp_ThinkingAbout" xml:space="preserve">
+    <value>أفكر في سؤالك…</value>
+  </data>
+  <data name="McpHelp_StillNeeded" xml:space="preserve">
+    <value>لا يزال مطلوباً: {0}.</value>
+  </data>
 </root>

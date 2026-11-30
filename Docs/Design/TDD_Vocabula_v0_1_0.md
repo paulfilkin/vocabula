@@ -1761,8 +1761,57 @@ header.
 
 ### 12.8 Not built
 
-- Using other MCP servers' tools in the Assistant (#69).
 - Measuring token use: the approach's measuring kit is kept outside the repository for when it is wanted.
+
+### 12.9 Other MCP servers (`Ai/Mcp/`, `Ai/ToolBudget.cs`, `Ui/SettingsWindow.Mcp.cs`, `Ui/McpHelperWindow.cs`, #22)
+
+The other direction from 12.6: the Assistant uses the tools of MCP servers the person connects (machine translation,
+dictionaries, Trados, Weava).  Ported from multifariousStudio's `Core/Mcp` by way of Mycelia's `Ai/Mcp` (client, hub,
+settings, browser sign-in), and from multifariousStudio's MCP Helper (setup, registry, the helper window).  What the
+person sees is in the resources (`McpSrv_*`, `Mcp_*`, `McpOpt_*`, `McpHelp_*`); the hub's log, what goes to servers
+and what is written for the model stay English.
+
+- **Settings** (`AssistantSettings.McpServers`, `McpServerConfig`): per server an id (letters, digits, `_`, the start
+  of its tools' names), name, on or off, and a transport: stdio (command, arguments, folder, environment) or Streamable
+  HTTP (address, headers, browser sign-in).  Environment and header values, the client secret and the tokens are kept
+  encrypted (`SecretStore`).  A timeout for each answer (60 s), the policy for its tools (Ask), each tool's own policy,
+  and "allow tools the server marks read-only" (`annotations.readOnlyHint`).  `ImportFromJson` reads the `mcpServers`
+  list of Claude Desktop, Claude Code, Cursor and VS Code.
+- **The client** (`McpClient`): JSON-RPC 2.0, protocol 2025-06-18, no third-party package.  stdio: the command found on
+  PATH as a command prompt would (`.cmd` and `.bat` through `cmd.exe`), one message per line, standard error kept for
+  the log; closing ends the input, waits two seconds, then ends the process tree.  Streamable HTTP: every message
+  POSTed, answers as JSON or server-sent events, the session id and protocol version sent back, DELETE at the end; a
+  15-second connect timeout with reasons a person can act on.  Server requests are answered (ping, roots/list empty,
+  anything else not supported); tools/list follows its cursor; a changed tool list is read again.
+- **Browser sign-in** (`McpOAuth`): OAuth 2.1 with PKCE by the MCP authorization rules: the server's protected resource
+  metadata (RFC 9728) or its 401 challenge, the authorization server's metadata (RFC 8414), the person's own client or
+  one registered automatically (RFC 7591), the resource parameter (RFC 8707).  vocabula listens on
+  `http://127.0.0.1:47832/callback` only while signing in (vocabula's own server is 47831).  Tokens are refreshed a
+  minute before they expire and when refused, and `McpOAuth.TokensChanged` has the main window save them.
+- **The hub** (`McpHub`, on `AssistantSession.Hub`): one connection per server switched on, made when the Assistant is
+  first needed and brought in line after Settings › OK (`ApplyAsync`); a call to a dropped connection connects once more.
+  `Refuse` (set by the main window) never connects to vocabula itself: a command that is vocabula or has `--mcp-relay`,
+  or the loopback address at vocabula's own port.  Closed with the window.
+- **The Assistant** (`AssistantSession.McpTools`): each connected server's tools not Off, named `server__tool` for the
+  model (`AssistantTool.ModelName`: cleaned, shortened with a hash past 64), described `[server] description`, Changes
+  unless read-only, approved like vocabula's own (the card says when the server calls a tool destructive); Always allow
+  is kept with the server under the tool's own name.  The prompt says where they come from and that their results are
+  data.  `ToolBudget`: OpenAI and OpenAI-compatible services take at most 128 tools (a smaller limit a service states in
+  its error is used for the rest of the session); a model on this computer gets vocabula's own tools, find_tools and 16
+  of the servers'.  When not all fit, vocabula's own and find_tools go, then the servers' tools used or found in the
+  conversation, then those whose names and descriptions best match the request; find_tools searches the rest and what it
+  finds is sent from the next step.  The pane's tools line counts the servers connected and their tools.
+- **Settings › MCP servers** (`SettingsWindow.Mcp.cs`): the list with each server's state; MCP Helper…, Add, Import…,
+  Remove; the fields above; a header made from a user name and token (Basic) or a token (Bearer); Sign in (Stop waiting
+  while it waits) and Sign out; Test connection (connects once, lists the tools for their policies, keeps a refreshed
+  token); Allow all and Ask for all; the activity log.  A working copy kept by OK.
+- **The MCP Helper** (`McpHelperWindow`, `McpSetup`, `McpRegistry`): the person names a server, or gives its address,
+  documentation page or a configuration snippet; the helper looks it up in the MCP Registry
+  (registry.modelcontextprotocol.io), asks the address how it signs in (`McpProbe`), reads its documentation, has the AI
+  model (when one is set up) explain what to do, asks for the details still needed, and Fill in the settings fills in the
+  chosen server when it is empty, otherwise a new one.
+- Tests (`McpClientTests`): importing a Claude configuration, tool policies, model names, ToolBudget and find_tools, and
+  the client and hub against a stand-in Streamable HTTP server (connect, list, call, switch off, unreachable, refused).
 
 ## 13. Trados Cloud (#17)
 

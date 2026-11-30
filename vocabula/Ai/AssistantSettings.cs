@@ -57,6 +57,9 @@ public sealed class AssistantSettings
     /// <summary>Other programs on this computer may use the Assistant's tools (the MCP server, TDD 12).</summary>
     public McpServerSettings Server { get; set; } = new();
 
+    /// <summary>Other MCP servers whose tools the Assistant may use (#22, TDD 12.9): Settings › Assistant › MCP servers.</summary>
+    public List<Mcp.McpServerConfig> McpServers { get; set; } = [];
+
     /// <summary>What the person pays per million tokens, by <see cref="PriceKey"/> (#16).  Only models with a price set are kept.</summary>
     public Dictionary<string, ModelPrice> Prices { get; set; } = [];
 

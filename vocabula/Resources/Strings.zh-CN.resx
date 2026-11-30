@@ -4675,4 +4675,829 @@
   <data name="Ex_NothingToRead" xml:space="preserve">
     <value>没有可读取的内容：源中没有源语言的文本，或者其文件不在此计算机上。</value>
   </data>
+  <data name="Asst_Tool_FindTools" xml:space="preserve">
+    <value>查找工具</value>
+  </data>
+  <data name="Asst_Desc_FindTools" xml:space="preserve">
+    <value>查找与“{0}”匹配的 MCP 服务器工具。</value>
+  </data>
+  <data name="Asst_FindToolsNone" xml:space="preserve">
+    <value>无匹配项</value>
+  </data>
+  <data name="Asst_FindToolsFound" xml:space="preserve">
+    <value>找到 {0} 个工具</value>
+  </data>
+  <data name="Asst_Desc_McpTool" xml:space="preserve">
+    <value>在 {1} 上使用 {0}。</value>
+  </data>
+  <data name="Asst_Desc_McpToolDestructive" xml:space="preserve">
+    <value>在 {1} 上使用 {0}。服务器表示此操作可能会删除或覆盖。</value>
+  </data>
+  <data name="Asst_McpSummary" xml:space="preserve">
+    <value>{1} 个 MCP 服务器中的 {0} 个（{2} 个工具）</value>
+  </data>
+  <data name="Asst_McpFailed" xml:space="preserve">
+    <value>{0} 失败</value>
+  </data>
+  <data name="Asst_McpRefuseSelf" xml:space="preserve">
+    <value>这是 vocabula 自己的 MCP 服务器：助手会调用自身。</value>
+  </data>
+  <data name="McpSrv_NotConnected" xml:space="preserve">
+    <value>未连接。</value>
+  </data>
+  <data name="McpSrv_ServerError" xml:space="preserve">
+    <value>服务器报告了错误。</value>
+  </data>
+  <data name="McpSrv_NoAnswer" xml:space="preserve">
+    <value>{0} 在 {1} 秒内未收到响应。</value>
+  </data>
+  <data name="McpSrv_NoCommand" xml:space="preserve">
+    <value>未为此服务器设置命令。</value>
+  </data>
+  <data name="McpSrv_DidNotStart" xml:space="preserve">
+    <value>{0} 未启动。</value>
+  </data>
+  <data name="McpSrv_CouldNotStart" xml:space="preserve">
+    <value>无法启动 {0}：{1}。请检查命令，或提供其完整路径。</value>
+  </data>
+  <data name="McpSrv_Stopped" xml:space="preserve">
+    <value>服务器已停止（退出代码 {0}）。</value>
+  </data>
+  <data name="McpSrv_LastMessages" xml:space="preserve">
+    <value>{0} 最后的消息：{1}</value>
+  </data>
+  <data name="McpSrv_NotRunning" xml:space="preserve">
+    <value>服务器未运行。</value>
+  </data>
+  <data name="McpSrv_InputClosed" xml:space="preserve">
+    <value>服务器关闭了其输入：{0}</value>
+  </data>
+  <data name="McpSrv_BadAddress" xml:space="preserve">
+    <value>服务器地址必须以 https:// 开头（此计算机可用 http://）。</value>
+  </data>
+  <data name="McpSrv_SessionEnded" xml:space="preserve">
+    <value>服务器已结束会话。请重新连接。</value>
+  </data>
+  <data name="McpSrv_NeedsToken" xml:space="preserve">
+    <value>服务器需要登录令牌：请添加 Authorization 标头。</value>
+  </data>
+  <data name="McpSrv_Answered" xml:space="preserve">
+    <value>服务器返回了 {0} {1}。{2}</value>
+  </data>
+  <data name="McpSrv_HostPort" xml:space="preserve">
+    <value>{0}（端口 {1}）</value>
+  </data>
+  <data name="McpSrv_NoAnswerIn" xml:space="preserve">
+    <value>{0} 未在 {1} 秒内响应。服务器可能只接受来自特定网络的连接：请检查地址，或询问其管理员。</value>
+  </data>
+  <data name="McpSrv_HostNotFound" xml:space="preserve">
+    <value>找不到 {0}。请检查地址。</value>
+  </data>
+  <data name="McpSrv_Refused" xml:space="preserve">
+    <value>{0} 拒绝了连接。请检查地址以及服务器是否正在运行。</value>
+  </data>
+  <data name="McpSrv_Unreachable" xml:space="preserve">
+    <value>无法连接到 {0}：{1}</value>
+  </data>
+  <data name="McpSrv_StatusConnected" xml:space="preserve">
+    <value>已连接，{0} 个工具</value>
+  </data>
+  <data name="McpSrv_StatusConnecting" xml:space="preserve">
+    <value>正在连接…</value>
+  </data>
+  <data name="McpSrv_StatusFailed" xml:space="preserve">
+    <value>失败：{0}</value>
+  </data>
+  <data name="McpSrv_StatusNotConnected" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="McpSrv_StatusOff" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="McpSrv_ServerDescription" xml:space="preserve">
+    <value>{0} · 协议 {1}</value>
+  </data>
+  <data name="McpSrv_Cancelled" xml:space="preserve">
+    <value>已取消。</value>
+  </data>
+  <data name="McpSrv_SwitchedOff" xml:space="preserve">
+    <value>该服务器已在“设置 › 助手 › MCP 服务器”中关闭。</value>
+  </data>
+  <data name="McpSrv_NotConnectedName" xml:space="preserve">
+    <value>{0} 未连接：{1}</value>
+  </data>
+  <data name="McpSrv_TestOk" xml:space="preserve">
+    <value>已连接到 {0}（协议 {1}）：{2} 个工具。</value>
+  </data>
+  <data name="McpOpt_Title" xml:space="preserve">
+    <value>MCP 服务器</value>
+  </data>
+  <data name="McpOpt_Intro" xml:space="preserve">
+    <value>MCP 服务器为助手提供 vocabula 自带工具以外的工具，例如机器翻译、词典或 Trados。服务器可以是此计算机上的程序（命令），也可以是某个网址上的服务。</value>
+  </data>
+  <data name="McpOpt_Servers" xml:space="preserve">
+    <value>服务器</value>
+  </data>
+  <data name="McpOpt_Helper" xml:space="preserve">
+    <value>MCP 向导…</value>
+  </data>
+  <data name="McpOpt_HelperTip" xml:space="preserve">
+    <value>查找服务器并逐步设置</value>
+  </data>
+  <data name="McpOpt_Add" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="McpOpt_NewServer" xml:space="preserve">
+    <value>新服务器</value>
+  </data>
+  <data name="McpOpt_Import" xml:space="preserve">
+    <value>导入…</value>
+  </data>
+  <data name="McpOpt_Remove" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="McpOpt_ImportHint" xml:space="preserve">
+    <value>“导入”会读取为 Claude Desktop、Claude Code、Cursor 或 VS Code 设置的服务器（其 mcpServers 列表）。</value>
+  </data>
+  <data name="McpOpt_Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="McpOpt_Enabled" xml:space="preserve">
+    <value>开启：连接并提供其工具</value>
+  </data>
+  <data name="McpOpt_ConnectsBy" xml:space="preserve">
+    <value>连接方式</value>
+  </data>
+  <data name="McpOpt_TransportStdio" xml:space="preserve">
+    <value>此计算机上的命令（stdio）</value>
+  </data>
+  <data name="McpOpt_TransportHttp" xml:space="preserve">
+    <value>网址（Streamable HTTP）</value>
+  </data>
+  <data name="McpOpt_Command" xml:space="preserve">
+    <value>命令</value>
+  </data>
+  <data name="McpOpt_CommandHint" xml:space="preserve">
+    <value>例如 npx、uvx、node、python，或程序的完整路径。</value>
+  </data>
+  <data name="McpOpt_Arguments" xml:space="preserve">
+    <value>参数</value>
+  </data>
+  <data name="McpOpt_ArgumentsHint" xml:space="preserve">
+    <value>每行一个，例如 -y 和包名称。</value>
+  </data>
+  <data name="McpOpt_Folder" xml:space="preserve">
+    <value>起始文件夹</value>
+  </data>
+  <data name="McpOpt_Environment" xml:space="preserve">
+    <value>环境</value>
+  </data>
+  <data name="McpOpt_EnvironmentHint" xml:space="preserve">
+    <value>NAME=value，每行一个，用于服务器所需的密钥。值以加密方式保存。</value>
+  </data>
+  <data name="McpOpt_Address" xml:space="preserve">
+    <value>地址</value>
+  </data>
+  <data name="McpOpt_AddressHint" xml:space="preserve">
+    <value>https://…（此计算机可用 http://localhost）。</value>
+  </data>
+  <data name="McpOpt_HeaderSignIn" xml:space="preserve">
+    <value>标头登录</value>
+  </data>
+  <data name="McpOpt_HeaderSignInHint" xml:space="preserve">
+    <value>适用于需要密钥的服务器：根据用户名和令牌（Basic）或令牌（Bearer）生成 Authorization 标头。也可以在下方输入标头。</value>
+  </data>
+  <data name="McpOpt_Basic" xml:space="preserve">
+    <value>Basic：用户名和令牌</value>
+  </data>
+  <data name="McpOpt_Bearer" xml:space="preserve">
+    <value>Bearer：令牌</value>
+  </data>
+  <data name="McpOpt_UserName" xml:space="preserve">
+    <value>用户名</value>
+  </data>
+  <data name="McpOpt_Token" xml:space="preserve">
+    <value>令牌或密码</value>
+  </data>
+  <data name="McpOpt_SetHeader" xml:space="preserve">
+    <value>设置标头</value>
+  </data>
+  <data name="McpOpt_TypeUserAndToken" xml:space="preserve">
+    <value>请输入用户名和令牌。</value>
+  </data>
+  <data name="McpOpt_TypeToken" xml:space="preserve">
+    <value>请输入令牌。</value>
+  </data>
+  <data name="McpOpt_HeaderSet" xml:space="preserve">
+    <value>已设置 Authorization 标头。请测试连接以试用。</value>
+  </data>
+  <data name="McpOpt_Headers" xml:space="preserve">
+    <value>标头</value>
+  </data>
+  <data name="McpOpt_HeadersHint" xml:space="preserve">
+    <value>Name: value，每行一个。值以加密方式保存。</value>
+  </data>
+  <data name="McpOpt_Timeout" xml:space="preserve">
+    <value>等待响应</value>
+  </data>
+  <data name="McpOpt_TimeoutHint" xml:space="preserve">
+    <value>秒。</value>
+  </data>
+  <data name="McpOpt_NewTools" xml:space="preserve">
+    <value>其工具</value>
+  </data>
+  <data name="McpOpt_NewToolsHint" xml:space="preserve">
+    <value>允许：自由使用。先询问：每次使用都需您批准。关闭：不提供给 AI 模型。下方每个工具自己的选择优先。</value>
+  </data>
+  <data name="McpOpt_AllowReadOnly" xml:space="preserve">
+    <value>无需询问即允许服务器标记为只读的工具</value>
+  </data>
+  <data name="McpOpt_Test" xml:space="preserve">
+    <value>测试连接</value>
+  </data>
+  <data name="McpOpt_AllowAll" xml:space="preserve">
+    <value>全部允许</value>
+  </data>
+  <data name="McpOpt_AskAll" xml:space="preserve">
+    <value>全部询问</value>
+  </data>
+  <data name="McpOpt_Tools" xml:space="preserve">
+    <value>工具</value>
+  </data>
+  <data name="McpOpt_ToolsHint" xml:space="preserve">
+    <value>测试连接以列出服务器的工具，并为每个工具选择允许、询问或关闭。</value>
+  </data>
+  <data name="McpOpt_NoTools" xml:space="preserve">
+    <value>服务器未提供任何工具。</value>
+  </data>
+  <data name="McpOpt_ToolReads" xml:space="preserve">
+    <value>读取</value>
+  </data>
+  <data name="McpOpt_ToolChanges" xml:space="preserve">
+    <value>更改</value>
+  </data>
+  <data name="McpOpt_ToolDeletes" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="McpOpt_PolicyFor" xml:space="preserve">
+    <value>{0} 的策略</value>
+  </data>
+  <data name="McpOpt_KindStdio" xml:space="preserve">
+    <value>命令</value>
+  </data>
+  <data name="McpOpt_KindHttp" xml:space="preserve">
+    <value>网址</value>
+  </data>
+  <data name="McpOpt_NotConnectedYet" xml:space="preserve">
+    <value>尚未连接（“确定”会连接）</value>
+  </data>
+  <data name="McpOpt_RemoveAsk" xml:space="preserve">
+    <value>删除 {0}？</value>
+  </data>
+  <data name="McpOpt_Filled" xml:space="preserve">
+    <value>由 MCP 向导填写。按“测试连接”进行检查；“确定”会保留。</value>
+  </data>
+  <data name="McpOpt_FilledSignIn" xml:space="preserve">
+    <value>由 MCP 向导填写。请在浏览器登录下按“登录”，然后按“测试连接”；“确定”会保留。</value>
+  </data>
+  <data name="McpOpt_ImportTitle" xml:space="preserve">
+    <value>导入 MCP 服务器</value>
+  </data>
+  <data name="McpOpt_ImportFilter" xml:space="preserve">
+    <value>MCP 配置 (*.json)|*.json|所有文件 (*.*)|*.*</value>
+  </data>
+  <data name="McpOpt_ImportFailed" xml:space="preserve">
+    <value>无法读取文件：{0}</value>
+  </data>
+  <data name="McpOpt_ImportNone" xml:space="preserve">
+    <value>文件中没有 mcpServers 列表。</value>
+  </data>
+  <data name="McpOpt_Imported" xml:space="preserve">
+    <value>已导入 {1} 个服务器中的 {0} 个。名称已存在的服务器已略过。</value>
+  </data>
+  <data name="McpOpt_Log" xml:space="preserve">
+    <value>活动日志</value>
+  </data>
+  <data name="McpOpt_LogEmpty" xml:space="preserve">
+    <value>暂无内容。</value>
+  </data>
+  <data name="McpOpt_CopyLog" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="McpOpt_OAuth" xml:space="preserve">
+    <value>使用浏览器登录（OAuth）</value>
+  </data>
+  <data name="McpOpt_OAuthHint" xml:space="preserve">
+    <value>适用于以自己的登录页面响应的服务器。服务器要求时，MCP 向导会勾选此项。</value>
+  </data>
+  <data name="McpOpt_ClientId" xml:space="preserve">
+    <value>客户端 ID</value>
+  </data>
+  <data name="McpOpt_ClientIdHint" xml:space="preserve">
+    <value>您自己的应用在该服务开发者控制台中的 ID。留空则自动注册，但只有部分服务接受。</value>
+  </data>
+  <data name="McpOpt_ClientSecret" xml:space="preserve">
+    <value>客户端密钥</value>
+  </data>
+  <data name="McpOpt_ClientSecretHint" xml:space="preserve">
+    <value>您自己的应用的密钥（如果有）。以加密方式保存。</value>
+  </data>
+  <data name="McpOpt_Callback" xml:space="preserve">
+    <value>回调地址</value>
+  </data>
+  <data name="McpOpt_CopyCallback" xml:space="preserve">
+    <value>复制回调地址</value>
+  </data>
+  <data name="McpOpt_CallbackHint" xml:space="preserve">
+    <value>请将此地址原样注册为您应用的重定向地址。vocabula 仅在您登录期间监听此地址。</value>
+  </data>
+  <data name="McpOpt_Scopes" xml:space="preserve">
+    <value>范围</value>
+  </data>
+  <data name="McpOpt_ScopesHint" xml:space="preserve">
+    <value>以空格分隔。留空则请求服务器列出的范围。</value>
+  </data>
+  <data name="McpOpt_Extra" xml:space="preserve">
+    <value>额外参数</value>
+  </data>
+  <data name="McpOpt_ExtraHint" xml:space="preserve">
+    <value>name=value，每行一个，添加到登录地址中（部分服务需要 token_access_type=offline 才能保持登录）。</value>
+  </data>
+  <data name="McpOpt_OAuthResource" xml:space="preserve">
+    <value>在登录时指明服务器（resource 参数）；仅当服务拒绝时才取消勾选</value>
+  </data>
+  <data name="McpOpt_SignIn" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="McpOpt_SignOut" xml:space="preserve">
+    <value>退出登录</value>
+  </data>
+  <data name="McpOpt_StopWaiting" xml:space="preserve">
+    <value>停止等待</value>
+  </data>
+  <data name="McpOpt_Waiting" xml:space="preserve">
+    <value>正在等待浏览器：请在浏览器中登录并允许 vocabula。</value>
+  </data>
+  <data name="McpOpt_StoppedWaiting" xml:space="preserve">
+    <value>已停止等待浏览器。</value>
+  </data>
+  <data name="McpOpt_NotSignedIn" xml:space="preserve">
+    <value>未登录。</value>
+  </data>
+  <data name="McpOpt_SignedIn" xml:space="preserve">
+    <value>已登录。</value>
+  </data>
+  <data name="McpOpt_SignedInUntil" xml:space="preserve">
+    <value>已登录；令牌有效期至 {0}。</value>
+  </data>
+  <data name="McpOpt_Renewed" xml:space="preserve">
+    <value>会自动续订。</value>
+  </data>
+  <data name="McpOpt_NotRenewed" xml:space="preserve">
+    <value>过期后请重新登录（没有刷新令牌）。</value>
+  </data>
+  <data name="McpOpt_Scopes2" xml:space="preserve">
+    <value>范围：{0}</value>
+  </data>
+  <data name="McpOpt_SignedInTest" xml:space="preserve">
+    <value>已登录。“测试连接”会列出其工具；“确定”会保留登录。</value>
+  </data>
+  <data name="Mcp_SignInUnreachable" xml:space="preserve">
+    <value>无法连接到 {0} 以开始登录：{1}</value>
+  </data>
+  <data name="Mcp_TypeAddressFirst" xml:space="preserve">
+    <value>请先输入服务器的地址。</value>
+  </data>
+  <data name="Mcp_CallbackNotLocal" xml:space="preserve">
+    <value>回调地址必须位于此计算机上并带有端口，例如 {0}。</value>
+  </data>
+  <data name="Mcp_NoPkce" xml:space="preserve">
+    <value>{0} 不支持 MCP 登录所需的 S256 PKCE。</value>
+  </data>
+  <data name="Mcp_SignInTimedOut" xml:space="preserve">
+    <value>浏览器未在 {0} 分钟内返回。请重新登录。</value>
+  </data>
+  <data name="Mcp_SignInRefused" xml:space="preserve">
+    <value>登录被拒绝：{0}。</value>
+  </data>
+  <data name="Mcp_SignInRefusedDescribed" xml:space="preserve">
+    <value>登录被拒绝：{0}（{1}）。</value>
+  </data>
+  <data name="Mcp_SignInCheckClient" xml:space="preserve">
+    <value>请检查客户端 ID，并确认回调地址已完全按显示的内容在应用中注册。</value>
+  </data>
+  <data name="Mcp_StateMismatch" xml:space="preserve">
+    <value>登录回应与请求 (state) 不匹配，因此已被拒绝。请重新登录。</value>
+  </data>
+  <data name="Mcp_NoCode" xml:space="preserve">
+    <value>登录回应中没有授权码。</value>
+  </data>
+  <data name="Mcp_NoRegistration" xml:space="preserve">
+    <value>{0} 不会自动注册应用。请在该服务的开发者控制台中创建一个应用，将 {1} 注册为其重定向地址，然后输入其客户端 ID（和密钥）。</value>
+  </data>
+  <data name="Mcp_RegistrationRefused" xml:space="preserve">
+    <value>{0} 未自动注册 vocabula（{1}）。许多服务只允许其已知的应用这样做：请在该服务的开发者控制台中创建您自己的应用，将 {2} 注册为其重定向地址，然后输入其客户端 ID（和密钥）。</value>
+  </data>
+  <data name="Mcp_TokenServiceUnreachable" xml:space="preserve">
+    <value>无法连接到登录服务：{0}</value>
+  </data>
+  <data name="Mcp_TokenRefused" xml:space="preserve">
+    <value>登录服务拒绝了令牌请求：{0}。</value>
+  </data>
+  <data name="Mcp_TokenRefusedDescribed" xml:space="preserve">
+    <value>登录服务拒绝了令牌请求：{0}（{1}）。</value>
+  </data>
+  <data name="Mcp_SignInNeeded" xml:space="preserve">
+    <value>{0} 需要您登录：“设置 › 助手 › MCP 服务器 › {0} › 登录”。</value>
+  </data>
+  <data name="Mcp_SignInAsked" xml:space="preserve">
+    <value>{0} 要求登录。如果它通过浏览器登录，请在“设置 › 助手 › MCP 服务器”中为其勾选“使用浏览器登录”，然后按“登录”。否则请添加 Authorization 标头。</value>
+  </data>
+  <data name="Mcp_PortInUse" xml:space="preserve">
+    <value>此计算机上的端口 {0} 已被占用（{1}），因此浏览器无法返回。请选择其他回调地址，并在应用中注册它。</value>
+  </data>
+  <data name="Mcp_PortNotOpened" xml:space="preserve">
+    <value>无法在此计算机上为登录打开端口 {0}。</value>
+  </data>
+  <data name="Mcp_PageTitle" xml:space="preserve">
+    <value>vocabula 登录</value>
+  </data>
+  <data name="Mcp_PageSignedIn" xml:space="preserve">
+    <value>已登录</value>
+  </data>
+  <data name="Mcp_PageNotCompleted" xml:space="preserve">
+    <value>登录未完成</value>
+  </data>
+  <data name="Mcp_PageServiceSaid" xml:space="preserve">
+    <value>服务返回：{0}。您可以关闭此标签页并返回 vocabula。</value>
+  </data>
+  <data name="Mcp_PageReturn" xml:space="preserve">
+    <value>您可以关闭此标签页并返回 vocabula。</value>
+  </data>
+  <data name="Mcp_PageNotFound" xml:space="preserve">
+    <value>未找到。</value>
+  </data>
+  <data name="Mcp_KindWebAddress" xml:space="preserve">
+    <value>网址</value>
+  </data>
+  <data name="Mcp_KindRunsHere" xml:space="preserve">
+    <value>在本机运行（{0}）</value>
+  </data>
+  <data name="Mcp_KindNone" xml:space="preserve">
+    <value>无连接信息</value>
+  </data>
+  <data name="Mcp_RegistryAnswered" xml:space="preserve">
+    <value>MCP Registry 返回了 {0} {1}。</value>
+  </data>
+  <data name="Mcp_OwnAddressTitle" xml:space="preserve">
+    <value>{0}（其自有地址）</value>
+  </data>
+  <data name="Mcp_OwnAddressDescription" xml:space="preserve">
+    <value>在 {0}（该公司自有的 MCP 地址）找到。未列在 MCP Registry 中。</value>
+  </data>
+  <data name="Mcp_NoName" xml:space="preserve">
+    <value>（无名称）</value>
+  </data>
+  <data name="Mcp_SourceOwnAddress" xml:space="preserve">
+    <value>在该公司自有的 MCP 地址找到</value>
+  </data>
+  <data name="Mcp_SourceRegistry" xml:space="preserve">
+    <value>MCP Registry：{0}</value>
+  </data>
+  <data name="Mcp_SourceAddress" xml:space="preserve">
+    <value>您提供的地址</value>
+  </data>
+  <data name="Mcp_SourcePasted" xml:space="preserve">
+    <value>您粘贴的配置</value>
+  </data>
+  <data name="Mcp_HelpAddressPart" xml:space="preserve">
+    <value>服务器地址的一部分。</value>
+  </data>
+  <data name="Mcp_AccessTokenLabel" xml:space="preserve">
+    <value>访问令牌</value>
+  </data>
+  <data name="Mcp_HelpTokenGiven" xml:space="preserve">
+    <value>服务提供给您的令牌。</value>
+  </data>
+  <data name="Mcp_HelpPasteToken" xml:space="preserve">
+    <value>只需粘贴令牌本身：前面会自动加上“Bearer”。</value>
+  </data>
+  <data name="Mcp_HelpHeaderValue" xml:space="preserve">
+    <value>{0} 标头的值。</value>
+  </data>
+  <data name="Mcp_HelpGoesIntoHeader" xml:space="preserve">
+    <value>填入 {0} 标头。</value>
+  </data>
+  <data name="Mcp_HelpArgument" xml:space="preserve">
+    <value>启动程序时使用的值。</value>
+  </data>
+  <data name="Mcp_HelpGoesIntoSetting" xml:space="preserve">
+    <value>填入 {0} 设置。</value>
+  </data>
+  <data name="Mcp_HelpGoesInto" xml:space="preserve">
+    <value>填入 {0}。</value>
+  </data>
+  <data name="Mcp_NoteConnectsHttp" xml:space="preserve">
+    <value>通过网络连接到 {0}（Streamable HTTP）。</value>
+  </data>
+  <data name="Mcp_NoteConnectsWeb" xml:space="preserve">
+    <value>通过网络连接到 {0}。</value>
+  </data>
+  <data name="Mcp_NoteNotStdio" xml:space="preserve">
+    <value>此软件包通过 {0} 提供服务。vocabula 会将其作为程序启动并直接与其通信，这可能无法正常工作。请查看其文档。</value>
+  </data>
+  <data name="Mcp_NoteSseOnly" xml:space="preserve">
+    <value>此服务器仅提供旧版 SSE 连接（{0}），vocabula 不支持该连接。请在其文档中查找 Streamable HTTP 地址：通常是以 /mcp 而不是 /sse 结尾的同一地址。</value>
+  </data>
+  <data name="Mcp_NoteNoDetails" xml:space="preserve">
+    <value>注册表未提供此服务器的地址或软件包。请参阅其文档。</value>
+  </data>
+  <data name="Mcp_NoteRunsHere" xml:space="preserve">
+    <value>在此计算机上运行：{0}。</value>
+  </data>
+  <data name="Mcp_NoteInstalled" xml:space="preserve">
+    <value>此计算机上已安装 {0}。</value>
+  </data>
+  <data name="Mcp_NoteNotInstalled" xml:space="preserve">
+    <value>此计算机上未安装 {0}。请先安装 {1}，然后重新启动 vocabula。</value>
+  </data>
+  <data name="Mcp_GetNode" xml:space="preserve">
+    <value>Node.js（nodejs.org，LTS 安装程序）</value>
+  </data>
+  <data name="Mcp_GetUv" xml:space="preserve">
+    <value>uv（docs.astral.sh/uv，一条 PowerShell 命令）</value>
+  </data>
+  <data name="Mcp_GetDocker" xml:space="preserve">
+    <value>Docker Desktop（docker.com）</value>
+  </data>
+  <data name="Mcp_GetDotnet" xml:space="preserve">
+    <value>.NET 10 SDK（dot.net）</value>
+  </data>
+  <data name="Mcp_GetPython" xml:space="preserve">
+    <value>Python（python.org）</value>
+  </data>
+  <data name="Mcp_NoteManyServers" xml:space="preserve">
+    <value>该配置包含 {0} 个服务器。这是第一个：{1}。要添加全部服务器，请使用“设置 › 助手 › MCP 服务器”中的“导入…”。</value>
+  </data>
+  <data name="Mcp_NoteOpen" xml:space="preserve">
+    <value>该地址无需登录即已响应。</value>
+  </data>
+  <data name="Mcp_NoteBrowserSignIn" xml:space="preserve">
+    <value>它通过浏览器登录（{0}）。填写设置后，按“登录”并在浏览器中批准 vocabula。</value>
+  </data>
+  <data name="Mcp_ItsSignInService" xml:space="preserve">
+    <value>其登录服务</value>
+  </data>
+  <data name="Mcp_NoteOwnApp" xml:space="preserve">
+    <value>其登录服务不会自动注册应用，因此您需要在那里拥有自己的应用。请在该服务的开发者设置中创建一个应用，将下方显示的回调地址添加为其重定向地址，然后输入其客户端 ID（和密钥）。</value>
+  </data>
+  <data name="Mcp_NoteAutoRegister" xml:space="preserve">
+    <value>其登录服务可以自动注册 vocabula。如果“登录”提示无法注册（有些服务只允许其已知的应用），请在那里创建您自己的应用，并在“客户端 ID”和“客户端密钥”框中输入其客户端 ID 和密钥。</value>
+  </data>
+  <data name="Mcp_NoteDropbox" xml:space="preserve">
+    <value>Dropbox 只有在收到请求时才会保持登录（token_access_type=offline）。vocabula 会发出该请求。</value>
+  </data>
+  <data name="Mcp_NoteTokenInstead" xml:space="preserve">
+    <value>它也可以通过浏览器登录。此设置改用下面的令牌。</value>
+  </data>
+  <data name="Mcp_NoteNeedsToken" xml:space="preserve">
+    <value>它要求提供密钥或令牌。请在该服务的账户或开发者设置中创建一个，然后在下方输入。</value>
+  </data>
+  <data name="Mcp_ClientIdLabel" xml:space="preserve">
+    <value>您的应用的客户端 ID</value>
+  </data>
+  <data name="Mcp_ClientIdHelp" xml:space="preserve">
+    <value>来自您在该服务的开发者设置中创建的应用。</value>
+  </data>
+  <data name="Mcp_ClientSecretLabel" xml:space="preserve">
+    <value>您的应用的客户端密钥</value>
+  </data>
+  <data name="Mcp_ClientSecretHelp" xml:space="preserve">
+    <value>如果应用没有密钥，请留空。</value>
+  </data>
+  <data name="Mcp_TokenOrKeyLabel" xml:space="preserve">
+    <value>访问令牌或 API 密钥</value>
+  </data>
+  <data name="Mcp_TokenOrKeyHelp" xml:space="preserve">
+    <value>以 Authorization: Bearer &lt;token&gt; 的形式发送。如果该服务的文档指定了其他标头，请在填写设置后到“设置 › 助手 › MCP 服务器”中更改。</value>
+  </data>
+  <data name="Mcp_NoteNotMcp" xml:space="preserve">
+    <value>该地址未以 MCP 服务器的方式响应：{0}它可能是文档页面，而不是服务器的地址。</value>
+  </data>
+  <data name="Mcp_NoteUnreachable" xml:space="preserve">
+    <value>无法访问该地址：{0}</value>
+  </data>
+  <data name="Mcp_ProbeEventStream" xml:space="preserve">
+    <value>它以事件流的方式响应。</value>
+  </data>
+  <data name="Mcp_ProbeInitialise" xml:space="preserve">
+    <value>它响应了 MCP 初始化请求。</value>
+  </data>
+  <data name="Mcp_ProbeWebPage" xml:space="preserve">
+    <value>它以网页的方式响应。</value>
+  </data>
+  <data name="Mcp_ProbeAnsweredWith" xml:space="preserve">
+    <value>它返回了 {0}，内容类型为 {1}。</value>
+  </data>
+  <data name="Mcp_ProbeBrowser" xml:space="preserve">
+    <value>它要求通过浏览器登录。</value>
+  </data>
+  <data name="Mcp_ProbeAnswered" xml:space="preserve">
+    <value>它返回了 {0} {1}。</value>
+  </data>
+  <data name="Mcp_ProbeAnsweredMcp" xml:space="preserve">
+    <value>它对 MCP 请求返回了 {0} {1}。</value>
+  </data>
+  <data name="McpHelp_Title" xml:space="preserve">
+    <value>MCP 向导</value>
+  </data>
+  <data name="McpHelp_Intro" xml:space="preserve">
+    <value>请告诉我要添加哪个 MCP 服务器。我会在 MCP Registry 中查找它，检查它的登录方式，说明在该产品中要做什么，询问所需的信息，然后为您填写设置。</value>
+  </data>
+  <data name="McpHelp_QueryName" xml:space="preserve">
+    <value>服务器名称、地址或配置</value>
+  </data>
+  <data name="McpHelp_QueryHint" xml:space="preserve">
+    <value>名称（Canva、GitHub、Atlassian、Notion...）、服务器的网址、其文档页面，或其说明中的配置片段（含“mcpServers”的部分）。</value>
+  </data>
+  <data name="McpHelp_LookUp" xml:space="preserve">
+    <value>查找</value>
+  </data>
+  <data name="McpHelp_Fill" xml:space="preserve">
+    <value>填写设置</value>
+  </data>
+  <data name="McpHelp_AskTitle" xml:space="preserve">
+    <value>向向导提问</value>
+  </data>
+  <data name="McpHelp_AskHint" xml:space="preserve">
+    <value>步骤中不清楚的地方，或未按描述生效的步骤。</value>
+  </data>
+  <data name="McpHelp_SuggestSimpler" xml:space="preserve">
+    <value>请更简单地解释这些步骤</value>
+  </data>
+  <data name="McpHelp_SuggestWhere" xml:space="preserve">
+    <value>我在哪里找到需要输入的内容？</value>
+  </data>
+  <data name="McpHelp_SuggestSignIn" xml:space="preserve">
+    <value>如果登录不成功怎么办？</value>
+  </data>
+  <data name="McpHelp_Ask" xml:space="preserve">
+    <value>提问</value>
+  </data>
+  <data name="McpHelp_EnterTip" xml:space="preserve">
+    <value>按 Enter 提问；按 Shift+Enter 换行</value>
+  </data>
+  <data name="McpHelp_FollowUpName" xml:space="preserve">
+    <value>关于步骤的问题</value>
+  </data>
+  <data name="McpHelp_WhichOne" xml:space="preserve">
+    <value>您指的是哪一个？</value>
+  </data>
+  <data name="McpHelp_Copy" xml:space="preserve">
+    <value>复制说明</value>
+  </data>
+  <data name="McpHelp_CopyTip" xml:space="preserve">
+    <value>复制带格式的说明、步骤以及您的问题和回答，以便粘贴到电子邮件或文档中</value>
+  </data>
+  <data name="McpHelp_Instructions" xml:space="preserve">
+    <value>说明</value>
+  </data>
+  <data name="McpHelp_PleaseWait" xml:space="preserve">
+    <value>请稍候，我正在处理。这可能需要一分钟。</value>
+  </data>
+  <data name="McpHelp_TypeFirst" xml:space="preserve">
+    <value>请先输入服务器的名称、地址或配置。</value>
+  </data>
+  <data name="McpHelp_LookingUp" xml:space="preserve">
+    <value>正在查找 {0}…</value>
+  </data>
+  <data name="McpHelp_BadConfig" xml:space="preserve">
+    <value>无法读取该配置：请粘贴完整的“mcpServers”部分，包括大括号。</value>
+  </data>
+  <data name="McpHelp_CheckingSignIn" xml:space="preserve">
+    <value>正在检查 {0} 的登录方式…</value>
+  </data>
+  <data name="McpHelp_Checking" xml:space="preserve">
+    <value>正在检查 {0}…</value>
+  </data>
+  <data name="McpHelp_Reading" xml:space="preserve">
+    <value>正在读取 {0}…</value>
+  </data>
+  <data name="McpHelp_LookingUpRegistry" xml:space="preserve">
+    <value>正在 MCP Registry 中查找“{0}”…</value>
+  </data>
+  <data name="McpHelp_RegistryUnreachable" xml:space="preserve">
+    <value>无法连接 MCP Registry（{0}）。</value>
+  </data>
+  <data name="McpHelp_Matches" xml:space="preserve">
+    <value>MCP Registry 中有 {0} 个服务器匹配。已选择最接近的一个；如果不是您要的，请另选。</value>
+  </data>
+  <data name="McpHelp_KindWeb" xml:space="preserve">
+    <value>网址</value>
+  </data>
+  <data name="McpHelp_KindPackage" xml:space="preserve">
+    <value>在本机运行（{0}）</value>
+  </data>
+  <data name="McpHelp_KindNone" xml:space="preserve">
+    <value>无连接信息</value>
+  </data>
+  <data name="McpHelp_GettingReady" xml:space="preserve">
+    <value>正在准备 {0}…</value>
+  </data>
+  <data name="McpHelp_NotPublisher" xml:space="preserve">
+    <value>由 {0} 发布，而非 {1} 本身：您的 {1} 数据会经过他们的服务，请确认您信任他们。如有 {1} 发布的条目，请改选它。</value>
+  </data>
+  <data name="McpHelp_ReadingDocs" xml:space="preserve">
+    <value>正在读取其文档…</value>
+  </data>
+  <data name="McpHelp_NotFound" xml:space="preserve">
+    <value>我在 MCP Registry 中找不到此服务器。请提供其 MCP 服务器地址（通常以 /mcp 结尾），或粘贴其说明中的配置。在“设置 › 助手”中设置 AI 模型后，我还可以为您阅读其文档。</value>
+  </data>
+  <data name="McpHelp_NotFoundAtAddress" xml:space="preserve">
+    <value>我在 MCP Registry 和该地址都找不到此服务器。请提供其 MCP 服务器地址（通常以 /mcp 结尾），或粘贴其说明中的配置。在“设置 › 助手”中设置 AI 模型后，我还可以为您阅读其文档。</value>
+  </data>
+  <data name="McpHelp_FindingOut" xml:space="preserve">
+    <value>正在尽可能了解它…</value>
+  </data>
+  <data name="McpHelp_ModelNamedAddress" xml:space="preserve">
+    <value>AI 模型给出了此地址，它作为 MCP 服务器作出了响应。</value>
+  </data>
+  <data name="McpHelp_SuggestedDidntAnswer" xml:space="preserve">
+    <value>AI 模型建议的地址 {0} 没有作为 MCP 服务器响应：{1}</value>
+  </data>
+  <data name="McpHelp_SuggestedSource" xml:space="preserve">
+    <value>由 AI 模型建议；请对照文档核实</value>
+  </data>
+  <data name="McpHelp_RunsHere" xml:space="preserve">
+    <value>在本机运行：{0}。</value>
+  </data>
+  <data name="McpHelp_NoAddress" xml:space="preserve">
+    <value>我找不到作为 MCP 服务器响应的地址。请在上方提供地址或配置片段。</value>
+  </data>
+  <data name="McpHelp_SetUpModel" xml:space="preserve">
+    <value>在“设置 › 助手”中设置 AI 模型后，我还会逐步说明在该产品中要做什么。</value>
+  </data>
+  <data name="McpHelp_AnswerThenFill" xml:space="preserve">
+    <value>请回答下面的问题，然后按“填写设置”。</value>
+  </data>
+  <data name="McpHelp_PressFill" xml:space="preserve">
+    <value>准备好后，请按“填写设置”。</value>
+  </data>
+  <data name="McpHelp_WritingSteps" xml:space="preserve">
+    <value>正在为您编写步骤…</value>
+  </data>
+  <data name="McpHelp_WritingStepsBody" xml:space="preserve">
+    <value>正在编写，稍后会显示在这里。</value>
+  </data>
+  <data name="McpHelp_Callback" xml:space="preserve">
+    <value>回调地址（如需自己的应用，请在其中注册此地址）：{0}</value>
+  </data>
+  <data name="McpHelp_WhatToDo" xml:space="preserve">
+    <value>要做什么</value>
+  </data>
+  <data name="McpHelp_CopyHeading" xml:space="preserve">
+    <value>在 vocabula 中设置 {0}</value>
+  </data>
+  <data name="McpHelp_CopyHeadingNoName" xml:space="preserve">
+    <value>在 vocabula 中设置 MCP 服务器</value>
+  </data>
+  <data name="McpHelp_CopyQuestion" xml:space="preserve">
+    <value>问题：</value>
+  </data>
+  <data name="McpHelp_ClipboardBusy" xml:space="preserve">
+    <value>另一个程序正在使用剪贴板。请稍后再试。</value>
+  </data>
+  <data name="McpHelp_Copied" xml:space="preserve">
+    <value>已复制说明。请将其粘贴到电子邮件或文档中。</value>
+  </data>
+  <data name="McpHelp_AnswerName" xml:space="preserve">
+    <value>向导的回答</value>
+  </data>
+  <data name="McpHelp_DetailsToEnter" xml:space="preserve">
+    <value>要输入的信息</value>
+  </data>
+  <data name="McpHelp_Optional" xml:space="preserve">
+    <value>{0}（可选）</value>
+  </data>
+  <data name="McpHelp_HelpEncrypted" xml:space="preserve">
+    <value>{0} 加密保存。</value>
+  </data>
+  <data name="McpHelp_OutOfRoom" xml:space="preserve">
+    <value>AI 模型在回答前用尽了长度。请在“设置 › 助手”中调高最长回答，或在下方再问一次。</value>
+  </data>
+  <data name="McpHelp_NoAnswer" xml:space="preserve">
+    <value>AI 模型没有回答。请在下方再问一次。</value>
+  </data>
+  <data name="McpHelp_ModelFailed" xml:space="preserve">
+    <value>无法向 AI 模型提问：{0}</value>
+  </data>
+  <data name="McpHelp_ModelFailedNotes" xml:space="preserve">
+    <value>无法向 AI 模型提问。上面的说明仍然适用。</value>
+  </data>
+  <data name="McpHelp_ThinkingAbout" xml:space="preserve">
+    <value>正在思考您的问题…</value>
+  </data>
+  <data name="McpHelp_StillNeeded" xml:space="preserve">
+    <value>仍需填写：{0}。</value>
+  </data>
 </root>

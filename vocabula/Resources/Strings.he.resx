@@ -4675,4 +4675,829 @@
   <data name="Ex_NothingToRead" xml:space="preserve">
     <value>אין מה לקרוא: אין במקורות טקסט בשפת המקור, או שהקבצים שלהם אינם במחשב הזה.</value>
   </data>
+  <data name="Asst_Tool_FindTools" xml:space="preserve">
+    <value>חיפוש כלים</value>
+  </data>
+  <data name="Asst_Desc_FindTools" xml:space="preserve">
+    <value>חיפוש כלים של שרתי MCP שמתאימים ל-"{0}".</value>
+  </data>
+  <data name="Asst_FindToolsNone" xml:space="preserve">
+    <value>אין התאמות</value>
+  </data>
+  <data name="Asst_FindToolsFound" xml:space="preserve">
+    <value>נמצאו {0} כלים</value>
+  </data>
+  <data name="Asst_Desc_McpTool" xml:space="preserve">
+    <value>שימוש ב-{0} ב-{1}.</value>
+  </data>
+  <data name="Asst_Desc_McpToolDestructive" xml:space="preserve">
+    <value>שימוש ב-{0} ב-{1}. לפי השרת, הפעולה עלולה למחוק או לדרוס.</value>
+  </data>
+  <data name="Asst_McpSummary" xml:space="preserve">
+    <value>{0} מתוך {1} שרתי MCP ({2} כלים)</value>
+  </data>
+  <data name="Asst_McpFailed" xml:space="preserve">
+    <value>{0} נכשל</value>
+  </data>
+  <data name="Asst_McpRefuseSelf" xml:space="preserve">
+    <value>זהו שרת ה-MCP של vocabula עצמו: העוזר היה קורא לעצמו.</value>
+  </data>
+  <data name="McpSrv_NotConnected" xml:space="preserve">
+    <value>לא מחובר.</value>
+  </data>
+  <data name="McpSrv_ServerError" xml:space="preserve">
+    <value>השרת דיווח על שגיאה.</value>
+  </data>
+  <data name="McpSrv_NoAnswer" xml:space="preserve">
+    <value>{0} לא קיבל תשובה בתוך {1} שניות.</value>
+  </data>
+  <data name="McpSrv_NoCommand" xml:space="preserve">
+    <value>לא הוגדרה פקודה לשרת הזה.</value>
+  </data>
+  <data name="McpSrv_DidNotStart" xml:space="preserve">
+    <value>{0} לא הופעל.</value>
+  </data>
+  <data name="McpSrv_CouldNotStart" xml:space="preserve">
+    <value>לא ניתן להפעיל את {0}: {1}. בדוק את הפקודה, או ציין את הנתיב המלא שלה.</value>
+  </data>
+  <data name="McpSrv_Stopped" xml:space="preserve">
+    <value>השרת נעצר (קוד יציאה {0}).</value>
+  </data>
+  <data name="McpSrv_LastMessages" xml:space="preserve">
+    <value>{0} ההודעות האחרונות שלו: {1}</value>
+  </data>
+  <data name="McpSrv_NotRunning" xml:space="preserve">
+    <value>השרת אינו פועל.</value>
+  </data>
+  <data name="McpSrv_InputClosed" xml:space="preserve">
+    <value>השרת סגר את הקלט שלו: {0}</value>
+  </data>
+  <data name="McpSrv_BadAddress" xml:space="preserve">
+    <value>כתובת השרת חייבת להתחיל ב-https:// (או http:// עבור המחשב הזה).</value>
+  </data>
+  <data name="McpSrv_SessionEnded" xml:space="preserve">
+    <value>השרת סיים את ההפעלה. התחבר שוב.</value>
+  </data>
+  <data name="McpSrv_NeedsToken" xml:space="preserve">
+    <value>השרת צריך אסימון כניסה: הוסף כותרת Authorization.</value>
+  </data>
+  <data name="McpSrv_Answered" xml:space="preserve">
+    <value>השרת השיב {0} {1}. {2}</value>
+  </data>
+  <data name="McpSrv_HostPort" xml:space="preserve">
+    <value>{0} (יציאה {1})</value>
+  </data>
+  <data name="McpSrv_NoAnswerIn" xml:space="preserve">
+    <value>{0} לא ענה בתוך {1} שניות. ייתכן שהשרת מקבל חיבורים רק מרשתות מסוימות: בדוק את הכתובת, או פנה למנהל שלו.</value>
+  </data>
+  <data name="McpSrv_HostNotFound" xml:space="preserve">
+    <value>{0} לא נמצא. בדוק את הכתובת.</value>
+  </data>
+  <data name="McpSrv_Refused" xml:space="preserve">
+    <value>{0} דחה את החיבור. בדוק את הכתובת ושהשרת פועל.</value>
+  </data>
+  <data name="McpSrv_Unreachable" xml:space="preserve">
+    <value>לא ניתן להגיע אל {0}: {1}</value>
+  </data>
+  <data name="McpSrv_StatusConnected" xml:space="preserve">
+    <value>מחובר, {0} כלים</value>
+  </data>
+  <data name="McpSrv_StatusConnecting" xml:space="preserve">
+    <value>מתחבר…</value>
+  </data>
+  <data name="McpSrv_StatusFailed" xml:space="preserve">
+    <value>נכשל: {0}</value>
+  </data>
+  <data name="McpSrv_StatusNotConnected" xml:space="preserve">
+    <value>לא מחובר</value>
+  </data>
+  <data name="McpSrv_StatusOff" xml:space="preserve">
+    <value>כבוי</value>
+  </data>
+  <data name="McpSrv_ServerDescription" xml:space="preserve">
+    <value>{0} · פרוטוקול {1}</value>
+  </data>
+  <data name="McpSrv_Cancelled" xml:space="preserve">
+    <value>בוטל.</value>
+  </data>
+  <data name="McpSrv_SwitchedOff" xml:space="preserve">
+    <value>השרת הזה כבוי בהגדרות › עוזר › שרתי MCP.</value>
+  </data>
+  <data name="McpSrv_NotConnectedName" xml:space="preserve">
+    <value>{0} אינו מחובר: {1}</value>
+  </data>
+  <data name="McpSrv_TestOk" xml:space="preserve">
+    <value>מחובר ל-{0} (פרוטוקול {1}): {2} כלים.</value>
+  </data>
+  <data name="McpOpt_Title" xml:space="preserve">
+    <value>שרתי MCP</value>
+  </data>
+  <data name="McpOpt_Intro" xml:space="preserve">
+    <value>שרתי MCP נותנים לעוזר כלים מעבר לכלים של vocabula, כגון תרגום מכונה, מילונים או Trados. שרת הוא תוכנית במחשב הזה (פקודה) או שירות בכתובת אינטרנט.</value>
+  </data>
+  <data name="McpOpt_Servers" xml:space="preserve">
+    <value>שרתים</value>
+  </data>
+  <data name="McpOpt_Helper" xml:space="preserve">
+    <value>אשף MCP…</value>
+  </data>
+  <data name="McpOpt_HelperTip" xml:space="preserve">
+    <value>חיפוש שרת והגדרתו שלב אחר שלב</value>
+  </data>
+  <data name="McpOpt_Add" xml:space="preserve">
+    <value>הוספה</value>
+  </data>
+  <data name="McpOpt_NewServer" xml:space="preserve">
+    <value>שרת חדש</value>
+  </data>
+  <data name="McpOpt_Import" xml:space="preserve">
+    <value>ייבוא…</value>
+  </data>
+  <data name="McpOpt_Remove" xml:space="preserve">
+    <value>הסרה</value>
+  </data>
+  <data name="McpOpt_ImportHint" xml:space="preserve">
+    <value>ייבוא קורא את השרתים שהוגדרו עבור Claude Desktop, Claude Code, Cursor או VS Code (רשימת mcpServers שלהם).</value>
+  </data>
+  <data name="McpOpt_Name" xml:space="preserve">
+    <value>שם</value>
+  </data>
+  <data name="McpOpt_Enabled" xml:space="preserve">
+    <value>מופעל: התחברות והצעת הכלים שלו</value>
+  </data>
+  <data name="McpOpt_ConnectsBy" xml:space="preserve">
+    <value>אופן החיבור</value>
+  </data>
+  <data name="McpOpt_TransportStdio" xml:space="preserve">
+    <value>פקודה במחשב הזה (stdio)</value>
+  </data>
+  <data name="McpOpt_TransportHttp" xml:space="preserve">
+    <value>כתובת אינטרנט (Streamable HTTP)</value>
+  </data>
+  <data name="McpOpt_Command" xml:space="preserve">
+    <value>פקודה</value>
+  </data>
+  <data name="McpOpt_CommandHint" xml:space="preserve">
+    <value>לדוגמה npx, uvx, node, python, או הנתיב המלא של תוכנית.</value>
+  </data>
+  <data name="McpOpt_Arguments" xml:space="preserve">
+    <value>ארגומנטים</value>
+  </data>
+  <data name="McpOpt_ArgumentsHint" xml:space="preserve">
+    <value>אחד בכל שורה, לדוגמה -y ושם החבילה.</value>
+  </data>
+  <data name="McpOpt_Folder" xml:space="preserve">
+    <value>התחלה בתיקייה</value>
+  </data>
+  <data name="McpOpt_Environment" xml:space="preserve">
+    <value>סביבה</value>
+  </data>
+  <data name="McpOpt_EnvironmentHint" xml:space="preserve">
+    <value>NAME=value, אחד בכל שורה, עבור מפתחות שהשרת צריך. הערכים נשמרים מוצפנים.</value>
+  </data>
+  <data name="McpOpt_Address" xml:space="preserve">
+    <value>כתובת</value>
+  </data>
+  <data name="McpOpt_AddressHint" xml:space="preserve">
+    <value>https://… (או http://localhost עבור המחשב הזה).</value>
+  </data>
+  <data name="McpOpt_HeaderSignIn" xml:space="preserve">
+    <value>כניסה באמצעות כותרת</value>
+  </data>
+  <data name="McpOpt_HeaderSignInHint" xml:space="preserve">
+    <value>לשרתים שמקבלים מפתח: יוצר את כותרת Authorization משם משתמש ואסימון (Basic) או מאסימון (Bearer). או הקלד את הכותרת למטה.</value>
+  </data>
+  <data name="McpOpt_Basic" xml:space="preserve">
+    <value>Basic: שם משתמש ואסימון</value>
+  </data>
+  <data name="McpOpt_Bearer" xml:space="preserve">
+    <value>Bearer: אסימון</value>
+  </data>
+  <data name="McpOpt_UserName" xml:space="preserve">
+    <value>שם משתמש</value>
+  </data>
+  <data name="McpOpt_Token" xml:space="preserve">
+    <value>אסימון או סיסמה</value>
+  </data>
+  <data name="McpOpt_SetHeader" xml:space="preserve">
+    <value>הגדרת כותרת</value>
+  </data>
+  <data name="McpOpt_TypeUserAndToken" xml:space="preserve">
+    <value>הקלד את שם המשתמש ואת האסימון.</value>
+  </data>
+  <data name="McpOpt_TypeToken" xml:space="preserve">
+    <value>הקלד את האסימון.</value>
+  </data>
+  <data name="McpOpt_HeaderSet" xml:space="preserve">
+    <value>כותרת Authorization הוגדרה. בדוק את החיבור כדי לנסות אותה.</value>
+  </data>
+  <data name="McpOpt_Headers" xml:space="preserve">
+    <value>כותרות</value>
+  </data>
+  <data name="McpOpt_HeadersHint" xml:space="preserve">
+    <value>Name: value, אחד בכל שורה. הערכים נשמרים מוצפנים.</value>
+  </data>
+  <data name="McpOpt_Timeout" xml:space="preserve">
+    <value>המתנה לתשובות</value>
+  </data>
+  <data name="McpOpt_TimeoutHint" xml:space="preserve">
+    <value>שניות.</value>
+  </data>
+  <data name="McpOpt_NewTools" xml:space="preserve">
+    <value>הכלים שלו</value>
+  </data>
+  <data name="McpOpt_NewToolsHint" xml:space="preserve">
+    <value>אפשר: שימוש חופשי. שאל קודם: אתה מאשר כל שימוש. כבוי: לא מוצע למודל הבינה המלאכותית. הבחירה של כל כלי למטה קודמת.</value>
+  </data>
+  <data name="McpOpt_AllowReadOnly" xml:space="preserve">
+    <value>אפשר בלי לשאול כלים שהשרת מסמן כקריאה בלבד</value>
+  </data>
+  <data name="McpOpt_Test" xml:space="preserve">
+    <value>בדיקת החיבור</value>
+  </data>
+  <data name="McpOpt_AllowAll" xml:space="preserve">
+    <value>אפשר הכול</value>
+  </data>
+  <data name="McpOpt_AskAll" xml:space="preserve">
+    <value>שאל על הכול</value>
+  </data>
+  <data name="McpOpt_Tools" xml:space="preserve">
+    <value>כלים</value>
+  </data>
+  <data name="McpOpt_ToolsHint" xml:space="preserve">
+    <value>בדוק את החיבור כדי להציג את הכלים של השרת ולבחור לכל אחד אם הוא מאופשר, שואל או כבוי.</value>
+  </data>
+  <data name="McpOpt_NoTools" xml:space="preserve">
+    <value>השרת אינו מציע כלים.</value>
+  </data>
+  <data name="McpOpt_ToolReads" xml:space="preserve">
+    <value>קורא</value>
+  </data>
+  <data name="McpOpt_ToolChanges" xml:space="preserve">
+    <value>משנה</value>
+  </data>
+  <data name="McpOpt_ToolDeletes" xml:space="preserve">
+    <value>מוחק</value>
+  </data>
+  <data name="McpOpt_PolicyFor" xml:space="preserve">
+    <value>מדיניות עבור {0}</value>
+  </data>
+  <data name="McpOpt_KindStdio" xml:space="preserve">
+    <value>פקודה</value>
+  </data>
+  <data name="McpOpt_KindHttp" xml:space="preserve">
+    <value>כתובת אינטרנט</value>
+  </data>
+  <data name="McpOpt_NotConnectedYet" xml:space="preserve">
+    <value>עדיין לא מחובר (אישור מתחבר)</value>
+  </data>
+  <data name="McpOpt_RemoveAsk" xml:space="preserve">
+    <value>להסיר את {0}?</value>
+  </data>
+  <data name="McpOpt_Filled" xml:space="preserve">
+    <value>מולא על ידי אשף MCP. לחץ על בדיקת החיבור כדי לבדוק; אישור שומר אותו.</value>
+  </data>
+  <data name="McpOpt_FilledSignIn" xml:space="preserve">
+    <value>מולא על ידי אשף MCP. לחץ על כניסה תחת כניסה בדפדפן, ואז על בדיקת החיבור; אישור שומר אותו.</value>
+  </data>
+  <data name="McpOpt_ImportTitle" xml:space="preserve">
+    <value>ייבוא שרתי MCP</value>
+  </data>
+  <data name="McpOpt_ImportFilter" xml:space="preserve">
+    <value>תצורת MCP (*.json)|*.json|כל הקבצים (*.*)|*.*</value>
+  </data>
+  <data name="McpOpt_ImportFailed" xml:space="preserve">
+    <value>לא ניתן לקרוא את הקובץ: {0}</value>
+  </data>
+  <data name="McpOpt_ImportNone" xml:space="preserve">
+    <value>בקובץ אין רשימת mcpServers.</value>
+  </data>
+  <data name="McpOpt_Imported" xml:space="preserve">
+    <value>יובאו {0} מתוך {1} שרתים. שרתים ששמם כבר קיים כאן הושמטו.</value>
+  </data>
+  <data name="McpOpt_Log" xml:space="preserve">
+    <value>יומן פעילות</value>
+  </data>
+  <data name="McpOpt_LogEmpty" xml:space="preserve">
+    <value>עדיין אין כלום.</value>
+  </data>
+  <data name="McpOpt_CopyLog" xml:space="preserve">
+    <value>העתק</value>
+  </data>
+  <data name="McpOpt_OAuth" xml:space="preserve">
+    <value>כניסה בדפדפן (OAuth)</value>
+  </data>
+  <data name="McpOpt_OAuthHint" xml:space="preserve">
+    <value>לשרתים שעונים עם דף כניסה משלהם. אשף MCP מסמן זאת כששרת מבקש.</value>
+  </data>
+  <data name="McpOpt_ClientId" xml:space="preserve">
+    <value>מזהה לקוח</value>
+  </data>
+  <data name="McpOpt_ClientIdHint" xml:space="preserve">
+    <value>המזהה של האפליקציה שלך ממסוף המפתחים של השירות. השאר ריק לרישום אוטומטי, שרק חלק מהשירותים מקבלים.</value>
+  </data>
+  <data name="McpOpt_ClientSecret" xml:space="preserve">
+    <value>סוד לקוח</value>
+  </data>
+  <data name="McpOpt_ClientSecretHint" xml:space="preserve">
+    <value>הסוד של האפליקציה שלך, אם יש לה. נשמר מוצפן.</value>
+  </data>
+  <data name="McpOpt_Callback" xml:space="preserve">
+    <value>כתובת קריאה חוזרת</value>
+  </data>
+  <data name="McpOpt_CopyCallback" xml:space="preserve">
+    <value>העתקת כתובת הקריאה החוזרת</value>
+  </data>
+  <data name="McpOpt_CallbackHint" xml:space="preserve">
+    <value>רשום את הכתובת הזו בדיוק ככתובת ההפניה של האפליקציה שלך. vocabula מאזין לה רק בזמן הכניסה.</value>
+  </data>
+  <data name="McpOpt_Scopes" xml:space="preserve">
+    <value>היקפים</value>
+  </data>
+  <data name="McpOpt_ScopesHint" xml:space="preserve">
+    <value>מופרדים ברווחים. ריק מבקש את מה שהשרת מציין.</value>
+  </data>
+  <data name="McpOpt_Extra" xml:space="preserve">
+    <value>פרמטרים נוספים</value>
+  </data>
+  <data name="McpOpt_ExtraHint" xml:space="preserve">
+    <value>name=value, אחד בכל שורה, מתווספים לכתובת הכניסה (חלק מהשירותים צריכים token_access_type=offline לכניסה מתמשכת).</value>
+  </data>
+  <data name="McpOpt_OAuthResource" xml:space="preserve">
+    <value>ציון השרת בכניסה (הפרמטר resource); נקה רק אם השירות דוחה אותו</value>
+  </data>
+  <data name="McpOpt_SignIn" xml:space="preserve">
+    <value>כניסה</value>
+  </data>
+  <data name="McpOpt_SignOut" xml:space="preserve">
+    <value>יציאה</value>
+  </data>
+  <data name="McpOpt_StopWaiting" xml:space="preserve">
+    <value>הפסקת ההמתנה</value>
+  </data>
+  <data name="McpOpt_Waiting" xml:space="preserve">
+    <value>ממתין לדפדפן: היכנס שם ואפשר את vocabula.</value>
+  </data>
+  <data name="McpOpt_StoppedWaiting" xml:space="preserve">
+    <value>ההמתנה לדפדפן הופסקה.</value>
+  </data>
+  <data name="McpOpt_NotSignedIn" xml:space="preserve">
+    <value>לא בוצעה כניסה.</value>
+  </data>
+  <data name="McpOpt_SignedIn" xml:space="preserve">
+    <value>בוצעה כניסה.</value>
+  </data>
+  <data name="McpOpt_SignedInUntil" xml:space="preserve">
+    <value>בוצעה כניסה; האסימון בתוקף עד {0}.</value>
+  </data>
+  <data name="McpOpt_Renewed" xml:space="preserve">
+    <value>הוא מתחדש מעצמו.</value>
+  </data>
+  <data name="McpOpt_NotRenewed" xml:space="preserve">
+    <value>היכנס שוב כשתוקפו יפוג (אין אסימון רענון).</value>
+  </data>
+  <data name="McpOpt_Scopes2" xml:space="preserve">
+    <value>היקפים: {0}</value>
+  </data>
+  <data name="McpOpt_SignedInTest" xml:space="preserve">
+    <value>בוצעה כניסה. בדיקת החיבור מציגה את הכלים שלו; אישור שומר את הכניסה.</value>
+  </data>
+  <data name="Mcp_SignInUnreachable" xml:space="preserve">
+    <value>לא ניתן היה להגיע אל {0} כדי להתחיל בהתחברות: {1}</value>
+  </data>
+  <data name="Mcp_TypeAddressFirst" xml:space="preserve">
+    <value>הקלד תחילה את כתובת השרת.</value>
+  </data>
+  <data name="Mcp_CallbackNotLocal" xml:space="preserve">
+    <value>כתובת הקריאה החוזרת חייבת להיות במחשב זה ולכלול יציאה, לדוגמה {0}.</value>
+  </data>
+  <data name="Mcp_NoPkce" xml:space="preserve">
+    <value>{0} אינו מציע PKCE עם S256, שנדרש להתחברות MCP.</value>
+  </data>
+  <data name="Mcp_SignInTimedOut" xml:space="preserve">
+    <value>הדפדפן לא חזר תוך {0} דקות. התחבר שוב.</value>
+  </data>
+  <data name="Mcp_SignInRefused" xml:space="preserve">
+    <value>ההתחברות נדחתה: {0}.</value>
+  </data>
+  <data name="Mcp_SignInRefusedDescribed" xml:space="preserve">
+    <value>ההתחברות נדחתה: {0} ({1}).</value>
+  </data>
+  <data name="Mcp_SignInCheckClient" xml:space="preserve">
+    <value>בדוק את מזהה הלקוח, ושכתובת הקריאה החוזרת רשומה באפליקציה בדיוק כפי שהיא מוצגת.</value>
+  </data>
+  <data name="Mcp_StateMismatch" xml:space="preserve">
+    <value>תשובת ההתחברות לא התאימה לבקשה (state), ולכן נדחתה. התחבר שוב.</value>
+  </data>
+  <data name="Mcp_NoCode" xml:space="preserve">
+    <value>בתשובת ההתחברות לא היה קוד הרשאה.</value>
+  </data>
+  <data name="Mcp_NoRegistration" xml:space="preserve">
+    <value>{0} אינו רושם אפליקציות באופן אוטומטי. צור אפליקציה במסוף המפתחים של השירות, רשום את {1} ככתובת ההפניה שלה, והזן את מזהה הלקוח שלה (ואת הסוד).</value>
+  </data>
+  <data name="Mcp_RegistrationRefused" xml:space="preserve">
+    <value>{0} לא רשם את vocabula באופן אוטומטי ({1}). שירותים רבים מאפשרים זאת רק לאפליקציות שהם מכירים: צור אפליקציה משלך במסוף המפתחים של השירות, רשום את {2} ככתובת ההפניה שלה, והזן את מזהה הלקוח שלה (ואת הסוד).</value>
+  </data>
+  <data name="Mcp_TokenServiceUnreachable" xml:space="preserve">
+    <value>לא ניתן היה להגיע אל שירות ההתחברות: {0}</value>
+  </data>
+  <data name="Mcp_TokenRefused" xml:space="preserve">
+    <value>שירות ההתחברות דחה את בקשת האסימון: {0}.</value>
+  </data>
+  <data name="Mcp_TokenRefusedDescribed" xml:space="preserve">
+    <value>שירות ההתחברות דחה את בקשת האסימון: {0} ({1}).</value>
+  </data>
+  <data name="Mcp_SignInNeeded" xml:space="preserve">
+    <value>{0} דורש שתתחבר: הגדרות › עוזר › שרתי MCP › {0} › התחברות.</value>
+  </data>
+  <data name="Mcp_SignInAsked" xml:space="preserve">
+    <value>{0} מבקש התחברות. אם ההתחברות מתבצעת דרך הדפדפן, סמן עבורו "התחברות באמצעות הדפדפן" בהגדרות › עוזר › שרתי MCP ולחץ על התחברות. אחרת, הוסף כותרת Authorization.</value>
+  </data>
+  <data name="Mcp_PortInUse" xml:space="preserve">
+    <value>היציאה {0} במחשב זה בשימוש ({1}), ולכן הדפדפן לא יכול לחזור אליה. בחר כתובת קריאה חוזרת אחרת ורשום אותה באפליקציה.</value>
+  </data>
+  <data name="Mcp_PortNotOpened" xml:space="preserve">
+    <value>לא ניתן היה לפתוח את היציאה {0} במחשב זה לצורך ההתחברות.</value>
+  </data>
+  <data name="Mcp_PageTitle" xml:space="preserve">
+    <value>התחברות ל-vocabula</value>
+  </data>
+  <data name="Mcp_PageSignedIn" xml:space="preserve">
+    <value>התחברת</value>
+  </data>
+  <data name="Mcp_PageNotCompleted" xml:space="preserve">
+    <value>ההתחברות לא הושלמה</value>
+  </data>
+  <data name="Mcp_PageServiceSaid" xml:space="preserve">
+    <value>השירות השיב: {0}. אפשר לסגור את הכרטיסייה הזו ולחזור אל vocabula.</value>
+  </data>
+  <data name="Mcp_PageReturn" xml:space="preserve">
+    <value>אפשר לסגור את הכרטיסייה הזו ולחזור אל vocabula.</value>
+  </data>
+  <data name="Mcp_PageNotFound" xml:space="preserve">
+    <value>לא נמצא.</value>
+  </data>
+  <data name="Mcp_KindWebAddress" xml:space="preserve">
+    <value>כתובת אינטרנט</value>
+  </data>
+  <data name="Mcp_KindRunsHere" xml:space="preserve">
+    <value>פועל כאן ({0})</value>
+  </data>
+  <data name="Mcp_KindNone" xml:space="preserve">
+    <value>אין פרטי חיבור</value>
+  </data>
+  <data name="Mcp_RegistryAnswered" xml:space="preserve">
+    <value>MCP Registry השיב {0} {1}.</value>
+  </data>
+  <data name="Mcp_OwnAddressTitle" xml:space="preserve">
+    <value>{0} (הכתובת שלו)</value>
+  </data>
+  <data name="Mcp_OwnAddressDescription" xml:space="preserve">
+    <value>נמצא בכתובת {0}, כתובת ה-MCP של החברה עצמה. אינו רשום ב-MCP Registry.</value>
+  </data>
+  <data name="Mcp_NoName" xml:space="preserve">
+    <value>(ללא שם)</value>
+  </data>
+  <data name="Mcp_SourceOwnAddress" xml:space="preserve">
+    <value>נמצא בכתובת ה-MCP של החברה עצמה</value>
+  </data>
+  <data name="Mcp_SourceRegistry" xml:space="preserve">
+    <value>MCP Registry: {0}</value>
+  </data>
+  <data name="Mcp_SourceAddress" xml:space="preserve">
+    <value>הכתובת שמסרת</value>
+  </data>
+  <data name="Mcp_SourcePasted" xml:space="preserve">
+    <value>התצורה שהדבקת</value>
+  </data>
+  <data name="Mcp_HelpAddressPart" xml:space="preserve">
+    <value>חלק מכתובת השרת.</value>
+  </data>
+  <data name="Mcp_AccessTokenLabel" xml:space="preserve">
+    <value>אסימון גישה</value>
+  </data>
+  <data name="Mcp_HelpTokenGiven" xml:space="preserve">
+    <value>האסימון שהשירות נותן לך.</value>
+  </data>
+  <data name="Mcp_HelpPasteToken" xml:space="preserve">
+    <value>הדבק רק את האסימון: "Bearer" נוסף לפניו.</value>
+  </data>
+  <data name="Mcp_HelpHeaderValue" xml:space="preserve">
+    <value>הערך של הכותרת {0}.</value>
+  </data>
+  <data name="Mcp_HelpGoesIntoHeader" xml:space="preserve">
+    <value>נכנס לכותרת {0}.</value>
+  </data>
+  <data name="Mcp_HelpArgument" xml:space="preserve">
+    <value>ערך שהתוכנית מופעלת איתו.</value>
+  </data>
+  <data name="Mcp_HelpGoesIntoSetting" xml:space="preserve">
+    <value>נכנס להגדרה {0}.</value>
+  </data>
+  <data name="Mcp_HelpGoesInto" xml:space="preserve">
+    <value>נכנס אל {0}.</value>
+  </data>
+  <data name="Mcp_NoteConnectsHttp" xml:space="preserve">
+    <value>מתחבר אל {0} דרך האינטרנט (Streamable HTTP).</value>
+  </data>
+  <data name="Mcp_NoteConnectsWeb" xml:space="preserve">
+    <value>מתחבר אל {0} דרך האינטרנט.</value>
+  </data>
+  <data name="Mcp_NoteNotStdio" xml:space="preserve">
+    <value>החבילה הזו פועלת דרך {0}. vocabula מפעילה אותה כתוכנית ומתקשרת איתה ישירות, וייתכן שזה לא יעבוד. עיין בתיעוד שלה.</value>
+  </data>
+  <data name="Mcp_NoteSseOnly" xml:space="preserve">
+    <value>השרת הזה מציע רק את חיבור ה-SSE הישן ({0}), ש-vocabula אינה תומכת בו. חפש בתיעוד שלו כתובת Streamable HTTP: לעתים קרובות זו אותה כתובת שמסתיימת ב-/mcp במקום ב-/sse.</value>
+  </data>
+  <data name="Mcp_NoteNoDetails" xml:space="preserve">
+    <value>המרשם אינו מציין כתובת או חבילה עבור השרת הזה. עיין בתיעוד שלו.</value>
+  </data>
+  <data name="Mcp_NoteRunsHere" xml:space="preserve">
+    <value>פועל במחשב זה: {0}.</value>
+  </data>
+  <data name="Mcp_NoteInstalled" xml:space="preserve">
+    <value>{0} מותקן במחשב זה.</value>
+  </data>
+  <data name="Mcp_NoteNotInstalled" xml:space="preserve">
+    <value>{0} אינו מותקן במחשב זה. התקן תחילה את {1}, ואז הפעל מחדש את vocabula.</value>
+  </data>
+  <data name="Mcp_GetNode" xml:space="preserve">
+    <value>Node.js (nodejs.org, תוכנית ההתקנה LTS)</value>
+  </data>
+  <data name="Mcp_GetUv" xml:space="preserve">
+    <value>uv (docs.astral.sh/uv, פקודת PowerShell אחת)</value>
+  </data>
+  <data name="Mcp_GetDocker" xml:space="preserve">
+    <value>Docker Desktop (docker.com)</value>
+  </data>
+  <data name="Mcp_GetDotnet" xml:space="preserve">
+    <value>.NET 10 SDK (dot.net)</value>
+  </data>
+  <data name="Mcp_GetPython" xml:space="preserve">
+    <value>Python (python.org)</value>
+  </data>
+  <data name="Mcp_NoteManyServers" xml:space="preserve">
+    <value>התצורה כוללת {0} שרתים. זה הראשון, {1}. כדי להוסיף את כולם, השתמש בייבוא… בהגדרות › עוזר › שרתי MCP.</value>
+  </data>
+  <data name="Mcp_NoteOpen" xml:space="preserve">
+    <value>הכתובת השיבה ללא התחברות.</value>
+  </data>
+  <data name="Mcp_NoteBrowserSignIn" xml:space="preserve">
+    <value>ההתחברות מתבצעת דרך הדפדפן ({0}). לאחר מילוי ההגדרות, לחץ על התחברות ואשר שם את vocabula.</value>
+  </data>
+  <data name="Mcp_ItsSignInService" xml:space="preserve">
+    <value>שירות ההתחברות שלו</value>
+  </data>
+  <data name="Mcp_NoteOwnApp" xml:space="preserve">
+    <value>שירות ההתחברות שלו אינו רושם אפליקציות באופן אוטומטי, ולכן דרושה לך שם אפליקציה משלך. צור אחת בהגדרות המפתחים של השירות, הוסף את כתובת הקריאה החוזרת המוצגת למטה ככתובת ההפניה שלה, והזן את מזהה הלקוח שלה (ואת הסוד).</value>
+  </data>
+  <data name="Mcp_NoteAutoRegister" xml:space="preserve">
+    <value>שירות ההתחברות שלו יכול לרשום את vocabula באופן אוטומטי. אם התחברות מודיעה שהוא לא יעשה זאת (שירותים מסוימים מאפשרים זאת רק לאפליקציות שהם מכירים), צור שם אפליקציה משלך והזן את מזהה הלקוח והסוד שלה בתיבות מזהה לקוח וסוד לקוח.</value>
+  </data>
+  <data name="Mcp_NoteDropbox" xml:space="preserve">
+    <value>Dropbox שומר על התחברות רק כשמבקשים זאת (token_access_type=offline). vocabula מבקשת זאת.</value>
+  </data>
+  <data name="Mcp_NoteTokenInstead" xml:space="preserve">
+    <value>אפשר להתחבר אליו גם דרך הדפדפן. ההגדרה הזו משתמשת במקום זאת באסימון שלמטה.</value>
+  </data>
+  <data name="Mcp_NoteNeedsToken" xml:space="preserve">
+    <value>הוא מבקש מפתח או אסימון. צור אחד בהגדרות החשבון או המפתחים של השירות, ואז הזן אותו למטה.</value>
+  </data>
+  <data name="Mcp_ClientIdLabel" xml:space="preserve">
+    <value>מזהה הלקוח של האפליקציה שלך</value>
+  </data>
+  <data name="Mcp_ClientIdHelp" xml:space="preserve">
+    <value>מהאפליקציה שיצרת בהגדרות המפתחים של השירות.</value>
+  </data>
+  <data name="Mcp_ClientSecretLabel" xml:space="preserve">
+    <value>סוד הלקוח של האפליקציה שלך</value>
+  </data>
+  <data name="Mcp_ClientSecretHelp" xml:space="preserve">
+    <value>השאר ריק אם אין לאפליקציה סוד.</value>
+  </data>
+  <data name="Mcp_TokenOrKeyLabel" xml:space="preserve">
+    <value>אסימון גישה או מפתח API</value>
+  </data>
+  <data name="Mcp_TokenOrKeyHelp" xml:space="preserve">
+    <value>נשלח בתור Authorization: Bearer &lt;token&gt;. אם התיעוד של השירות מציין כותרת אחרת, שנה אותה בהגדרות › עוזר › שרתי MCP לאחר מילוי ההגדרות.</value>
+  </data>
+  <data name="Mcp_NoteNotMcp" xml:space="preserve">
+    <value>הכתובת לא השיבה כשרת MCP: {0} ייתכן שזה דף תיעוד ולא כתובת השרת.</value>
+  </data>
+  <data name="Mcp_NoteUnreachable" xml:space="preserve">
+    <value>לא ניתן היה להגיע אל הכתובת: {0}</value>
+  </data>
+  <data name="Mcp_ProbeEventStream" xml:space="preserve">
+    <value>הכתובת השיבה בזרם אירועים.</value>
+  </data>
+  <data name="Mcp_ProbeInitialise" xml:space="preserve">
+    <value>הכתובת השיבה לבקשת האתחול של MCP.</value>
+  </data>
+  <data name="Mcp_ProbeWebPage" xml:space="preserve">
+    <value>הכתובת השיבה בדף אינטרנט.</value>
+  </data>
+  <data name="Mcp_ProbeAnsweredWith" xml:space="preserve">
+    <value>הכתובת השיבה {0} עם {1}.</value>
+  </data>
+  <data name="Mcp_ProbeBrowser" xml:space="preserve">
+    <value>הכתובת ביקשה התחברות דרך הדפדפן.</value>
+  </data>
+  <data name="Mcp_ProbeAnswered" xml:space="preserve">
+    <value>הכתובת השיבה {0} {1}.</value>
+  </data>
+  <data name="Mcp_ProbeAnsweredMcp" xml:space="preserve">
+    <value>הכתובת השיבה {0} {1} לבקשת MCP.</value>
+  </data>
+  <data name="McpHelp_Title" xml:space="preserve">
+    <value>אשף MCP</value>
+  </data>
+  <data name="McpHelp_Intro" xml:space="preserve">
+    <value>ספר לי איזה שרת MCP ברצונך להוסיף. אחפש אותו ב-MCP Registry, אבדוק איך הוא מבקש כניסה, אסביר מה לעשות במוצר, אבקש את הפרטים הדרושים ואמלא את ההגדרות עבורך.</value>
+  </data>
+  <data name="McpHelp_QueryName" xml:space="preserve">
+    <value>שם השרת, כתובת או תצורה</value>
+  </data>
+  <data name="McpHelp_QueryHint" xml:space="preserve">
+    <value>שם (Canva, GitHub, Atlassian, Notion...), כתובת האינטרנט של השרת, דף התיעוד שלו או קטע תצורה מההוראות שלו (החלק עם "mcpServers").</value>
+  </data>
+  <data name="McpHelp_LookUp" xml:space="preserve">
+    <value>חיפוש</value>
+  </data>
+  <data name="McpHelp_Fill" xml:space="preserve">
+    <value>מילוי ההגדרות</value>
+  </data>
+  <data name="McpHelp_AskTitle" xml:space="preserve">
+    <value>שאל את המסייע</value>
+  </data>
+  <data name="McpHelp_AskHint" xml:space="preserve">
+    <value>כל דבר לא ברור בשלבים, או שלב שלא עבד כמתואר.</value>
+  </data>
+  <data name="McpHelp_SuggestSimpler" xml:space="preserve">
+    <value>הסבר את השלבים בפשטות רבה יותר</value>
+  </data>
+  <data name="McpHelp_SuggestWhere" xml:space="preserve">
+    <value>איפה אני מוצא את מה שעליי להזין?</value>
+  </data>
+  <data name="McpHelp_SuggestSignIn" xml:space="preserve">
+    <value>מה אם הכניסה לא עובדת?</value>
+  </data>
+  <data name="McpHelp_Ask" xml:space="preserve">
+    <value>שאל</value>
+  </data>
+  <data name="McpHelp_EnterTip" xml:space="preserve">
+    <value>Enter שואל; Shift+Enter מתחיל שורה חדשה</value>
+  </data>
+  <data name="McpHelp_FollowUpName" xml:space="preserve">
+    <value>שאלה על השלבים</value>
+  </data>
+  <data name="McpHelp_WhichOne" xml:space="preserve">
+    <value>לאיזה מהם התכוונת?</value>
+  </data>
+  <data name="McpHelp_Copy" xml:space="preserve">
+    <value>העתקת ההוראות</value>
+  </data>
+  <data name="McpHelp_CopyTip" xml:space="preserve">
+    <value>העתקת ההערות, השלבים והשאלות שלך עם התשובות, מעוצבים, כדי להדביק אותם בדוא"ל או במסמך</value>
+  </data>
+  <data name="McpHelp_Instructions" xml:space="preserve">
+    <value>הוראות</value>
+  </data>
+  <data name="McpHelp_PleaseWait" xml:space="preserve">
+    <value>אנא המתן, אני עובד על זה. זה עשוי להימשך עד דקה.</value>
+  </data>
+  <data name="McpHelp_TypeFirst" xml:space="preserve">
+    <value>הקלד תחילה שם, כתובת או תצורה של שרת.</value>
+  </data>
+  <data name="McpHelp_LookingUp" xml:space="preserve">
+    <value>מחפש את {0}…</value>
+  </data>
+  <data name="McpHelp_BadConfig" xml:space="preserve">
+    <value>לא ניתן היה לקרוא את התצורה: הדבק את כל החלק "mcpServers", כולל הסוגריים המסולסלים.</value>
+  </data>
+  <data name="McpHelp_CheckingSignIn" xml:space="preserve">
+    <value>בודק איך מתבצעת הכניסה ל-{0}…</value>
+  </data>
+  <data name="McpHelp_Checking" xml:space="preserve">
+    <value>בודק את {0}…</value>
+  </data>
+  <data name="McpHelp_Reading" xml:space="preserve">
+    <value>קורא את {0}…</value>
+  </data>
+  <data name="McpHelp_LookingUpRegistry" xml:space="preserve">
+    <value>מחפש את "{0}" ב-MCP Registry…</value>
+  </data>
+  <data name="McpHelp_RegistryUnreachable" xml:space="preserve">
+    <value>לא ניתן היה להגיע ל-MCP Registry ({0}).</value>
+  </data>
+  <data name="McpHelp_Matches" xml:space="preserve">
+    <value>{0} שרתים ב-MCP Registry תואמים. נבחר הקרוב ביותר; בחר אחר אם זה לא הנכון.</value>
+  </data>
+  <data name="McpHelp_KindWeb" xml:space="preserve">
+    <value>כתובת אינטרנט</value>
+  </data>
+  <data name="McpHelp_KindPackage" xml:space="preserve">
+    <value>פועל כאן ({0})</value>
+  </data>
+  <data name="McpHelp_KindNone" xml:space="preserve">
+    <value>אין פרטי חיבור</value>
+  </data>
+  <data name="McpHelp_GettingReady" xml:space="preserve">
+    <value>מכין את {0}…</value>
+  </data>
+  <data name="McpHelp_NotPublisher" xml:space="preserve">
+    <value>פורסם על ידי {0}, לא על ידי {1} עצמה: הנתונים שלך ב-{1} עוברים דרך השירות שלהם, לכן ודא שאתה סומך עליהם. בחר ערך אחר אם יש ערך מ-{1}.</value>
+  </data>
+  <data name="McpHelp_ReadingDocs" xml:space="preserve">
+    <value>קורא את התיעוד שלו…</value>
+  </data>
+  <data name="McpHelp_NotFound" xml:space="preserve">
+    <value>לא מצאתי את השרת הזה ב-MCP Registry. הזן את כתובת שרת ה-MCP שלו (לרוב מסתיימת ב-/mcp), או הדבק את התצורה מההוראות שלו. עם מודל בינה מלאכותית שהוגדר בהגדרות › עוזר אוכל גם לקרוא את התיעוד שלו עבורך.</value>
+  </data>
+  <data name="McpHelp_NotFoundAtAddress" xml:space="preserve">
+    <value>לא מצאתי את השרת הזה ב-MCP Registry או בכתובת הזו. הזן את כתובת שרת ה-MCP שלו (לרוב מסתיימת ב-/mcp), או הדבק את התצורה מההוראות שלו. עם מודל בינה מלאכותית שהוגדר בהגדרות › עוזר אוכל גם לקרוא את התיעוד שלו עבורך.</value>
+  </data>
+  <data name="McpHelp_FindingOut" xml:space="preserve">
+    <value>בודק מה אוכל לגלות עליו…</value>
+  </data>
+  <data name="McpHelp_ModelNamedAddress" xml:space="preserve">
+    <value>מודל הבינה המלאכותית ציין את הכתובת הזו, והיא עונה כשרת MCP.</value>
+  </data>
+  <data name="McpHelp_SuggestedDidntAnswer" xml:space="preserve">
+    <value>הכתובת שהציע מודל הבינה המלאכותית, {0}, לא ענתה כשרת MCP: {1}</value>
+  </data>
+  <data name="McpHelp_SuggestedSource" xml:space="preserve">
+    <value>הוצע על ידי מודל הבינה המלאכותית; בדוק אותו מול התיעוד</value>
+  </data>
+  <data name="McpHelp_RunsHere" xml:space="preserve">
+    <value>פועל במחשב זה: {0}.</value>
+  </data>
+  <data name="McpHelp_NoAddress" xml:space="preserve">
+    <value>לא מצאתי כתובת שעונה כשרת MCP. הזן אותה, או קטע תצורה, למעלה.</value>
+  </data>
+  <data name="McpHelp_SetUpModel" xml:space="preserve">
+    <value>הגדר מודל בינה מלאכותית בהגדרות › עוזר ואסביר גם, שלב אחר שלב, מה לעשות במוצר.</value>
+  </data>
+  <data name="McpHelp_AnswerThenFill" xml:space="preserve">
+    <value>ענה על השאלות שלמטה ואז לחץ על מילוי ההגדרות.</value>
+  </data>
+  <data name="McpHelp_PressFill" xml:space="preserve">
+    <value>לחץ על מילוי ההגדרות כשתהיה מוכן.</value>
+  </data>
+  <data name="McpHelp_WritingSteps" xml:space="preserve">
+    <value>כותב עבורך את השלבים…</value>
+  </data>
+  <data name="McpHelp_WritingStepsBody" xml:space="preserve">
+    <value>אני כותב אותם עכשיו. הם יופיעו כאן בעוד רגע.</value>
+  </data>
+  <data name="McpHelp_Callback" xml:space="preserve">
+    <value>כתובת קריאה חוזרת (רשום אותה באפליקציה משלך אם דרושה לך כזו): {0}</value>
+  </data>
+  <data name="McpHelp_WhatToDo" xml:space="preserve">
+    <value>מה לעשות</value>
+  </data>
+  <data name="McpHelp_CopyHeading" xml:space="preserve">
+    <value>הגדרת {0} ב-vocabula</value>
+  </data>
+  <data name="McpHelp_CopyHeadingNoName" xml:space="preserve">
+    <value>הגדרת שרת ה-MCP ב-vocabula</value>
+  </data>
+  <data name="McpHelp_CopyQuestion" xml:space="preserve">
+    <value>שאלה:</value>
+  </data>
+  <data name="McpHelp_ClipboardBusy" xml:space="preserve">
+    <value>תוכנה אחרת משתמשת בלוח. נסה שוב בעוד רגע.</value>
+  </data>
+  <data name="McpHelp_Copied" xml:space="preserve">
+    <value>ההוראות הועתקו. הדבק אותן בדוא"ל או במסמך.</value>
+  </data>
+  <data name="McpHelp_AnswerName" xml:space="preserve">
+    <value>תשובת המסייע</value>
+  </data>
+  <data name="McpHelp_DetailsToEnter" xml:space="preserve">
+    <value>פרטים להזנה</value>
+  </data>
+  <data name="McpHelp_Optional" xml:space="preserve">
+    <value>{0} (רשות)</value>
+  </data>
+  <data name="McpHelp_HelpEncrypted" xml:space="preserve">
+    <value>{0} נשמר מוצפן.</value>
+  </data>
+  <data name="McpHelp_OutOfRoom" xml:space="preserve">
+    <value>למודל הבינה המלאכותית נגמר המקום לפני שענה. הגדל את התשובה הארוכה ביותר בהגדרות › עוזר, או שאל שוב למטה.</value>
+  </data>
+  <data name="McpHelp_NoAnswer" xml:space="preserve">
+    <value>מודל הבינה המלאכותית לא ענה. שאל שוב למטה.</value>
+  </data>
+  <data name="McpHelp_ModelFailed" xml:space="preserve">
+    <value>לא ניתן היה לשאול את מודל הבינה המלאכותית: {0}</value>
+  </data>
+  <data name="McpHelp_ModelFailedNotes" xml:space="preserve">
+    <value>לא ניתן היה לשאול את מודל הבינה המלאכותית. ההערות שלמעלה עדיין תקפות.</value>
+  </data>
+  <data name="McpHelp_ThinkingAbout" xml:space="preserve">
+    <value>חושב על השאלה שלך…</value>
+  </data>
+  <data name="McpHelp_StillNeeded" xml:space="preserve">
+    <value>עדיין נדרש: {0}.</value>
+  </data>
 </root>

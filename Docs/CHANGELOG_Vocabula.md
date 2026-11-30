@@ -2,6 +2,12 @@
 
 ## 0.1.2 - unreleased
 
+- The Assistant can use the tools of other MCP servers, such as machine translation, dictionaries, Trados or Weava,
+  beside vocabula's own.  Settings › MCP servers adds them: a command on this computer or a web address, with browser
+  sign-in or a key, imported from Claude Desktop, Claude Code, Cursor or VS Code, or set up with the MCP Helper, which
+  looks a server up in the MCP Registry and explains its setup.  Each tool can be allowed, asked about or switched
+  off, and the Assistant finds a server's tools when not all of them fit in one request (#22).
+
 - vocabula's window fits the monitor it is moved to.  On a monitor with higher display scaling it used to keep its
   size and spread onto the monitors beside it; it is now made no larger than the monitor and kept inside its edges,
   and the same happens at start-up when the size remembered no longer fits (#26).

@@ -4675,4 +4675,829 @@ Continuer ?</value>
   <data name="Ex_NothingToRead" xml:space="preserve">
     <value>Rien à lire : les sources n'ont pas de texte dans la langue source, ou leurs fichiers ne sont pas sur cet ordinateur.</value>
   </data>
+  <data name="Asst_Tool_FindTools" xml:space="preserve">
+    <value>Rechercher des outils</value>
+  </data>
+  <data name="Asst_Desc_FindTools" xml:space="preserve">
+    <value>Rechercher les outils des serveurs MCP correspondant à "{0}".</value>
+  </data>
+  <data name="Asst_FindToolsNone" xml:space="preserve">
+    <value>Aucune correspondance</value>
+  </data>
+  <data name="Asst_FindToolsFound" xml:space="preserve">
+    <value>{0} outils trouvés</value>
+  </data>
+  <data name="Asst_Desc_McpTool" xml:space="preserve">
+    <value>Utiliser {0} sur {1}.</value>
+  </data>
+  <data name="Asst_Desc_McpToolDestructive" xml:space="preserve">
+    <value>Utiliser {0} sur {1}. Selon le serveur, cet outil peut supprimer ou écraser des données.</value>
+  </data>
+  <data name="Asst_McpSummary" xml:space="preserve">
+    <value>{0} serveurs MCP sur {1} ({2} outils)</value>
+  </data>
+  <data name="Asst_McpFailed" xml:space="preserve">
+    <value>Échec de {0}</value>
+  </data>
+  <data name="Asst_McpRefuseSelf" xml:space="preserve">
+    <value>C'est le serveur MCP de vocabula lui-même : l'Assistant s'appellerait lui-même.</value>
+  </data>
+  <data name="McpSrv_NotConnected" xml:space="preserve">
+    <value>Non connecté.</value>
+  </data>
+  <data name="McpSrv_ServerError" xml:space="preserve">
+    <value>Le serveur a signalé une erreur.</value>
+  </data>
+  <data name="McpSrv_NoAnswer" xml:space="preserve">
+    <value>{0} n'a reçu aucune réponse en {1} secondes.</value>
+  </data>
+  <data name="McpSrv_NoCommand" xml:space="preserve">
+    <value>Aucune commande n'est définie pour ce serveur.</value>
+  </data>
+  <data name="McpSrv_DidNotStart" xml:space="preserve">
+    <value>{0} n'a pas démarré.</value>
+  </data>
+  <data name="McpSrv_CouldNotStart" xml:space="preserve">
+    <value>Impossible de démarrer {0} : {1}. Vérifiez la commande ou indiquez son chemin complet.</value>
+  </data>
+  <data name="McpSrv_Stopped" xml:space="preserve">
+    <value>Le serveur s'est arrêté (code de sortie {0}).</value>
+  </data>
+  <data name="McpSrv_LastMessages" xml:space="preserve">
+    <value>{0} Ses derniers messages : {1}</value>
+  </data>
+  <data name="McpSrv_NotRunning" xml:space="preserve">
+    <value>Le serveur n'est pas en cours d'exécution.</value>
+  </data>
+  <data name="McpSrv_InputClosed" xml:space="preserve">
+    <value>Le serveur a fermé son entrée : {0}</value>
+  </data>
+  <data name="McpSrv_BadAddress" xml:space="preserve">
+    <value>L'adresse du serveur doit commencer par https:// (ou http:// pour cet ordinateur).</value>
+  </data>
+  <data name="McpSrv_SessionEnded" xml:space="preserve">
+    <value>Le serveur a mis fin à la session. Reconnectez-vous.</value>
+  </data>
+  <data name="McpSrv_NeedsToken" xml:space="preserve">
+    <value>Le serveur demande un jeton de connexion : ajoutez un en-tête Authorization.</value>
+  </data>
+  <data name="McpSrv_Answered" xml:space="preserve">
+    <value>Le serveur a répondu {0} {1}. {2}</value>
+  </data>
+  <data name="McpSrv_HostPort" xml:space="preserve">
+    <value>{0} (port {1})</value>
+  </data>
+  <data name="McpSrv_NoAnswerIn" xml:space="preserve">
+    <value>{0} n'a pas répondu en {1} secondes. Le serveur n'accepte peut-être que les connexions de certains réseaux : vérifiez l'adresse ou demandez à son administrateur.</value>
+  </data>
+  <data name="McpSrv_HostNotFound" xml:space="preserve">
+    <value>{0} est introuvable. Vérifiez l'adresse.</value>
+  </data>
+  <data name="McpSrv_Refused" xml:space="preserve">
+    <value>{0} a refusé la connexion. Vérifiez l'adresse et que le serveur est en cours d'exécution.</value>
+  </data>
+  <data name="McpSrv_Unreachable" xml:space="preserve">
+    <value>{0} est inaccessible : {1}</value>
+  </data>
+  <data name="McpSrv_StatusConnected" xml:space="preserve">
+    <value>Connecté, {0} outils</value>
+  </data>
+  <data name="McpSrv_StatusConnecting" xml:space="preserve">
+    <value>Connexion…</value>
+  </data>
+  <data name="McpSrv_StatusFailed" xml:space="preserve">
+    <value>Échec : {0}</value>
+  </data>
+  <data name="McpSrv_StatusNotConnected" xml:space="preserve">
+    <value>Non connecté</value>
+  </data>
+  <data name="McpSrv_StatusOff" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="McpSrv_ServerDescription" xml:space="preserve">
+    <value>{0} · protocole {1}</value>
+  </data>
+  <data name="McpSrv_Cancelled" xml:space="preserve">
+    <value>Annulé.</value>
+  </data>
+  <data name="McpSrv_SwitchedOff" xml:space="preserve">
+    <value>Ce serveur est désactivé dans Paramètres › Assistant › Serveurs MCP.</value>
+  </data>
+  <data name="McpSrv_NotConnectedName" xml:space="preserve">
+    <value>{0} n'est pas connecté : {1}</value>
+  </data>
+  <data name="McpSrv_TestOk" xml:space="preserve">
+    <value>Connecté à {0} (protocole {1}) : {2} outils.</value>
+  </data>
+  <data name="McpOpt_Title" xml:space="preserve">
+    <value>Serveurs MCP</value>
+  </data>
+  <data name="McpOpt_Intro" xml:space="preserve">
+    <value>Les serveurs MCP donnent à l'Assistant d'autres outils que ceux de vocabula, comme la traduction automatique, des dictionnaires ou Trados. Un serveur est un programme sur cet ordinateur (une commande) ou un service à une adresse web.</value>
+  </data>
+  <data name="McpOpt_Servers" xml:space="preserve">
+    <value>Serveurs</value>
+  </data>
+  <data name="McpOpt_Helper" xml:space="preserve">
+    <value>Guide MCP…</value>
+  </data>
+  <data name="McpOpt_HelperTip" xml:space="preserve">
+    <value>Rechercher un serveur et le configurer pas à pas</value>
+  </data>
+  <data name="McpOpt_Add" xml:space="preserve">
+    <value>Ajouter</value>
+  </data>
+  <data name="McpOpt_NewServer" xml:space="preserve">
+    <value>Nouveau serveur</value>
+  </data>
+  <data name="McpOpt_Import" xml:space="preserve">
+    <value>Importer…</value>
+  </data>
+  <data name="McpOpt_Remove" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="McpOpt_ImportHint" xml:space="preserve">
+    <value>Importer lit les serveurs configurés pour Claude Desktop, Claude Code, Cursor ou VS Code (leur liste mcpServers).</value>
+  </data>
+  <data name="McpOpt_Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="McpOpt_Enabled" xml:space="preserve">
+    <value>Activé : se connecter et proposer ses outils</value>
+  </data>
+  <data name="McpOpt_ConnectsBy" xml:space="preserve">
+    <value>Connexion par</value>
+  </data>
+  <data name="McpOpt_TransportStdio" xml:space="preserve">
+    <value>Une commande sur cet ordinateur (stdio)</value>
+  </data>
+  <data name="McpOpt_TransportHttp" xml:space="preserve">
+    <value>Une adresse web (Streamable HTTP)</value>
+  </data>
+  <data name="McpOpt_Command" xml:space="preserve">
+    <value>Commande</value>
+  </data>
+  <data name="McpOpt_CommandHint" xml:space="preserve">
+    <value>Par exemple npx, uvx, node, python ou le chemin complet d'un programme.</value>
+  </data>
+  <data name="McpOpt_Arguments" xml:space="preserve">
+    <value>Arguments</value>
+  </data>
+  <data name="McpOpt_ArgumentsHint" xml:space="preserve">
+    <value>Un par ligne, par exemple -y et le nom du paquet.</value>
+  </data>
+  <data name="McpOpt_Folder" xml:space="preserve">
+    <value>Démarrer dans le dossier</value>
+  </data>
+  <data name="McpOpt_Environment" xml:space="preserve">
+    <value>Environnement</value>
+  </data>
+  <data name="McpOpt_EnvironmentHint" xml:space="preserve">
+    <value>NAME=value, une par ligne, pour les clés dont le serveur a besoin. Les valeurs sont conservées chiffrées.</value>
+  </data>
+  <data name="McpOpt_Address" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="McpOpt_AddressHint" xml:space="preserve">
+    <value>https://… (ou http://localhost pour cet ordinateur).</value>
+  </data>
+  <data name="McpOpt_HeaderSignIn" xml:space="preserve">
+    <value>Connexion par en-tête</value>
+  </data>
+  <data name="McpOpt_HeaderSignInHint" xml:space="preserve">
+    <value>Pour les serveurs qui demandent une clé : crée l'en-tête Authorization à partir d'un nom d'utilisateur et d'un jeton (Basic) ou d'un jeton (Bearer). Ou saisissez l'en-tête ci-dessous.</value>
+  </data>
+  <data name="McpOpt_Basic" xml:space="preserve">
+    <value>Basic : nom d'utilisateur et jeton</value>
+  </data>
+  <data name="McpOpt_Bearer" xml:space="preserve">
+    <value>Bearer : jeton</value>
+  </data>
+  <data name="McpOpt_UserName" xml:space="preserve">
+    <value>Nom d'utilisateur</value>
+  </data>
+  <data name="McpOpt_Token" xml:space="preserve">
+    <value>Jeton ou mot de passe</value>
+  </data>
+  <data name="McpOpt_SetHeader" xml:space="preserve">
+    <value>Définir l'en-tête</value>
+  </data>
+  <data name="McpOpt_TypeUserAndToken" xml:space="preserve">
+    <value>Saisissez le nom d'utilisateur et le jeton.</value>
+  </data>
+  <data name="McpOpt_TypeToken" xml:space="preserve">
+    <value>Saisissez le jeton.</value>
+  </data>
+  <data name="McpOpt_HeaderSet" xml:space="preserve">
+    <value>L'en-tête Authorization est défini. Testez la connexion pour l'essayer.</value>
+  </data>
+  <data name="McpOpt_Headers" xml:space="preserve">
+    <value>En-têtes</value>
+  </data>
+  <data name="McpOpt_HeadersHint" xml:space="preserve">
+    <value>Name: value, un par ligne. Les valeurs sont conservées chiffrées.</value>
+  </data>
+  <data name="McpOpt_Timeout" xml:space="preserve">
+    <value>Attente des réponses</value>
+  </data>
+  <data name="McpOpt_TimeoutHint" xml:space="preserve">
+    <value>Secondes.</value>
+  </data>
+  <data name="McpOpt_NewTools" xml:space="preserve">
+    <value>Ses outils</value>
+  </data>
+  <data name="McpOpt_NewToolsHint" xml:space="preserve">
+    <value>Autoriser : utilisé librement. Demander d'abord : vous approuvez chaque utilisation. Désactivé : non proposé au modèle d'IA. Le choix propre à chaque outil, ci-dessous, prime.</value>
+  </data>
+  <data name="McpOpt_AllowReadOnly" xml:space="preserve">
+    <value>Autoriser sans demander les outils que le serveur marque en lecture seule</value>
+  </data>
+  <data name="McpOpt_Test" xml:space="preserve">
+    <value>Tester la connexion</value>
+  </data>
+  <data name="McpOpt_AllowAll" xml:space="preserve">
+    <value>Tout autoriser</value>
+  </data>
+  <data name="McpOpt_AskAll" xml:space="preserve">
+    <value>Demander pour tous</value>
+  </data>
+  <data name="McpOpt_Tools" xml:space="preserve">
+    <value>Outils</value>
+  </data>
+  <data name="McpOpt_ToolsHint" xml:space="preserve">
+    <value>Testez la connexion pour afficher les outils du serveur et choisir pour chacun s'il est autorisé, s'il demande ou s'il est désactivé.</value>
+  </data>
+  <data name="McpOpt_NoTools" xml:space="preserve">
+    <value>Le serveur ne propose aucun outil.</value>
+  </data>
+  <data name="McpOpt_ToolReads" xml:space="preserve">
+    <value>Lit</value>
+  </data>
+  <data name="McpOpt_ToolChanges" xml:space="preserve">
+    <value>Modifie</value>
+  </data>
+  <data name="McpOpt_ToolDeletes" xml:space="preserve">
+    <value>Supprime</value>
+  </data>
+  <data name="McpOpt_PolicyFor" xml:space="preserve">
+    <value>Règle pour {0}</value>
+  </data>
+  <data name="McpOpt_KindStdio" xml:space="preserve">
+    <value>Commande</value>
+  </data>
+  <data name="McpOpt_KindHttp" xml:space="preserve">
+    <value>Adresse web</value>
+  </data>
+  <data name="McpOpt_NotConnectedYet" xml:space="preserve">
+    <value>Pas encore connecté (OK connecte)</value>
+  </data>
+  <data name="McpOpt_RemoveAsk" xml:space="preserve">
+    <value>Supprimer {0} ?</value>
+  </data>
+  <data name="McpOpt_Filled" xml:space="preserve">
+    <value>Rempli par le Guide MCP. Cliquez sur Tester la connexion pour le vérifier ; OK le conserve.</value>
+  </data>
+  <data name="McpOpt_FilledSignIn" xml:space="preserve">
+    <value>Rempli par le Guide MCP. Cliquez sur Se connecter sous la connexion par le navigateur, puis sur Tester la connexion ; OK le conserve.</value>
+  </data>
+  <data name="McpOpt_ImportTitle" xml:space="preserve">
+    <value>Importer des serveurs MCP</value>
+  </data>
+  <data name="McpOpt_ImportFilter" xml:space="preserve">
+    <value>Configuration MCP (*.json)|*.json|Tous les fichiers (*.*)|*.*</value>
+  </data>
+  <data name="McpOpt_ImportFailed" xml:space="preserve">
+    <value>Impossible de lire le fichier : {0}</value>
+  </data>
+  <data name="McpOpt_ImportNone" xml:space="preserve">
+    <value>Le fichier ne contient pas de liste mcpServers.</value>
+  </data>
+  <data name="McpOpt_Imported" xml:space="preserve">
+    <value>{0} serveurs sur {1} importés. Les serveurs dont le nom existe déjà ici ont été ignorés.</value>
+  </data>
+  <data name="McpOpt_Log" xml:space="preserve">
+    <value>Journal d'activité</value>
+  </data>
+  <data name="McpOpt_LogEmpty" xml:space="preserve">
+    <value>Rien pour l'instant.</value>
+  </data>
+  <data name="McpOpt_CopyLog" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="McpOpt_OAuth" xml:space="preserve">
+    <value>Se connecter avec le navigateur (OAuth)</value>
+  </data>
+  <data name="McpOpt_OAuthHint" xml:space="preserve">
+    <value>Pour les serveurs qui répondent avec leur propre page de connexion. Le Guide MCP coche cette case quand un serveur le demande.</value>
+  </data>
+  <data name="McpOpt_ClientId" xml:space="preserve">
+    <value>ID client</value>
+  </data>
+  <data name="McpOpt_ClientIdHint" xml:space="preserve">
+    <value>L'ID de votre propre application, depuis la console développeur du service. Laissez vide pour un enregistrement automatique, que seuls certains services acceptent.</value>
+  </data>
+  <data name="McpOpt_ClientSecret" xml:space="preserve">
+    <value>Secret client</value>
+  </data>
+  <data name="McpOpt_ClientSecretHint" xml:space="preserve">
+    <value>Le secret de votre propre application, s'il y en a un. Conservé chiffré.</value>
+  </data>
+  <data name="McpOpt_Callback" xml:space="preserve">
+    <value>Adresse de rappel</value>
+  </data>
+  <data name="McpOpt_CopyCallback" xml:space="preserve">
+    <value>Copier l'adresse de rappel</value>
+  </data>
+  <data name="McpOpt_CallbackHint" xml:space="preserve">
+    <value>Enregistrez exactement cette adresse comme adresse de redirection de votre application. vocabula ne l'écoute que pendant la connexion.</value>
+  </data>
+  <data name="McpOpt_Scopes" xml:space="preserve">
+    <value>Étendues</value>
+  </data>
+  <data name="McpOpt_ScopesHint" xml:space="preserve">
+    <value>Séparées par des espaces. Vide demande celles que le serveur indique.</value>
+  </data>
+  <data name="McpOpt_Extra" xml:space="preserve">
+    <value>Paramètres supplémentaires</value>
+  </data>
+  <data name="McpOpt_ExtraHint" xml:space="preserve">
+    <value>name=value, un par ligne, ajoutés à l'adresse de connexion (certains services demandent token_access_type=offline pour une connexion durable).</value>
+  </data>
+  <data name="McpOpt_OAuthResource" xml:space="preserve">
+    <value>Nommer le serveur lors de la connexion (paramètre resource) ; ne décocher que si le service le refuse</value>
+  </data>
+  <data name="McpOpt_SignIn" xml:space="preserve">
+    <value>Se connecter</value>
+  </data>
+  <data name="McpOpt_SignOut" xml:space="preserve">
+    <value>Se déconnecter</value>
+  </data>
+  <data name="McpOpt_StopWaiting" xml:space="preserve">
+    <value>Arrêter d'attendre</value>
+  </data>
+  <data name="McpOpt_Waiting" xml:space="preserve">
+    <value>En attente du navigateur : connectez-vous et autorisez vocabula.</value>
+  </data>
+  <data name="McpOpt_StoppedWaiting" xml:space="preserve">
+    <value>Attente du navigateur arrêtée.</value>
+  </data>
+  <data name="McpOpt_NotSignedIn" xml:space="preserve">
+    <value>Non connecté.</value>
+  </data>
+  <data name="McpOpt_SignedIn" xml:space="preserve">
+    <value>Connecté.</value>
+  </data>
+  <data name="McpOpt_SignedInUntil" xml:space="preserve">
+    <value>Connecté ; le jeton est valide jusqu'à {0}.</value>
+  </data>
+  <data name="McpOpt_Renewed" xml:space="preserve">
+    <value>Il est renouvelé automatiquement.</value>
+  </data>
+  <data name="McpOpt_NotRenewed" xml:space="preserve">
+    <value>Reconnectez-vous à son expiration (pas de jeton d'actualisation).</value>
+  </data>
+  <data name="McpOpt_Scopes2" xml:space="preserve">
+    <value>Étendues : {0}</value>
+  </data>
+  <data name="McpOpt_SignedInTest" xml:space="preserve">
+    <value>Connecté. Tester la connexion affiche ses outils ; OK conserve la connexion.</value>
+  </data>
+  <data name="Mcp_SignInUnreachable" xml:space="preserve">
+    <value>{0} est injoignable pour commencer la connexion : {1}</value>
+  </data>
+  <data name="Mcp_TypeAddressFirst" xml:space="preserve">
+    <value>Saisissez d'abord l'adresse du serveur.</value>
+  </data>
+  <data name="Mcp_CallbackNotLocal" xml:space="preserve">
+    <value>L'adresse de rappel doit se trouver sur cet ordinateur et comporter un port, par exemple {0}.</value>
+  </data>
+  <data name="Mcp_NoPkce" xml:space="preserve">
+    <value>{0} ne propose pas PKCE avec S256, que la connexion MCP exige.</value>
+  </data>
+  <data name="Mcp_SignInTimedOut" xml:space="preserve">
+    <value>Le navigateur n'est pas revenu dans les {0} minutes. Reconnectez-vous.</value>
+  </data>
+  <data name="Mcp_SignInRefused" xml:space="preserve">
+    <value>Connexion refusée : {0}.</value>
+  </data>
+  <data name="Mcp_SignInRefusedDescribed" xml:space="preserve">
+    <value>Connexion refusée : {0} ({1}).</value>
+  </data>
+  <data name="Mcp_SignInCheckClient" xml:space="preserve">
+    <value>Vérifiez l'ID client et que l'adresse de rappel est enregistrée dans l'application exactement comme affiché.</value>
+  </data>
+  <data name="Mcp_StateMismatch" xml:space="preserve">
+    <value>La réponse de connexion ne correspondait pas à la demande (state) et a été refusée. Reconnectez-vous.</value>
+  </data>
+  <data name="Mcp_NoCode" xml:space="preserve">
+    <value>La réponse de connexion ne contenait aucun code d'autorisation.</value>
+  </data>
+  <data name="Mcp_NoRegistration" xml:space="preserve">
+    <value>{0} n'enregistre pas les applications automatiquement. Créez une application dans la console développeur du service, enregistrez {1} comme adresse de redirection et saisissez son ID client (et son secret).</value>
+  </data>
+  <data name="Mcp_RegistrationRefused" xml:space="preserve">
+    <value>{0} n'a pas enregistré vocabula automatiquement ({1}). Beaucoup de services ne le permettent que pour les applications qu'ils connaissent : créez votre propre application dans la console développeur du service, enregistrez {2} comme adresse de redirection et saisissez son ID client (et son secret).</value>
+  </data>
+  <data name="Mcp_TokenServiceUnreachable" xml:space="preserve">
+    <value>Le service de connexion est injoignable : {0}</value>
+  </data>
+  <data name="Mcp_TokenRefused" xml:space="preserve">
+    <value>Le service de connexion a refusé la demande de jeton : {0}.</value>
+  </data>
+  <data name="Mcp_TokenRefusedDescribed" xml:space="preserve">
+    <value>Le service de connexion a refusé la demande de jeton : {0} ({1}).</value>
+  </data>
+  <data name="Mcp_SignInNeeded" xml:space="preserve">
+    <value>{0} demande que vous vous connectiez : Paramètres › Assistant › Serveurs MCP › {0} › Se connecter.</value>
+  </data>
+  <data name="Mcp_SignInAsked" xml:space="preserve">
+    <value>{0} demande une connexion. Si elle passe par le navigateur, cochez « Se connecter avec le navigateur » pour ce serveur dans Paramètres › Assistant › Serveurs MCP et cliquez sur Se connecter. Sinon, ajoutez un en-tête Authorization.</value>
+  </data>
+  <data name="Mcp_PortInUse" xml:space="preserve">
+    <value>Le port {0} de cet ordinateur est utilisé ({1}), le navigateur ne peut donc pas y revenir. Choisissez une autre adresse de rappel et enregistrez-la dans l'application.</value>
+  </data>
+  <data name="Mcp_PortNotOpened" xml:space="preserve">
+    <value>Le port {0} de cet ordinateur n'a pas pu être ouvert pour la connexion.</value>
+  </data>
+  <data name="Mcp_PageTitle" xml:space="preserve">
+    <value>Connexion à vocabula</value>
+  </data>
+  <data name="Mcp_PageSignedIn" xml:space="preserve">
+    <value>Connecté</value>
+  </data>
+  <data name="Mcp_PageNotCompleted" xml:space="preserve">
+    <value>La connexion n'a pas abouti</value>
+  </data>
+  <data name="Mcp_PageServiceSaid" xml:space="preserve">
+    <value>Le service a répondu : {0}. Vous pouvez fermer cet onglet et revenir à vocabula.</value>
+  </data>
+  <data name="Mcp_PageReturn" xml:space="preserve">
+    <value>Vous pouvez fermer cet onglet et revenir à vocabula.</value>
+  </data>
+  <data name="Mcp_PageNotFound" xml:space="preserve">
+    <value>Introuvable.</value>
+  </data>
+  <data name="Mcp_KindWebAddress" xml:space="preserve">
+    <value>Adresse web</value>
+  </data>
+  <data name="Mcp_KindRunsHere" xml:space="preserve">
+    <value>S'exécute ici ({0})</value>
+  </data>
+  <data name="Mcp_KindNone" xml:space="preserve">
+    <value>Aucune information de connexion</value>
+  </data>
+  <data name="Mcp_RegistryAnswered" xml:space="preserve">
+    <value>Le MCP Registry a répondu {0} {1}.</value>
+  </data>
+  <data name="Mcp_OwnAddressTitle" xml:space="preserve">
+    <value>{0} (adresse propre)</value>
+  </data>
+  <data name="Mcp_OwnAddressDescription" xml:space="preserve">
+    <value>Trouvé à {0}, l'adresse MCP propre de l'entreprise. Absent du MCP Registry.</value>
+  </data>
+  <data name="Mcp_NoName" xml:space="preserve">
+    <value>(sans nom)</value>
+  </data>
+  <data name="Mcp_SourceOwnAddress" xml:space="preserve">
+    <value>Trouvé à l'adresse MCP propre de l'entreprise</value>
+  </data>
+  <data name="Mcp_SourceRegistry" xml:space="preserve">
+    <value>MCP Registry : {0}</value>
+  </data>
+  <data name="Mcp_SourceAddress" xml:space="preserve">
+    <value>L'adresse que vous avez indiquée</value>
+  </data>
+  <data name="Mcp_SourcePasted" xml:space="preserve">
+    <value>La configuration que vous avez collée</value>
+  </data>
+  <data name="Mcp_HelpAddressPart" xml:space="preserve">
+    <value>Partie de l'adresse du serveur.</value>
+  </data>
+  <data name="Mcp_AccessTokenLabel" xml:space="preserve">
+    <value>Jeton d'accès</value>
+  </data>
+  <data name="Mcp_HelpTokenGiven" xml:space="preserve">
+    <value>Le jeton que le service vous fournit.</value>
+  </data>
+  <data name="Mcp_HelpPasteToken" xml:space="preserve">
+    <value>Collez uniquement le jeton : « Bearer » est ajouté devant.</value>
+  </data>
+  <data name="Mcp_HelpHeaderValue" xml:space="preserve">
+    <value>La valeur de l'en-tête {0}.</value>
+  </data>
+  <data name="Mcp_HelpGoesIntoHeader" xml:space="preserve">
+    <value>Va dans l'en-tête {0}.</value>
+  </data>
+  <data name="Mcp_HelpArgument" xml:space="preserve">
+    <value>Une valeur avec laquelle le programme est lancé.</value>
+  </data>
+  <data name="Mcp_HelpGoesIntoSetting" xml:space="preserve">
+    <value>Va dans le paramètre {0}.</value>
+  </data>
+  <data name="Mcp_HelpGoesInto" xml:space="preserve">
+    <value>Va dans {0}.</value>
+  </data>
+  <data name="Mcp_NoteConnectsHttp" xml:space="preserve">
+    <value>Se connecte à {0} via le web (Streamable HTTP).</value>
+  </data>
+  <data name="Mcp_NoteConnectsWeb" xml:space="preserve">
+    <value>Se connecte à {0} via le web.</value>
+  </data>
+  <data name="Mcp_NoteNotStdio" xml:space="preserve">
+    <value>Ce paquet fonctionne via {0}. vocabula le lance comme un programme et communique directement avec lui, ce qui risque de ne pas marcher. Consultez sa documentation.</value>
+  </data>
+  <data name="Mcp_NoteSseOnly" xml:space="preserve">
+    <value>Ce serveur ne propose que l'ancienne connexion SSE ({0}), que vocabula ne prend pas en charge. Cherchez une adresse Streamable HTTP dans sa documentation : souvent la même adresse se terminant par /mcp au lieu de /sse.</value>
+  </data>
+  <data name="Mcp_NoteNoDetails" xml:space="preserve">
+    <value>Le registre n'indique aucune adresse ni aucun paquet pour ce serveur. Consultez sa documentation.</value>
+  </data>
+  <data name="Mcp_NoteRunsHere" xml:space="preserve">
+    <value>S'exécute sur cet ordinateur : {0}.</value>
+  </data>
+  <data name="Mcp_NoteInstalled" xml:space="preserve">
+    <value>{0} est installé sur cet ordinateur.</value>
+  </data>
+  <data name="Mcp_NoteNotInstalled" xml:space="preserve">
+    <value>{0} n'est pas installé sur cet ordinateur. Installez d'abord {1}, puis redémarrez vocabula.</value>
+  </data>
+  <data name="Mcp_GetNode" xml:space="preserve">
+    <value>Node.js (nodejs.org, le programme d'installation LTS)</value>
+  </data>
+  <data name="Mcp_GetUv" xml:space="preserve">
+    <value>uv (docs.astral.sh/uv, une commande PowerShell)</value>
+  </data>
+  <data name="Mcp_GetDocker" xml:space="preserve">
+    <value>Docker Desktop (docker.com)</value>
+  </data>
+  <data name="Mcp_GetDotnet" xml:space="preserve">
+    <value>le SDK .NET 10 (dot.net)</value>
+  </data>
+  <data name="Mcp_GetPython" xml:space="preserve">
+    <value>Python (python.org)</value>
+  </data>
+  <data name="Mcp_NoteManyServers" xml:space="preserve">
+    <value>La configuration contient {0} serveurs. Voici le premier, {1}. Pour les ajouter tous, utilisez Importer… dans Paramètres › Assistant › Serveurs MCP.</value>
+  </data>
+  <data name="Mcp_NoteOpen" xml:space="preserve">
+    <value>L'adresse a répondu sans connexion.</value>
+  </data>
+  <data name="Mcp_NoteBrowserSignIn" xml:space="preserve">
+    <value>La connexion passe par le navigateur ({0}). Après avoir rempli les paramètres, cliquez sur Se connecter et autorisez vocabula sur la page qui s'ouvre.</value>
+  </data>
+  <data name="Mcp_ItsSignInService" xml:space="preserve">
+    <value>son service de connexion</value>
+  </data>
+  <data name="Mcp_NoteOwnApp" xml:space="preserve">
+    <value>Son service de connexion n'enregistre pas les applications automatiquement : il vous faut donc votre propre application. Créez-en une dans les paramètres développeur du service, ajoutez l'adresse de rappel affichée ci-dessous comme adresse de redirection et saisissez son ID client (et son secret).</value>
+  </data>
+  <data name="Mcp_NoteAutoRegister" xml:space="preserve">
+    <value>Son service de connexion peut enregistrer vocabula automatiquement. Si Se connecter indique qu'il refuse (certains services ne le permettent que pour les applications qu'ils connaissent), créez-y votre propre application et saisissez son ID client et son secret dans les zones ID client et Secret client.</value>
+  </data>
+  <data name="Mcp_NoteDropbox" xml:space="preserve">
+    <value>Dropbox ne maintient une connexion que si on le lui demande (token_access_type=offline). vocabula le demande.</value>
+  </data>
+  <data name="Mcp_NoteTokenInstead" xml:space="preserve">
+    <value>La connexion par le navigateur est aussi possible. Cette configuration utilise plutôt le jeton ci-dessous.</value>
+  </data>
+  <data name="Mcp_NoteNeedsToken" xml:space="preserve">
+    <value>Une clé ou un jeton est demandé. Créez-en un dans les paramètres de compte ou développeur du service, puis saisissez-le ci-dessous.</value>
+  </data>
+  <data name="Mcp_ClientIdLabel" xml:space="preserve">
+    <value>ID client de votre application</value>
+  </data>
+  <data name="Mcp_ClientIdHelp" xml:space="preserve">
+    <value>Provient de l'application que vous avez créée dans les paramètres développeur du service.</value>
+  </data>
+  <data name="Mcp_ClientSecretLabel" xml:space="preserve">
+    <value>Secret client de votre application</value>
+  </data>
+  <data name="Mcp_ClientSecretHelp" xml:space="preserve">
+    <value>Laissez vide si l'application n'en a pas.</value>
+  </data>
+  <data name="Mcp_TokenOrKeyLabel" xml:space="preserve">
+    <value>Jeton d'accès ou clé API</value>
+  </data>
+  <data name="Mcp_TokenOrKeyHelp" xml:space="preserve">
+    <value>Envoyé sous la forme Authorization: Bearer &lt;token&gt;. Si la documentation du service indique un autre en-tête, modifiez-le dans Paramètres › Assistant › Serveurs MCP après avoir rempli les paramètres.</value>
+  </data>
+  <data name="Mcp_NoteNotMcp" xml:space="preserve">
+    <value>L'adresse n'a pas répondu comme un serveur MCP : {0} Il s'agit peut-être d'une page de documentation plutôt que de l'adresse du serveur.</value>
+  </data>
+  <data name="Mcp_NoteUnreachable" xml:space="preserve">
+    <value>L'adresse est injoignable : {0}</value>
+  </data>
+  <data name="Mcp_ProbeEventStream" xml:space="preserve">
+    <value>L'adresse a répondu par un flux d'événements.</value>
+  </data>
+  <data name="Mcp_ProbeInitialise" xml:space="preserve">
+    <value>L'adresse a répondu à la demande d'initialisation MCP.</value>
+  </data>
+  <data name="Mcp_ProbeWebPage" xml:space="preserve">
+    <value>L'adresse a répondu par une page web.</value>
+  </data>
+  <data name="Mcp_ProbeAnsweredWith" xml:space="preserve">
+    <value>L'adresse a répondu {0} avec {1}.</value>
+  </data>
+  <data name="Mcp_ProbeBrowser" xml:space="preserve">
+    <value>L'adresse a demandé une connexion par le navigateur.</value>
+  </data>
+  <data name="Mcp_ProbeAnswered" xml:space="preserve">
+    <value>L'adresse a répondu {0} {1}.</value>
+  </data>
+  <data name="Mcp_ProbeAnsweredMcp" xml:space="preserve">
+    <value>L'adresse a répondu {0} {1} à une requête MCP.</value>
+  </data>
+  <data name="McpHelp_Title" xml:space="preserve">
+    <value>Guide MCP</value>
+  </data>
+  <data name="McpHelp_Intro" xml:space="preserve">
+    <value>Indiquez-moi le serveur MCP à ajouter. Je le cherche dans le MCP Registry, je vérifie comment il demande la connexion, j'explique quoi faire dans ce produit, je demande les informations nécessaires et je remplis les paramètres pour vous.</value>
+  </data>
+  <data name="McpHelp_QueryName" xml:space="preserve">
+    <value>Nom, adresse ou configuration du serveur</value>
+  </data>
+  <data name="McpHelp_QueryHint" xml:space="preserve">
+    <value>Un nom (Canva, GitHub, Atlassian, Notion...), l'adresse web du serveur, sa page de documentation ou un extrait de configuration tiré de ses instructions (la partie avec « mcpServers »).</value>
+  </data>
+  <data name="McpHelp_LookUp" xml:space="preserve">
+    <value>Rechercher</value>
+  </data>
+  <data name="McpHelp_Fill" xml:space="preserve">
+    <value>Remplir les paramètres</value>
+  </data>
+  <data name="McpHelp_AskTitle" xml:space="preserve">
+    <value>Poser une question</value>
+  </data>
+  <data name="McpHelp_AskHint" xml:space="preserve">
+    <value>Un point peu clair dans les étapes, ou une étape qui n'a pas fonctionné comme décrit.</value>
+  </data>
+  <data name="McpHelp_SuggestSimpler" xml:space="preserve">
+    <value>Expliquer les étapes plus simplement</value>
+  </data>
+  <data name="McpHelp_SuggestWhere" xml:space="preserve">
+    <value>Où trouver ce que je dois saisir ?</value>
+  </data>
+  <data name="McpHelp_SuggestSignIn" xml:space="preserve">
+    <value>Et si la connexion ne fonctionne pas ?</value>
+  </data>
+  <data name="McpHelp_Ask" xml:space="preserve">
+    <value>Demander</value>
+  </data>
+  <data name="McpHelp_EnterTip" xml:space="preserve">
+    <value>Entrée pose la question ; Maj+Entrée commence une nouvelle ligne</value>
+  </data>
+  <data name="McpHelp_FollowUpName" xml:space="preserve">
+    <value>Question sur les étapes</value>
+  </data>
+  <data name="McpHelp_WhichOne" xml:space="preserve">
+    <value>Lequel voulez-vous dire ?</value>
+  </data>
+  <data name="McpHelp_Copy" xml:space="preserve">
+    <value>Copier les instructions</value>
+  </data>
+  <data name="McpHelp_CopyTip" xml:space="preserve">
+    <value>Copier les notes, les étapes et vos questions avec leurs réponses, mises en forme, pour les coller dans un e-mail ou un document</value>
+  </data>
+  <data name="McpHelp_Instructions" xml:space="preserve">
+    <value>Instructions</value>
+  </data>
+  <data name="McpHelp_PleaseWait" xml:space="preserve">
+    <value>Veuillez patienter, je m'en occupe. Cela peut prendre jusqu'à une minute.</value>
+  </data>
+  <data name="McpHelp_TypeFirst" xml:space="preserve">
+    <value>Saisissez d'abord le nom, l'adresse ou la configuration d'un serveur.</value>
+  </data>
+  <data name="McpHelp_LookingUp" xml:space="preserve">
+    <value>Recherche de {0}…</value>
+  </data>
+  <data name="McpHelp_BadConfig" xml:space="preserve">
+    <value>Cette configuration n'a pas pu être lue : collez toute la partie « mcpServers », accolades comprises.</value>
+  </data>
+  <data name="McpHelp_CheckingSignIn" xml:space="preserve">
+    <value>Vérification du mode de connexion de {0}…</value>
+  </data>
+  <data name="McpHelp_Checking" xml:space="preserve">
+    <value>Vérification de {0}…</value>
+  </data>
+  <data name="McpHelp_Reading" xml:space="preserve">
+    <value>Lecture de {0}…</value>
+  </data>
+  <data name="McpHelp_LookingUpRegistry" xml:space="preserve">
+    <value>Recherche de « {0} » dans le MCP Registry…</value>
+  </data>
+  <data name="McpHelp_RegistryUnreachable" xml:space="preserve">
+    <value>Le MCP Registry est injoignable ({0}).</value>
+  </data>
+  <data name="McpHelp_Matches" xml:space="preserve">
+    <value>{0} serveurs du MCP Registry correspondent. Le plus proche est choisi ; choisissez-en un autre si ce n'est pas le bon.</value>
+  </data>
+  <data name="McpHelp_KindWeb" xml:space="preserve">
+    <value>Adresse web</value>
+  </data>
+  <data name="McpHelp_KindPackage" xml:space="preserve">
+    <value>S'exécute ici ({0})</value>
+  </data>
+  <data name="McpHelp_KindNone" xml:space="preserve">
+    <value>Aucune information de connexion</value>
+  </data>
+  <data name="McpHelp_GettingReady" xml:space="preserve">
+    <value>Préparation de {0}…</value>
+  </data>
+  <data name="McpHelp_NotPublisher" xml:space="preserve">
+    <value>Publié par {0}, et non par {1} : vos données {1} passent par son service, assurez-vous donc de lui faire confiance. Choisissez une autre entrée s'il en existe une de {1}.</value>
+  </data>
+  <data name="McpHelp_ReadingDocs" xml:space="preserve">
+    <value>Lecture de sa documentation…</value>
+  </data>
+  <data name="McpHelp_NotFound" xml:space="preserve">
+    <value>Je n'ai pas trouvé ce serveur dans le MCP Registry. Indiquez l'adresse de son serveur MCP (qui se termine souvent par /mcp) ou collez la configuration de ses instructions. Avec un modèle d'IA configuré dans Paramètres › Assistant, je peux aussi lire sa documentation pour vous.</value>
+  </data>
+  <data name="McpHelp_NotFoundAtAddress" xml:space="preserve">
+    <value>Je n'ai trouvé ce serveur ni dans le MCP Registry ni à cette adresse. Indiquez l'adresse de son serveur MCP (qui se termine souvent par /mcp) ou collez la configuration de ses instructions. Avec un modèle d'IA configuré dans Paramètres › Assistant, je peux aussi lire sa documentation pour vous.</value>
+  </data>
+  <data name="McpHelp_FindingOut" xml:space="preserve">
+    <value>Je cherche ce que je peux trouver à son sujet…</value>
+  </data>
+  <data name="McpHelp_ModelNamedAddress" xml:space="preserve">
+    <value>Le modèle d'IA a indiqué cette adresse, et elle répond comme un serveur MCP.</value>
+  </data>
+  <data name="McpHelp_SuggestedDidntAnswer" xml:space="preserve">
+    <value>L'adresse proposée par le modèle d'IA, {0}, n'a pas répondu comme un serveur MCP : {1}</value>
+  </data>
+  <data name="McpHelp_SuggestedSource" xml:space="preserve">
+    <value>Proposé par le modèle d'IA ; vérifiez-le dans la documentation</value>
+  </data>
+  <data name="McpHelp_RunsHere" xml:space="preserve">
+    <value>S'exécute sur cet ordinateur : {0}.</value>
+  </data>
+  <data name="McpHelp_NoAddress" xml:space="preserve">
+    <value>Je n'ai trouvé aucune adresse qui réponde comme un serveur MCP. Indiquez-la, ou un extrait de configuration, ci-dessus.</value>
+  </data>
+  <data name="McpHelp_SetUpModel" xml:space="preserve">
+    <value>Configurez un modèle d'IA dans Paramètres › Assistant et je vous expliquerai aussi, étape par étape, quoi faire dans le produit.</value>
+  </data>
+  <data name="McpHelp_AnswerThenFill" xml:space="preserve">
+    <value>Répondez aux questions ci-dessous, puis appuyez sur Remplir les paramètres.</value>
+  </data>
+  <data name="McpHelp_PressFill" xml:space="preserve">
+    <value>Appuyez sur Remplir les paramètres quand vous êtes prêt.</value>
+  </data>
+  <data name="McpHelp_WritingSteps" xml:space="preserve">
+    <value>Rédaction des étapes…</value>
+  </data>
+  <data name="McpHelp_WritingStepsBody" xml:space="preserve">
+    <value>Je les rédige. Elles apparaîtront ici dans un instant.</value>
+  </data>
+  <data name="McpHelp_Callback" xml:space="preserve">
+    <value>Adresse de rappel (enregistrez-la dans votre propre application si vous en avez besoin) : {0}</value>
+  </data>
+  <data name="McpHelp_WhatToDo" xml:space="preserve">
+    <value>Que faire</value>
+  </data>
+  <data name="McpHelp_CopyHeading" xml:space="preserve">
+    <value>Configurer {0} dans vocabula</value>
+  </data>
+  <data name="McpHelp_CopyHeadingNoName" xml:space="preserve">
+    <value>Configurer le serveur MCP dans vocabula</value>
+  </data>
+  <data name="McpHelp_CopyQuestion" xml:space="preserve">
+    <value>Question :</value>
+  </data>
+  <data name="McpHelp_ClipboardBusy" xml:space="preserve">
+    <value>Un autre programme utilise le Presse-papiers. Réessayez dans un instant.</value>
+  </data>
+  <data name="McpHelp_Copied" xml:space="preserve">
+    <value>Instructions copiées. Collez-les dans un e-mail ou un document.</value>
+  </data>
+  <data name="McpHelp_AnswerName" xml:space="preserve">
+    <value>Réponse de l'aide</value>
+  </data>
+  <data name="McpHelp_DetailsToEnter" xml:space="preserve">
+    <value>Informations à saisir</value>
+  </data>
+  <data name="McpHelp_Optional" xml:space="preserve">
+    <value>{0} (facultatif)</value>
+  </data>
+  <data name="McpHelp_HelpEncrypted" xml:space="preserve">
+    <value>{0} Conservé chiffré.</value>
+  </data>
+  <data name="McpHelp_OutOfRoom" xml:space="preserve">
+    <value>Le modèle d'IA a manqué de place avant de répondre. Augmentez la réponse la plus longue dans Paramètres › Assistant, ou reposez la question ci-dessous.</value>
+  </data>
+  <data name="McpHelp_NoAnswer" xml:space="preserve">
+    <value>Le modèle d'IA n'a pas répondu. Reposez la question ci-dessous.</value>
+  </data>
+  <data name="McpHelp_ModelFailed" xml:space="preserve">
+    <value>Impossible d'interroger le modèle d'IA : {0}</value>
+  </data>
+  <data name="McpHelp_ModelFailedNotes" xml:space="preserve">
+    <value>Impossible d'interroger le modèle d'IA. Les notes ci-dessus restent valables.</value>
+  </data>
+  <data name="McpHelp_ThinkingAbout" xml:space="preserve">
+    <value>Réflexion sur votre question…</value>
+  </data>
+  <data name="McpHelp_StillNeeded" xml:space="preserve">
+    <value>Encore nécessaire : {0}.</value>
+  </data>
 </root>

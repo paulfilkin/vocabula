@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 
@@ -85,7 +87,32 @@ public sealed class AssistantTool
     /// <summary>A plain sentence saying what a call will do, for the approval card, in the interface language.</summary>
     public Func<JsonObject, string>? Describe { get; init; }
 
+    /// <summary>The MCP server a tool comes from (#22): its id; null for vocabula's own tools.</summary>
+    public string? ServerId { get; init; }
+
+    /// <summary>The MCP server's name, for searching and for the person; empty for vocabula's own tools.</summary>
+    public string Source { get; init; } = string.Empty;
+
+    /// <summary>The tool's own name on its MCP server; empty for vocabula's own tools.</summary>
+    public string OriginalName { get; init; } = string.Empty;
+
+    /// <summary>One of vocabula's own tools, not an MCP server's.</summary>
+    public bool IsBuiltIn => ServerId is null;
+
     public ToolSpec ToSpec() => new(Name, Description, Schema);
+
+    /// <summary>The longest name Anthropic and OpenAI accept.</summary>
+    public const int MaxNameLength = 64;
+
+    /// <summary>An MCP server's tool as the model sees it: "server__tool", cleaned to the allowed characters and shortened with a hash when too long.</summary>
+    public static string ModelName(string serverId, string tool)
+    {
+        var raw = $"{serverId}__{tool}";
+        var clean = new string(raw.Select(c => char.IsAsciiLetterOrDigit(c) || c is '_' or '-' ? c : '_').ToArray());
+        if (clean.Length <= MaxNameLength) return clean;
+        var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(raw)))[..8].ToLowerInvariant();
+        return clean[..(MaxNameLength - 9)] + "_" + hash;
+    }
 }
 
 /// <summary>Small helpers for writing JSON Schemas and reading arguments.</summary>

@@ -4675,4 +4675,829 @@
   <data name="Ex_NothingToRead" xml:space="preserve">
     <value>읽을 내용이 없습니다. 소스에 소스 언어 텍스트가 없거나 파일이 이 컴퓨터에 없습니다.</value>
   </data>
+  <data name="Asst_Tool_FindTools" xml:space="preserve">
+    <value>도구 찾기</value>
+  </data>
+  <data name="Asst_Desc_FindTools" xml:space="preserve">
+    <value>"{0}"와(과) 일치하는 MCP 서버의 도구를 찾습니다.</value>
+  </data>
+  <data name="Asst_FindToolsNone" xml:space="preserve">
+    <value>일치 항목 없음</value>
+  </data>
+  <data name="Asst_FindToolsFound" xml:space="preserve">
+    <value>도구 {0}개를 찾았습니다</value>
+  </data>
+  <data name="Asst_Desc_McpTool" xml:space="preserve">
+    <value>{1}에서 {0}을(를) 사용합니다.</value>
+  </data>
+  <data name="Asst_Desc_McpToolDestructive" xml:space="preserve">
+    <value>{1}에서 {0}을(를) 사용합니다. 서버에 따르면 삭제하거나 덮어쓸 수 있습니다.</value>
+  </data>
+  <data name="Asst_McpSummary" xml:space="preserve">
+    <value>MCP 서버 {1}개 중 {0}개(도구 {2}개)</value>
+  </data>
+  <data name="Asst_McpFailed" xml:space="preserve">
+    <value>{0} 실패</value>
+  </data>
+  <data name="Asst_McpRefuseSelf" xml:space="preserve">
+    <value>vocabula 자체의 MCP 서버입니다. 어시스턴트가 자기 자신을 호출하게 됩니다.</value>
+  </data>
+  <data name="McpSrv_NotConnected" xml:space="preserve">
+    <value>연결되지 않았습니다.</value>
+  </data>
+  <data name="McpSrv_ServerError" xml:space="preserve">
+    <value>서버에서 오류를 보고했습니다.</value>
+  </data>
+  <data name="McpSrv_NoAnswer" xml:space="preserve">
+    <value>{0}이(가) {1}초 안에 응답을 받지 못했습니다.</value>
+  </data>
+  <data name="McpSrv_NoCommand" xml:space="preserve">
+    <value>이 서버에 설정된 명령이 없습니다.</value>
+  </data>
+  <data name="McpSrv_DidNotStart" xml:space="preserve">
+    <value>{0}이(가) 시작되지 않았습니다.</value>
+  </data>
+  <data name="McpSrv_CouldNotStart" xml:space="preserve">
+    <value>{0}을(를) 시작할 수 없습니다: {1}. 명령을 확인하거나 전체 경로를 입력하세요.</value>
+  </data>
+  <data name="McpSrv_Stopped" xml:space="preserve">
+    <value>서버가 중지되었습니다(종료 코드 {0}).</value>
+  </data>
+  <data name="McpSrv_LastMessages" xml:space="preserve">
+    <value>{0} 마지막 메시지: {1}</value>
+  </data>
+  <data name="McpSrv_NotRunning" xml:space="preserve">
+    <value>서버가 실행되고 있지 않습니다.</value>
+  </data>
+  <data name="McpSrv_InputClosed" xml:space="preserve">
+    <value>서버가 입력을 닫았습니다: {0}</value>
+  </data>
+  <data name="McpSrv_BadAddress" xml:space="preserve">
+    <value>서버 주소는 https://로 시작해야 합니다(이 컴퓨터는 http://).</value>
+  </data>
+  <data name="McpSrv_SessionEnded" xml:space="preserve">
+    <value>서버가 세션을 종료했습니다. 다시 연결하세요.</value>
+  </data>
+  <data name="McpSrv_NeedsToken" xml:space="preserve">
+    <value>서버에 로그인 토큰이 필요합니다. Authorization 헤더를 추가하세요.</value>
+  </data>
+  <data name="McpSrv_Answered" xml:space="preserve">
+    <value>서버의 응답: {0} {1}. {2}</value>
+  </data>
+  <data name="McpSrv_HostPort" xml:space="preserve">
+    <value>{0}(포트 {1})</value>
+  </data>
+  <data name="McpSrv_NoAnswerIn" xml:space="preserve">
+    <value>{0}이(가) {1}초 안에 응답하지 않았습니다. 서버가 특정 네트워크의 연결만 받을 수 있습니다. 주소를 확인하거나 관리자에게 문의하세요.</value>
+  </data>
+  <data name="McpSrv_HostNotFound" xml:space="preserve">
+    <value>{0}을(를) 찾을 수 없습니다. 주소를 확인하세요.</value>
+  </data>
+  <data name="McpSrv_Refused" xml:space="preserve">
+    <value>{0}이(가) 연결을 거부했습니다. 주소와 서버가 실행 중인지 확인하세요.</value>
+  </data>
+  <data name="McpSrv_Unreachable" xml:space="preserve">
+    <value>{0}에 연결할 수 없습니다: {1}</value>
+  </data>
+  <data name="McpSrv_StatusConnected" xml:space="preserve">
+    <value>연결됨, 도구 {0}개</value>
+  </data>
+  <data name="McpSrv_StatusConnecting" xml:space="preserve">
+    <value>연결하는 중…</value>
+  </data>
+  <data name="McpSrv_StatusFailed" xml:space="preserve">
+    <value>실패: {0}</value>
+  </data>
+  <data name="McpSrv_StatusNotConnected" xml:space="preserve">
+    <value>연결 안 됨</value>
+  </data>
+  <data name="McpSrv_StatusOff" xml:space="preserve">
+    <value>꺼짐</value>
+  </data>
+  <data name="McpSrv_ServerDescription" xml:space="preserve">
+    <value>{0} · 프로토콜 {1}</value>
+  </data>
+  <data name="McpSrv_Cancelled" xml:space="preserve">
+    <value>취소했습니다.</value>
+  </data>
+  <data name="McpSrv_SwitchedOff" xml:space="preserve">
+    <value>이 서버는 설정 › 어시스턴트 › MCP 서버에서 꺼져 있습니다.</value>
+  </data>
+  <data name="McpSrv_NotConnectedName" xml:space="preserve">
+    <value>{0}이(가) 연결되지 않았습니다: {1}</value>
+  </data>
+  <data name="McpSrv_TestOk" xml:space="preserve">
+    <value>{0}에 연결되었습니다(프로토콜 {1}): 도구 {2}개.</value>
+  </data>
+  <data name="McpOpt_Title" xml:space="preserve">
+    <value>MCP 서버</value>
+  </data>
+  <data name="McpOpt_Intro" xml:space="preserve">
+    <value>MCP 서버는 기계 번역, 사전, Trados 등 vocabula 자체 도구 외의 도구를 어시스턴트에 제공합니다. 서버는 이 컴퓨터의 프로그램(명령)이거나 웹 주소의 서비스입니다.</value>
+  </data>
+  <data name="McpOpt_Servers" xml:space="preserve">
+    <value>서버</value>
+  </data>
+  <data name="McpOpt_Helper" xml:space="preserve">
+    <value>MCP 도우미…</value>
+  </data>
+  <data name="McpOpt_HelperTip" xml:space="preserve">
+    <value>서버를 찾아 단계별로 설정</value>
+  </data>
+  <data name="McpOpt_Add" xml:space="preserve">
+    <value>추가</value>
+  </data>
+  <data name="McpOpt_NewServer" xml:space="preserve">
+    <value>새 서버</value>
+  </data>
+  <data name="McpOpt_Import" xml:space="preserve">
+    <value>가져오기…</value>
+  </data>
+  <data name="McpOpt_Remove" xml:space="preserve">
+    <value>제거</value>
+  </data>
+  <data name="McpOpt_ImportHint" xml:space="preserve">
+    <value>가져오기는 Claude Desktop, Claude Code, Cursor 또는 VS Code에 설정된 서버(mcpServers 목록)를 읽습니다.</value>
+  </data>
+  <data name="McpOpt_Name" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="McpOpt_Enabled" xml:space="preserve">
+    <value>켜기: 연결하고 도구 제공</value>
+  </data>
+  <data name="McpOpt_ConnectsBy" xml:space="preserve">
+    <value>연결 방법</value>
+  </data>
+  <data name="McpOpt_TransportStdio" xml:space="preserve">
+    <value>이 컴퓨터의 명령(stdio)</value>
+  </data>
+  <data name="McpOpt_TransportHttp" xml:space="preserve">
+    <value>웹 주소(Streamable HTTP)</value>
+  </data>
+  <data name="McpOpt_Command" xml:space="preserve">
+    <value>명령</value>
+  </data>
+  <data name="McpOpt_CommandHint" xml:space="preserve">
+    <value>예: npx, uvx, node, python 또는 프로그램의 전체 경로.</value>
+  </data>
+  <data name="McpOpt_Arguments" xml:space="preserve">
+    <value>인수</value>
+  </data>
+  <data name="McpOpt_ArgumentsHint" xml:space="preserve">
+    <value>한 줄에 하나씩. 예: -y와 패키지 이름.</value>
+  </data>
+  <data name="McpOpt_Folder" xml:space="preserve">
+    <value>시작 폴더</value>
+  </data>
+  <data name="McpOpt_Environment" xml:space="preserve">
+    <value>환경</value>
+  </data>
+  <data name="McpOpt_EnvironmentHint" xml:space="preserve">
+    <value>NAME=value, 한 줄에 하나씩. 서버에 필요한 키에 사용합니다. 값은 암호화되어 보관됩니다.</value>
+  </data>
+  <data name="McpOpt_Address" xml:space="preserve">
+    <value>주소</value>
+  </data>
+  <data name="McpOpt_AddressHint" xml:space="preserve">
+    <value>https://…(이 컴퓨터는 http://localhost).</value>
+  </data>
+  <data name="McpOpt_HeaderSignIn" xml:space="preserve">
+    <value>헤더 로그인</value>
+  </data>
+  <data name="McpOpt_HeaderSignInHint" xml:space="preserve">
+    <value>키를 사용하는 서버용: 사용자 이름과 토큰(Basic) 또는 토큰(Bearer)으로 Authorization 헤더를 만듭니다. 또는 아래에 헤더를 입력하세요.</value>
+  </data>
+  <data name="McpOpt_Basic" xml:space="preserve">
+    <value>Basic: 사용자 이름 및 토큰</value>
+  </data>
+  <data name="McpOpt_Bearer" xml:space="preserve">
+    <value>Bearer: 토큰</value>
+  </data>
+  <data name="McpOpt_UserName" xml:space="preserve">
+    <value>사용자 이름</value>
+  </data>
+  <data name="McpOpt_Token" xml:space="preserve">
+    <value>토큰 또는 암호</value>
+  </data>
+  <data name="McpOpt_SetHeader" xml:space="preserve">
+    <value>헤더 설정</value>
+  </data>
+  <data name="McpOpt_TypeUserAndToken" xml:space="preserve">
+    <value>사용자 이름과 토큰을 입력하세요.</value>
+  </data>
+  <data name="McpOpt_TypeToken" xml:space="preserve">
+    <value>토큰을 입력하세요.</value>
+  </data>
+  <data name="McpOpt_HeaderSet" xml:space="preserve">
+    <value>Authorization 헤더가 설정되었습니다. 연결을 테스트하여 확인하세요.</value>
+  </data>
+  <data name="McpOpt_Headers" xml:space="preserve">
+    <value>헤더</value>
+  </data>
+  <data name="McpOpt_HeadersHint" xml:space="preserve">
+    <value>Name: value, 한 줄에 하나씩. 값은 암호화되어 보관됩니다.</value>
+  </data>
+  <data name="McpOpt_Timeout" xml:space="preserve">
+    <value>응답 대기 시간</value>
+  </data>
+  <data name="McpOpt_TimeoutHint" xml:space="preserve">
+    <value>초.</value>
+  </data>
+  <data name="McpOpt_NewTools" xml:space="preserve">
+    <value>이 서버의 도구</value>
+  </data>
+  <data name="McpOpt_NewToolsHint" xml:space="preserve">
+    <value>허용: 자유롭게 사용. 먼저 확인: 사용할 때마다 승인. 끄기: AI 모델에 제공하지 않음. 아래의 도구별 선택이 우선합니다.</value>
+  </data>
+  <data name="McpOpt_AllowReadOnly" xml:space="preserve">
+    <value>서버가 읽기 전용으로 표시한 도구는 묻지 않고 허용</value>
+  </data>
+  <data name="McpOpt_Test" xml:space="preserve">
+    <value>연결 테스트</value>
+  </data>
+  <data name="McpOpt_AllowAll" xml:space="preserve">
+    <value>모두 허용</value>
+  </data>
+  <data name="McpOpt_AskAll" xml:space="preserve">
+    <value>모두 확인</value>
+  </data>
+  <data name="McpOpt_Tools" xml:space="preserve">
+    <value>도구</value>
+  </data>
+  <data name="McpOpt_ToolsHint" xml:space="preserve">
+    <value>연결을 테스트하면 서버의 도구가 나열되며, 각 도구를 허용, 확인, 끄기 중에서 선택할 수 있습니다.</value>
+  </data>
+  <data name="McpOpt_NoTools" xml:space="preserve">
+    <value>서버에서 제공하는 도구가 없습니다.</value>
+  </data>
+  <data name="McpOpt_ToolReads" xml:space="preserve">
+    <value>읽기</value>
+  </data>
+  <data name="McpOpt_ToolChanges" xml:space="preserve">
+    <value>변경</value>
+  </data>
+  <data name="McpOpt_ToolDeletes" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="McpOpt_PolicyFor" xml:space="preserve">
+    <value>{0} 정책</value>
+  </data>
+  <data name="McpOpt_KindStdio" xml:space="preserve">
+    <value>명령</value>
+  </data>
+  <data name="McpOpt_KindHttp" xml:space="preserve">
+    <value>웹 주소</value>
+  </data>
+  <data name="McpOpt_NotConnectedYet" xml:space="preserve">
+    <value>아직 연결되지 않음(확인을 누르면 연결)</value>
+  </data>
+  <data name="McpOpt_RemoveAsk" xml:space="preserve">
+    <value>{0}을(를) 제거하시겠습니까?</value>
+  </data>
+  <data name="McpOpt_Filled" xml:space="preserve">
+    <value>MCP 도우미가 입력했습니다. 연결 테스트를 눌러 확인하세요. 확인을 누르면 유지됩니다.</value>
+  </data>
+  <data name="McpOpt_FilledSignIn" xml:space="preserve">
+    <value>MCP 도우미가 입력했습니다. 브라우저 로그인에서 로그인을 누른 다음 연결 테스트를 누르세요. 확인을 누르면 유지됩니다.</value>
+  </data>
+  <data name="McpOpt_ImportTitle" xml:space="preserve">
+    <value>MCP 서버 가져오기</value>
+  </data>
+  <data name="McpOpt_ImportFilter" xml:space="preserve">
+    <value>MCP 구성 (*.json)|*.json|모든 파일 (*.*)|*.*</value>
+  </data>
+  <data name="McpOpt_ImportFailed" xml:space="preserve">
+    <value>파일을 읽을 수 없습니다: {0}</value>
+  </data>
+  <data name="McpOpt_ImportNone" xml:space="preserve">
+    <value>파일에 mcpServers 목록이 없습니다.</value>
+  </data>
+  <data name="McpOpt_Imported" xml:space="preserve">
+    <value>서버 {1}개 중 {0}개를 가져왔습니다. 이미 있는 이름의 서버는 제외했습니다.</value>
+  </data>
+  <data name="McpOpt_Log" xml:space="preserve">
+    <value>활동 로그</value>
+  </data>
+  <data name="McpOpt_LogEmpty" xml:space="preserve">
+    <value>아직 없습니다.</value>
+  </data>
+  <data name="McpOpt_CopyLog" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="McpOpt_OAuth" xml:space="preserve">
+    <value>브라우저로 로그인(OAuth)</value>
+  </data>
+  <data name="McpOpt_OAuthHint" xml:space="preserve">
+    <value>자체 로그인 페이지로 응답하는 서버용입니다. 서버가 요청하면 MCP 도우미가 선택합니다.</value>
+  </data>
+  <data name="McpOpt_ClientId" xml:space="preserve">
+    <value>클라이언트 ID</value>
+  </data>
+  <data name="McpOpt_ClientIdHint" xml:space="preserve">
+    <value>서비스의 개발자 콘솔에서 받은 자체 앱의 ID입니다. 비워 두면 자동으로 등록되지만 일부 서비스만 이를 허용합니다.</value>
+  </data>
+  <data name="McpOpt_ClientSecret" xml:space="preserve">
+    <value>클라이언트 시크릿</value>
+  </data>
+  <data name="McpOpt_ClientSecretHint" xml:space="preserve">
+    <value>자체 앱의 시크릿(있는 경우). 암호화되어 보관됩니다.</value>
+  </data>
+  <data name="McpOpt_Callback" xml:space="preserve">
+    <value>콜백 주소</value>
+  </data>
+  <data name="McpOpt_CopyCallback" xml:space="preserve">
+    <value>콜백 주소 복사</value>
+  </data>
+  <data name="McpOpt_CallbackHint" xml:space="preserve">
+    <value>이 주소를 그대로 앱의 리디렉션 주소로 등록하세요. vocabula는 로그인하는 동안에만 이 주소에서 대기합니다.</value>
+  </data>
+  <data name="McpOpt_Scopes" xml:space="preserve">
+    <value>범위</value>
+  </data>
+  <data name="McpOpt_ScopesHint" xml:space="preserve">
+    <value>공백으로 구분합니다. 비워 두면 서버가 나열하는 범위를 요청합니다.</value>
+  </data>
+  <data name="McpOpt_Extra" xml:space="preserve">
+    <value>추가 매개 변수</value>
+  </data>
+  <data name="McpOpt_ExtraHint" xml:space="preserve">
+    <value>name=value, 한 줄에 하나씩. 로그인 주소에 추가됩니다(일부 서비스는 지속적인 로그인에 token_access_type=offline이 필요합니다).</value>
+  </data>
+  <data name="McpOpt_OAuthResource" xml:space="preserve">
+    <value>로그인할 때 서버를 지정(resource 매개 변수). 서비스가 거부하는 경우에만 해제</value>
+  </data>
+  <data name="McpOpt_SignIn" xml:space="preserve">
+    <value>로그인</value>
+  </data>
+  <data name="McpOpt_SignOut" xml:space="preserve">
+    <value>로그아웃</value>
+  </data>
+  <data name="McpOpt_StopWaiting" xml:space="preserve">
+    <value>대기 중지</value>
+  </data>
+  <data name="McpOpt_Waiting" xml:space="preserve">
+    <value>브라우저를 기다리는 중입니다. 브라우저에서 로그인하고 vocabula를 허용하세요.</value>
+  </data>
+  <data name="McpOpt_StoppedWaiting" xml:space="preserve">
+    <value>브라우저 대기를 중지했습니다.</value>
+  </data>
+  <data name="McpOpt_NotSignedIn" xml:space="preserve">
+    <value>로그인하지 않았습니다.</value>
+  </data>
+  <data name="McpOpt_SignedIn" xml:space="preserve">
+    <value>로그인했습니다.</value>
+  </data>
+  <data name="McpOpt_SignedInUntil" xml:space="preserve">
+    <value>로그인했습니다. 토큰은 {0}까지 유효합니다.</value>
+  </data>
+  <data name="McpOpt_Renewed" xml:space="preserve">
+    <value>자동으로 갱신됩니다.</value>
+  </data>
+  <data name="McpOpt_NotRenewed" xml:space="preserve">
+    <value>만료되면 다시 로그인하세요(새로 고침 토큰 없음).</value>
+  </data>
+  <data name="McpOpt_Scopes2" xml:space="preserve">
+    <value>범위: {0}</value>
+  </data>
+  <data name="McpOpt_SignedInTest" xml:space="preserve">
+    <value>로그인했습니다. 연결 테스트를 누르면 도구가 나열됩니다. 확인을 누르면 로그인이 유지됩니다.</value>
+  </data>
+  <data name="Mcp_SignInUnreachable" xml:space="preserve">
+    <value>로그인을 시작하기 위해 {0}에 연결할 수 없습니다: {1}</value>
+  </data>
+  <data name="Mcp_TypeAddressFirst" xml:space="preserve">
+    <value>먼저 서버 주소를 입력하세요.</value>
+  </data>
+  <data name="Mcp_CallbackNotLocal" xml:space="preserve">
+    <value>콜백 주소는 이 컴퓨터에 있어야 하며 포트가 있어야 합니다(예: {0}).</value>
+  </data>
+  <data name="Mcp_NoPkce" xml:space="preserve">
+    <value>{0}은(는) MCP 로그인에 필요한 S256 방식의 PKCE를 제공하지 않습니다.</value>
+  </data>
+  <data name="Mcp_SignInTimedOut" xml:space="preserve">
+    <value>{0}분 안에 브라우저에서 응답이 오지 않았습니다. 다시 로그인하세요.</value>
+  </data>
+  <data name="Mcp_SignInRefused" xml:space="preserve">
+    <value>로그인이 거부되었습니다: {0}.</value>
+  </data>
+  <data name="Mcp_SignInRefusedDescribed" xml:space="preserve">
+    <value>로그인이 거부되었습니다: {0}({1}).</value>
+  </data>
+  <data name="Mcp_SignInCheckClient" xml:space="preserve">
+    <value>클라이언트 ID와 콜백 주소가 표시된 그대로 앱에 등록되어 있는지 확인하세요.</value>
+  </data>
+  <data name="Mcp_StateMismatch" xml:space="preserve">
+    <value>로그인 응답이 요청(state)과 일치하지 않아 거부되었습니다. 다시 로그인하세요.</value>
+  </data>
+  <data name="Mcp_NoCode" xml:space="preserve">
+    <value>로그인 응답에 인증 코드가 없습니다.</value>
+  </data>
+  <data name="Mcp_NoRegistration" xml:space="preserve">
+    <value>{0}은(는) 앱을 자동으로 등록하지 않습니다. 서비스의 개발자 콘솔에서 앱을 만들고 {1}을(를) 리디렉션 주소로 등록한 다음 해당 클라이언트 ID(및 시크릿)를 입력하세요.</value>
+  </data>
+  <data name="Mcp_RegistrationRefused" xml:space="preserve">
+    <value>{0}이(가) vocabula를 자동으로 등록하지 않았습니다({1}). 많은 서비스가 알고 있는 앱에만 이를 허용합니다. 서비스의 개발자 콘솔에서 자체 앱을 만들고 {2}을(를) 리디렉션 주소로 등록한 다음 해당 클라이언트 ID(및 시크릿)를 입력하세요.</value>
+  </data>
+  <data name="Mcp_TokenServiceUnreachable" xml:space="preserve">
+    <value>로그인 서비스에 연결할 수 없습니다: {0}</value>
+  </data>
+  <data name="Mcp_TokenRefused" xml:space="preserve">
+    <value>로그인 서비스가 토큰 요청을 거부했습니다: {0}.</value>
+  </data>
+  <data name="Mcp_TokenRefusedDescribed" xml:space="preserve">
+    <value>로그인 서비스가 토큰 요청을 거부했습니다: {0}({1}).</value>
+  </data>
+  <data name="Mcp_SignInNeeded" xml:space="preserve">
+    <value>{0}에 로그인해야 합니다: 설정 › 어시스턴트 › MCP 서버 › {0} › 로그인.</value>
+  </data>
+  <data name="Mcp_SignInAsked" xml:space="preserve">
+    <value>{0}에서 로그인을 요청합니다. 브라우저로 로그인하는 경우 설정 › 어시스턴트 › MCP 서버에서 이 서버의 "브라우저로 로그인"을 선택하고 로그인을 누르세요. 그렇지 않으면 Authorization 헤더를 추가하세요.</value>
+  </data>
+  <data name="Mcp_PortInUse" xml:space="preserve">
+    <value>이 컴퓨터의 포트 {0}이(가) 사용 중이므로({1}) 브라우저가 돌아올 수 없습니다. 다른 콜백 주소를 선택하고 앱에 등록하세요.</value>
+  </data>
+  <data name="Mcp_PortNotOpened" xml:space="preserve">
+    <value>로그인을 위해 이 컴퓨터의 포트 {0}을(를) 열 수 없습니다.</value>
+  </data>
+  <data name="Mcp_PageTitle" xml:space="preserve">
+    <value>vocabula 로그인</value>
+  </data>
+  <data name="Mcp_PageSignedIn" xml:space="preserve">
+    <value>로그인했습니다</value>
+  </data>
+  <data name="Mcp_PageNotCompleted" xml:space="preserve">
+    <value>로그인이 완료되지 않았습니다</value>
+  </data>
+  <data name="Mcp_PageServiceSaid" xml:space="preserve">
+    <value>서비스 응답: {0}. 이 탭을 닫고 vocabula로 돌아가세요.</value>
+  </data>
+  <data name="Mcp_PageReturn" xml:space="preserve">
+    <value>이 탭을 닫고 vocabula로 돌아가세요.</value>
+  </data>
+  <data name="Mcp_PageNotFound" xml:space="preserve">
+    <value>찾을 수 없습니다.</value>
+  </data>
+  <data name="Mcp_KindWebAddress" xml:space="preserve">
+    <value>웹 주소</value>
+  </data>
+  <data name="Mcp_KindRunsHere" xml:space="preserve">
+    <value>이 컴퓨터에서 실행({0})</value>
+  </data>
+  <data name="Mcp_KindNone" xml:space="preserve">
+    <value>연결 정보 없음</value>
+  </data>
+  <data name="Mcp_RegistryAnswered" xml:space="preserve">
+    <value>MCP Registry 응답: {0} {1}.</value>
+  </data>
+  <data name="Mcp_OwnAddressTitle" xml:space="preserve">
+    <value>{0}(자체 주소)</value>
+  </data>
+  <data name="Mcp_OwnAddressDescription" xml:space="preserve">
+    <value>회사 자체 MCP 주소인 {0}에서 찾았습니다. MCP Registry에는 없습니다.</value>
+  </data>
+  <data name="Mcp_NoName" xml:space="preserve">
+    <value>(이름 없음)</value>
+  </data>
+  <data name="Mcp_SourceOwnAddress" xml:space="preserve">
+    <value>회사 자체 MCP 주소에서 찾음</value>
+  </data>
+  <data name="Mcp_SourceRegistry" xml:space="preserve">
+    <value>MCP Registry: {0}</value>
+  </data>
+  <data name="Mcp_SourceAddress" xml:space="preserve">
+    <value>입력한 주소</value>
+  </data>
+  <data name="Mcp_SourcePasted" xml:space="preserve">
+    <value>붙여 넣은 구성</value>
+  </data>
+  <data name="Mcp_HelpAddressPart" xml:space="preserve">
+    <value>서버 주소의 일부입니다.</value>
+  </data>
+  <data name="Mcp_AccessTokenLabel" xml:space="preserve">
+    <value>액세스 토큰</value>
+  </data>
+  <data name="Mcp_HelpTokenGiven" xml:space="preserve">
+    <value>서비스에서 제공하는 토큰입니다.</value>
+  </data>
+  <data name="Mcp_HelpPasteToken" xml:space="preserve">
+    <value>토큰만 붙여 넣으세요. 앞에 "Bearer"가 추가됩니다.</value>
+  </data>
+  <data name="Mcp_HelpHeaderValue" xml:space="preserve">
+    <value>{0} 헤더의 값입니다.</value>
+  </data>
+  <data name="Mcp_HelpGoesIntoHeader" xml:space="preserve">
+    <value>{0} 헤더에 들어갑니다.</value>
+  </data>
+  <data name="Mcp_HelpArgument" xml:space="preserve">
+    <value>프로그램을 시작할 때 전달하는 값입니다.</value>
+  </data>
+  <data name="Mcp_HelpGoesIntoSetting" xml:space="preserve">
+    <value>{0} 설정에 들어갑니다.</value>
+  </data>
+  <data name="Mcp_HelpGoesInto" xml:space="preserve">
+    <value>{0}에 들어갑니다.</value>
+  </data>
+  <data name="Mcp_NoteConnectsHttp" xml:space="preserve">
+    <value>웹을 통해 {0}에 연결합니다(Streamable HTTP).</value>
+  </data>
+  <data name="Mcp_NoteConnectsWeb" xml:space="preserve">
+    <value>웹을 통해 {0}에 연결합니다.</value>
+  </data>
+  <data name="Mcp_NoteNotStdio" xml:space="preserve">
+    <value>이 패키지는 {0}을(를) 통해 동작합니다. vocabula는 이 패키지를 프로그램으로 시작하고 직접 통신하므로 동작하지 않을 수 있습니다. 패키지의 문서를 확인하세요.</value>
+  </data>
+  <data name="Mcp_NoteSseOnly" xml:space="preserve">
+    <value>이 서버는 vocabula가 지원하지 않는 이전 SSE 연결({0})만 제공합니다. 서버 문서에서 Streamable HTTP 주소를 찾으세요. 대개 끝이 /sse 대신 /mcp인 같은 주소입니다.</value>
+  </data>
+  <data name="Mcp_NoteNoDetails" xml:space="preserve">
+    <value>레지스트리에 이 서버의 주소나 패키지가 없습니다. 서버의 문서를 참조하세요.</value>
+  </data>
+  <data name="Mcp_NoteRunsHere" xml:space="preserve">
+    <value>이 컴퓨터에서 실행합니다: {0}.</value>
+  </data>
+  <data name="Mcp_NoteInstalled" xml:space="preserve">
+    <value>{0}이(가) 이 컴퓨터에 설치되어 있습니다.</value>
+  </data>
+  <data name="Mcp_NoteNotInstalled" xml:space="preserve">
+    <value>{0}이(가) 이 컴퓨터에 설치되어 있지 않습니다. 먼저 {1}을(를) 설치한 다음 vocabula를 다시 시작하세요.</value>
+  </data>
+  <data name="Mcp_GetNode" xml:space="preserve">
+    <value>Node.js(nodejs.org, LTS 설치 프로그램)</value>
+  </data>
+  <data name="Mcp_GetUv" xml:space="preserve">
+    <value>uv(docs.astral.sh/uv, PowerShell 명령 하나)</value>
+  </data>
+  <data name="Mcp_GetDocker" xml:space="preserve">
+    <value>Docker Desktop(docker.com)</value>
+  </data>
+  <data name="Mcp_GetDotnet" xml:space="preserve">
+    <value>.NET 10 SDK(dot.net)</value>
+  </data>
+  <data name="Mcp_GetPython" xml:space="preserve">
+    <value>Python(python.org)</value>
+  </data>
+  <data name="Mcp_NoteManyServers" xml:space="preserve">
+    <value>구성에 서버가 {0}개 있습니다. 이것은 첫 번째 서버인 {1}입니다. 모두 추가하려면 설정 › 어시스턴트 › MCP 서버에서 가져오기…를 사용하세요.</value>
+  </data>
+  <data name="Mcp_NoteOpen" xml:space="preserve">
+    <value>이 주소는 로그인 없이 응답했습니다.</value>
+  </data>
+  <data name="Mcp_NoteBrowserSignIn" xml:space="preserve">
+    <value>브라우저로 로그인합니다({0}). 설정을 입력한 후 로그인을 누르고 브라우저에서 vocabula를 승인하세요.</value>
+  </data>
+  <data name="Mcp_ItsSignInService" xml:space="preserve">
+    <value>해당 로그인 서비스</value>
+  </data>
+  <data name="Mcp_NoteOwnApp" xml:space="preserve">
+    <value>이 로그인 서비스는 앱을 자동으로 등록하지 않으므로 자체 앱이 필요합니다. 서비스의 개발자 설정에서 앱을 만들고 아래에 표시된 콜백 주소를 리디렉션 주소로 추가한 다음 해당 클라이언트 ID(및 시크릿)를 입력하세요.</value>
+  </data>
+  <data name="Mcp_NoteAutoRegister" xml:space="preserve">
+    <value>이 로그인 서비스는 vocabula를 자동으로 등록할 수 있습니다. 로그인에서 등록할 수 없다고 표시되면(일부 서비스는 알고 있는 앱에만 허용) 해당 서비스에서 자체 앱을 만들고 클라이언트 ID와 시크릿을 클라이언트 ID 및 클라이언트 시크릿 상자에 입력하세요.</value>
+  </data>
+  <data name="Mcp_NoteDropbox" xml:space="preserve">
+    <value>Dropbox는 요청이 있을 때만 로그인을 유지합니다(token_access_type=offline). vocabula가 이를 요청합니다.</value>
+  </data>
+  <data name="Mcp_NoteTokenInstead" xml:space="preserve">
+    <value>브라우저로도 로그인할 수 있습니다. 이 설정에서는 대신 아래 토큰을 사용합니다.</value>
+  </data>
+  <data name="Mcp_NoteNeedsToken" xml:space="preserve">
+    <value>키 또는 토큰이 필요합니다. 서비스의 계정 설정이나 개발자 설정에서 만든 다음 아래에 입력하세요.</value>
+  </data>
+  <data name="Mcp_ClientIdLabel" xml:space="preserve">
+    <value>앱의 클라이언트 ID</value>
+  </data>
+  <data name="Mcp_ClientIdHelp" xml:space="preserve">
+    <value>서비스의 개발자 설정에서 만든 앱에서 확인합니다.</value>
+  </data>
+  <data name="Mcp_ClientSecretLabel" xml:space="preserve">
+    <value>앱의 클라이언트 시크릿</value>
+  </data>
+  <data name="Mcp_ClientSecretHelp" xml:space="preserve">
+    <value>앱에 없으면 비워 두세요.</value>
+  </data>
+  <data name="Mcp_TokenOrKeyLabel" xml:space="preserve">
+    <value>액세스 토큰 또는 API 키</value>
+  </data>
+  <data name="Mcp_TokenOrKeyHelp" xml:space="preserve">
+    <value>Authorization: Bearer &lt;token&gt; 형식으로 전송됩니다. 서비스 문서에 다른 헤더가 나와 있으면 설정을 입력한 후 설정 › 어시스턴트 › MCP 서버에서 변경하세요.</value>
+  </data>
+  <data name="Mcp_NoteNotMcp" xml:space="preserve">
+    <value>이 주소는 MCP 서버로 응답하지 않았습니다: {0} 서버 주소가 아니라 문서 페이지일 수 있습니다.</value>
+  </data>
+  <data name="Mcp_NoteUnreachable" xml:space="preserve">
+    <value>이 주소에 연결할 수 없습니다: {0}</value>
+  </data>
+  <data name="Mcp_ProbeEventStream" xml:space="preserve">
+    <value>이벤트 스트림으로 응답했습니다.</value>
+  </data>
+  <data name="Mcp_ProbeInitialise" xml:space="preserve">
+    <value>MCP 초기화 요청에 응답했습니다.</value>
+  </data>
+  <data name="Mcp_ProbeWebPage" xml:space="preserve">
+    <value>웹 페이지로 응답했습니다.</value>
+  </data>
+  <data name="Mcp_ProbeAnsweredWith" xml:space="preserve">
+    <value>{1}(으)로 {0} 응답했습니다.</value>
+  </data>
+  <data name="Mcp_ProbeBrowser" xml:space="preserve">
+    <value>브라우저 로그인을 요청했습니다.</value>
+  </data>
+  <data name="Mcp_ProbeAnswered" xml:space="preserve">
+    <value>{0} {1}(으)로 응답했습니다.</value>
+  </data>
+  <data name="Mcp_ProbeAnsweredMcp" xml:space="preserve">
+    <value>MCP 요청에 {0} {1}(으)로 응답했습니다.</value>
+  </data>
+  <data name="McpHelp_Title" xml:space="preserve">
+    <value>MCP 도우미</value>
+  </data>
+  <data name="McpHelp_Intro" xml:space="preserve">
+    <value>추가할 MCP 서버를 알려 주세요. MCP Registry에서 찾아보고, 로그인 방식을 확인하고, 해당 제품에서 할 일을 설명하고, 필요한 정보를 물은 다음 설정을 채워 드립니다.</value>
+  </data>
+  <data name="McpHelp_QueryName" xml:space="preserve">
+    <value>서버 이름, 주소 또는 구성</value>
+  </data>
+  <data name="McpHelp_QueryHint" xml:space="preserve">
+    <value>이름(Canva, GitHub, Atlassian, Notion...), 서버의 웹 주소, 설명서 페이지 또는 안내에 있는 구성 조각("mcpServers"가 있는 부분).</value>
+  </data>
+  <data name="McpHelp_LookUp" xml:space="preserve">
+    <value>조회</value>
+  </data>
+  <data name="McpHelp_Fill" xml:space="preserve">
+    <value>설정 채우기</value>
+  </data>
+  <data name="McpHelp_AskTitle" xml:space="preserve">
+    <value>도우미에게 질문</value>
+  </data>
+  <data name="McpHelp_AskHint" xml:space="preserve">
+    <value>단계 중 불분명한 부분이나 설명대로 되지 않은 단계.</value>
+  </data>
+  <data name="McpHelp_SuggestSimpler" xml:space="preserve">
+    <value>단계를 더 쉽게 설명해 주세요</value>
+  </data>
+  <data name="McpHelp_SuggestWhere" xml:space="preserve">
+    <value>입력해야 할 내용은 어디에서 찾나요?</value>
+  </data>
+  <data name="McpHelp_SuggestSignIn" xml:space="preserve">
+    <value>로그인이 안 되면 어떻게 하나요?</value>
+  </data>
+  <data name="McpHelp_Ask" xml:space="preserve">
+    <value>질문</value>
+  </data>
+  <data name="McpHelp_EnterTip" xml:space="preserve">
+    <value>Enter는 질문, Shift+Enter는 줄 바꿈</value>
+  </data>
+  <data name="McpHelp_FollowUpName" xml:space="preserve">
+    <value>단계에 대한 질문</value>
+  </data>
+  <data name="McpHelp_WhichOne" xml:space="preserve">
+    <value>어느 것을 말씀하시나요?</value>
+  </data>
+  <data name="McpHelp_Copy" xml:space="preserve">
+    <value>안내 복사</value>
+  </data>
+  <data name="McpHelp_CopyTip" xml:space="preserve">
+    <value>메모, 단계, 질문과 답변을 서식과 함께 복사하여 이메일이나 문서에 붙여 넣을 수 있게 합니다</value>
+  </data>
+  <data name="McpHelp_Instructions" xml:space="preserve">
+    <value>안내</value>
+  </data>
+  <data name="McpHelp_PleaseWait" xml:space="preserve">
+    <value>잠시 기다려 주세요. 작업 중입니다. 최대 1분 정도 걸릴 수 있습니다.</value>
+  </data>
+  <data name="McpHelp_TypeFirst" xml:space="preserve">
+    <value>먼저 서버 이름, 주소 또는 구성을 입력하세요.</value>
+  </data>
+  <data name="McpHelp_LookingUp" xml:space="preserve">
+    <value>{0} 조회 중…</value>
+  </data>
+  <data name="McpHelp_BadConfig" xml:space="preserve">
+    <value>그 구성을 읽을 수 없습니다. 중괄호를 포함하여 "mcpServers" 부분 전체를 붙여 넣으세요.</value>
+  </data>
+  <data name="McpHelp_CheckingSignIn" xml:space="preserve">
+    <value>{0}의 로그인 방식 확인 중…</value>
+  </data>
+  <data name="McpHelp_Checking" xml:space="preserve">
+    <value>{0} 확인 중…</value>
+  </data>
+  <data name="McpHelp_Reading" xml:space="preserve">
+    <value>{0} 읽는 중…</value>
+  </data>
+  <data name="McpHelp_LookingUpRegistry" xml:space="preserve">
+    <value>MCP Registry에서 "{0}" 조회 중…</value>
+  </data>
+  <data name="McpHelp_RegistryUnreachable" xml:space="preserve">
+    <value>MCP Registry에 연결할 수 없습니다({0}).</value>
+  </data>
+  <data name="McpHelp_Matches" xml:space="preserve">
+    <value>MCP Registry에서 {0}개 서버가 일치합니다. 가장 가까운 것이 선택되었으니, 원하는 것이 아니면 다른 것을 고르세요.</value>
+  </data>
+  <data name="McpHelp_KindWeb" xml:space="preserve">
+    <value>웹 주소</value>
+  </data>
+  <data name="McpHelp_KindPackage" xml:space="preserve">
+    <value>이 컴퓨터에서 실행({0})</value>
+  </data>
+  <data name="McpHelp_KindNone" xml:space="preserve">
+    <value>연결 정보 없음</value>
+  </data>
+  <data name="McpHelp_GettingReady" xml:space="preserve">
+    <value>{0} 준비 중…</value>
+  </data>
+  <data name="McpHelp_NotPublisher" xml:space="preserve">
+    <value>{1}이(가) 아니라 {0}이(가) 게시했습니다. {1} 데이터가 그 서비스를 거치므로 신뢰할 수 있는지 확인하세요. {1}에서 게시한 항목이 있으면 그것을 고르세요.</value>
+  </data>
+  <data name="McpHelp_ReadingDocs" xml:space="preserve">
+    <value>설명서 읽는 중…</value>
+  </data>
+  <data name="McpHelp_NotFound" xml:space="preserve">
+    <value>MCP Registry에서 이 서버를 찾지 못했습니다. MCP 서버 주소(보통 /mcp로 끝남)를 입력하거나 안내에 있는 구성을 붙여 넣으세요. 설정 › 어시스턴트에서 AI 모델을 설정하면 설명서도 대신 읽어 드릴 수 있습니다.</value>
+  </data>
+  <data name="McpHelp_NotFoundAtAddress" xml:space="preserve">
+    <value>MCP Registry와 그 주소 모두에서 이 서버를 찾지 못했습니다. MCP 서버 주소(보통 /mcp로 끝남)를 입력하거나 안내에 있는 구성을 붙여 넣으세요. 설정 › 어시스턴트에서 AI 모델을 설정하면 설명서도 대신 읽어 드릴 수 있습니다.</value>
+  </data>
+  <data name="McpHelp_FindingOut" xml:space="preserve">
+    <value>알아낼 수 있는 내용을 찾는 중…</value>
+  </data>
+  <data name="McpHelp_ModelNamedAddress" xml:space="preserve">
+    <value>AI 모델이 이 주소를 알려 주었으며, MCP 서버로 응답합니다.</value>
+  </data>
+  <data name="McpHelp_SuggestedDidntAnswer" xml:space="preserve">
+    <value>AI 모델이 제안한 주소 {0}이(가) MCP 서버로 응답하지 않았습니다: {1}</value>
+  </data>
+  <data name="McpHelp_SuggestedSource" xml:space="preserve">
+    <value>AI 모델이 제안한 것이니 설명서와 대조해 확인하세요</value>
+  </data>
+  <data name="McpHelp_RunsHere" xml:space="preserve">
+    <value>이 컴퓨터에서 실행: {0}.</value>
+  </data>
+  <data name="McpHelp_NoAddress" xml:space="preserve">
+    <value>MCP 서버로 응답하는 주소를 찾지 못했습니다. 위에 주소나 구성 조각을 입력하세요.</value>
+  </data>
+  <data name="McpHelp_SetUpModel" xml:space="preserve">
+    <value>설정 › 어시스턴트에서 AI 모델을 설정하면 제품에서 할 일도 단계별로 설명해 드립니다.</value>
+  </data>
+  <data name="McpHelp_AnswerThenFill" xml:space="preserve">
+    <value>아래 질문에 답한 다음 설정 채우기를 누르세요.</value>
+  </data>
+  <data name="McpHelp_PressFill" xml:space="preserve">
+    <value>준비되면 설정 채우기를 누르세요.</value>
+  </data>
+  <data name="McpHelp_WritingSteps" xml:space="preserve">
+    <value>단계를 작성하는 중…</value>
+  </data>
+  <data name="McpHelp_WritingStepsBody" xml:space="preserve">
+    <value>지금 작성하고 있습니다. 곧 여기에 표시됩니다.</value>
+  </data>
+  <data name="McpHelp_Callback" xml:space="preserve">
+    <value>콜백 주소(자체 앱이 필요하면 그 앱에 등록하세요): {0}</value>
+  </data>
+  <data name="McpHelp_WhatToDo" xml:space="preserve">
+    <value>할 일</value>
+  </data>
+  <data name="McpHelp_CopyHeading" xml:space="preserve">
+    <value>vocabula에서 {0} 설정하기</value>
+  </data>
+  <data name="McpHelp_CopyHeadingNoName" xml:space="preserve">
+    <value>vocabula에서 MCP 서버 설정하기</value>
+  </data>
+  <data name="McpHelp_CopyQuestion" xml:space="preserve">
+    <value>질문:</value>
+  </data>
+  <data name="McpHelp_ClipboardBusy" xml:space="preserve">
+    <value>다른 프로그램이 클립보드를 사용하고 있습니다. 잠시 후 다시 시도하세요.</value>
+  </data>
+  <data name="McpHelp_Copied" xml:space="preserve">
+    <value>안내를 복사했습니다. 이메일이나 문서에 붙여 넣으세요.</value>
+  </data>
+  <data name="McpHelp_AnswerName" xml:space="preserve">
+    <value>도우미의 답변</value>
+  </data>
+  <data name="McpHelp_DetailsToEnter" xml:space="preserve">
+    <value>입력할 정보</value>
+  </data>
+  <data name="McpHelp_Optional" xml:space="preserve">
+    <value>{0}(선택 사항)</value>
+  </data>
+  <data name="McpHelp_HelpEncrypted" xml:space="preserve">
+    <value>{0} 암호화되어 보관됩니다.</value>
+  </data>
+  <data name="McpHelp_OutOfRoom" xml:space="preserve">
+    <value>AI 모델이 답변하기 전에 길이 한도에 도달했습니다. 설정 › 어시스턴트에서 최대 답변 길이를 늘리거나 아래에서 다시 질문하세요.</value>
+  </data>
+  <data name="McpHelp_NoAnswer" xml:space="preserve">
+    <value>AI 모델이 답변하지 않았습니다. 아래에서 다시 질문하세요.</value>
+  </data>
+  <data name="McpHelp_ModelFailed" xml:space="preserve">
+    <value>AI 모델에 질문할 수 없습니다: {0}</value>
+  </data>
+  <data name="McpHelp_ModelFailedNotes" xml:space="preserve">
+    <value>AI 모델에 질문할 수 없습니다. 위의 메모는 그대로 유효합니다.</value>
+  </data>
+  <data name="McpHelp_ThinkingAbout" xml:space="preserve">
+    <value>질문에 대해 생각하는 중…</value>
+  </data>
+  <data name="McpHelp_StillNeeded" xml:space="preserve">
+    <value>아직 필요한 정보: {0}.</value>
+  </data>
 </root>

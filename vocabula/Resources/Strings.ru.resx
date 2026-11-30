@@ -4675,4 +4675,829 @@
   <data name="Ex_NothingToRead" xml:space="preserve">
     <value>Нечего читать: в источниках нет текста на исходном языке, или их файлов нет на этом компьютере.</value>
   </data>
+  <data name="Asst_Tool_FindTools" xml:space="preserve">
+    <value>Найти инструменты</value>
+  </data>
+  <data name="Asst_Desc_FindTools" xml:space="preserve">
+    <value>Найти инструменты MCP-серверов, соответствующие «{0}».</value>
+  </data>
+  <data name="Asst_FindToolsNone" xml:space="preserve">
+    <value>Совпадений нет</value>
+  </data>
+  <data name="Asst_FindToolsFound" xml:space="preserve">
+    <value>Найдено инструментов: {0}</value>
+  </data>
+  <data name="Asst_Desc_McpTool" xml:space="preserve">
+    <value>Использовать {0} на {1}.</value>
+  </data>
+  <data name="Asst_Desc_McpToolDestructive" xml:space="preserve">
+    <value>Использовать {0} на {1}. По данным сервера, он может удалять или перезаписывать.</value>
+  </data>
+  <data name="Asst_McpSummary" xml:space="preserve">
+    <value>MCP-серверов: {0} из {1} (инструментов: {2})</value>
+  </data>
+  <data name="Asst_McpFailed" xml:space="preserve">
+    <value>{0}: сбой</value>
+  </data>
+  <data name="Asst_McpRefuseSelf" xml:space="preserve">
+    <value>Это собственный MCP-сервер vocabula: Ассистент вызывал бы сам себя.</value>
+  </data>
+  <data name="McpSrv_NotConnected" xml:space="preserve">
+    <value>Нет подключения.</value>
+  </data>
+  <data name="McpSrv_ServerError" xml:space="preserve">
+    <value>Сервер сообщил об ошибке.</value>
+  </data>
+  <data name="McpSrv_NoAnswer" xml:space="preserve">
+    <value>{0}: нет ответа в течение {1} с.</value>
+  </data>
+  <data name="McpSrv_NoCommand" xml:space="preserve">
+    <value>Для этого сервера не задана команда.</value>
+  </data>
+  <data name="McpSrv_DidNotStart" xml:space="preserve">
+    <value>{0} не запустился.</value>
+  </data>
+  <data name="McpSrv_CouldNotStart" xml:space="preserve">
+    <value>Не удалось запустить {0}: {1}. Проверьте команду или укажите полный путь.</value>
+  </data>
+  <data name="McpSrv_Stopped" xml:space="preserve">
+    <value>Сервер остановился (код выхода {0}).</value>
+  </data>
+  <data name="McpSrv_LastMessages" xml:space="preserve">
+    <value>{0} Последние сообщения: {1}</value>
+  </data>
+  <data name="McpSrv_NotRunning" xml:space="preserve">
+    <value>Сервер не запущен.</value>
+  </data>
+  <data name="McpSrv_InputClosed" xml:space="preserve">
+    <value>Сервер закрыл свой ввод: {0}</value>
+  </data>
+  <data name="McpSrv_BadAddress" xml:space="preserve">
+    <value>Адрес сервера должен начинаться с https:// (или http:// для этого компьютера).</value>
+  </data>
+  <data name="McpSrv_SessionEnded" xml:space="preserve">
+    <value>Сервер завершил сеанс. Подключитесь снова.</value>
+  </data>
+  <data name="McpSrv_NeedsToken" xml:space="preserve">
+    <value>Серверу нужен токен входа: добавьте заголовок Authorization.</value>
+  </data>
+  <data name="McpSrv_Answered" xml:space="preserve">
+    <value>Сервер ответил: {0} {1}. {2}</value>
+  </data>
+  <data name="McpSrv_HostPort" xml:space="preserve">
+    <value>{0} (порт {1})</value>
+  </data>
+  <data name="McpSrv_NoAnswerIn" xml:space="preserve">
+    <value>{0} не ответил в течение {1} с. Возможно, сервер принимает подключения только из определённых сетей: проверьте адрес или обратитесь к его администратору.</value>
+  </data>
+  <data name="McpSrv_HostNotFound" xml:space="preserve">
+    <value>{0} не найден. Проверьте адрес.</value>
+  </data>
+  <data name="McpSrv_Refused" xml:space="preserve">
+    <value>{0} отклонил подключение. Проверьте адрес и то, что сервер запущен.</value>
+  </data>
+  <data name="McpSrv_Unreachable" xml:space="preserve">
+    <value>Не удалось связаться с {0}: {1}</value>
+  </data>
+  <data name="McpSrv_StatusConnected" xml:space="preserve">
+    <value>Подключено, инструментов: {0}</value>
+  </data>
+  <data name="McpSrv_StatusConnecting" xml:space="preserve">
+    <value>Подключение…</value>
+  </data>
+  <data name="McpSrv_StatusFailed" xml:space="preserve">
+    <value>Сбой: {0}</value>
+  </data>
+  <data name="McpSrv_StatusNotConnected" xml:space="preserve">
+    <value>Нет подключения</value>
+  </data>
+  <data name="McpSrv_StatusOff" xml:space="preserve">
+    <value>Выключено</value>
+  </data>
+  <data name="McpSrv_ServerDescription" xml:space="preserve">
+    <value>{0} · протокол {1}</value>
+  </data>
+  <data name="McpSrv_Cancelled" xml:space="preserve">
+    <value>Отменено.</value>
+  </data>
+  <data name="McpSrv_SwitchedOff" xml:space="preserve">
+    <value>Этот сервер выключен в разделе «Параметры › Ассистент › MCP-серверы».</value>
+  </data>
+  <data name="McpSrv_NotConnectedName" xml:space="preserve">
+    <value>{0} не подключён: {1}</value>
+  </data>
+  <data name="McpSrv_TestOk" xml:space="preserve">
+    <value>Подключено к {0} (протокол {1}): инструментов: {2}.</value>
+  </data>
+  <data name="McpOpt_Title" xml:space="preserve">
+    <value>MCP-серверы</value>
+  </data>
+  <data name="McpOpt_Intro" xml:space="preserve">
+    <value>MCP-серверы дают Ассистенту инструменты помимо собственных инструментов vocabula, например машинный перевод, словари или Trados. Сервер является программой на этом компьютере (командой) или службой по веб-адресу.</value>
+  </data>
+  <data name="McpOpt_Servers" xml:space="preserve">
+    <value>Серверы</value>
+  </data>
+  <data name="McpOpt_Helper" xml:space="preserve">
+    <value>Помощник MCP…</value>
+  </data>
+  <data name="McpOpt_HelperTip" xml:space="preserve">
+    <value>Найти сервер и настроить его шаг за шагом</value>
+  </data>
+  <data name="McpOpt_Add" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="McpOpt_NewServer" xml:space="preserve">
+    <value>Новый сервер</value>
+  </data>
+  <data name="McpOpt_Import" xml:space="preserve">
+    <value>Импорт…</value>
+  </data>
+  <data name="McpOpt_Remove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="McpOpt_ImportHint" xml:space="preserve">
+    <value>Импорт считывает серверы, настроенные для Claude Desktop, Claude Code, Cursor или VS Code (их список mcpServers).</value>
+  </data>
+  <data name="McpOpt_Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="McpOpt_Enabled" xml:space="preserve">
+    <value>Включено: подключаться и предлагать его инструменты</value>
+  </data>
+  <data name="McpOpt_ConnectsBy" xml:space="preserve">
+    <value>Способ подключения</value>
+  </data>
+  <data name="McpOpt_TransportStdio" xml:space="preserve">
+    <value>Команда на этом компьютере (stdio)</value>
+  </data>
+  <data name="McpOpt_TransportHttp" xml:space="preserve">
+    <value>Веб-адрес (Streamable HTTP)</value>
+  </data>
+  <data name="McpOpt_Command" xml:space="preserve">
+    <value>Команда</value>
+  </data>
+  <data name="McpOpt_CommandHint" xml:space="preserve">
+    <value>Например npx, uvx, node, python или полный путь к программе.</value>
+  </data>
+  <data name="McpOpt_Arguments" xml:space="preserve">
+    <value>Аргументы</value>
+  </data>
+  <data name="McpOpt_ArgumentsHint" xml:space="preserve">
+    <value>По одному в строке, например -y и имя пакета.</value>
+  </data>
+  <data name="McpOpt_Folder" xml:space="preserve">
+    <value>Рабочая папка</value>
+  </data>
+  <data name="McpOpt_Environment" xml:space="preserve">
+    <value>Среда</value>
+  </data>
+  <data name="McpOpt_EnvironmentHint" xml:space="preserve">
+    <value>NAME=value, по одному в строке, для ключей, нужных серверу. Значения хранятся в зашифрованном виде.</value>
+  </data>
+  <data name="McpOpt_Address" xml:space="preserve">
+    <value>Адрес</value>
+  </data>
+  <data name="McpOpt_AddressHint" xml:space="preserve">
+    <value>https://… (или http://localhost для этого компьютера).</value>
+  </data>
+  <data name="McpOpt_HeaderSignIn" xml:space="preserve">
+    <value>Вход через заголовок</value>
+  </data>
+  <data name="McpOpt_HeaderSignInHint" xml:space="preserve">
+    <value>Для серверов, которым нужен ключ: создаёт заголовок Authorization из имени пользователя и токена (Basic) или из токена (Bearer). Или введите заголовок ниже.</value>
+  </data>
+  <data name="McpOpt_Basic" xml:space="preserve">
+    <value>Basic: имя пользователя и токен</value>
+  </data>
+  <data name="McpOpt_Bearer" xml:space="preserve">
+    <value>Bearer: токен</value>
+  </data>
+  <data name="McpOpt_UserName" xml:space="preserve">
+    <value>Имя пользователя</value>
+  </data>
+  <data name="McpOpt_Token" xml:space="preserve">
+    <value>Токен или пароль</value>
+  </data>
+  <data name="McpOpt_SetHeader" xml:space="preserve">
+    <value>Задать заголовок</value>
+  </data>
+  <data name="McpOpt_TypeUserAndToken" xml:space="preserve">
+    <value>Введите имя пользователя и токен.</value>
+  </data>
+  <data name="McpOpt_TypeToken" xml:space="preserve">
+    <value>Введите токен.</value>
+  </data>
+  <data name="McpOpt_HeaderSet" xml:space="preserve">
+    <value>Заголовок Authorization задан. Проверьте подключение, чтобы опробовать его.</value>
+  </data>
+  <data name="McpOpt_Headers" xml:space="preserve">
+    <value>Заголовки</value>
+  </data>
+  <data name="McpOpt_HeadersHint" xml:space="preserve">
+    <value>Name: value, по одному в строке. Значения хранятся в зашифрованном виде.</value>
+  </data>
+  <data name="McpOpt_Timeout" xml:space="preserve">
+    <value>Ожидание ответов</value>
+  </data>
+  <data name="McpOpt_TimeoutHint" xml:space="preserve">
+    <value>Секунды.</value>
+  </data>
+  <data name="McpOpt_NewTools" xml:space="preserve">
+    <value>Его инструменты</value>
+  </data>
+  <data name="McpOpt_NewToolsHint" xml:space="preserve">
+    <value>Разрешать: используется свободно. Сначала спрашивать: вы одобряете каждое использование. Выключено: не предлагается модели ИИ. Выбор для отдельного инструмента ниже имеет приоритет.</value>
+  </data>
+  <data name="McpOpt_AllowReadOnly" xml:space="preserve">
+    <value>Разрешать без вопросов инструменты, которые сервер помечает как только для чтения</value>
+  </data>
+  <data name="McpOpt_Test" xml:space="preserve">
+    <value>Проверить подключение</value>
+  </data>
+  <data name="McpOpt_AllowAll" xml:space="preserve">
+    <value>Разрешать все</value>
+  </data>
+  <data name="McpOpt_AskAll" xml:space="preserve">
+    <value>Спрашивать для всех</value>
+  </data>
+  <data name="McpOpt_Tools" xml:space="preserve">
+    <value>Инструменты</value>
+  </data>
+  <data name="McpOpt_ToolsHint" xml:space="preserve">
+    <value>Проверьте подключение, чтобы увидеть инструменты сервера и выбрать для каждого: разрешать, спрашивать или выключить.</value>
+  </data>
+  <data name="McpOpt_NoTools" xml:space="preserve">
+    <value>Сервер не предлагает инструментов.</value>
+  </data>
+  <data name="McpOpt_ToolReads" xml:space="preserve">
+    <value>Читает</value>
+  </data>
+  <data name="McpOpt_ToolChanges" xml:space="preserve">
+    <value>Изменяет</value>
+  </data>
+  <data name="McpOpt_ToolDeletes" xml:space="preserve">
+    <value>Удаляет</value>
+  </data>
+  <data name="McpOpt_PolicyFor" xml:space="preserve">
+    <value>Правило для {0}</value>
+  </data>
+  <data name="McpOpt_KindStdio" xml:space="preserve">
+    <value>Команда</value>
+  </data>
+  <data name="McpOpt_KindHttp" xml:space="preserve">
+    <value>Веб-адрес</value>
+  </data>
+  <data name="McpOpt_NotConnectedYet" xml:space="preserve">
+    <value>Ещё не подключено («ОК» подключает)</value>
+  </data>
+  <data name="McpOpt_RemoveAsk" xml:space="preserve">
+    <value>Удалить {0}?</value>
+  </data>
+  <data name="McpOpt_Filled" xml:space="preserve">
+    <value>Заполнено Помощником MCP. Нажмите «Проверить подключение», чтобы проверить; «ОК» сохраняет.</value>
+  </data>
+  <data name="McpOpt_FilledSignIn" xml:space="preserve">
+    <value>Заполнено Помощником MCP. Нажмите «Войти» в разделе входа через браузер, затем «Проверить подключение»; «ОК» сохраняет.</value>
+  </data>
+  <data name="McpOpt_ImportTitle" xml:space="preserve">
+    <value>Импорт MCP-серверов</value>
+  </data>
+  <data name="McpOpt_ImportFilter" xml:space="preserve">
+    <value>Конфигурация MCP (*.json)|*.json|Все файлы (*.*)|*.*</value>
+  </data>
+  <data name="McpOpt_ImportFailed" xml:space="preserve">
+    <value>Не удалось прочитать файл: {0}</value>
+  </data>
+  <data name="McpOpt_ImportNone" xml:space="preserve">
+    <value>В файле нет списка mcpServers.</value>
+  </data>
+  <data name="McpOpt_Imported" xml:space="preserve">
+    <value>Импортировано серверов: {0} из {1}. Серверы с уже имеющимися здесь именами пропущены.</value>
+  </data>
+  <data name="McpOpt_Log" xml:space="preserve">
+    <value>Журнал действий</value>
+  </data>
+  <data name="McpOpt_LogEmpty" xml:space="preserve">
+    <value>Пока ничего.</value>
+  </data>
+  <data name="McpOpt_CopyLog" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="McpOpt_OAuth" xml:space="preserve">
+    <value>Вход через браузер (OAuth)</value>
+  </data>
+  <data name="McpOpt_OAuthHint" xml:space="preserve">
+    <value>Для серверов, которые отвечают собственной страницей входа. Помощник MCP отмечает этот параметр, когда сервер этого требует.</value>
+  </data>
+  <data name="McpOpt_ClientId" xml:space="preserve">
+    <value>Идентификатор клиента</value>
+  </data>
+  <data name="McpOpt_ClientIdHint" xml:space="preserve">
+    <value>Идентификатор вашего приложения из консоли разработчика сервиса. Оставьте пустым для автоматической регистрации, которую принимают только некоторые сервисы.</value>
+  </data>
+  <data name="McpOpt_ClientSecret" xml:space="preserve">
+    <value>Секрет клиента</value>
+  </data>
+  <data name="McpOpt_ClientSecretHint" xml:space="preserve">
+    <value>Секрет вашего приложения, если он есть. Хранится в зашифрованном виде.</value>
+  </data>
+  <data name="McpOpt_Callback" xml:space="preserve">
+    <value>Адрес обратного вызова</value>
+  </data>
+  <data name="McpOpt_CopyCallback" xml:space="preserve">
+    <value>Копировать адрес обратного вызова</value>
+  </data>
+  <data name="McpOpt_CallbackHint" xml:space="preserve">
+    <value>Зарегистрируйте именно этот адрес как адрес перенаправления вашего приложения. vocabula прослушивает его только во время входа.</value>
+  </data>
+  <data name="McpOpt_Scopes" xml:space="preserve">
+    <value>Области</value>
+  </data>
+  <data name="McpOpt_ScopesHint" xml:space="preserve">
+    <value>Через пробел. Если пусто, запрашиваются области, указанные сервером.</value>
+  </data>
+  <data name="McpOpt_Extra" xml:space="preserve">
+    <value>Дополнительные параметры</value>
+  </data>
+  <data name="McpOpt_ExtraHint" xml:space="preserve">
+    <value>name=value, по одному в строке; добавляются к адресу входа (некоторым сервисам для длительного входа нужен token_access_type=offline).</value>
+  </data>
+  <data name="McpOpt_OAuthResource" xml:space="preserve">
+    <value>Указывать сервер при входе (параметр resource); снимайте, только если сервис его отклоняет</value>
+  </data>
+  <data name="McpOpt_SignIn" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="McpOpt_SignOut" xml:space="preserve">
+    <value>Выйти</value>
+  </data>
+  <data name="McpOpt_StopWaiting" xml:space="preserve">
+    <value>Прекратить ожидание</value>
+  </data>
+  <data name="McpOpt_Waiting" xml:space="preserve">
+    <value>Ожидание браузера: войдите там и разрешите доступ vocabula.</value>
+  </data>
+  <data name="McpOpt_StoppedWaiting" xml:space="preserve">
+    <value>Ожидание браузера прекращено.</value>
+  </data>
+  <data name="McpOpt_NotSignedIn" xml:space="preserve">
+    <value>Вход не выполнен.</value>
+  </data>
+  <data name="McpOpt_SignedIn" xml:space="preserve">
+    <value>Вход выполнен.</value>
+  </data>
+  <data name="McpOpt_SignedInUntil" xml:space="preserve">
+    <value>Вход выполнен; токен действителен до {0}.</value>
+  </data>
+  <data name="McpOpt_Renewed" xml:space="preserve">
+    <value>Он обновляется автоматически.</value>
+  </data>
+  <data name="McpOpt_NotRenewed" xml:space="preserve">
+    <value>Войдите снова, когда срок действия истечёт (нет токена обновления).</value>
+  </data>
+  <data name="McpOpt_Scopes2" xml:space="preserve">
+    <value>Области: {0}</value>
+  </data>
+  <data name="McpOpt_SignedInTest" xml:space="preserve">
+    <value>Вход выполнен. «Проверить подключение» покажет его инструменты; «ОК» сохраняет вход.</value>
+  </data>
+  <data name="Mcp_SignInUnreachable" xml:space="preserve">
+    <value>Не удалось связаться с {0}, чтобы начать вход: {1}</value>
+  </data>
+  <data name="Mcp_TypeAddressFirst" xml:space="preserve">
+    <value>Сначала введите адрес сервера.</value>
+  </data>
+  <data name="Mcp_CallbackNotLocal" xml:space="preserve">
+    <value>Адрес обратного вызова должен находиться на этом компьютере и содержать порт, например {0}.</value>
+  </data>
+  <data name="Mcp_NoPkce" xml:space="preserve">
+    <value>{0} не поддерживает PKCE с S256, который требуется для входа MCP.</value>
+  </data>
+  <data name="Mcp_SignInTimedOut" xml:space="preserve">
+    <value>Браузер не вернулся в течение {0} мин. Войдите снова.</value>
+  </data>
+  <data name="Mcp_SignInRefused" xml:space="preserve">
+    <value>Вход отклонён: {0}.</value>
+  </data>
+  <data name="Mcp_SignInRefusedDescribed" xml:space="preserve">
+    <value>Вход отклонён: {0} ({1}).</value>
+  </data>
+  <data name="Mcp_SignInCheckClient" xml:space="preserve">
+    <value>Проверьте идентификатор клиента и то, что адрес обратного вызова зарегистрирован в приложении точно в указанном виде.</value>
+  </data>
+  <data name="Mcp_StateMismatch" xml:space="preserve">
+    <value>Ответ входа не совпал с запросом (state), поэтому он отклонён. Войдите снова.</value>
+  </data>
+  <data name="Mcp_NoCode" xml:space="preserve">
+    <value>В ответе входа нет кода авторизации.</value>
+  </data>
+  <data name="Mcp_NoRegistration" xml:space="preserve">
+    <value>{0} не регистрирует приложения автоматически. Создайте приложение в консоли разработчика сервиса, зарегистрируйте {1} как его адрес перенаправления и введите его идентификатор клиента (и секрет).</value>
+  </data>
+  <data name="Mcp_RegistrationRefused" xml:space="preserve">
+    <value>{0} не зарегистрировал vocabula автоматически ({1}). Многие сервисы разрешают это только известным им приложениям: создайте собственное приложение в консоли разработчика сервиса, зарегистрируйте {2} как его адрес перенаправления и введите его идентификатор клиента (и секрет).</value>
+  </data>
+  <data name="Mcp_TokenServiceUnreachable" xml:space="preserve">
+    <value>Не удалось связаться со службой входа: {0}</value>
+  </data>
+  <data name="Mcp_TokenRefused" xml:space="preserve">
+    <value>Служба входа отклонила запрос токена: {0}.</value>
+  </data>
+  <data name="Mcp_TokenRefusedDescribed" xml:space="preserve">
+    <value>Служба входа отклонила запрос токена: {0} ({1}).</value>
+  </data>
+  <data name="Mcp_SignInNeeded" xml:space="preserve">
+    <value>{0} требует входа: «Параметры › Ассистент › MCP-серверы › {0} › Войти».</value>
+  </data>
+  <data name="Mcp_SignInAsked" xml:space="preserve">
+    <value>{0} запрашивает вход. Если вход выполняется через браузер, установите для этого сервера флажок «Входить через браузер» в разделе «Параметры › Ассистент › MCP-серверы» и нажмите «Войти». В противном случае добавьте заголовок Authorization.</value>
+  </data>
+  <data name="Mcp_PortInUse" xml:space="preserve">
+    <value>Порт {0} на этом компьютере занят ({1}), поэтому браузер не может на него вернуться. Выберите другой адрес обратного вызова и зарегистрируйте его в приложении.</value>
+  </data>
+  <data name="Mcp_PortNotOpened" xml:space="preserve">
+    <value>Не удалось открыть порт {0} на этом компьютере для входа.</value>
+  </data>
+  <data name="Mcp_PageTitle" xml:space="preserve">
+    <value>Вход в vocabula</value>
+  </data>
+  <data name="Mcp_PageSignedIn" xml:space="preserve">
+    <value>Вход выполнен</value>
+  </data>
+  <data name="Mcp_PageNotCompleted" xml:space="preserve">
+    <value>Вход не завершён</value>
+  </data>
+  <data name="Mcp_PageServiceSaid" xml:space="preserve">
+    <value>Ответ сервиса: {0}. Можно закрыть эту вкладку и вернуться в vocabula.</value>
+  </data>
+  <data name="Mcp_PageReturn" xml:space="preserve">
+    <value>Можно закрыть эту вкладку и вернуться в vocabula.</value>
+  </data>
+  <data name="Mcp_PageNotFound" xml:space="preserve">
+    <value>Не найдено.</value>
+  </data>
+  <data name="Mcp_KindWebAddress" xml:space="preserve">
+    <value>Веб-адрес</value>
+  </data>
+  <data name="Mcp_KindRunsHere" xml:space="preserve">
+    <value>Запускается здесь ({0})</value>
+  </data>
+  <data name="Mcp_KindNone" xml:space="preserve">
+    <value>Нет данных для подключения</value>
+  </data>
+  <data name="Mcp_RegistryAnswered" xml:space="preserve">
+    <value>MCP Registry ответил: {0} {1}.</value>
+  </data>
+  <data name="Mcp_OwnAddressTitle" xml:space="preserve">
+    <value>{0} (собственный адрес)</value>
+  </data>
+  <data name="Mcp_OwnAddressDescription" xml:space="preserve">
+    <value>Найден по адресу {0}, собственному адресу MCP компании. Отсутствует в MCP Registry.</value>
+  </data>
+  <data name="Mcp_NoName" xml:space="preserve">
+    <value>(без имени)</value>
+  </data>
+  <data name="Mcp_SourceOwnAddress" xml:space="preserve">
+    <value>Найден по собственному адресу MCP компании</value>
+  </data>
+  <data name="Mcp_SourceRegistry" xml:space="preserve">
+    <value>MCP Registry: {0}</value>
+  </data>
+  <data name="Mcp_SourceAddress" xml:space="preserve">
+    <value>Указанный вами адрес</value>
+  </data>
+  <data name="Mcp_SourcePasted" xml:space="preserve">
+    <value>Вставленная вами конфигурация</value>
+  </data>
+  <data name="Mcp_HelpAddressPart" xml:space="preserve">
+    <value>Часть адреса сервера.</value>
+  </data>
+  <data name="Mcp_AccessTokenLabel" xml:space="preserve">
+    <value>Токен доступа</value>
+  </data>
+  <data name="Mcp_HelpTokenGiven" xml:space="preserve">
+    <value>Токен, который выдаёт сервис.</value>
+  </data>
+  <data name="Mcp_HelpPasteToken" xml:space="preserve">
+    <value>Вставьте только токен: «Bearer» добавляется перед ним.</value>
+  </data>
+  <data name="Mcp_HelpHeaderValue" xml:space="preserve">
+    <value>Значение заголовка {0}.</value>
+  </data>
+  <data name="Mcp_HelpGoesIntoHeader" xml:space="preserve">
+    <value>Подставляется в заголовок {0}.</value>
+  </data>
+  <data name="Mcp_HelpArgument" xml:space="preserve">
+    <value>Значение, с которым запускается программа.</value>
+  </data>
+  <data name="Mcp_HelpGoesIntoSetting" xml:space="preserve">
+    <value>Подставляется в параметр {0}.</value>
+  </data>
+  <data name="Mcp_HelpGoesInto" xml:space="preserve">
+    <value>Подставляется в {0}.</value>
+  </data>
+  <data name="Mcp_NoteConnectsHttp" xml:space="preserve">
+    <value>Подключается к {0} через интернет (Streamable HTTP).</value>
+  </data>
+  <data name="Mcp_NoteConnectsWeb" xml:space="preserve">
+    <value>Подключается к {0} через интернет.</value>
+  </data>
+  <data name="Mcp_NoteNotStdio" xml:space="preserve">
+    <value>Этот пакет работает через {0}. vocabula запускает его как программу и обменивается с ним данными напрямую, что может не сработать. Проверьте его документацию.</value>
+  </data>
+  <data name="Mcp_NoteSseOnly" xml:space="preserve">
+    <value>Этот сервер предлагает только устаревшее подключение SSE ({0}), которое vocabula не поддерживает. Найдите в его документации адрес Streamable HTTP: часто это тот же адрес, оканчивающийся на /mcp вместо /sse.</value>
+  </data>
+  <data name="Mcp_NoteNoDetails" xml:space="preserve">
+    <value>В реестре нет адреса или пакета для этого сервера. См. его документацию.</value>
+  </data>
+  <data name="Mcp_NoteRunsHere" xml:space="preserve">
+    <value>Запускается на этом компьютере: {0}.</value>
+  </data>
+  <data name="Mcp_NoteInstalled" xml:space="preserve">
+    <value>{0} установлен на этом компьютере.</value>
+  </data>
+  <data name="Mcp_NoteNotInstalled" xml:space="preserve">
+    <value>{0} не установлен на этом компьютере. Сначала установите {1}, затем перезапустите vocabula.</value>
+  </data>
+  <data name="Mcp_GetNode" xml:space="preserve">
+    <value>Node.js (nodejs.org, установщик LTS)</value>
+  </data>
+  <data name="Mcp_GetUv" xml:space="preserve">
+    <value>uv (docs.astral.sh/uv, одна команда PowerShell)</value>
+  </data>
+  <data name="Mcp_GetDocker" xml:space="preserve">
+    <value>Docker Desktop (docker.com)</value>
+  </data>
+  <data name="Mcp_GetDotnet" xml:space="preserve">
+    <value>.NET 10 SDK (dot.net)</value>
+  </data>
+  <data name="Mcp_GetPython" xml:space="preserve">
+    <value>Python (python.org)</value>
+  </data>
+  <data name="Mcp_NoteManyServers" xml:space="preserve">
+    <value>В конфигурации серверов: {0}. Это первый из них, {1}. Чтобы добавить все, используйте «Импорт…» в разделе «Параметры › Ассистент › MCP-серверы».</value>
+  </data>
+  <data name="Mcp_NoteOpen" xml:space="preserve">
+    <value>Адрес ответил без входа.</value>
+  </data>
+  <data name="Mcp_NoteBrowserSignIn" xml:space="preserve">
+    <value>Вход выполняется через браузер ({0}). Заполнив параметры, нажмите «Войти» и подтвердите доступ для vocabula в браузере.</value>
+  </data>
+  <data name="Mcp_ItsSignInService" xml:space="preserve">
+    <value>его служба входа</value>
+  </data>
+  <data name="Mcp_NoteOwnApp" xml:space="preserve">
+    <value>Его служба входа не регистрирует приложения автоматически, поэтому вам нужно собственное приложение. Создайте его в параметрах разработчика сервиса, добавьте показанный ниже адрес обратного вызова как адрес перенаправления и введите его идентификатор клиента (и секрет).</value>
+  </data>
+  <data name="Mcp_NoteAutoRegister" xml:space="preserve">
+    <value>Его служба входа может зарегистрировать vocabula автоматически. Если при нажатии «Войти» сообщается, что это невозможно (некоторые сервисы разрешают это только известным им приложениям), создайте там собственное приложение и введите его идентификатор клиента и секрет в поля «Идентификатор клиента» и «Секрет клиента».</value>
+  </data>
+  <data name="Mcp_NoteDropbox" xml:space="preserve">
+    <value>Dropbox сохраняет вход, только если об этом попросить (token_access_type=offline). vocabula просит об этом.</value>
+  </data>
+  <data name="Mcp_NoteTokenInstead" xml:space="preserve">
+    <value>Вход через браузер тоже возможен. В этой настройке вместо него используется токен ниже.</value>
+  </data>
+  <data name="Mcp_NoteNeedsToken" xml:space="preserve">
+    <value>Требуется ключ или токен. Создайте его в параметрах учётной записи или разработчика сервиса и введите ниже.</value>
+  </data>
+  <data name="Mcp_ClientIdLabel" xml:space="preserve">
+    <value>Идентификатор клиента вашего приложения</value>
+  </data>
+  <data name="Mcp_ClientIdHelp" xml:space="preserve">
+    <value>Из приложения, созданного в параметрах разработчика сервиса.</value>
+  </data>
+  <data name="Mcp_ClientSecretLabel" xml:space="preserve">
+    <value>Секрет клиента вашего приложения</value>
+  </data>
+  <data name="Mcp_ClientSecretHelp" xml:space="preserve">
+    <value>Оставьте пустым, если у приложения его нет.</value>
+  </data>
+  <data name="Mcp_TokenOrKeyLabel" xml:space="preserve">
+    <value>Токен доступа или ключ API</value>
+  </data>
+  <data name="Mcp_TokenOrKeyHelp" xml:space="preserve">
+    <value>Отправляется как Authorization: Bearer &lt;token&gt;. Если в документации сервиса указан другой заголовок, измените его в разделе «Параметры › Ассистент › MCP-серверы» после заполнения параметров.</value>
+  </data>
+  <data name="Mcp_NoteNotMcp" xml:space="preserve">
+    <value>Адрес не ответил как MCP-сервер: {0} Возможно, это страница документации, а не адрес сервера.</value>
+  </data>
+  <data name="Mcp_NoteUnreachable" xml:space="preserve">
+    <value>Не удалось подключиться к адресу: {0}</value>
+  </data>
+  <data name="Mcp_ProbeEventStream" xml:space="preserve">
+    <value>Получен ответ в виде потока событий.</value>
+  </data>
+  <data name="Mcp_ProbeInitialise" xml:space="preserve">
+    <value>Получен ответ на запрос инициализации MCP.</value>
+  </data>
+  <data name="Mcp_ProbeWebPage" xml:space="preserve">
+    <value>В ответ получена веб-страница.</value>
+  </data>
+  <data name="Mcp_ProbeAnsweredWith" xml:space="preserve">
+    <value>Получен ответ {0} с типом {1}.</value>
+  </data>
+  <data name="Mcp_ProbeBrowser" xml:space="preserve">
+    <value>Запрошен вход через браузер.</value>
+  </data>
+  <data name="Mcp_ProbeAnswered" xml:space="preserve">
+    <value>Получен ответ {0} {1}.</value>
+  </data>
+  <data name="Mcp_ProbeAnsweredMcp" xml:space="preserve">
+    <value>На запрос MCP получен ответ {0} {1}.</value>
+  </data>
+  <data name="McpHelp_Title" xml:space="preserve">
+    <value>Помощник MCP</value>
+  </data>
+  <data name="McpHelp_Intro" xml:space="preserve">
+    <value>Укажите MCP-сервер, который нужно добавить. Я найду его в MCP Registry, проверю, как он требует входа, объясню, что сделать в этом продукте, спрошу нужные сведения и заполню параметры за вас.</value>
+  </data>
+  <data name="McpHelp_QueryName" xml:space="preserve">
+    <value>Имя, адрес или конфигурация сервера</value>
+  </data>
+  <data name="McpHelp_QueryHint" xml:space="preserve">
+    <value>Имя (Canva, GitHub, Atlassian, Notion...), веб-адрес сервера, страница его документации или фрагмент конфигурации из его инструкций (часть с «mcpServers»).</value>
+  </data>
+  <data name="McpHelp_LookUp" xml:space="preserve">
+    <value>Найти</value>
+  </data>
+  <data name="McpHelp_Fill" xml:space="preserve">
+    <value>Заполнить параметры</value>
+  </data>
+  <data name="McpHelp_AskTitle" xml:space="preserve">
+    <value>Спросить помощника</value>
+  </data>
+  <data name="McpHelp_AskHint" xml:space="preserve">
+    <value>Всё, что непонятно в шагах, или шаг, который не сработал, как описано.</value>
+  </data>
+  <data name="McpHelp_SuggestSimpler" xml:space="preserve">
+    <value>Объясни шаги проще</value>
+  </data>
+  <data name="McpHelp_SuggestWhere" xml:space="preserve">
+    <value>Где найти то, что нужно ввести?</value>
+  </data>
+  <data name="McpHelp_SuggestSignIn" xml:space="preserve">
+    <value>Что делать, если вход не работает?</value>
+  </data>
+  <data name="McpHelp_Ask" xml:space="preserve">
+    <value>Спросить</value>
+  </data>
+  <data name="McpHelp_EnterTip" xml:space="preserve">
+    <value>Enter задаёт вопрос; Shift+Enter начинает новую строку</value>
+  </data>
+  <data name="McpHelp_FollowUpName" xml:space="preserve">
+    <value>Вопрос о шагах</value>
+  </data>
+  <data name="McpHelp_WhichOne" xml:space="preserve">
+    <value>Какой из них вы имеете в виду?</value>
+  </data>
+  <data name="McpHelp_Copy" xml:space="preserve">
+    <value>Копировать инструкции</value>
+  </data>
+  <data name="McpHelp_CopyTip" xml:space="preserve">
+    <value>Скопировать заметки, шаги и ваши вопросы с ответами с форматированием, чтобы вставить их в письмо или документ</value>
+  </data>
+  <data name="McpHelp_Instructions" xml:space="preserve">
+    <value>Инструкции</value>
+  </data>
+  <data name="McpHelp_PleaseWait" xml:space="preserve">
+    <value>Подождите, я работаю над этим. Это может занять до минуты.</value>
+  </data>
+  <data name="McpHelp_TypeFirst" xml:space="preserve">
+    <value>Сначала введите имя, адрес или конфигурацию сервера.</value>
+  </data>
+  <data name="McpHelp_LookingUp" xml:space="preserve">
+    <value>Поиск {0}…</value>
+  </data>
+  <data name="McpHelp_BadConfig" xml:space="preserve">
+    <value>Не удалось прочитать эту конфигурацию: вставьте всю часть «mcpServers» вместе с фигурными скобками.</value>
+  </data>
+  <data name="McpHelp_CheckingSignIn" xml:space="preserve">
+    <value>Проверка способа входа на {0}…</value>
+  </data>
+  <data name="McpHelp_Checking" xml:space="preserve">
+    <value>Проверка {0}…</value>
+  </data>
+  <data name="McpHelp_Reading" xml:space="preserve">
+    <value>Чтение {0}…</value>
+  </data>
+  <data name="McpHelp_LookingUpRegistry" xml:space="preserve">
+    <value>Поиск «{0}» в MCP Registry…</value>
+  </data>
+  <data name="McpHelp_RegistryUnreachable" xml:space="preserve">
+    <value>Не удалось связаться с MCP Registry ({0}).</value>
+  </data>
+  <data name="McpHelp_Matches" xml:space="preserve">
+    <value>В MCP Registry найдено совпадений: {0}. Выбран самый близкий; выберите другой, если это не тот.</value>
+  </data>
+  <data name="McpHelp_KindWeb" xml:space="preserve">
+    <value>Веб-адрес</value>
+  </data>
+  <data name="McpHelp_KindPackage" xml:space="preserve">
+    <value>Запускается здесь ({0})</value>
+  </data>
+  <data name="McpHelp_KindNone" xml:space="preserve">
+    <value>Нет сведений о подключении</value>
+  </data>
+  <data name="McpHelp_GettingReady" xml:space="preserve">
+    <value>Подготовка {0}…</value>
+  </data>
+  <data name="McpHelp_NotPublisher" xml:space="preserve">
+    <value>Опубликовано {0}, а не самой {1}: ваши данные {1} проходят через их службу, поэтому убедитесь, что доверяете им. Выберите другую запись, если есть запись от {1}.</value>
+  </data>
+  <data name="McpHelp_ReadingDocs" xml:space="preserve">
+    <value>Чтение документации…</value>
+  </data>
+  <data name="McpHelp_NotFound" xml:space="preserve">
+    <value>Я не нашёл этот сервер в MCP Registry. Укажите адрес его MCP-сервера (часто заканчивается на /mcp) или вставьте конфигурацию из его инструкций. Если настроить модель ИИ в разделе «Параметры › Ассистент», я смогу прочитать его документацию за вас.</value>
+  </data>
+  <data name="McpHelp_NotFoundAtAddress" xml:space="preserve">
+    <value>Я не нашёл этот сервер ни в MCP Registry, ни по этому адресу. Укажите адрес его MCP-сервера (часто заканчивается на /mcp) или вставьте конфигурацию из его инструкций. Если настроить модель ИИ в разделе «Параметры › Ассистент», я смогу прочитать его документацию за вас.</value>
+  </data>
+  <data name="McpHelp_FindingOut" xml:space="preserve">
+    <value>Выясняю, что смогу…</value>
+  </data>
+  <data name="McpHelp_ModelNamedAddress" xml:space="preserve">
+    <value>Модель ИИ назвала этот адрес, и он отвечает как MCP-сервер.</value>
+  </data>
+  <data name="McpHelp_SuggestedDidntAnswer" xml:space="preserve">
+    <value>Адрес, предложенный моделью ИИ, {0}, не ответил как MCP-сервер: {1}</value>
+  </data>
+  <data name="McpHelp_SuggestedSource" xml:space="preserve">
+    <value>Предложено моделью ИИ; сверьте с документацией</value>
+  </data>
+  <data name="McpHelp_RunsHere" xml:space="preserve">
+    <value>Запускается на этом компьютере: {0}.</value>
+  </data>
+  <data name="McpHelp_NoAddress" xml:space="preserve">
+    <value>Я не нашёл адрес, который отвечает как MCP-сервер. Укажите его или фрагмент конфигурации выше.</value>
+  </data>
+  <data name="McpHelp_SetUpModel" xml:space="preserve">
+    <value>Настройте модель ИИ в разделе «Параметры › Ассистент», и я также объясню по шагам, что сделать в продукте.</value>
+  </data>
+  <data name="McpHelp_AnswerThenFill" xml:space="preserve">
+    <value>Ответьте на вопросы ниже, затем нажмите «Заполнить параметры».</value>
+  </data>
+  <data name="McpHelp_PressFill" xml:space="preserve">
+    <value>Когда будете готовы, нажмите «Заполнить параметры».</value>
+  </data>
+  <data name="McpHelp_WritingSteps" xml:space="preserve">
+    <value>Пишу шаги для вас…</value>
+  </data>
+  <data name="McpHelp_WritingStepsBody" xml:space="preserve">
+    <value>Я пишу их. Через минуту они появятся здесь.</value>
+  </data>
+  <data name="McpHelp_Callback" xml:space="preserve">
+    <value>Адрес обратного вызова (зарегистрируйте его в своём приложении, если оно нужно): {0}</value>
+  </data>
+  <data name="McpHelp_WhatToDo" xml:space="preserve">
+    <value>Что сделать</value>
+  </data>
+  <data name="McpHelp_CopyHeading" xml:space="preserve">
+    <value>Настройка {0} в vocabula</value>
+  </data>
+  <data name="McpHelp_CopyHeadingNoName" xml:space="preserve">
+    <value>Настройка MCP-сервера в vocabula</value>
+  </data>
+  <data name="McpHelp_CopyQuestion" xml:space="preserve">
+    <value>Вопрос:</value>
+  </data>
+  <data name="McpHelp_ClipboardBusy" xml:space="preserve">
+    <value>Буфер обмена занят другой программой. Повторите попытку через минуту.</value>
+  </data>
+  <data name="McpHelp_Copied" xml:space="preserve">
+    <value>Инструкции скопированы. Вставьте их в письмо или документ.</value>
+  </data>
+  <data name="McpHelp_AnswerName" xml:space="preserve">
+    <value>Ответ помощника</value>
+  </data>
+  <data name="McpHelp_DetailsToEnter" xml:space="preserve">
+    <value>Сведения для ввода</value>
+  </data>
+  <data name="McpHelp_Optional" xml:space="preserve">
+    <value>{0} (необязательно)</value>
+  </data>
+  <data name="McpHelp_HelpEncrypted" xml:space="preserve">
+    <value>{0} Хранится в зашифрованном виде.</value>
+  </data>
+  <data name="McpHelp_OutOfRoom" xml:space="preserve">
+    <value>Модели ИИ не хватило места для ответа. Увеличьте максимальную длину ответа в разделе «Параметры › Ассистент» или спросите снова ниже.</value>
+  </data>
+  <data name="McpHelp_NoAnswer" xml:space="preserve">
+    <value>Модель ИИ не ответила. Спросите снова ниже.</value>
+  </data>
+  <data name="McpHelp_ModelFailed" xml:space="preserve">
+    <value>Не удалось обратиться к модели ИИ: {0}</value>
+  </data>
+  <data name="McpHelp_ModelFailedNotes" xml:space="preserve">
+    <value>Не удалось обратиться к модели ИИ. Заметки выше по-прежнему в силе.</value>
+  </data>
+  <data name="McpHelp_ThinkingAbout" xml:space="preserve">
+    <value>Обдумываю ваш вопрос…</value>
+  </data>
+  <data name="McpHelp_StillNeeded" xml:space="preserve">
+    <value>Ещё нужно: {0}.</value>
+  </data>
 </root>

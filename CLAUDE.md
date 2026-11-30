@@ -46,11 +46,13 @@ Vocabula must install and run on a machine with neither product installed.
 │  │                         ImportWindow and ExportWindow (MultiTerm XML and spreadsheets, #81, #82),
 │  │                         AssistantPane and SettingsWindow.Assistant (the Assistant, #18), Views/Extract* (the
 │  │                         Extract workspace, #16), SettingsWindow.Cloud and CloudText (Trados Cloud, #17),
-│  │                         Views/Cloud* (the Cloud workspace, its windows and screenshot samples, #17)
+│  │                         Views/Cloud* (the Cloud workspace, its windows and screenshot samples, #17),
+│  │                         SettingsWindow.Mcp and McpHelperWindow (other MCP servers, #22)
 │  ├─ Ai/                    the Assistant (TDD 12, #18), no WPF: AssistantSession (the request loop), ChatProviders,
 │  │                         Ollama, ContextFit, ToolGroups, ChatItems, ConversationStore, AssistantSettings,
 │  │                         TokenCost (prices and costs, TDD 12.7); Tools/ (TermTools: the terminology tools, EntryJson,
-│  │                         TermIds), Server/ (McpServer, McpRelay), Extraction/ (term extraction's model steps, #16)
+│  │                         TermIds), Server/ (McpServer, McpRelay), Extraction/ (term extraction's model steps, #16),
+│  │                         Mcp/ and ToolBudget (other MCP servers' tools for the Assistant, TDD 12.9, #22)
 │  ├─ Cloud/                 the Trados Cloud client and accounts, cloud termbases, their mapping to .ttb, the
 │  │                         transfers and working copies (TDD 13, #17), no WPF and no interface text
 │  ├─ Updates/               update check, download, signature check and the update window (TDD 10)
