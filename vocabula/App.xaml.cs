@@ -398,7 +398,7 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                 case "--update" when next is not null: update = a[++i]; break;
                 case "--export":
                     export = true;
-                    if (next is "xml" or "excel" or "csv" or "txt") exportFormat = a[++i];
+                    if (next is "xml" or "excel" or "csv" or "txt" or "tbx3basic" or "tbx3min" or "tbx3core" or "tbx2basic" or "tbx2" or "tbx2002" or "utx" or "tmx") exportFormat = a[++i];
                     break;
                 case "--extract-select" when next is not null: extractSelect = a[++i]; break;
                 case "--extract-add" when next is "studio" or "cloud" or "files": extractAdd = a[++i]; break;

@@ -29,6 +29,26 @@ public sealed class FileCoverage
     /// <summary>Whole entries.</summary>
     public static FileCoverage Everything { get; } = new(true);
 
+    /// <summary>
+    /// The places a file's entries fill (#17): the languages they have terms in and the fields they have at each level.
+    /// For a file that holds part of each entry in a fixed shape, as a UTX file holds two languages.
+    /// </summary>
+    public static FileCoverage Found(IEnumerable<Entry> entries)
+    {
+        var coverage = new FileCoverage(false);
+        foreach (var entry in entries)
+        {
+            foreach (var field in entry.Fields) coverage._entryFields.Add(field.Type);
+            foreach (var language in entry.Languages)
+            {
+                if (language.Terms.Any()) coverage._termLanguages.Add(language.IndexName);
+                foreach (var field in language.Fields) coverage._languageFields.Add((language.IndexName, field.Type));
+                foreach (var field in language.Terms.SelectMany(t => t.Fields)) coverage._termFields.Add((language.IndexName, field.Type));
+            }
+        }
+        return coverage;
+    }
+
     /// <summary>The places a spreadsheet's columns fill; a sub-field goes with the field before it.</summary>
     public static FileCoverage Of(IReadOnlyList<SheetColumn> columns)
     {

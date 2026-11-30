@@ -4424,7 +4424,7 @@ No se puede deshacer.</value>
     <value>Elegir un archivo para importar</value>
   </data>
   <data name="Imp_FileFilter" xml:space="preserve">
-    <value>Archivos de terminología (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods|MultiTerm XML (*.xml)|*.xml|Hojas de cálculo (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|Texto (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|Todos los archivos (*.*)|*.*</value>
+    <value>Archivos de terminología (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx|MultiTerm XML (*.xml)|*.xml|TBX, UTX, TMX (*.tbx;*.utx;*.tmx)|*.tbx;*.utx;*.tmx|Hojas de cálculo (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|Texto (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|Todos los archivos (*.*)|*.*</value>
   </data>
   <data name="Imp_MatchLabel" xml:space="preserve">
     <value>Entradas del archivo</value>
@@ -5751,5 +5751,38 @@ No se puede deshacer.</value>
   </data>
   <data name="Kb_ExtractSaveAs" xml:space="preserve">
     <value>Guardar la extracción como</value>
+  </data>
+  <data name="Exp_FormatTbx3Basic" xml:space="preserve">
+    <value>TBX v3, TBX-Basic (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx3Min" xml:space="preserve">
+    <value>TBX v3, TBX-Min (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx3Core" xml:space="preserve">
+    <value>TBX v3, TBX-Core: solo términos (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2Basic" xml:space="preserve">
+    <value>TBX v2, TBX-Basic (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2" xml:space="preserve">
+    <value>TBX v2, plantilla predeterminada (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2002" xml:space="preserve">
+    <value>TBX 2002, LISA (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatUtx" xml:space="preserve">
+    <value>UTX 1.11, dos idiomas (*.utx)</value>
+  </data>
+  <data name="Exp_FormatTmx" xml:space="preserve">
+    <value>Glosario TMX (*.tmx)</value>
+  </data>
+  <data name="Exp_UtxLanguages" xml:space="preserve">
+    <value>UTX contiene dos idiomas: marque el idioma de origen y el de destino; el de origen va primero en la lista.</value>
+  </data>
+  <data name="Exp_TmxLanguages" xml:space="preserve">
+    <value>Cada entrada se convierte en una unidad con el primer término de cada idioma marcado.</value>
+  </data>
+  <data name="TbErr_ImportWrongFormat" xml:space="preserve">
+    <value>{0} no es un archivo {1}.</value>
   </data>
 </root>

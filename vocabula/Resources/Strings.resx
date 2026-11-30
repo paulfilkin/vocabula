@@ -4451,7 +4451,7 @@ Go ahead?</value>
     <value>Choose a file to import</value>
   </data>
   <data name="Imp_FileFilter" xml:space="preserve">
-    <value>Termbase files (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods|MultiTerm XML (*.xml)|*.xml|Spreadsheets (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|Text (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|All files (*.*)|*.*</value>
+    <value>Termbase files (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx|MultiTerm XML (*.xml)|*.xml|TBX, UTX, TMX (*.tbx;*.utx;*.tmx)|*.tbx;*.utx;*.tmx|Spreadsheets (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|Text (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|All files (*.*)|*.*</value>
   </data>
   <data name="Imp_MatchLabel" xml:space="preserve">
     <value>Entries in the file</value>
@@ -5778,5 +5778,38 @@ Go ahead?</value>
   </data>
   <data name="Kb_ExtractSaveAs" xml:space="preserve">
     <value>Save the extraction as</value>
+  </data>
+  <data name="Exp_FormatTbx3Basic" xml:space="preserve">
+    <value>TBX v3, TBX-Basic (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx3Min" xml:space="preserve">
+    <value>TBX v3, TBX-Min (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx3Core" xml:space="preserve">
+    <value>TBX v3, TBX-Core: terms only (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2Basic" xml:space="preserve">
+    <value>TBX v2, TBX-Basic (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2" xml:space="preserve">
+    <value>TBX v2, default template (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2002" xml:space="preserve">
+    <value>TBX 2002, LISA (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatUtx" xml:space="preserve">
+    <value>UTX 1.11, two languages (*.utx)</value>
+  </data>
+  <data name="Exp_FormatTmx" xml:space="preserve">
+    <value>TMX glossary (*.tmx)</value>
+  </data>
+  <data name="Exp_UtxLanguages" xml:space="preserve">
+    <value>UTX holds two languages: tick the source language and the target language, the source first in the list.</value>
+  </data>
+  <data name="Exp_TmxLanguages" xml:space="preserve">
+    <value>Each entry becomes a unit holding the first term of each language ticked.</value>
+  </data>
+  <data name="TbErr_ImportWrongFormat" xml:space="preserve">
+    <value>{0} isn't a {1} file.</value>
   </data>
 </root>

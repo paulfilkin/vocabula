@@ -4424,7 +4424,7 @@
     <value>בחירת קובץ לייבוא</value>
   </data>
   <data name="Imp_FileFilter" xml:space="preserve">
-    <value>קובצי מונחים (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods|MultiTerm XML (*.xml)|*.xml|גיליונות אלקטרוניים (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|טקסט (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|כל הקבצים (*.*)|*.*</value>
+    <value>קובצי מונחים (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx|MultiTerm XML (*.xml)|*.xml|TBX, UTX, TMX (*.tbx;*.utx;*.tmx)|*.tbx;*.utx;*.tmx|גיליונות אלקטרוניים (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|טקסט (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|כל הקבצים (*.*)|*.*</value>
   </data>
   <data name="Imp_MatchLabel" xml:space="preserve">
     <value>הערכים בקובץ</value>
@@ -5751,5 +5751,38 @@
   </data>
   <data name="Kb_ExtractSaveAs" xml:space="preserve">
     <value>שמירת החילוץ בשם</value>
+  </data>
+  <data name="Exp_FormatTbx3Basic" xml:space="preserve">
+    <value>TBX v3, TBX-Basic ‏(*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx3Min" xml:space="preserve">
+    <value>TBX v3, TBX-Min ‏(*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx3Core" xml:space="preserve">
+    <value>TBX v3, TBX-Core: מונחים בלבד ‏(*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2Basic" xml:space="preserve">
+    <value>TBX v2, TBX-Basic ‏(*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2" xml:space="preserve">
+    <value>TBX v2, תבנית ברירת מחדל ‏(*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2002" xml:space="preserve">
+    <value>TBX 2002, LISA ‏(*.tbx)</value>
+  </data>
+  <data name="Exp_FormatUtx" xml:space="preserve">
+    <value>UTX 1.11, שתי שפות ‏(*.utx)</value>
+  </data>
+  <data name="Exp_FormatTmx" xml:space="preserve">
+    <value>מילון מונחים TMX ‏(*.tmx)</value>
+  </data>
+  <data name="Exp_UtxLanguages" xml:space="preserve">
+    <value>UTX מכיל שתי שפות: סמנו את שפת המקור ואת שפת היעד; שפת המקור היא הראשונה ברשימה.</value>
+  </data>
+  <data name="Exp_TmxLanguages" xml:space="preserve">
+    <value>כל רשומה הופכת ליחידה שמכילה את המונח הראשון בכל שפה מסומנת.</value>
+  </data>
+  <data name="TbErr_ImportWrongFormat" xml:space="preserve">
+    <value>{0} אינו קובץ {1}.</value>
   </data>
 </root>

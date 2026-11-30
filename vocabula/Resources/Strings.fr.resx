@@ -4424,7 +4424,7 @@ Continuer ?</value>
     <value>Choisir un fichier à importer</value>
   </data>
   <data name="Imp_FileFilter" xml:space="preserve">
-    <value>Fichiers de terminologie (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods|MultiTerm XML (*.xml)|*.xml|Feuilles de calcul (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|Texte (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|Tous les fichiers (*.*)|*.*</value>
+    <value>Fichiers de terminologie (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx|MultiTerm XML (*.xml)|*.xml|TBX, UTX, TMX (*.tbx;*.utx;*.tmx)|*.tbx;*.utx;*.tmx|Feuilles de calcul (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|Texte (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|Tous les fichiers (*.*)|*.*</value>
   </data>
   <data name="Imp_MatchLabel" xml:space="preserve">
     <value>Fiches du fichier</value>
@@ -5751,5 +5751,38 @@ Continuer ?</value>
   </data>
   <data name="Kb_ExtractSaveAs" xml:space="preserve">
     <value>Enregistrer l'extraction sous</value>
+  </data>
+  <data name="Exp_FormatTbx3Basic" xml:space="preserve">
+    <value>TBX v3, TBX-Basic (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx3Min" xml:space="preserve">
+    <value>TBX v3, TBX-Min (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx3Core" xml:space="preserve">
+    <value>TBX v3, TBX-Core : termes seulement (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2Basic" xml:space="preserve">
+    <value>TBX v2, TBX-Basic (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2" xml:space="preserve">
+    <value>TBX v2, modèle par défaut (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2002" xml:space="preserve">
+    <value>TBX 2002, LISA (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatUtx" xml:space="preserve">
+    <value>UTX 1.11, deux langues (*.utx)</value>
+  </data>
+  <data name="Exp_FormatTmx" xml:space="preserve">
+    <value>Glossaire TMX (*.tmx)</value>
+  </data>
+  <data name="Exp_UtxLanguages" xml:space="preserve">
+    <value>UTX contient deux langues : cochez la langue source et la langue cible, la source en premier dans la liste.</value>
+  </data>
+  <data name="Exp_TmxLanguages" xml:space="preserve">
+    <value>Chaque entrée devient une unité contenant le premier terme de chaque langue cochée.</value>
+  </data>
+  <data name="TbErr_ImportWrongFormat" xml:space="preserve">
+    <value>{0} n'est pas un fichier {1}.</value>
   </data>
 </root>

@@ -160,6 +160,18 @@ public sealed class UpdateWindow : Window
         };
     }
 
+    /// <summary>
+    /// A file of entries compared: MultiTerm XML holds whole entries; TBX, UTX and TMX replace what their entries hold,
+    /// the languages and fields found in them (#17).
+    /// </summary>
+    private ImportComparison CompareEntries(string path, ImportOptions options, IProgress<int> read, CancellationToken cancel)
+    {
+        if (ExchangeFormats.Of(path) is ExchangeFormat.MultiTermXml or null)
+            return TermbaseImport.Compare(Tb, MultiTermXml.ReadConcepts(path), path, options, read, cancel, FileCoverage.Everything);
+        var entries = ExchangeFormats.ReadEntries(path, Tb.Definition).ToList();
+        return TermbaseImport.Compare(Tb, entries, path, options, read, cancel, FileCoverage.Found(entries.Select(e => new Entry(e))));
+    }
+
     /// <summary>Selects the first language the spreadsheet has terms in, without comparing again.</summary>
     private void ChooseFileLanguage(IReadOnlyList<SheetColumn> mapping)
     {
@@ -202,7 +214,7 @@ public sealed class UpdateWindow : Window
             {
                 var c = sheet is not null
                     ? TermbaseImport.Compare(Tb, Spreadsheet.ToConcepts(sheet, mapping, Tb.Definition, separator, cancel.Token), path, options, read, cancel.Token, FileCoverage.Of(mapping))
-                    : TermbaseImport.Compare(Tb, MultiTermXml.ReadConcepts(path), path, options, read, cancel.Token, FileCoverage.Everything);
+                    : CompareEntries(path, options, read, cancel.Token);
                 // The entries only in the termbase, as they are now, for the review and for deleting.
                 var stored = c.OnlyInTermbase.Select(id => (id, Tb.GetStoredText(id))).Where(p => p.Item2 is not null).Select(p => (p.id, p.Item2!)).ToList();
                 return (c, stored);

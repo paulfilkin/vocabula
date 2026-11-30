@@ -27,8 +27,10 @@ public sealed class ExportWindow : Window
 
     private readonly TextBox _file = new() { MinWidth = 300, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) };
     private readonly ComboBox _format = new() { HorizontalAlignment = HorizontalAlignment.Left, MinWidth = 260 };
-    // A spreadsheet's choices (#82).
+    // A spreadsheet's choices (#82); the languages also for UTX and TMX (#17).
     private readonly StackPanel _sheetOptions = new() { Visibility = Visibility.Collapsed };
+    private readonly StackPanel _languageOptions = new() { Visibility = Visibility.Collapsed };
+    private readonly TextBlock _languageNote = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0), Visibility = Visibility.Collapsed };
     private readonly WrapPanel _languages = new();
     private readonly TextBox _separator = new() { Width = 48, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
     private readonly CheckBox _rowPerSynonym = new() { Content = Strings.Exp_RowPerSynonym, Margin = new Thickness(0, 8, 0, 0) };
@@ -77,8 +79,8 @@ public sealed class ExportWindow : Window
         fileRow.Children.Add(choose);
         fileRow.Children.Add(_file);
 
-        foreach (var (format, label) in new[] { (ExchangeFormat.MultiTermXml, Strings.Exp_FormatXml), (ExchangeFormat.Excel, Strings.Exp_FormatExcel), (ExchangeFormat.Csv, Strings.Exp_FormatCsv), (ExchangeFormat.Txt, Strings.Exp_FormatTxt) })
-            _format.Items.Add(new ComboBoxItem { Content = label, Tag = format });
+        foreach (var choice in Choices)
+            _format.Items.Add(new ComboBoxItem { Content = choice.Label(), Tag = choice });
         _format.SelectedIndex = 0;
         AutomationProperties.SetName(_format, Strings.Exp_Format);
         _format.SelectionChanged += (_, _) => FormatChanged();
@@ -95,8 +97,10 @@ public sealed class ExportWindow : Window
         var separatorRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 10, 0, 0) };
         separatorRow.Children.Add(new TextBlock { Text = Strings.Imp_Separator, VerticalAlignment = VerticalAlignment.Center });
         separatorRow.Children.Add(_separator);
-        _sheetOptions.Children.Add(Label(Strings.Exp_Languages));
-        _sheetOptions.Children.Add(_languages);
+        _languageOptions.Children.Add(Label(Strings.Exp_Languages));
+        _languageOptions.Children.Add(_languages);
+        _languageNote.SetResourceReference(TextBlock.ForegroundProperty, "Muted");
+        _languageOptions.Children.Add(_languageNote);
         _sheetOptions.Children.Add(separatorRow);
         _sheetOptions.Children.Add(_rowPerSynonym);
         _sheetOptions.Children.Add(_history);
@@ -123,7 +127,7 @@ public sealed class ExportWindow : Window
 
         var heading = UiKit.Text(Strings.Exp_Heading, "H3");
         heading.Margin = new Thickness(0, 0, 0, 10);
-        var form = new StackPanel { Children = { heading, Label(Strings.Exp_Format), _format, Label(Strings.Imp_File), fileRow, Label(Strings.Exp_Entries), _entries, _sheetOptions, _definition, _summary, _progress, footer } };
+        var form = new StackPanel { Children = { heading, Label(Strings.Exp_Format), _format, Label(Strings.Imp_File), fileRow, Label(Strings.Exp_Entries), _entries, _languageOptions, _sheetOptions, _definition, _summary, _progress, footer } };
         var frame = new Border { Padding = new Thickness(20, 16, 20, 16), Child = form };
         frame.SetResourceReference(Border.BackgroundProperty, "Surface");
         Content = frame;
@@ -133,33 +137,54 @@ public sealed class ExportWindow : Window
         Loaded += (_, _) => _file.Focus();
     }
 
-    /// <summary>Chooses a format by name (xml, excel, csv, txt), for check pictures.</summary>
-    internal void ChooseFormat(string name)
-    {
-        var format = name switch { "excel" => ExchangeFormat.Excel, "csv" => ExchangeFormat.Csv, "txt" => ExchangeFormat.Txt, _ => ExchangeFormat.MultiTermXml };
-        _format.SelectedItem = _format.Items.Cast<ComboBoxItem>().First(i => Equals(i.Tag, format));
-    }
+    /// <summary>A format the window offers: the exchange format, a TBX dialect, its name in the list and its extension.</summary>
+    private sealed record Choice(string Name, ExchangeFormat Format, TbxDialect? Dialect, Func<string> Label, string Extension);
 
-    private ExchangeFormat Format => (_format.SelectedItem as ComboBoxItem)?.Tag is ExchangeFormat f ? f : ExchangeFormat.MultiTermXml;
+    // The formats, MultiTerm XML first, then the spreadsheets, then the glossary formats (#17).
+    private static readonly Choice[] Choices =
+    [
+        new("xml", ExchangeFormat.MultiTermXml, null, () => Strings.Exp_FormatXml, ".xml"),
+        new("excel", ExchangeFormat.Excel, null, () => Strings.Exp_FormatExcel, ".xlsx"),
+        new("csv", ExchangeFormat.Csv, null, () => Strings.Exp_FormatCsv, ".csv"),
+        new("txt", ExchangeFormat.Txt, null, () => Strings.Exp_FormatTxt, ".txt"),
+        new("tbx3basic", ExchangeFormat.Tbx, TbxDialect.V3Basic, () => Strings.Exp_FormatTbx3Basic, ".tbx"),
+        new("tbx3min", ExchangeFormat.Tbx, TbxDialect.V3Min, () => Strings.Exp_FormatTbx3Min, ".tbx"),
+        new("tbx3core", ExchangeFormat.Tbx, TbxDialect.V3Core, () => Strings.Exp_FormatTbx3Core, ".tbx"),
+        new("tbx2basic", ExchangeFormat.Tbx, TbxDialect.V2Basic, () => Strings.Exp_FormatTbx2Basic, ".tbx"),
+        new("tbx2", ExchangeFormat.Tbx, TbxDialect.V2Default, () => Strings.Exp_FormatTbx2, ".tbx"),
+        new("tbx2002", ExchangeFormat.Tbx, TbxDialect.Tbx2002, () => Strings.Exp_FormatTbx2002, ".tbx"),
+        new("utx", ExchangeFormat.Utx, null, () => Strings.Exp_FormatUtx, ".utx"),
+        new("tmx", ExchangeFormat.Tmx, null, () => Strings.Exp_FormatTmx, ".tmx"),
+    ];
 
-    private static string Extension(ExchangeFormat format) => format switch
-    {
-        ExchangeFormat.Excel => ".xlsx",
-        ExchangeFormat.Csv => ".csv",
-        ExchangeFormat.Txt => ".txt",
-        _ => ".xml",
-    };
+    /// <summary>Chooses a format by name (xml, excel, csv, txt, tbx3basic, tbx2002, utx, tmx…), for check pictures.</summary>
+    internal void ChooseFormat(string name) =>
+        _format.SelectedItem = _format.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (i.Tag as Choice)?.Name == name) ?? _format.Items[0];
 
-    /// <summary>The file takes the format's extension; a spreadsheet's choices show (grouping for Excel only).</summary>
+    private Choice Chosen => (_format.SelectedItem as ComboBoxItem)?.Tag as Choice ?? Choices[0];
+    private ExchangeFormat Format => Chosen.Format;
+
+    /// <summary>
+    /// The file takes the format's extension; a spreadsheet's choices show (grouping for Excel only), the languages
+    /// for a spreadsheet, UTX (two) and TMX, and the definition for MultiTerm XML and spreadsheets.
+    /// </summary>
     private void FormatChanged()
     {
         var format = Format;
         var current = _file.Text.Trim();
-        if (current.Length > 0) _file.Text = Path.ChangeExtension(current, Extension(format));
+        if (current.Length > 0) _file.Text = Path.ChangeExtension(current, Chosen.Extension);
         var sheet = ExchangeFormats.IsTable(format);
         _sheetOptions.Visibility = sheet ? Visibility.Visible : Visibility.Collapsed;
+        _languageOptions.Visibility = sheet || format is ExchangeFormat.Utx or ExchangeFormat.Tmx ? Visibility.Visible : Visibility.Collapsed;
+        _languageNote.Text = format == ExchangeFormat.Utx ? Strings.Exp_UtxLanguages : format == ExchangeFormat.Tmx ? Strings.Exp_TmxLanguages : "";
+        _languageNote.Visibility = _languageNote.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        // UTX holds two languages: the first two, the Terms panel's source and target, unless two are ticked already.
+        var boxes = _languages.Children.OfType<CheckBox>().ToList();
+        if (format == ExchangeFormat.Utx && boxes.Count(c => c.IsChecked == true) != 2)
+            for (var i = 0; i < boxes.Count; i++) boxes[i].IsChecked = i < 2;
         _group.Visibility = format == ExchangeFormat.Excel ? Visibility.Visible : Visibility.Collapsed;
-        if (!_running) _summary.Text = sheet ? Strings.Exp_MediaSheet : Strings.Exp_Media;
+        _definition.Visibility = sheet || format == ExchangeFormat.MultiTermXml ? Visibility.Visible : Visibility.Collapsed;
+        if (!_running) _summary.Text = format == ExchangeFormat.MultiTermXml ? Strings.Exp_Media : Strings.Exp_MediaSheet;
     }
 
     private static TextBlock Label(string text) => new() { Text = text, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 12, 0, 4) };
@@ -172,7 +197,7 @@ public sealed class ExportWindow : Window
 
     private void Choose()
     {
-        var extension = Extension(Format);
+        var extension = Chosen.Extension;
         var label = (_format.SelectedItem as ComboBoxItem)?.Content as string ?? extension;
         var dialog = new SaveFileDialog { Title = Strings.Exp_ChooseTitle, Filter = $"{label}|*{extension}", DefaultExt = extension, AddExtension = true, OverwritePrompt = true };
         var current = _file.Text.Trim();
@@ -188,7 +213,8 @@ public sealed class ExportWindow : Window
         var path = _file.Text.Trim();
         if (path.Length == 0) { _file.Focus(); return; }
         var format = Format;
-        if (Path.GetExtension(path).Length == 0) path += Extension(format);
+        var dialect = Chosen.Dialect;
+        if (Path.GetExtension(path).Length == 0) path += Chosen.Extension;
         try
         {
             path = Path.GetFullPath(path);
@@ -198,7 +224,7 @@ public sealed class ExportWindow : Window
             Fail(path, ex.Message);
             return;
         }
-        var xdt = _definition.IsChecked == true ? Path.ChangeExtension(path, ".xdt") : null;
+        var xdt = _definition.IsChecked == true && _definition.Visibility == Visibility.Visible ? Path.ChangeExtension(path, ".xdt") : null;
         var existing = new[] { path, xdt }.OfType<string>().Where(File.Exists).Select(p => LanguageManager.Data(Path.GetFileName(p))).ToList();
         if (existing.Count > 0 && MessageDialog.Show(this, string.Format(Strings.Exp_Replace, string.Join(", ", existing)), Strings.App_Name,
                 MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
@@ -213,9 +239,14 @@ public sealed class ExportWindow : Window
             GroupFields = format == ExchangeFormat.Excel && _group.IsChecked == true,
         };
         sheetOptions.Languages.AddRange(_languages.Children.OfType<CheckBox>().Where(c => c.IsChecked == true).Select(c => (string)c.Tag));
-        if (ExchangeFormats.IsTable(format) && sheetOptions.Languages.Count == 0)
+        if ((ExchangeFormats.IsTable(format) || format == ExchangeFormat.Tmx) && sheetOptions.Languages.Count == 0)
         {
             MessageDialog.Show(this, Strings.Exp_NoLanguages, Strings.App_Name, MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
+            return;
+        }
+        if (format == ExchangeFormat.Utx && sheetOptions.Languages.Count != 2)
+        {
+            MessageDialog.Show(this, Strings.Exp_UtxLanguages, Strings.App_Name, MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
             return;
         }
         if (_settings is not null && ExchangeFormats.IsTable(format) && _separator.Text != _settings.SheetSeparator)
@@ -231,9 +262,14 @@ public sealed class ExportWindow : Window
             var (entries, files) = await Task.Run(() =>
             {
                 IReadOnlyList<int>? ids = filter is null ? null : Tb.FilterEntries(filter.Conditions, _source, _target, cancel.Token).Order().ToList();
-                var written = ExchangeFormats.IsTable(format)
-                    ? (Spreadsheet.Write(Tb, path, sheetOptions, ids, progress, cancel.Token), 0)
-                    : MultiTermXml.Write(Tb, path, ids, progress, cancel.Token);
+                var written = format switch
+                {
+                    ExchangeFormat.Tbx => (Tbx.Write(Tb, path, dialect ?? TbxDialect.V3Basic, ids, progress, cancel.Token), 0),
+                    ExchangeFormat.Utx => (Utx.Write(Tb, path, sheetOptions.Languages[0], sheetOptions.Languages[1], ids, progress, cancel.Token), 0),
+                    ExchangeFormat.Tmx => (TmxGlossary.Write(Tb, path, sheetOptions.Languages, ids, progress, cancel.Token), 0),
+                    _ when ExchangeFormats.IsTable(format) => (Spreadsheet.Write(Tb, path, sheetOptions, ids, progress, cancel.Token), 0),
+                    _ => MultiTermXml.Write(Tb, path, ids, progress, cancel.Token),
+                };
                 if (xdt is not null) Xdt.Write(Tb.Definition, xdt);
                 return written;
             }, cancel.Token);
@@ -266,7 +302,7 @@ public sealed class ExportWindow : Window
         _progress.Value = 0;
         _progress.Visibility = running ? Visibility.Visible : Visibility.Hidden;
         _close.Content = running ? Strings.Imp_Stop : Strings.Batch_Close;
-        foreach (var c in new UIElement[] { _format, _file, _entries, _sheetOptions, _definition, _export }) c.IsEnabled = !running;
-        _summary.Text = running ? Strings.Exp_Exporting : ExchangeFormats.IsTable(Format) ? Strings.Exp_MediaSheet : Strings.Exp_Media;
+        foreach (var c in new UIElement[] { _format, _file, _entries, _languageOptions, _sheetOptions, _definition, _export }) c.IsEnabled = !running;
+        _summary.Text = running ? Strings.Exp_Exporting : Format == ExchangeFormat.MultiTermXml ? Strings.Exp_Media : Strings.Exp_MediaSheet;
     }
 }

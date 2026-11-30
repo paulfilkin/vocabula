@@ -58,6 +58,8 @@ public enum TermbaseError
     ImportUnreadable,
     /// <summary>A file to import isn't MultiTerm XML: no mtf root or no entries (#81).  {0} the file name.</summary>
     ImportNotMultiTermXml,
+    /// <summary>A file to import isn't the format its name says (#17).  {0} the file name, {1} the format (TBX, UTX, TMX).</summary>
+    ImportWrongFormat,
 }
 
 /// <summary>A termbase that can't be opened or written: the reason as a code and the values its message needs.</summary>
@@ -98,6 +100,7 @@ public class TermbaseException(TermbaseError error, string[] values, Exception? 
         TermbaseError.InputModelNameTaken => $"There is already an input model called {v[0]}.",
         TermbaseError.ImportUnreadable => $"{v[0]} can't be read: {v[1]}",
         TermbaseError.ImportNotMultiTermXml => $"{v[0]} is not a MultiTerm XML file.",
+        TermbaseError.ImportWrongFormat => $"{v[0]} is not a {v[1]} file.",
         _ => error.ToString(),
     };
 }
