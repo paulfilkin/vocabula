@@ -1,6 +1,6 @@
 # Vocabula changelog
 
-## 0.1.4 - unreleased
+## 0.1.4 - 30 November 2026
 
 - Convert has a field list, as Glossary Converter does: what each language and field of the files is, by its name in
   them, filled in as files are added.  Fields… sets each one's field type (language, entry, index, term or
