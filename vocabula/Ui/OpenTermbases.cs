@@ -75,6 +75,9 @@ public sealed class OpenTermbase
     /// <summary>Gathers the summary again, after the termbase's definition has changed.</summary>
     public void Refresh() => Summary = Summarise(Termbase);
 
+    /// <summary>Takes a summary gathered elsewhere (in the background, after entries were written, #27).</summary>
+    internal void UseSummary(TermbaseSummary summary) => Summary = summary;
+
     public static TermbaseSummary Summarise(TtbTermbase tb)
     {
         var counts = tb.TermCounts();
@@ -107,6 +110,18 @@ public sealed class OpenTermbases(AppSettings settings) : IDisposable
 
     /// <summary>An open .sdltb's working copy has changed (has unsaved changes) or been saved.</summary>
     public event Action<OpenTermbase>? SavedStateChanged;
+
+    /// <summary>An open termbase's summary was gathered again after its entries changed: its entry and term counts (#27).</summary>
+    public event Action<OpenTermbase>? SummaryChanged;
+
+    // The interface thread, where the counts are taken up; the termbase says it was written on the thread that wrote.
+    private readonly SynchronizationContext? _ui = SynchronizationContext.Current;
+
+    // A count waiting or under way for each termbase, cancelled by the next write so that a burst of writes counts once.
+    private readonly Dictionary<OpenTermbase, CancellationTokenSource> _counting = [];
+
+    /// <summary>How long after the last write the counts are taken again.</summary>
+    private static readonly TimeSpan CountDelay = TimeSpan.FromMilliseconds(400);
 
     public static bool IsSdltb(string path) => path.EndsWith(".sdltb", StringComparison.OrdinalIgnoreCase);
 
@@ -287,8 +302,45 @@ public sealed class OpenTermbases(AppSettings settings) : IDisposable
     {
         if (open.IsSdltb) open.Termbase.Written += () => MarkChanged(open);
         if (open.IsCloud) open.Termbase.Written += () => MarkCloudChanged(open);
+        // Whatever wrote (the editor, a batch change, import, duplicates, Extract, the Assistant), the counts follow (#27).
+        open.Termbase.Written += () =>
+        {
+            if (_ui is null) _ = CountAgainAsync(open);
+            else _ui.Post(_ => _ = CountAgainAsync(open), null);
+        };
         if (at < 0) Items.Add(open);
         else Items.Insert(at, open);
+    }
+
+    /// <summary>
+    /// The termbase's summary gathered again in the background, a moment after the last write, then taken up here and
+    /// announced (<see cref="SummaryChanged"/>).  A later write starts it again; a closed termbase is left alone.
+    /// </summary>
+    private async Task CountAgainAsync(OpenTermbase open)
+    {
+        if (_counting.Remove(open, out var earlier)) earlier.Cancel();
+        using var cancel = new CancellationTokenSource();
+        _counting[open] = cancel;
+        try
+        {
+            await Task.Delay(CountDelay, cancel.Token);
+            var summary = await Task.Run(() => OpenTermbase.Summarise(open.Termbase), cancel.Token);
+            if (cancel.IsCancellationRequested || !Items.Contains(open)) return;
+            open.UseSummary(summary);
+            SummaryChanged?.Invoke(open);
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception ex) when (ex is ObjectDisposedException or TermbaseException or Microsoft.Data.Sqlite.SqliteException or InvalidOperationException)
+        {
+            // Closed or busy while counting: the counts stay as they were until the next write.
+            Log.Warn($"The counts of {System.IO.Path.GetFileName(open.Path)} could not be taken again: {ex.Message}");
+        }
+        finally
+        {
+            if (_counting.TryGetValue(open, out var current) && current == cancel) _counting.Remove(open);
+        }
     }
 
     private void MarkChanged(OpenTermbase open)
@@ -397,6 +449,7 @@ public sealed class OpenTermbases(AppSettings settings) : IDisposable
     public void Close(OpenTermbase item)
     {
         if (!Items.Remove(item)) return;
+        if (_counting.Remove(item, out var counting)) counting.Cancel();
         item.Termbase.Dispose();
         if (item.WorkingFolder is not null) WorkingCopies.Delete(item.WorkingFolder);
         if (item.Cloud is not null) CloudCopies.Delete(item.Cloud.Folder);
@@ -428,6 +481,7 @@ public sealed class OpenTermbases(AppSettings settings) : IDisposable
     /// <summary>Closes every termbase.  Working copies stay, so .sdltb termbases open again with their changes.</summary>
     public void Dispose()
     {
+        foreach (var counting in _counting.Values) counting.Cancel();
         foreach (var t in Items) t.Termbase.Dispose();
         _working.Dispose();
     }

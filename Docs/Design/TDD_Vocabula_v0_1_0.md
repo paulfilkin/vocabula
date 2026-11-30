@@ -81,6 +81,13 @@ into a working copy and written only on an explicit Save as .sdltb.
   reads the file on a background thread; an error shows its reason; an `.sdltb`'s conversion shows its progress in
   the status bar (3).  Closing an `.sdltb` with unsaved changes asks first.  Open termbases are remembered and opened
   again at start-up (quietly: a missing file only shows in the status bar); the last ten are kept as recent.
+- **Counts after writes** (#27): an open termbase's summary (`OpenTermbase.Summarise`: name, entry count, term count
+  per language, fields) is read when it opens and when its definition changes, and again after its entries are
+  written.  `OpenTermbases` follows each termbase's `Written` (raised on the thread that wrote, by the editor, batch
+  changes, import, duplicates, Extract and the Assistant alike), and 400 ms after the last write gathers the summary
+  on a background thread, takes it up on the interface thread and raises `SummaryChanged`; a later write starts the
+  wait again, so a burst of writes counts once, and a closed termbase is left alone.  The Termbases panel redraws on
+  it, and Termbase details for the termbase it shows.
 - **Termbase details panel** (`Ui/Views/TermbaseDetailsPanel.cs`): for the chosen termbase, its name, file,
   description, entry, language and field counts, each language with its term count, each field with its type, and
   the file's warnings; for an `.sdltb`, that Vocabula works on a copy, whether the copy has unsaved changes (in the

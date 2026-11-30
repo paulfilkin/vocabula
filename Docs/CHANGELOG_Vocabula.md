@@ -2,6 +2,9 @@
 
 ## 0.1.2 - unreleased
 
+- The Termbases panel and Termbase details now update their entry and term counts after entries are added, changed
+  or deleted, whether in the editor, by a batch change, import, merging duplicates, Extract or the Assistant (#27).
+
 - The Extract workspace's Sources panel is now three numbered steps: Sources, Languages and termbase, and Options.
   Each folds to a one-line summary, and a step that needs something opens itself.  Run, the estimate, the progress
   and the cost stay in view below them.  Add sources… opens a window with a tab each for Trados Studio projects,
