@@ -399,7 +399,7 @@ public sealed class TermbaseActions(OpenTermbases termbases, Action<string> stat
     }
 }
 
-/// <summary>What a termbase's row menu and the details panel offer besides opening and closing: its definition, its duplicates and compacting (#50, #52), the readiness check (#62), the translation check (#63).</summary>
+/// <summary>What a termbase's row menu and the details panel offer besides opening and closing: its definition, its duplicates and compacting (#50, #52), the readiness check (#62), the translation check (#63), the glossary document (#18).</summary>
 public sealed record TermbaseTools(Action<OpenTermbase> EditDefinition, Action<OpenTermbase> FindDuplicates, Action<OpenTermbase> Compact, Action<OpenTermbase> UploadToCloud,
     Action<OpenTermbase> Import, Action<OpenTermbase> Export, Action<OpenTermbase> UpdateFromFile, Action<OpenTermbase> CheckReadiness,
-    Action<OpenTermbase> CheckTranslation);
+    Action<OpenTermbase> CheckTranslation, Action<OpenTermbase> Glossary);

@@ -6421,4 +6421,253 @@
   <data name="Exm_FailedTitle" xml:space="preserve">
     <value>찾기에 실패했습니다</value>
   </data>
+  <data name="Gls_Menu" xml:space="preserve">
+    <value>용어집 문서…</value>
+  </data>
+  <data name="Gls_MenuTip" xml:space="preserve">
+    <value>이 텀베이스로 고객용 표지가 있는 서식 있는 Word 용어집을 만듭니다</value>
+  </data>
+  <data name="Gls_Title" xml:space="preserve">
+    <value>용어집 문서: {0}</value>
+  </data>
+  <data name="Gls_Heading" xml:space="preserve">
+    <value>용어집 문서</value>
+  </data>
+  <data name="Gls_Caption" xml:space="preserve">
+    <value>이 텀베이스를 원하는 레이아웃의 Word 문서로 만들어 고객에게 전달합니다. 레이아웃은 이름으로 저장하여 다른 텀베이스에도 쓸 수 있습니다.</value>
+  </data>
+  <data name="Gls_SectionLayout" xml:space="preserve">
+    <value>레이아웃</value>
+  </data>
+  <data name="Gls_Layout" xml:space="preserve">
+    <value>저장된 레이아웃</value>
+  </data>
+  <data name="Gls_LayoutName" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="Gls_SaveLayout" xml:space="preserve">
+    <value>레이아웃 저장</value>
+  </data>
+  <data name="Gls_DeleteLayout" xml:space="preserve">
+    <value>레이아웃 삭제</value>
+  </data>
+  <data name="Gls_NewLayoutName" xml:space="preserve">
+    <value>내 용어집 레이아웃</value>
+  </data>
+  <data name="Gls_LayoutSaved" xml:space="preserve">
+    <value>레이아웃 {0}을(를) 저장했습니다.</value>
+  </data>
+  <data name="Gls_DeleteQuestion" xml:space="preserve">
+    <value>레이아웃 {0}을(를) 삭제할까요?</value>
+  </data>
+  <data name="Gls_SectionCover" xml:space="preserve">
+    <value>표지</value>
+  </data>
+  <data name="Gls_Cover" xml:space="preserve">
+    <value>표지로 시작</value>
+  </data>
+  <data name="Gls_DocTitle" xml:space="preserve">
+    <value>제목</value>
+  </data>
+  <data name="Gls_Subtitle" xml:space="preserve">
+    <value>부제</value>
+  </data>
+  <data name="Gls_Customer" xml:space="preserve">
+    <value>고객</value>
+  </data>
+  <data name="Gls_PreparedByField" xml:space="preserve">
+    <value>작성자</value>
+  </data>
+  <data name="Gls_Date" xml:space="preserve">
+    <value>날짜(비우면 오늘)</value>
+  </data>
+  <data name="Gls_VersionField" xml:space="preserve">
+    <value>버전</value>
+  </data>
+  <data name="Gls_Logo" xml:space="preserve">
+    <value>로고 또는 그림</value>
+  </data>
+  <data name="Gls_Browse" xml:space="preserve">
+    <value>찾아보기…</value>
+  </data>
+  <data name="Gls_LogoTitle" xml:space="preserve">
+    <value>표지 그림 선택</value>
+  </data>
+  <data name="Gls_LogoFilter" xml:space="preserve">
+    <value>그림|*.png;*.jpg;*.jpeg;*.gif;*.bmp</value>
+  </data>
+  <data name="Gls_Introduction" xml:space="preserve">
+    <value>소개(단락 사이에 빈 줄)</value>
+  </data>
+  <data name="Gls_SectionContent" xml:space="preserve">
+    <value>내용</value>
+  </data>
+  <data name="Gls_Entries" xml:space="preserve">
+    <value>항목</value>
+  </data>
+  <data name="Gls_SortBy" xml:space="preserve">
+    <value>정렬 기준</value>
+  </data>
+  <data name="Gls_Languages" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Gls_Fields" xml:space="preserve">
+    <value>필드와 레이블</value>
+  </data>
+  <data name="Gls_FieldLabel" xml:space="preserve">
+    <value>{0}의 레이블</value>
+  </data>
+  <data name="Gls_FieldLabelTip" xml:space="preserve">
+    <value>필드 값 앞에 표시할 레이블. 비우면 표시하지 않음</value>
+  </data>
+  <data name="Gls_NoFields" xml:space="preserve">
+    <value>텀베이스에 필드가 없습니다.</value>
+  </data>
+  <data name="Gls_LevelEntry" xml:space="preserve">
+    <value>항목</value>
+  </data>
+  <data name="Gls_LevelLanguage" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Gls_LevelTerm" xml:space="preserve">
+    <value>용어</value>
+  </data>
+  <data name="Gls_Pictures" xml:space="preserve">
+    <value>그림 포함</value>
+  </data>
+  <data name="Gls_Forbidden" xml:space="preserve">
+    <value>금지 용어</value>
+  </data>
+  <data name="Gls_ForbiddenMark" xml:space="preserve">
+    <value>취소선과 표시를 붙여 표시</value>
+  </data>
+  <data name="Gls_ForbiddenShow" xml:space="preserve">
+    <value>다른 용어처럼 표시</value>
+  </data>
+  <data name="Gls_ForbiddenLeave" xml:space="preserve">
+    <value>제외</value>
+  </data>
+  <data name="Gls_SectionArrangement" xml:space="preserve">
+    <value>배치</value>
+  </data>
+  <data name="Gls_Arrangement" xml:space="preserve">
+    <value>항목 형식</value>
+  </data>
+  <data name="Gls_Dictionary" xml:space="preserve">
+    <value>사전: 항목마다 블록</value>
+  </data>
+  <data name="Gls_Table" xml:space="preserve">
+    <value>표: 항목마다 한 행</value>
+  </data>
+  <data name="Gls_Letters" xml:space="preserve">
+    <value>글자 머리글(A, B, C…)</value>
+  </data>
+  <data name="Gls_LetterPage" xml:space="preserve">
+    <value>글자마다 새 페이지</value>
+  </data>
+  <data name="Gls_Contents" xml:space="preserve">
+    <value>목차 페이지</value>
+  </data>
+  <data name="Gls_SectionFormat" xml:space="preserve">
+    <value>서식</value>
+  </data>
+  <data name="Gls_PageSize" xml:space="preserve">
+    <value>페이지 크기</value>
+  </data>
+  <data name="Gls_Letter" xml:space="preserve">
+    <value>레터</value>
+  </data>
+  <data name="Gls_Landscape" xml:space="preserve">
+    <value>가로</value>
+  </data>
+  <data name="Gls_Margins" xml:space="preserve">
+    <value>여백</value>
+  </data>
+  <data name="Gls_MarginValue" xml:space="preserve">
+    <value>{0}cm</value>
+  </data>
+  <data name="Gls_Font" xml:space="preserve">
+    <value>글꼴</value>
+  </data>
+  <data name="Gls_FontSize" xml:space="preserve">
+    <value>텍스트 크기(포인트)</value>
+  </data>
+  <data name="Gls_TermSize" xml:space="preserve">
+    <value>용어 크기(포인트)</value>
+  </data>
+  <data name="Gls_Colour" xml:space="preserve">
+    <value>머리글과 용어 색</value>
+  </data>
+  <data name="Gls_ColourBlue" xml:space="preserve">
+    <value>파랑</value>
+  </data>
+  <data name="Gls_ColourTeal" xml:space="preserve">
+    <value>청록</value>
+  </data>
+  <data name="Gls_ColourOrange" xml:space="preserve">
+    <value>주황</value>
+  </data>
+  <data name="Gls_ColourRed" xml:space="preserve">
+    <value>버건디</value>
+  </data>
+  <data name="Gls_ColourGrey" xml:space="preserve">
+    <value>회색</value>
+  </data>
+  <data name="Gls_ColourBlack" xml:space="preserve">
+    <value>검정</value>
+  </data>
+  <data name="Gls_Header" xml:space="preserve">
+    <value>각 페이지 위에 제목과 고객</value>
+  </data>
+  <data name="Gls_PageNumbers" xml:space="preserve">
+    <value>페이지 번호</value>
+  </data>
+  <data name="Gls_Preview" xml:space="preserve">
+    <value>미리 보기: 표지와 처음 항목</value>
+  </data>
+  <data name="Gls_PreviewMore" xml:space="preserve">
+    <value>문서는 나머지 항목으로 이어집니다.</value>
+  </data>
+  <data name="Gls_PreviewNone" xml:space="preserve">
+    <value>이 선택으로는 표시할 항목이 없습니다.</value>
+  </data>
+  <data name="Gls_Save" xml:space="preserve">
+    <value>.docx 저장…</value>
+  </data>
+  <data name="Gls_OpenAfter" xml:space="preserve">
+    <value>저장 후 열기</value>
+  </data>
+  <data name="Gls_SaveTitle" xml:space="preserve">
+    <value>용어집 문서 저장</value>
+  </data>
+  <data name="Gls_SaveFilter" xml:space="preserve">
+    <value>Word 문서|*.docx</value>
+  </data>
+  <data name="Gls_Saving" xml:space="preserve">
+    <value>문서를 쓰는 중…</value>
+  </data>
+  <data name="Gls_Saved" xml:space="preserve">
+    <value>항목 {0}개를 {1}에 썼습니다.</value>
+  </data>
+  <data name="Gls_SaveFailed" xml:space="preserve">
+    <value>문서를 쓸 수 없습니다. {0}</value>
+  </data>
+  <data name="Gls_WordContents" xml:space="preserve">
+    <value>목차</value>
+  </data>
+  <data name="Gls_WordPage" xml:space="preserve">
+    <value>{0}페이지</value>
+  </data>
+  <data name="Gls_WordPreparedFor" xml:space="preserve">
+    <value>{0}을(를) 위해 작성</value>
+  </data>
+  <data name="Gls_WordPreparedBy" xml:space="preserve">
+    <value>작성자: {0}</value>
+  </data>
+  <data name="Gls_WordVersion" xml:space="preserve">
+    <value>버전 {0}</value>
+  </data>
+  <data name="Gls_WordForbidden" xml:space="preserve">
+    <value>(사용 금지)</value>
+  </data>
 </root>

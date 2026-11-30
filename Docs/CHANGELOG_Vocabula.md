@@ -2,6 +2,12 @@
 
 ## 0.1.3 - unreleased
 
+- Glossary document… makes a Word (.docx) glossary of a termbase, or a filter's entries, for a customer: a cover page
+  with title, customer, date, version, logo and introduction; the languages, fields and labels you choose; a
+  dictionary or a table, with letter headings and a contents page; and the page, fonts, sizes and colour.  A preview
+  shows the cover and the first entries, and layouts are saved by name for other termbases.  The document uses Word's
+  own styles, so it can be restyled, printed or saved as PDF in Word (#18).
+
 - Look up in a translation memory… in the Extract workspace sends the sentences of candidates without a translation
   to a translation memory lookup tool on one of your MCP servers.  Matches that hold the candidate and score enough are
   added to the extraction and paired as a bilingual file is, with the AI model's step when chosen, and the

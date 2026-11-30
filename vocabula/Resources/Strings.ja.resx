@@ -6421,4 +6421,253 @@
   <data name="Exm_FailedTitle" xml:space="preserve">
     <value>検索に失敗しました</value>
   </data>
+  <data name="Gls_Menu" xml:space="preserve">
+    <value>用語集ドキュメント…</value>
+  </data>
+  <data name="Gls_MenuTip" xml:space="preserve">
+    <value>この用語ベースから、表紙付きの書式設定された Word 用語集を顧客向けに作成します</value>
+  </data>
+  <data name="Gls_Title" xml:space="preserve">
+    <value>用語集ドキュメント: {0}</value>
+  </data>
+  <data name="Gls_Heading" xml:space="preserve">
+    <value>用語集ドキュメント</value>
+  </data>
+  <data name="Gls_Caption" xml:space="preserve">
+    <value>この用語ベースを好みのレイアウトで Word 文書にして、顧客に渡せます。レイアウトは名前を付けて保存し、他の用語ベースでも使えます。</value>
+  </data>
+  <data name="Gls_SectionLayout" xml:space="preserve">
+    <value>レイアウト</value>
+  </data>
+  <data name="Gls_Layout" xml:space="preserve">
+    <value>保存したレイアウト</value>
+  </data>
+  <data name="Gls_LayoutName" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Gls_SaveLayout" xml:space="preserve">
+    <value>レイアウトを保存</value>
+  </data>
+  <data name="Gls_DeleteLayout" xml:space="preserve">
+    <value>レイアウトを削除</value>
+  </data>
+  <data name="Gls_NewLayoutName" xml:space="preserve">
+    <value>用語集レイアウト</value>
+  </data>
+  <data name="Gls_LayoutSaved" xml:space="preserve">
+    <value>レイアウト {0} を保存しました。</value>
+  </data>
+  <data name="Gls_DeleteQuestion" xml:space="preserve">
+    <value>レイアウト {0} を削除しますか?</value>
+  </data>
+  <data name="Gls_SectionCover" xml:space="preserve">
+    <value>表紙</value>
+  </data>
+  <data name="Gls_Cover" xml:space="preserve">
+    <value>表紙から始める</value>
+  </data>
+  <data name="Gls_DocTitle" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <data name="Gls_Subtitle" xml:space="preserve">
+    <value>サブタイトル</value>
+  </data>
+  <data name="Gls_Customer" xml:space="preserve">
+    <value>顧客</value>
+  </data>
+  <data name="Gls_PreparedByField" xml:space="preserve">
+    <value>作成者</value>
+  </data>
+  <data name="Gls_Date" xml:space="preserve">
+    <value>日付 (空欄で今日)</value>
+  </data>
+  <data name="Gls_VersionField" xml:space="preserve">
+    <value>バージョン</value>
+  </data>
+  <data name="Gls_Logo" xml:space="preserve">
+    <value>ロゴまたは画像</value>
+  </data>
+  <data name="Gls_Browse" xml:space="preserve">
+    <value>参照…</value>
+  </data>
+  <data name="Gls_LogoTitle" xml:space="preserve">
+    <value>表紙の画像を選択</value>
+  </data>
+  <data name="Gls_LogoFilter" xml:space="preserve">
+    <value>画像|*.png;*.jpg;*.jpeg;*.gif;*.bmp</value>
+  </data>
+  <data name="Gls_Introduction" xml:space="preserve">
+    <value>はじめに (段落の間は空行)</value>
+  </data>
+  <data name="Gls_SectionContent" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Gls_Entries" xml:space="preserve">
+    <value>エントリ</value>
+  </data>
+  <data name="Gls_SortBy" xml:space="preserve">
+    <value>並べ替えの基準</value>
+  </data>
+  <data name="Gls_Languages" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Gls_Fields" xml:space="preserve">
+    <value>フィールドとそのラベル</value>
+  </data>
+  <data name="Gls_FieldLabel" xml:space="preserve">
+    <value>{0} のラベル</value>
+  </data>
+  <data name="Gls_FieldLabelTip" xml:space="preserve">
+    <value>フィールド値の前に表示するラベル。空欄でラベルなし</value>
+  </data>
+  <data name="Gls_NoFields" xml:space="preserve">
+    <value>用語ベースにフィールドがありません。</value>
+  </data>
+  <data name="Gls_LevelEntry" xml:space="preserve">
+    <value>エントリ</value>
+  </data>
+  <data name="Gls_LevelLanguage" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Gls_LevelTerm" xml:space="preserve">
+    <value>用語</value>
+  </data>
+  <data name="Gls_Pictures" xml:space="preserve">
+    <value>画像を含める</value>
+  </data>
+  <data name="Gls_Forbidden" xml:space="preserve">
+    <value>禁止用語</value>
+  </data>
+  <data name="Gls_ForbiddenMark" xml:space="preserve">
+    <value>取り消し線と注記を付けて表示</value>
+  </data>
+  <data name="Gls_ForbiddenShow" xml:space="preserve">
+    <value>他の用語と同じに表示</value>
+  </data>
+  <data name="Gls_ForbiddenLeave" xml:space="preserve">
+    <value>含めない</value>
+  </data>
+  <data name="Gls_SectionArrangement" xml:space="preserve">
+    <value>配置</value>
+  </data>
+  <data name="Gls_Arrangement" xml:space="preserve">
+    <value>エントリの形式</value>
+  </data>
+  <data name="Gls_Dictionary" xml:space="preserve">
+    <value>辞書: エントリごとにブロック</value>
+  </data>
+  <data name="Gls_Table" xml:space="preserve">
+    <value>表: エントリごとに 1 行</value>
+  </data>
+  <data name="Gls_Letters" xml:space="preserve">
+    <value>文字見出し (A、B、C…)</value>
+  </data>
+  <data name="Gls_LetterPage" xml:space="preserve">
+    <value>文字ごとに改ページ</value>
+  </data>
+  <data name="Gls_Contents" xml:space="preserve">
+    <value>目次ページ</value>
+  </data>
+  <data name="Gls_SectionFormat" xml:space="preserve">
+    <value>書式</value>
+  </data>
+  <data name="Gls_PageSize" xml:space="preserve">
+    <value>用紙サイズ</value>
+  </data>
+  <data name="Gls_Letter" xml:space="preserve">
+    <value>レター</value>
+  </data>
+  <data name="Gls_Landscape" xml:space="preserve">
+    <value>横向き</value>
+  </data>
+  <data name="Gls_Margins" xml:space="preserve">
+    <value>余白</value>
+  </data>
+  <data name="Gls_MarginValue" xml:space="preserve">
+    <value>{0} cm</value>
+  </data>
+  <data name="Gls_Font" xml:space="preserve">
+    <value>フォント</value>
+  </data>
+  <data name="Gls_FontSize" xml:space="preserve">
+    <value>文字サイズ (ポイント)</value>
+  </data>
+  <data name="Gls_TermSize" xml:space="preserve">
+    <value>用語のサイズ (ポイント)</value>
+  </data>
+  <data name="Gls_Colour" xml:space="preserve">
+    <value>見出しと用語の色</value>
+  </data>
+  <data name="Gls_ColourBlue" xml:space="preserve">
+    <value>青</value>
+  </data>
+  <data name="Gls_ColourTeal" xml:space="preserve">
+    <value>青緑</value>
+  </data>
+  <data name="Gls_ColourOrange" xml:space="preserve">
+    <value>オレンジ</value>
+  </data>
+  <data name="Gls_ColourRed" xml:space="preserve">
+    <value>ワイン レッド</value>
+  </data>
+  <data name="Gls_ColourGrey" xml:space="preserve">
+    <value>灰色</value>
+  </data>
+  <data name="Gls_ColourBlack" xml:space="preserve">
+    <value>黒</value>
+  </data>
+  <data name="Gls_Header" xml:space="preserve">
+    <value>各ページの上部にタイトルと顧客</value>
+  </data>
+  <data name="Gls_PageNumbers" xml:space="preserve">
+    <value>ページ番号</value>
+  </data>
+  <data name="Gls_Preview" xml:space="preserve">
+    <value>プレビュー: 表紙と最初のエントリ</value>
+  </data>
+  <data name="Gls_PreviewMore" xml:space="preserve">
+    <value>ドキュメントは残りのエントリに続きます。</value>
+  </data>
+  <data name="Gls_PreviewNone" xml:space="preserve">
+    <value>この選択では表示するエントリがありません。</value>
+  </data>
+  <data name="Gls_Save" xml:space="preserve">
+    <value>.docx を保存…</value>
+  </data>
+  <data name="Gls_OpenAfter" xml:space="preserve">
+    <value>保存後に開く</value>
+  </data>
+  <data name="Gls_SaveTitle" xml:space="preserve">
+    <value>用語集ドキュメントを保存</value>
+  </data>
+  <data name="Gls_SaveFilter" xml:space="preserve">
+    <value>Word 文書|*.docx</value>
+  </data>
+  <data name="Gls_Saving" xml:space="preserve">
+    <value>ドキュメントを書き込んでいます…</value>
+  </data>
+  <data name="Gls_Saved" xml:space="preserve">
+    <value>{0} 個のエントリを {1} に書き込みました。</value>
+  </data>
+  <data name="Gls_SaveFailed" xml:space="preserve">
+    <value>ドキュメントを書き込めませんでした。{0}</value>
+  </data>
+  <data name="Gls_WordContents" xml:space="preserve">
+    <value>目次</value>
+  </data>
+  <data name="Gls_WordPage" xml:space="preserve">
+    <value>{0} ページ</value>
+  </data>
+  <data name="Gls_WordPreparedFor" xml:space="preserve">
+    <value>{0} 様向け</value>
+  </data>
+  <data name="Gls_WordPreparedBy" xml:space="preserve">
+    <value>作成者: {0}</value>
+  </data>
+  <data name="Gls_WordVersion" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="Gls_WordForbidden" xml:space="preserve">
+    <value>(使用禁止)</value>
+  </data>
 </root>

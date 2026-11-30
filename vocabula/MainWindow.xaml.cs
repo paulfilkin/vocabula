@@ -527,6 +527,10 @@ public partial class MainWindow : Window, Updates.IUpdateHost
     internal Ui.TranslationCheckWindow? TranslationCheckWindowForCheck() =>
         TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.TranslationCheckWindowFor(t) : null;
 
+    /// <summary>--glossary: the Glossary document window on the chosen termbase, for check pictures (#18).</summary>
+    internal Ui.GlossaryWindow? GlossaryWindowForCheck() =>
+        TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.GlossaryWindowFor(t) : null;
+
     /// <summary>--readiness: the Readiness window on the chosen termbase, for check pictures (#62).</summary>
     internal Ui.ReadinessWindow? ReadinessWindowForCheck() =>
         TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.ReadinessWindowFor(t) : null;

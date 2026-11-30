@@ -337,6 +337,17 @@ into a working copy and written only on an explicit Save as .sdltb.
   (`Tc_Outcome<outcome>`; Brand, Ink or Warning), forbidden terms found (Danger), the translated line and the entry to
   open.  The hub is the Assistant's (`TermbasesWorkspace.McpHub`, given by the main window), so the servers connect
   when first needed.  `--translation-check` shows it for check pictures.
+- **Glossary document** (`Ui/GlossaryWindow.cs`, #18, 9.22): a window beside the main window for one termbase;
+  Glossary document… in the Termbase details panel and a row's right-click.  The choices on the left in sections
+  (Layout, Cover page, Content, Arrangement, Formatting), the preview on the right: a `FlowDocument` drawn from the same
+  `GlossaryContent` (the first 30 entries) with the layout's font, sizes, colour and arrangement, again 400 ms after a
+  change, on a background thread (the filter read on the interface thread first).  Layouts are kept by name in
+  `AppSettings.Glossary` (`GlossarySettings`: the layouts, the one used last, Open after saving); Save layout replaces
+  one of the same name.  The fields offered are the definition's placements (each field at each level of the entry
+  structure), each with its label.  A new layout has the termbase's name as its title and its definition field shown.
+  Save .docx… writes it (`GlossaryDocx.Write`) off the interface thread and opens it.  The document's words (Contents,
+  Page {0}, Prepared for {0}, Prepared by {0}, Version {0}, the forbidden mark) are interface strings (`Gls_Word*`).
+  `--glossary` shows it with its preview for check pictures.
 - **Import…** (`Ui/ImportWindow.cs`, #81): beside the main window, not while an entry is being edited.  The file (typed
   or chosen, `.xml`); the entries in it added as new (the default, since another termbase's numbers mean nothing here),
   matched on entry number, or matched on a term in a chosen language; for those that match, Merge, Overwrite or Leave
@@ -968,6 +979,7 @@ Vocabula aims at WCAG 2.2 level AA, read for a desktop program as WCAG2ICT does 
 | `--readiness` | For check pictures and reports: the Ready for AI translation window on the chosen termbase, checked (#62) |
 | `--translation-check` | For check pictures and reports: the Translation check window on the chosen termbase (#63) |
 | `--extract-memory` | With `--extract`: the translation memory lookup window on the candidates without a translation (#64) |
+| `--glossary` | For check pictures and reports: the Glossary document window on the chosen termbase with its preview (#18) |
 | `--batch change\|pattern\|delete` | For check pictures and reports: the Batch window on the chosen termbase with an example sentence (terms containing "e" to "E", a pattern with a group, deleting entries whose terms start with "a") and its preview |
 | `--definition new\|multilingual\|edit` | For check pictures and reports: the New termbase window (from the glossary or the multilingual template) or the chosen termbase's definition, with the first field of each level open |
 | `--entry-view terms\|termfields\|full`, `--entry-fields above\|below\|beside\|off` | The entry view's layout (4), for check pictures; in an ordinary run it is kept like a choice in the toolbar |
@@ -1893,6 +1905,40 @@ server's translation tool (12.9) and the translation is checked.
 - Tests (`TranslationCheckTests`): the items from context sentences and statuses, a filter, a count and a seed; reading
   back by lines and as a whole, inflected, admitted and forbidden terms; whole words and unspaced scripts; guessing the
   parameters, codes, arguments and reading answers; a run against the stand-in MCP server (`McpClientTests.StandIn`).
+
+### 9.22 Glossary documents (`Exchange/Glossary.cs`, `Exchange/GlossaryDocx.cs`, #18)
+
+A Word glossary made from a termbase for a customer.  No interface text: the layout's texts are the person's, and the
+document's own words come in a `GlossaryWords`.
+
+- **The layout** (`GlossaryLayout`, kept in the settings by name): the cover (title, subtitle, customer, prepared by,
+  date or empty for today's, version, introduction, a picture file); the content (languages in order or all, the sort
+  language, `GlossaryField`s by name, level and label, pictures, forbidden terms shown, marked or left out); the
+  arrangement (dictionary or table, letter headings, a page per letter, a contents page); the formatting (A4 or
+  Letter, landscape, margin, font, text and term sizes, colour, running header, page numbers).  `Clone` copies it
+  whole.
+- **The content** (`GlossaryContent.Build`): each entry (or a filter's) with the languages shown, its terms (a
+  forbidden one by the status field's meaning, `DataCategories`), the chosen fields' values (`GlossaryValue`: column,
+  label, value) and pictures by level; sorted by the sort language's first term by its culture's rules, ignoring case
+  (an entry without it by its first term shown), with its letter (`Letter`: the first letter or digit, accents taken
+  off, in capitals; # for a digit or none).  The table's field columns are the chosen fields' labels (or names).
+- **The document** (`GlossaryDocx.Write`, `DocumentFormat.OpenXml`): styles Normal (the font and size), Title,
+  Subtitle, Glossary Cover Line, Heading 1 (the colour, a rule below, outline level 1), TOC Heading, toc 1, Glossary
+  Term, Glossary Language Line, Glossary Field, Glossary Table Heading, header, footer, and the character styles
+  Glossary Language (small capitals), Glossary Label (italic, grey), Glossary Term Inline, Glossary Forbidden (struck
+  through) and Hyperlink.  The cover is a section of its own without header or footer; the contents a TOC field over
+  Heading 1 whose result is the letters as links to their bookmarks, with UpdateFieldsOnOpen so Word adds the page
+  numbers.  Letters in runs of the same letter, each a Heading 1 with a bookmark (and a page break before when asked).
+  Dictionary: the heading term, entry fields and pictures, each language's line (its name, the terms, a forbidden one
+  struck and marked), term and language fields and pictures.  Table: a grid with a repeated heading row in the colour,
+  rows that don't split, terms per language on lines, field columns.  Every run carries its language (`w:lang`, bidi
+  or East Asian); right-to-left paragraphs and runs are marked `bidi` and `rtl`.  Pictures inline, sized from their
+  headers (`ImageSize`: PNG, JPEG, GIF, BMP), at most 300 pixels wide (220 on the cover).  The page size, orientation
+  and margins on each section; the header (title · customer) and the footer (Page {0} with a PAGE field) on the last.
+- Tests (`GlossaryTests`): the content (languages, sort, letters, fields, forbidden, a filter, a count); a dictionary
+  document valid by `OpenXmlValidator` with its cover, sections, TOC, letters, terms, right to left, the forbidden
+  mark, fields, pictures, header, footer, settings and styles; a table document valid, its rows and page set-up, no
+  header, footer or settings; letters and `Clone`.
 
 ## 10. Updates
 

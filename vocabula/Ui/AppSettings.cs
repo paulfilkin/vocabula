@@ -104,6 +104,9 @@ public sealed class AppSettings
     /// <summary>The Convert workspace's choices and presets (#19).</summary>
     public Views.ConvertSettings Convert { get; set; } = new();
 
+    /// <summary>The glossary document's layouts (#18).</summary>
+    public GlossarySettings Glossary { get; set; } = new();
+
     /// <summary>Settings › Trados Cloud: the accounts, their secrets and tokens encrypted (TDD 13, #17).</summary>
     public Vocabula.Cloud.CloudSettings TradosCloud { get; set; } = new();
 
