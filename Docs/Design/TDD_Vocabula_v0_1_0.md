@@ -683,14 +683,21 @@ library's `Converter` (9.19), one file at a time on a background thread.
   `ConvertFormat`s, .ttb and .sdltb first, labelled as in the Export window); Save the files beside each file or in a
   folder (typed or Choose…, `OpenFolderDialog`); When a file is already there (number, the default; replace; skip);
   Bilingual output with source and target (code or name; UTX ticks and locks it); Termbase properties (name,
-  description, copyright) for .ttb, .sdltb and MultiTerm XML.  Every change is kept in `AppSettings.Convert.Current`.
+  description, copyright) for .ttb, .sdltb and MultiTerm XML; Merge the files into one (#57) with how (keep every
+  entry, combine by a term in a language, by an entry field's value), the language or field, regional varieties as one,
+  and a master termbase (asked about before the run, as it is changed in place); Content filter (#57), checked as it
+  is typed, its error in the warning colour below (a polite live region), refusing to run until it reads.  Every
+  change is kept in `AppSettings.Convert.Current`.
   Below, outside the scrolling: Convert (F5; Stop while it runs), a bar, and a polite live line with the file under
   way and then the totals, also in the status bar.  Shortcuts are in the `Convert` scope, which overlaps only Window.
 - **Log**: a read-only text box: a line to start (date, files, format), a line per file (entries read, left out, failed
   and written, and the outputs; or its error, worded by `LibraryText`; or the outputs skipped), Stopped, and the
   totals.  Saved as `vocabula convert yyyy-MM-dd HHmmss.log` (UTF-8 with a byte order mark) in the output folder or
   beside the first file.
-- `--convert <file>` (again for more files) converts them with the choices as they are, for check pictures.
+- `--convert <file>` (again for more files) converts them with the choices as they are, for check pictures;
+  `--convert-merge <language>` merges them by a term in it (regional varieties as one) and `--convert-filter <text>`
+  filters them (#57).  Merged, the log has a line per file (read, left out, left out by the filter) and one for the
+  output (combined, failed, written).
 
 ## 5. Theme
 
@@ -1746,6 +1753,31 @@ every format it writes by the same readers and writers as import and export:
   converted back to the same terms; bilingual output per pair and for one pair, and a missing language; existing files
   numbered and skipped, and `.output`; a folder with a bad file and a subfolder; a termbase converted without being
   touched.
+- **Content filter** (#57, `ContentFilter`): Glossary Converter's syntax (`Docs/Research/GlossaryConverter_Mechanics.md`,
+  Content filter), read by recursive descent: OR of ANDs of NOTs of conditions or bracketed filters, keywords in any
+  case.  A condition is a path (names joined by dots, quoted when they hold spaces; one name an entry field or
+  CreationDate, ModificationDate, CreatedBy, ChangedBy; `Lang.Term` the terms; `Lang.Field` a language field;
+  `Lang.Term.Field` a term field; sub-fields count with fields), an operator (`=`, `==`, `!=`, `!==`, `<`, `>`) and a
+  value (quoted or a word).  `=`, `==` and their negations match the value as a regular expression for the whole
+  value (`^(?:value)$`, ignoring case for `=` and `!=`, a second's timeout), `*any*` and `*none*` whether there is a
+  value; `<` and `>` compare as numbers, then dates, then text, any value counting.  A language is the entry's by
+  name, code, culture name, two-letter code, English or native name (`IsLanguage`).  A mistake is
+  `ConvertFilterInvalid` with the place (1 for the first character; a bad pattern at its start) and the text there.
+  `ConvertOptions.Filter`: a file's entries that fail are left out before the termbase is made, or deleted from a
+  termbase's copy; `ConvertedFile.Filtered` counts them.
+- **Merging** (#57, `Converter.Merge(inputs, options, merge)`): each file's entries read (a termbase's from a copy or
+  through the Jet helper), those without a term and those the filter leaves out dropped, each file reported (read,
+  left out, filtered, or its error, the others going on).  `MergeOptions.SubLanguages`: each language whose culture
+  has a neutral parent becomes it (`CombineSubLanguages`: en-GB and en-US become English, `EN`, their terms and fields
+  in one group).  `Combine`: by term (the entries' terms in the language, `IsLanguage`, ignoring case) or by an entry
+  field's value, entries joined through any shared key (union-find) and merged by `DuplicateMerge.Build` in their
+  order, `Combined` counting those merged into others.  Written as one output named after the first file with
+  `_merged`, by the same `Write` (bilingual output and properties too).  With `Master`, through import instead
+  (`TermbaseImport.Compare` and `ApplyImport`: matched by term in the master's language when combining by term, merged,
+  the rest added; matching more than one entry left out); an .sdltb master through a working copy, exported again.
+- Tests (`ConvertMergeFilterTests`): conditions by each path and operator, `*any*`, `*none*`, dates; precedence and
+  brackets; mistakes and their places; files merged as they are, by term and by field; regional varieties as one;
+  into a master termbase; the filter in a conversion, a termbase's conversion and a merge.
 
 ## 10. Updates
 

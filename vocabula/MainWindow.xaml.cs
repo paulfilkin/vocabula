@@ -138,10 +138,10 @@ public partial class MainWindow : Window, Updates.IUpdateHost
         : null;
 
     /// <summary>--convert: the Convert workspace with files added and converted, for check pictures (#19).</summary>
-    internal async Task ConvertForCheck(IEnumerable<string> files)
+    internal async Task ConvertForCheck(IEnumerable<string> files, string? mergeLanguage = null, string? filter = null)
     {
         Navigate("Convert");
-        await ConvertWorkspace.ConvertForCheck(files.Select(System.IO.Path.GetFullPath));
+        await ConvertWorkspace.ConvertForCheck(files.Select(System.IO.Path.GetFullPath), mergeLanguage, filter);
     }
 
     /// <summary>--extract and --extract-select: the Extract workspace with a source run, for check pictures (#16).</summary>

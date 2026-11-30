@@ -64,6 +64,8 @@ public enum TermbaseError
     ImportNoLanguageColumns,
     /// <summary>A bilingual conversion's language isn't in the file (#19).  {0} the file name, {1} the language as given.</summary>
     ConvertNoLanguage,
+    /// <summary>A content filter can't be read (#57).  {0} the place (1 for the first character), {1} the text there.</summary>
+    ConvertFilterInvalid,
 }
 
 /// <summary>A termbase that can't be opened or written: the reason as a code and the values its message needs.</summary>
@@ -107,6 +109,7 @@ public class TermbaseException(TermbaseError error, string[] values, Exception? 
         TermbaseError.ImportWrongFormat => $"{v[0]} is not a {v[1]} file.",
         TermbaseError.ImportNoLanguageColumns => $"{v[0]} has no column of terms in a language.",
         TermbaseError.ConvertNoLanguage => $"{v[0]} has no language {v[1]}.",
+        TermbaseError.ConvertFilterInvalid => $"The filter can't be read at character {v[0]}: {v[1]}",
         _ => error.ToString(),
     };
 }

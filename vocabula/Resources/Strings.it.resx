@@ -5935,4 +5935,55 @@ Procedere?</value>
   <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
     <value>{0} non contiene la lingua {1}.</value>
   </data>
+  <data name="Cnv_Merge" xml:space="preserve">
+    <value>Unisci i file in uno</value>
+  </data>
+  <data name="Cnv_MergeHow" xml:space="preserve">
+    <value>Come si uniscono le voci</value>
+  </data>
+  <data name="Cnv_MergeAppend" xml:space="preserve">
+    <value>Mantieni ogni voce com'è</value>
+  </data>
+  <data name="Cnv_MergeTerm" xml:space="preserve">
+    <value>Unisci le voci con un termine in comune in una lingua</value>
+  </data>
+  <data name="Cnv_MergeField" xml:space="preserve">
+    <value>Unisci le voci con lo stesso valore di un campo</value>
+  </data>
+  <data name="Cnv_MergeBy" xml:space="preserve">
+    <value>La lingua (codice o nome) o il nome del campo della voce</value>
+  </data>
+  <data name="Cnv_SubLanguages" xml:space="preserve">
+    <value>Tratta le varianti regionali come una lingua (en-GB ed en-US come inglese)</value>
+  </data>
+  <data name="Cnv_Master" xml:space="preserve">
+    <value>In un termbase principale</value>
+  </data>
+  <data name="Cnv_MasterHint" xml:space="preserve">
+    <value>Un .ttb o .sdltb in cui vanno le voci, abbinate per termine quando si unisce per termine. Vuoto per un nuovo file con il nome del primo e _merged.</value>
+  </data>
+  <data name="Cnv_MasterFilter" xml:space="preserve">
+    <value>Termbase (*.ttb;*.sdltb)|*.ttb;*.sdltb</value>
+  </data>
+  <data name="Cnv_MasterAsk" xml:space="preserve">
+    <value>Le voci verranno aggiunte a {0}, che viene modificato direttamente. Continuare?</value>
+  </data>
+  <data name="Cnv_Filter" xml:space="preserve">
+    <value>Filtro dei contenuti</value>
+  </data>
+  <data name="Cnv_FilterHint" xml:space="preserve">
+    <value>Vengono convertite solo le voci che lo superano, per esempio: German.Term = *any* AND NOT Status = Forbidden. Vuoto mantiene tutte le voci.</value>
+  </data>
+  <data name="Cnv_LogFiltered" xml:space="preserve">
+    <value>{0}: {1:N0} voci escluse dal filtro.</value>
+  </data>
+  <data name="Cnv_LogMergeFile" xml:space="preserve">
+    <value>{0}: {1:N0} voci lette, {2:N0} escluse.</value>
+  </data>
+  <data name="Cnv_LogMerged" xml:space="preserve">
+    <value>Unione: {0:N0} voci unite ad altre, {1:N0} non riuscite, {2:N0} scritte in {3}.</value>
+  </data>
+  <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
+    <value>Il filtro non è leggibile al carattere {0}: {1}</value>
+  </data>
 </root>

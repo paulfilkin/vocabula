@@ -26,6 +26,9 @@
   added; any format vocabula reads, termbases included, to any it writes; presets; the output beside each file or in
   one folder, with existing files numbered, replaced or skipped; bilingual output, a file per pair of languages;
   termbase properties; and a log of what each file gave, saved beside the outputs (#19).
+- The Convert workspace merges files into one, keeping every entry or combining those that share a term in a language
+  or a field's value, with regional varieties as one language if chosen, or into a master termbase; and a content
+  filter in Glossary Converter's syntax converts only the entries that pass (#57).
 - Update from file… compares a changed file with a termbase, typically a spreadsheet exported from it and edited, and
   lists the differences entry by entry: changed, new, only in the termbase, and matching more than one entry, each
   change shown term by term and field by field.  Only the ticked changes are written, entries only in the termbase
