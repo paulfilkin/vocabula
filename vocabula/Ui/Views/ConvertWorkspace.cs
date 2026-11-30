@@ -35,6 +35,15 @@ public sealed class ConvertWorkspace : ContentControl
     private readonly TextBox _source = new(), _target = new();
     private readonly StackPanel _languages = new() { Margin = new Thickness(22, 4, 0, 0) };
     private readonly StackPanel _properties = new();
+    // Merging and the content filter (#57).
+    private readonly CheckBox _merge = new() { Content = Strings.Cnv_Merge, Margin = new Thickness(0, 12, 0, 0) };
+    private readonly StackPanel _mergeOptions = new() { Margin = new Thickness(22, 4, 0, 0) };
+    private readonly ComboBox _mergeMode = new();
+    private readonly TextBox _mergeBy = new();
+    private readonly CheckBox _subLanguages = new() { Content = Strings.Cnv_SubLanguages, Margin = new Thickness(0, 8, 0, 0) };
+    private readonly TextBox _master = new();
+    private readonly TextBox _filter = new() { AcceptsReturn = false, TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _filterState = new() { FontSize = 12, Margin = new Thickness(0, 4, 0, 0), TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed };
     private readonly TextBox _name = new(), _description = new(), _copyright = new();
     private readonly Button _convert;
     private readonly ProgressBar _progress = new() { Height = 4, Minimum = 0, Maximum = 1, Margin = new Thickness(0, 8, 0, 0), Visibility = Visibility.Hidden };
@@ -141,6 +150,45 @@ public sealed class ConvertWorkspace : ContentControl
             _properties.Children.Add(box);
         }
         page.Children.Add(_properties);
+
+        // Merging into one (#57).
+        _merge.Click += (_, _) => Changed();
+        page.Children.Add(_merge);
+        _mergeOptions.Children.Add(Heading(Strings.Cnv_MergeHow, 4));
+        foreach (var (mode, label) in new[] { (MergeMode.Append, Strings.Cnv_MergeAppend), (MergeMode.Term, Strings.Cnv_MergeTerm), (MergeMode.Field, Strings.Cnv_MergeField) })
+            _mergeMode.Items.Add(new ComboBoxItem { Content = label, Tag = mode });
+        AutomationProperties.SetName(_mergeMode, Strings.Cnv_MergeHow);
+        _mergeMode.SelectionChanged += (_, _) => { if (!_quiet) Changed(); };
+        _mergeOptions.Children.Add(_mergeMode);
+        _mergeBy.Margin = new Thickness(0, 6, 0, 0);
+        AutomationProperties.SetName(_mergeBy, Strings.Cnv_MergeBy);
+        _mergeBy.ToolTip = Strings.Cnv_MergeBy;
+        _mergeBy.LostKeyboardFocus += (_, _) => Changed();
+        _mergeOptions.Children.Add(_mergeBy);
+        _subLanguages.Click += (_, _) => Changed();
+        _mergeOptions.Children.Add(_subLanguages);
+        _mergeOptions.Children.Add(Heading(Strings.Cnv_Master, 8));
+        var chooseMaster = UiKit.Button("SecondaryButton", Strings.Imp_Choose, (_, _) => ChooseMaster(), icon: "Open");
+        chooseMaster.Margin = new Thickness(6, 0, 0, 0);
+        DockPanel.SetDock(chooseMaster, Dock.Right);
+        _master.LeftToRight();
+        AutomationProperties.SetName(_master, Strings.Cnv_Master);
+        _master.LostKeyboardFocus += (_, _) => Changed();
+        _mergeOptions.Children.Add(new DockPanel { Children = { chooseMaster, _master } });
+        _mergeOptions.Children.Add(Note(Strings.Cnv_MasterHint));
+        page.Children.Add(_mergeOptions);
+
+        // The content filter (#57), checked as it is typed.
+        page.Children.Add(Heading(Strings.Cnv_Filter, 12));
+        _filter.LeftToRight();
+        AutomationProperties.SetName(_filter, Strings.Cnv_Filter);
+        _filter.TextChanged += (_, _) => ShowFilter();
+        _filter.LostKeyboardFocus += (_, _) => Changed();
+        page.Children.Add(_filter);
+        _filterState.Themed(TextBlock.ForegroundProperty, "Warning");
+        AutomationProperties.SetLiveSetting(_filterState, AutomationLiveSetting.Polite);
+        page.Children.Add(_filterState);
+        page.Children.Add(Note(Strings.Cnv_FilterHint));
 
         _convert = UiKit.Button("PrimaryButton", Strings.Cnv_Convert, async (_, _) => await ConvertOrStop(), icon: "Convert");
         _convert.HorizontalAlignment = HorizontalAlignment.Left;
@@ -272,7 +320,16 @@ public sealed class ConvertWorkspace : ContentControl
         Name = _name.Text.Trim(),
         Description = _description.Text.Trim(),
         Copyright = _copyright.Text.Trim(),
+        Merge = _merge.IsChecked == true,
+        MergeMode = ((_mergeMode.SelectedItem as ComboBoxItem)?.Tag as MergeMode? ?? MergeMode.Append).ToString(),
+        MergeLanguage = MergeModeChosen == MergeMode.Term ? _mergeBy.Text.Trim() : _settings.Convert.Current.MergeLanguage,
+        MergeField = MergeModeChosen == MergeMode.Field ? _mergeBy.Text.Trim() : _settings.Convert.Current.MergeField,
+        SubLanguages = _subLanguages.IsChecked == true,
+        Master = _master.Text.Trim(),
+        Filter = _filter.Text.Trim(),
     };
+
+    private MergeMode MergeModeChosen => (_mergeMode.SelectedItem as ComboBoxItem)?.Tag as MergeMode? ?? MergeMode.Append;
 
     private void Show(ConvertChoices c)
     {
@@ -290,8 +347,34 @@ public sealed class ConvertWorkspace : ContentControl
         _name.Text = c.Name;
         _description.Text = c.Description;
         _copyright.Text = c.Copyright;
+        _merge.IsChecked = c.Merge;
+        var mode = Enum.TryParse<MergeMode>(c.MergeMode, out var m) ? m : MergeMode.Append;
+        _mergeMode.SelectedItem = _mergeMode.Items.OfType<ComboBoxItem>().First(i => (MergeMode)i.Tag == mode);
+        _mergeBy.Text = mode == MergeMode.Term ? c.MergeLanguage : mode == MergeMode.Field ? c.MergeField : "";
+        _subLanguages.IsChecked = c.SubLanguages;
+        _master.Text = c.Master;
+        _filter.Text = c.Filter;
         _quiet = false;
         ShowParts();
+        ShowFilter();
+    }
+
+    /// <summary>Whether the filter reads; where it doesn't, said below it.</summary>
+    private bool ShowFilter()
+    {
+        var text = _filter.Text.Trim();
+        var error = text.Length == 0 ? null : ContentFilter.Check(text);
+        _filterState.Text = error is null ? "" : LibraryText.Describe(error);
+        _filterState.Visibility = error is null ? Visibility.Collapsed : Visibility.Visible;
+        return error is null;
+    }
+
+    private void ChooseMaster()
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog { Filter = Strings.Cnv_MasterFilter, CheckFileExists = true };
+        if (dialog.ShowDialog(Window.GetWindow(this)) != true) return;
+        _master.Text = dialog.FileName;
+        Changed();
     }
 
     /// <summary>The bilingual languages while bilingual (UTX always is); the properties for a termbase or MultiTerm XML.</summary>
@@ -302,6 +385,9 @@ public sealed class ConvertWorkspace : ContentControl
         if (utx) _bilingual.IsChecked = true;
         _languages.Visibility = _bilingual.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         _properties.Visibility = Format is ConvertFormat.Ttb or ConvertFormat.Sdltb or ConvertFormat.MultiTermXml ? Visibility.Visible : Visibility.Collapsed;
+        _mergeOptions.Visibility = _merge.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        _mergeBy.Visibility = MergeModeChosen == MergeMode.Append ? Visibility.Collapsed : Visibility.Visible;
+        _subLanguages.IsEnabled = _merge.IsChecked == true;
         _folder.IsEnabled = _inFolder.IsChecked == true;
     }
 
@@ -380,8 +466,30 @@ public sealed class ConvertWorkspace : ContentControl
             if (_folder.Text.Trim().Length == 0) return;
             choices = _settings.Convert.Current;
         }
+        if (!ShowFilter())
+        {
+            _state.Text = _filterState.Text;
+            _filter.Focus();
+            return;
+        }
+        var merge = choices.Merge
+            ? new MergeOptions
+            {
+                Mode = Enum.TryParse<MergeMode>(choices.MergeMode, out var mode) ? mode : MergeMode.Append,
+                Language = choices.MergeLanguage,
+                Field = choices.MergeField,
+                SubLanguages = choices.SubLanguages,
+                Master = choices.Master.Length > 0 ? choices.Master : null,
+            }
+            : null;
+        // A master termbase is changed in place: asked first.
+        if (merge?.Master is { } master && MessageDialog.Show(Window.GetWindow(this),
+                string.Format(CultureInfo.CurrentCulture, Strings.Cnv_MasterAsk, LanguageManager.Data(Path.GetFileName(master))), Strings.Ws_Convert,
+                MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
+            return;
         var options = new ConvertOptions
         {
+            Filter = choices.Filter.Length > 0 ? ContentFilter.Parse(choices.Filter) : null,
             Format = Format,
             OutputFolder = choices.UseFolder ? choices.Folder : null,
             Existing = Enum.TryParse<ExistingFiles>(choices.Existing, out var e) ? e : ExistingFiles.Number,
@@ -409,7 +517,43 @@ public sealed class ConvertWorkspace : ContentControl
         var work = Path.Combine(Path.GetTempPath(), "Vocabula", "Convert");
         try
         {
-            for (var i = 0; i < files.Count; i++)
+            if (merge is not null)
+            {
+                // Merged: each file's reading, then the one output (or the master).
+                _state.Text = string.Format(CultureInfo.CurrentCulture, Strings.Cnv_Converting, LanguageManager.Data(Path.GetFileName(files[0])), 1, files.Count);
+                var token = _cancel.Token;
+                var progress = new Progress<double>(p => _progress.Value = p);
+                var (total, each) = await Task.Run(() => Converter.Merge(files, options, merge, work, progress, token), token);
+                foreach (var f in each)
+                {
+                    var name = Path.GetFileName(f.Input);
+                    if (f.Error is { } fileError)
+                    {
+                        failed++;
+                        Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogError, name, fileError is TermbaseException fe ? LibraryText.Describe(fe) : fileError.Message));
+                        continue;
+                    }
+                    converted++;
+                    Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogMergeFile, name, f.Read, f.LeftOut));
+                    if (f.Filtered > 0) Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogFiltered, name, f.Filtered));
+                }
+                if (total.Error is { } error)
+                {
+                    Log.Warn($"Merging: {error.Message}");
+                    Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogError, Path.GetFileName(total.Input), error is TermbaseException te ? LibraryText.Describe(te) : error.Message));
+                    converted = 0;
+                    failed = files.Count;
+                }
+                else
+                {
+                    foreach (var skipped in total.Skipped)
+                        Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogSkipped, Path.GetFileName(total.Input), Path.GetFileName(skipped)));
+                    if (total.Outputs.Count > 0)
+                        Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogMerged, total.Combined, total.Failed, total.Written,
+                            string.Join(", ", total.Outputs.Select(Path.GetFileName))));
+                }
+            }
+            else for (var i = 0; i < files.Count; i++)
             {
                 var file = files[i];
                 _state.Text = string.Format(CultureInfo.CurrentCulture, Strings.Cnv_Converting, LanguageManager.Data(Path.GetFileName(file)), i + 1, files.Count);
@@ -430,6 +574,7 @@ public sealed class ConvertWorkspace : ContentControl
                 converted++;
                 Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogFile, name, result.Read, result.LeftOut, result.Failed, result.Written,
                     string.Join(", ", result.Outputs.Select(Path.GetFileName))));
+                if (result.Filtered > 0) Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogFiltered, name, result.Filtered));
             }
         }
         catch (OperationCanceledException)
@@ -465,14 +610,30 @@ public sealed class ConvertWorkspace : ContentControl
         AutomationProperties.SetName(_convert, running ? Strings.Ex_Stop : Strings.Cnv_Convert);
         _progress.Visibility = running ? Visibility.Visible : Visibility.Hidden;
         _filesPanel.IsEnabled = !running;
-        foreach (var c in new UIElement[] { _preset, _format, _beside, _inFolder, _folder, _existing, _bilingual, _languages, _properties }) c.IsEnabled = !running;
+        foreach (var c in new UIElement[] { _preset, _format, _beside, _inFolder, _folder, _existing, _bilingual, _languages, _properties, _merge, _mergeOptions, _filter }) c.IsEnabled = !running;
         if (!running) ShowParts();
     }
 
-    /// <summary>--convert: the files added and converted with the choices as they are, for check pictures.</summary>
-    internal async Task ConvertForCheck(IEnumerable<string> files)
+    /// <summary>
+    /// --convert: the files added and converted with the choices as they are, for check pictures; with --convert-merge,
+    /// merged by a shared term in that language and filtered by --convert-filter (#57).
+    /// </summary>
+    internal async Task ConvertForCheck(IEnumerable<string> files, string? mergeLanguage = null, string? filter = null)
     {
         Add(files);
+        if (mergeLanguage is not null || filter is not null)
+        {
+            var c = Choices();
+            if (mergeLanguage is not null)
+            {
+                c.Merge = true;
+                c.MergeMode = nameof(MergeMode.Term);
+                c.MergeLanguage = mergeLanguage;
+                c.SubLanguages = true;
+            }
+            if (filter is not null) c.Filter = filter;
+            Show(c);
+        }
         await ConvertOrStop();
     }
 }

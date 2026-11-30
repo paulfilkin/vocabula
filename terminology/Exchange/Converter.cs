@@ -66,6 +66,38 @@ public sealed record ConvertOptions
 
     /// <summary>The user the entries are added as when they have no history of their own.</summary>
     public string User { get; init; } = "";
+
+    /// <summary>The entries kept (#57); null keeps them all.</summary>
+    public ContentFilter? Filter { get; init; }
+}
+
+/// <summary>How merged files' entries come together (#57).</summary>
+public enum MergeMode
+{
+    /// <summary>Every entry as it is, one file's after another's.</summary>
+    Append,
+    /// <summary>Entries sharing a term in <see cref="MergeOptions.Language"/> become one.</summary>
+    Term,
+    /// <summary>Entries with the same value of the entry field <see cref="MergeOptions.Field"/> become one.</summary>
+    Field,
+}
+
+/// <summary>Merging several files into one output, or into a master termbase (#57).</summary>
+public sealed record MergeOptions
+{
+    public MergeMode Mode { get; init; } = MergeMode.Append;
+
+    /// <summary>The language whose terms entries are combined by, by name or code.</summary>
+    public string Language { get; init; } = "";
+
+    /// <summary>The entry field whose value entries are combined by.</summary>
+    public string Field { get; init; } = "";
+
+    /// <summary>A language's regional varieties as one (en-GB and en-US as English).</summary>
+    public bool SubLanguages { get; init; }
+
+    /// <summary>A .ttb or .sdltb the entries go into instead of a new file; null for none.</summary>
+    public string? Master { get; init; }
 }
 
 /// <summary>
@@ -73,7 +105,9 @@ public sealed record ConvertOptions
 /// out (no term, or not in both languages of a bilingual output), those that failed (refused by the termbase), and those
 /// written; or the error that stopped it.
 /// </summary>
-public sealed record ConvertedFile(string Input, IReadOnlyList<string> Outputs, IReadOnlyList<string> Skipped, int Read, int LeftOut, int Failed, int Written, Exception? Error = null);
+/// <remarks><c>Filtered</c> counts the entries the content filter left out, <c>Combined</c> those merged into others (#57).</remarks>
+public sealed record ConvertedFile(string Input, IReadOnlyList<string> Outputs, IReadOnlyList<string> Skipped, int Read, int LeftOut, int Failed, int Written,
+    Exception? Error = null, int Filtered = 0, int Combined = 0);
 
 /// <summary>
 /// Converts glossary and termbase files between the formats vocabula reads and writes (#19, TDD 9.19): each input is
@@ -117,7 +151,7 @@ public static class Converter
     {
         Directory.CreateDirectory(work);
         var temp = Path.Combine(work, Guid.NewGuid().ToString("N") + ".ttb");
-        int read = 0, leftOut = 0, failed = 0;
+        int read = 0, leftOut = 0, failed = 0, filtered = 0;
         try
         {
             TtbTermbase source;
@@ -139,23 +173,226 @@ public static class Converter
             {
                 var entries = ReadEntries(input, cancel);
                 read = entries.Count;
-                var kept = entries.Where(e => e.Languages.Any(l => l.Terms.Any(t => t.Text.Trim().Length > 0))).ToList();
+                var kept = entries.Where(HasTerm).ToList();
                 leftOut = read - kept.Count;
+                if (options.Filter is { } filter)
+                {
+                    var passing = kept.Where(filter.Matches).ToList();
+                    filtered = kept.Count - passing.Count;
+                    kept = passing;
+                }
                 source = TtbTermbase.Create(temp, DefinitionOf(kept, Path.GetFileNameWithoutExtension(input)));
                 failed = Add(source, kept, options.User, cancel);
             }
             using (source)
             {
-                if (read == 0) read = source.EntryCount;
+                if (read == 0)
+                {
+                    read = source.EntryCount;
+                    // A termbase's entries the filter leaves out go from its copy.
+                    if (options.Filter is { } filter)
+                    {
+                        var drop = source.EntryIds().Where(id => source.GetEntry(id) is { } e && !filter.Matches(e)).ToList();
+                        if (drop.Count > 0) source.DeleteEntries(drop, null, cancel);
+                        filtered = drop.Count;
+                    }
+                }
                 progress?.Report(0.5);
                 var (outputs, skipped, written, missing) = Write(source, input, options, work, cancel);
                 progress?.Report(1);
-                return new ConvertedFile(input, outputs, skipped, read, leftOut + missing, failed, written);
+                return new ConvertedFile(input, outputs, skipped, read, leftOut + missing, failed, written, null, filtered);
             }
         }
         catch (Exception ex) when (ex is TermbaseException or IOException or UnauthorizedAccessException or InvalidOperationException)
         {
-            return new ConvertedFile(input, [], [], read, leftOut, failed, 0, ex);
+            return new ConvertedFile(input, [], [], read, leftOut, failed, 0, ex, filtered);
+        }
+        finally
+        {
+            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+            foreach (var f in new[] { temp, temp + "-wal", temp + "-shm" })
+                try { if (File.Exists(f)) File.Delete(f); } catch (IOException) { }
+        }
+    }
+
+    private static bool HasTerm(Entry e) => e.Languages.Any(l => l.Terms.Any(t => t.Text.Trim().Length > 0));
+
+    // ---- merging (#57) ----
+
+    /// <summary>
+    /// Merges files into one output, or into a master termbase: each file's entries read (a termbase's from a copy),
+    /// those without a term and those the filter leaves out dropped, regional varieties made one language when asked,
+    /// entries combined by a shared term or field value (<see cref="DuplicateMerge"/>), and written as one file named
+    /// after the first with <c>_merged</c>; or, with a master, imported into it, matching by term when combining by term.
+    /// Returns the merged output's counts and each file's (with its error when it couldn't be read; the others go on).
+    /// </summary>
+    public static (ConvertedFile Total, IReadOnlyList<ConvertedFile> Files) Merge(IReadOnlyList<string> inputs, ConvertOptions options, MergeOptions merge,
+        string work, IProgress<double>? progress = null, CancellationToken cancel = default)
+    {
+        Directory.CreateDirectory(work);
+        var files = new List<ConvertedFile>();
+        var all = new List<Entry>();
+        for (var i = 0; i < inputs.Count; i++)
+        {
+            cancel.ThrowIfCancellationRequested();
+            var input = inputs[i];
+            try
+            {
+                var entries = LoadEntries(input, work, cancel);
+                var kept = entries.Where(HasTerm).ToList();
+                var left = entries.Count - kept.Count;
+                var filtered = 0;
+                if (options.Filter is { } filter)
+                {
+                    var passing = kept.Where(filter.Matches).ToList();
+                    filtered = kept.Count - passing.Count;
+                    kept = passing;
+                }
+                all.AddRange(kept);
+                files.Add(new ConvertedFile(input, [], [], entries.Count, left, 0, 0, null, filtered));
+            }
+            catch (Exception ex) when (ex is TermbaseException or IOException or UnauthorizedAccessException or InvalidOperationException)
+            {
+                files.Add(new ConvertedFile(input, [], [], 0, 0, 0, 0, ex));
+            }
+            progress?.Report(0.5 * (i + 1) / inputs.Count);
+        }
+        if (merge.SubLanguages) foreach (var e in all) CombineSubLanguages(e);
+        var first = inputs.Count > 0 ? inputs[0] : "merged";
+        var name = Path.GetFileNameWithoutExtension(first) + "_merged";
+        int read = files.Sum(f => f.Read), leftOut = files.Sum(f => f.LeftOut), filteredAll = files.Sum(f => f.Filtered);
+        var combinedEntries = Combine(all, merge, DefinitionOf(all, name), out var combined);
+        try
+        {
+            if (merge.Master is { Length: > 0 } master)
+            {
+                var (written, merged, ambiguous) = IntoMaster(master, combinedEntries, merge, options.User, work, cancel);
+                progress?.Report(1);
+                return (new ConvertedFile(master, [master], [], read, leftOut + ambiguous, 0, written, null, filteredAll, combined + merged), files);
+            }
+            var temp = Path.Combine(work, Guid.NewGuid().ToString("N") + ".ttb");
+            try
+            {
+                using var source = TtbTermbase.Create(temp, DefinitionOf(combinedEntries, name));
+                var failed = Add(source, combinedEntries, options.User, cancel);
+                // Named after the first file, with _merged, where the first file is.
+                var named = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(first)) ?? "", name + ".merged");
+                var (outputs, skipped, written, missing) = Write(source, named, options, work, cancel);
+                progress?.Report(1);
+                return (new ConvertedFile(named, outputs, skipped, read, leftOut + missing, failed, written, null, filteredAll, combined), files);
+            }
+            finally
+            {
+                Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+                foreach (var f in new[] { temp, temp + "-wal", temp + "-shm" })
+                    try { if (File.Exists(f)) File.Delete(f); } catch (IOException) { }
+            }
+        }
+        catch (Exception ex) when (ex is TermbaseException or IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            return (new ConvertedFile(merge.Master ?? first, [], [], read, leftOut, 0, 0, ex, filteredAll, combined), files);
+        }
+    }
+
+    /// <summary>A file's entries, a termbase's read from a copy (or, for .sdltb, through the Jet helper).</summary>
+    private static List<Entry> LoadEntries(string input, string work, CancellationToken cancel)
+    {
+        var extension = Path.GetExtension(input).ToLowerInvariant();
+        if (extension is not (".ttb" or ".sdltb")) return ReadEntries(input, cancel);
+        var temp = Path.Combine(work, Guid.NewGuid().ToString("N") + ".ttb");
+        try
+        {
+            if (extension == ".ttb")
+            {
+                File.Copy(input, temp);
+                if (File.Exists(input + "-wal")) File.Copy(input + "-wal", temp + "-wal");
+            }
+            else TtbTermbase.ImportSdltb(input, temp, null, cancel);
+            using var tb = TtbTermbase.Open(temp, readOnly: true);
+            return tb.EntryIds().Select(id => tb.GetEntry(id)).OfType<Entry>().ToList();
+        }
+        finally
+        {
+            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+            foreach (var f in new[] { temp, temp + "-wal", temp + "-shm" })
+                try { if (File.Exists(f)) File.Delete(f); } catch (IOException) { }
+        }
+    }
+
+    /// <summary>
+    /// A language's regional varieties as the language (#57): en-GB and en-US become English (EN), their terms and fields
+    /// together in one language group.
+    /// </summary>
+    public static void CombineSubLanguages(Entry entry)
+    {
+        foreach (var language in entry.Languages.ToList())
+        {
+            if (Languages.MultiTermLocales.ToCulture(language.Locale) is not { } culture) continue;
+            var neutral = culture.IsNeutralCulture ? culture : culture.Parent;
+            if (neutral.Equals(CultureInfo.InvariantCulture)) continue;
+            var name = neutral.EnglishName;
+            var existing = entry.Language(name);
+            if (existing is not null && existing.Xml != language.Xml)
+            {
+                foreach (var child in language.Xml.Elements().Where(e => e.Name != "language").ToList())
+                {
+                    child.Remove();
+                    existing.Xml.Add(child);
+                }
+                language.Remove();
+            }
+            else if (language.Xml.Element("language") is { } head)
+            {
+                head.SetAttributeValue("type", name);
+                head.SetAttributeValue("lang", Languages.MultiTermLocales.ToCode(neutral));
+            }
+        }
+    }
+
+    /// <summary>Entries combined by a shared term in a language or a shared field value; <paramref name="combined"/> the entries merged into others.</summary>
+    public static List<Entry> Combine(List<Entry> entries, MergeOptions merge, TermbaseDefinition definition, out int combined)
+    {
+        combined = 0;
+        if (merge.Mode == MergeMode.Append || entries.Count < 2) return entries;
+        var parent = Enumerable.Range(0, entries.Count).ToArray();
+        int Find(int i) { while (parent[i] != i) i = parent[i] = parent[parent[i]]; return i; }
+        var byKey = new Dictionary<string, int>(StringComparer.CurrentCultureIgnoreCase);
+        for (var i = 0; i < entries.Count; i++)
+        {
+            var keys = merge.Mode == MergeMode.Term
+                ? entries[i].Languages.Where(l => ContentFilter.IsLanguage(l, merge.Language)).SelectMany(l => l.Terms).Select(t => t.Text.Trim())
+                : entries[i].Fields.Where(f => string.Equals(f.Type, merge.Field, StringComparison.OrdinalIgnoreCase)).Select(f => f.Value.Trim());
+            foreach (var key in keys.Where(k => k.Length > 0))
+            {
+                if (byKey.TryGetValue(key, out var other)) parent[Find(i)] = Find(other);
+                else byKey[key] = i;
+            }
+        }
+        var groups = Enumerable.Range(0, entries.Count).GroupBy(Find).OrderBy(g => g.Min()).Select(g => g.Order().Select(i => entries[i]).ToList()).ToList();
+        combined = entries.Count - groups.Count;
+        return groups.Select(g => g.Count == 1 ? g[0] : DuplicateMerge.Build(g, definition).Merged).ToList();
+    }
+
+    /// <summary>
+    /// Entries into a master termbase through import: matched by term in the language when combining by term (merged),
+    /// otherwise added.  An .sdltb is worked on as a copy and written again.  Returns the entries added and merged, the
+    /// entries merged into the master's, and those left out as matching more than one entry.
+    /// </summary>
+    private static (int Written, int Merged, int Ambiguous) IntoMaster(string master, List<Entry> entries, MergeOptions merge, string user, string work, CancellationToken cancel)
+    {
+        var sdltb = master.EndsWith(".sdltb", StringComparison.OrdinalIgnoreCase);
+        var temp = Path.Combine(work, Guid.NewGuid().ToString("N") + ".ttb");
+        try
+        {
+            if (sdltb) TtbTermbase.ImportSdltb(master, temp, null, cancel);
+            using var tb = TtbTermbase.Open(sdltb ? temp : master);
+            var language = merge.Mode == MergeMode.Term ? Spreadsheet.LanguageOf(merge.Language, tb.Definition) : null;
+            var importOptions = language is not null ? new ImportOptions(ImportMatch.Term, language) : new ImportOptions(ImportMatch.AddAsNew);
+            foreach (var e in entries) e.Id = 0;
+            var comparison = TermbaseImport.Compare(tb, entries.Select(e => e.Xml), master, importOptions, null, cancel);
+            var result = tb.ApplyImport(comparison, ImportMatchAction.Merge, ImportNewAction.Add, user, null, cancel);
+            if (sdltb) tb.ExportSdltb(master, null, cancel);
+            return (result.Added + result.Merged, result.Merged, result.Ambiguous);
         }
         finally
         {

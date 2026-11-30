@@ -21,8 +21,46 @@ A spreadsheet's columns are recognised as when [importing](import-export.md#spre
 
 **Convert** (F5) converts the files one after another; while it runs it becomes **Stop**.  The choices are kept for next time.
 
+### Merging files into one
+
+Tick **Merge the files into one** to make one output from all the files, named after the first with `_merged` (`glossary_merged.tbx`).  Choose how entries come together:
+
+- **Keep every entry as it is**: one file's entries after another's.
+- **Combine entries sharing a term in a language**: give the language by code or name.  Entries with the same term in it, whatever its capitals, become one entry with all their terms and fields.
+- **Combine entries with the same value of a field**: give the entry field's name, such as an ID.
+
+**Treat regional varieties as one language** makes en-GB, en-US and en one language, English, before entries are combined.
+
+**Into a master termbase**: choose a `.ttb` or `.sdltb` and the entries go into it instead of a new file.  When combining by term, an entry with the same term as one of the master's is merged into it; the others are added.  The master is changed in place, so vocabula asks first.
+
+### Content filter
+
+Only entries that pass the filter are converted or merged; the log counts those left out.  A filter is one or more conditions, `place operator value`:
+
+| Place | What it looks at |
+|---|---|
+| `Status` | an entry field |
+| `German.Term` | the terms in a language, by name or code (`de`, `de-DE`) |
+| `German.Note` | a language field |
+| `German.Term.Gender` | a field of the terms |
+| `CreationDate`, `ModificationDate`, `CreatedBy`, `ChangedBy` | the entry's history |
+
+| Operator | Passes when |
+|---|---|
+| `=` | a value matches, capitals ignored |
+| `==` | a value matches, capitals counting |
+| `!=`, `!==` | no value matches |
+| `<`, `>` | a value is less or more: numbers, dates (`2026-01-01`) or text |
+
+A value matches as a whole: `ink` matches only "ink", `ink.*` anything starting with it (a regular expression).  `*any*` passes when there is any value, `*none*` when there is none.  Put a name or value with spaces in quotes: `"Part of speech" = noun`.
+
+Join conditions with `AND`, `OR` and `NOT`; `NOT` binds first, then `AND`, then `OR`, and brackets change that:
+
+`German.Term = *any* AND NOT (Status = Forbidden OR Status = Deprecated)`
+
+A filter that can't be read is said under the box, with where, and nothing is converted until it's put right.
+
 ## Log
 
 The log says, for each file, how many entries were read, left out (no term, or not in both languages of a bilingual file), failed (refused as entries) and written, and to which files.  A file that couldn't be read says why, and the others go on.  The log is saved as `vocabula convert` with the date and time, in the output folder or beside the first file.
 
-Merging several files into one, and filtering entries by their content, are still to come.

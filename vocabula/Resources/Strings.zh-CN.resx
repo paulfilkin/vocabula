@@ -5935,4 +5935,55 @@
   <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
     <value>{0} 中没有语言 {1}。</value>
   </data>
+  <data name="Cnv_Merge" xml:space="preserve">
+    <value>将文件合并为一个</value>
+  </data>
+  <data name="Cnv_MergeHow" xml:space="preserve">
+    <value>条目如何合并</value>
+  </data>
+  <data name="Cnv_MergeAppend" xml:space="preserve">
+    <value>保留每个条目原样</value>
+  </data>
+  <data name="Cnv_MergeTerm" xml:space="preserve">
+    <value>合并在某种语言中共享术语的条目</value>
+  </data>
+  <data name="Cnv_MergeField" xml:space="preserve">
+    <value>合并某字段值相同的条目</value>
+  </data>
+  <data name="Cnv_MergeBy" xml:space="preserve">
+    <value>语言（代码或名称）或条目字段名称</value>
+  </data>
+  <data name="Cnv_SubLanguages" xml:space="preserve">
+    <value>将地区变体视为同一种语言（en-GB 和 en-US 视为英语）</value>
+  </data>
+  <data name="Cnv_Master" xml:space="preserve">
+    <value>并入主术语库</value>
+  </data>
+  <data name="Cnv_MasterHint" xml:space="preserve">
+    <value>条目放入的 .ttb 或 .sdltb，按术语合并时按术语匹配。留空则生成以第一个文件命名并加 _merged 的新文件。</value>
+  </data>
+  <data name="Cnv_MasterFilter" xml:space="preserve">
+    <value>术语库 (*.ttb;*.sdltb)|*.ttb;*.sdltb</value>
+  </data>
+  <data name="Cnv_MasterAsk" xml:space="preserve">
+    <value>条目将添加到 {0}，该文件会被直接修改。是否继续？</value>
+  </data>
+  <data name="Cnv_Filter" xml:space="preserve">
+    <value>内容筛选</value>
+  </data>
+  <data name="Cnv_FilterHint" xml:space="preserve">
+    <value>只转换符合条件的条目，例如：German.Term = *any* AND NOT Status = Forbidden。留空则保留所有条目。</value>
+  </data>
+  <data name="Cnv_LogFiltered" xml:space="preserve">
+    <value>{0}：筛选排除了 {1:N0} 个条目。</value>
+  </data>
+  <data name="Cnv_LogMergeFile" xml:space="preserve">
+    <value>{0}：读取 {1:N0} 个条目，排除 {2:N0} 个。</value>
+  </data>
+  <data name="Cnv_LogMerged" xml:space="preserve">
+    <value>已合并：{0:N0} 个条目并入其他条目，{1:N0} 个失败，写入 {3} {2:N0} 个。</value>
+  </data>
+  <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
+    <value>无法读取筛选的第 {0} 个字符：{1}</value>
+  </data>
 </root>

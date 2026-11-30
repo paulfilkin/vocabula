@@ -5935,4 +5935,55 @@ Continuer ?</value>
   <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
     <value>{0} n'a pas la langue {1}.</value>
   </data>
+  <data name="Cnv_Merge" xml:space="preserve">
+    <value>Fusionner les fichiers en un seul</value>
+  </data>
+  <data name="Cnv_MergeHow" xml:space="preserve">
+    <value>Comment les entrées se rejoignent</value>
+  </data>
+  <data name="Cnv_MergeAppend" xml:space="preserve">
+    <value>Garder chaque entrée telle quelle</value>
+  </data>
+  <data name="Cnv_MergeTerm" xml:space="preserve">
+    <value>Réunir les entrées partageant un terme dans une langue</value>
+  </data>
+  <data name="Cnv_MergeField" xml:space="preserve">
+    <value>Réunir les entrées ayant la même valeur d'un champ</value>
+  </data>
+  <data name="Cnv_MergeBy" xml:space="preserve">
+    <value>La langue (code ou nom) ou le nom du champ d'entrée</value>
+  </data>
+  <data name="Cnv_SubLanguages" xml:space="preserve">
+    <value>Traiter les variantes régionales comme une seule langue (en-GB et en-US comme anglais)</value>
+  </data>
+  <data name="Cnv_Master" xml:space="preserve">
+    <value>Dans une base terminologique maîtresse</value>
+  </data>
+  <data name="Cnv_MasterHint" xml:space="preserve">
+    <value>Un .ttb ou .sdltb dans lequel vont les entrées, rapprochées par terme si l'on réunit par terme. Vide pour un nouveau fichier nommé d'après le premier, avec _merged.</value>
+  </data>
+  <data name="Cnv_MasterFilter" xml:space="preserve">
+    <value>Bases terminologiques (*.ttb;*.sdltb)|*.ttb;*.sdltb</value>
+  </data>
+  <data name="Cnv_MasterAsk" xml:space="preserve">
+    <value>Les entrées seront ajoutées à {0}, qui est modifié directement. Continuer ?</value>
+  </data>
+  <data name="Cnv_Filter" xml:space="preserve">
+    <value>Filtre de contenu</value>
+  </data>
+  <data name="Cnv_FilterHint" xml:space="preserve">
+    <value>Seules les entrées qui passent sont converties, par exemple : German.Term = *any* AND NOT Status = Forbidden. Vide garde toutes les entrées.</value>
+  </data>
+  <data name="Cnv_LogFiltered" xml:space="preserve">
+    <value>{0} : {1:N0} entrées écartées par le filtre.</value>
+  </data>
+  <data name="Cnv_LogMergeFile" xml:space="preserve">
+    <value>{0} : {1:N0} entrées lues, {2:N0} écartées.</value>
+  </data>
+  <data name="Cnv_LogMerged" xml:space="preserve">
+    <value>Fusionné : {0:N0} entrées réunies à d'autres, {1:N0} en échec, {2:N0} écrites dans {3}.</value>
+  </data>
+  <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
+    <value>Le filtre ne peut pas être lu au caractère {0} : {1}</value>
+  </data>
 </root>

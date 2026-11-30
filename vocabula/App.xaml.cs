@@ -110,7 +110,7 @@ public partial class App : Application
             if (args.Filter is { } filter) _ = ShowFilterAsync(window, opening, filter, args, output);
             if (args.InputModel is { } model) _ = ShowInputModelAsync(window, opening, model, args, output);
             if (args.ExtractOpen is { } extraction) ScreenshotRunner.Hold(ShowExtractOpenAsync(window, opening, extraction));
-            if (args.Convert.Count > 0) ScreenshotRunner.Hold(ShowConvertAsync(window, opening, args.Convert));
+            if (args.Convert.Count > 0) ScreenshotRunner.Hold(ShowConvertAsync(window, opening, args.Convert, args.ConvertMerge, args.ConvertFilter));
             if (args.Extract is { } extract && args.ExtractStopWords) _ = ShowExtractStopWordsAsync(window, opening, extract, args, output);
             else if (args.Extract is { } extracting) ScreenshotRunner.Hold(ShowExtractAsync(window, opening, extracting, args.ExtractSelect, args.Source));
             if (args.Import is not null || args.Export) _ = ShowExchangeAsync(window, opening, args, output);
@@ -137,10 +137,10 @@ public partial class App : Application
     }
 
     /// <summary>--convert: the Convert workspace with the files given converted, for check pictures (#19).</summary>
-    private static async Task ShowConvertAsync(Vocabula.MainWindow main, Task opening, IReadOnlyList<string> files)
+    private static async Task ShowConvertAsync(Vocabula.MainWindow main, Task opening, IReadOnlyList<string> files, string? merge, string? filter)
     {
         await opening;
-        await main.ConvertForCheck(files);
+        await main.ConvertForCheck(files, merge, filter);
     }
 
     /// <summary>--extract-open: the Extract workspace with an extraction file opened, for check pictures (#49).</summary>
@@ -364,6 +364,10 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
     /// <summary><c>--convert file</c> (again for more): the Convert workspace with the files converted, for check pictures (#19).</summary>
     public IReadOnlyList<string> Convert { get; init; } = [];
 
+    /// <summary><c>--convert-merge language</c> and <c>--convert-filter text</c>, with <c>--convert</c>: merged by a shared term in that language, filtered (#57).</summary>
+    public string? ConvertMerge { get; init; }
+    public string? ConvertFilter { get; init; }
+
     public static CommandLine Parse(string[] a)
     {
         var files = new List<string>();
@@ -383,6 +387,7 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
         var extractStopWords = false;
         string? extractOpen = null;
         var convert = new List<string>();
+        string? convertMerge = null, convertFilter = null;
         var export = false;
         string? exportFormat = null;
         for (var i = 0; i < a.Length; i++)
@@ -417,6 +422,8 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                 case "--extract-stop-words": extractStopWords = true; break;
                 case "--extract-open" when next is not null: extractOpen = a[++i]; break;
                 case "--convert" when next is not null: convert.Add(a[++i]); break;
+                case "--convert-merge" when next is not null: convertMerge = a[++i]; break;
+                case "--convert-filter" when next is not null: convertFilter = a[++i]; break;
                 case "--source" when next is not null: source = a[++i]; break;
                 case "--language" when next is not null: language = a[++i]; break;
                 case "--zoom" when next is not null && double.TryParse(next.TrimEnd('%'), NumberStyles.Float, CultureInfo.InvariantCulture, out var z) && z is >= 50 and <= 300:
@@ -439,6 +446,6 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                     break;
             }
         }
-        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, ExtractAdd = extractAdd, ExtractStopWords = extractStopWords, ExtractOpen = extractOpen, Convert = convert, Import = import, Update = update, Export = export, ExportFormat = exportFormat };
+        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, ExtractAdd = extractAdd, ExtractStopWords = extractStopWords, ExtractOpen = extractOpen, Convert = convert, ConvertMerge = convertMerge, ConvertFilter = convertFilter, Import = import, Update = update, Export = export, ExportFormat = exportFormat };
     }
 }
