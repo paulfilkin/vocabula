@@ -91,6 +91,30 @@ public sealed class ConvertMergeFilterTests : IDisposable
         Assert.Null(ContentFilter.Check("Status = Approved"));
     }
 
+    [Fact]
+    public void A_read_only_termbase_converts_and_leaves_nothing_behind()
+    {
+        var ttb = Converter.Convert(Csv("locked.csv", "1,printer,Drucker", "2,toner,Toner"), new ConvertOptions { Format = ConvertFormat.Ttb }, Work, cancel: Cancel).Outputs[0];
+        File.SetAttributes(ttb, FileAttributes.ReadOnly);
+        try
+        {
+            var result = Converter.Convert(ttb, new ConvertOptions { Format = ConvertFormat.Excel }, Work, cancel: Cancel);
+            Assert.Null(result.Error);
+            Assert.True(File.Exists(Assert.Single(result.Outputs)));
+            Assert.Equal(2, result.Written);
+
+            var merged = Converter.Merge([ttb], new ConvertOptions { Format = ConvertFormat.Csv, OutputFolder = Path.Combine(_folder, "m") }, new MergeOptions(), Work, cancel: Cancel);
+            Assert.Null(merged.Total.Error);
+
+            Assert.True(File.GetAttributes(ttb).HasFlag(FileAttributes.ReadOnly));
+            Assert.Empty(Directory.EnumerateFiles(Work));
+        }
+        finally
+        {
+            File.SetAttributes(ttb, FileAttributes.Normal);
+        }
+    }
+
     private string Csv(string name, params string[] rows)
     {
         var path = Path.Combine(_folder, name);
