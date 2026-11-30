@@ -84,7 +84,8 @@ into a working copy and written only on an explicit Save as .sdltb.
   (the plus button in its header, Ctrl+Shift+N; below) and Open (the folder button: the Windows file dialog, `.ttb`
   and `.sdltb`, several files at once), then a row per open termbase (name, entries, ".sdltb" for one, "Not saved"
   in the warning colour when its working copy has unsaved changes, and a close button; right-click: Show termbase
-  details, Termbase definition…, Find duplicates…, Compact…, Import…, Export…, Upload to Trados Cloud…, Close), with
+  details, Termbase definition…, Find duplicates…, Compact…, Import…, Update from file…, Export…, Upload to Trados
+  Cloud…, Close), with
   "All open termbases" first
   when more than one is open.  Enter or a double-click on a row goes on to its terms.  Below, the Recent list
   (double-click or Enter opens; right-click removes).  While an entry is being edited the list is locked.  Opening
@@ -107,7 +108,7 @@ into a working copy and written only on an explicit Save as .sdltb.
   the file's warnings; for an `.sdltb`, that Vocabula works on a copy, whether the copy has unsaved changes (in the
   warning colour), and Save as .ttb… and Save as .sdltb… (3); Termbase definition… (below), Find duplicates… and
   Compact… (#52, below) for a termbase not opened read-only (Compact… unavailable for an `.sdltb`, whose saving writes a
-  new, compact file), Import… and Export… (#81, below).  The two panels get these as one `TermbaseTools` record from
+  new, compact file), Import…, Update from file… (#15) and Export… (#81, below).  The two panels get these as one `TermbaseTools` record from
   the workspace.  With "All open termbases", a section per termbase,
   each a named group for screen readers.  A row's Show termbase details brings this panel back (and
   chooses that termbase) if it was removed.
@@ -327,7 +328,20 @@ into a working copy and written only on an explicit Save as .sdltb.
   the mapping kept for files with the same headers (`AppSettings.SheetMappings`, lower-case headers in order) or
   `Spreadsheet.Guess`; a column whose language or field the termbase lacks is listed as "(not in this termbase; left
   out)".  A change is kept and compares again from the table already read.  The separator between synonyms and values
-  in a cell (`AppSettings.SheetSeparator`, `|`) is below it.
+  in a cell (`AppSettings.SheetSeparator`, `|`) is below it.  The file box, the Columns section and the separator are
+  `Ui/ExchangeFile.cs`, shared with Update from file.
+- **Update from file…** (`Ui/UpdateWindow.cs`, #15, 9.17): beside the main window, not while an entry is being edited,
+  not for a termbase opened read-only.  The file and, for a spreadsheet, its columns and separator as in Import.
+  Entries are matched by entry number, then by a term in a chosen language (to start with, the first language the
+  spreadsheet has terms in; choosing one keeps it).  The file is compared on a background thread when it, a column or
+  the language changes; the summary (a polite live region) gives the entries in the file and how many are changed, new,
+  only in the termbase and the same.  Below it, the review: a list with a group each for Changed, New, Only in the
+  termbase and Matching more than one entry, each with its count and All and None, and a tick box per entry (all ticked
+  but Only in the termbase, whose tick deletes the entry; the ambiguous ones have none and say why).  Beside it, what
+  would change in the chosen entry: a line per difference (`EntryDiff`), terms and values removed in the danger colour
+  and added in the brand colour, the whole entry for a new one.  Update N asks first when entries would be deleted, runs
+  `ApplyUpdate` with progress (Close becomes Stop), then closes and offers Undo in the status bar with the counts; an
+  entry changed since the comparison says so and compares again.  `--update <file>` shows it for check pictures.
 - **Export…** (`Ui/ExportWindow.cs`, #81, #82): the format (MultiTerm XML, Excel, CSV, tab-separated text; the file's
   extension follows it), the file (beside the termbase, named after it; Documents for a Trados Cloud copy), all entries
   or a filter's (Source and Target as the Terms panel has them), and "Also save the termbase definition (.xdt) beside
@@ -1452,8 +1466,8 @@ The AI model steps (`vocabula/Ai/Extraction/`, no WPF; the checks in the library
 
 ### 9.15 MultiTerm XML, definition files and importing (`Exchange/`, `Storage/TtbTermbase.Import.cs`, #81)
 
-The first part of #15 (#81); the other formats (#82 to #84), the Convert workspace (#85) and updating a termbase from a
-changed file (#86) build on it.  Research: `Docs/Research/TTB_Format_Findings.md` 4.2 and 4.3.
+The first part of the archive's #15 (#81); the other formats (#82 to #84), the Convert workspace (#85) and updating a
+termbase from a changed file (#15, 9.17) build on it.  Research: `Docs/Research/TTB_Format_Findings.md` 4.2 and 4.3.
 
 - **`MultiTermXml`**: `ReadConcepts(path)` gives each `conceptGrp` in turn through an `XmlReader` (no DTDs, no
   resolver, whitespace kept); a root other than `mtf` is `ImportNotMultiTermXml`, XML that can't be read
@@ -1535,6 +1549,36 @@ which `TermbaseImport.Compare(termbase, concepts, path, options)` takes like a f
   unchanged entry by entry (the Excel files valid by OpenXml's validator); an edited CSV compares as its changes and
   merges; tags, codes, names and fields recognised; delimited text; OpenDocument.  With `VOCABULA_TESTDATA`, the
   field-types spreadsheet maps with nothing left out into a termbase made from its `.xdt` and imports.
+
+### 9.17 Updating from a changed file (`Exchange/TermbaseUpdate.cs`, `Storage/TtbTermbase.Import.cs`, #15)
+
+For a file kept beside a termbase, typically a spreadsheet exported from it (9.16) and edited elsewhere: the file is
+compared with the termbase, the differences listed entry by entry, and only the ones accepted written.  It builds on
+the import comparison (9.15).
+
+- **Matching**: `ImportMatch.NumberThenTerm`.  A file entry with a number is matched to the entry with that number;
+  one without (a row added in the spreadsheet) is matched on its terms in the chosen language, as `Term` does.  More
+  than one match is `Ambiguous`, none is `New`, and the termbase's entries no file entry matched are `OnlyInTermbase`.
+- **`FileCoverage`**: what the file holds of each entry.  `Everything` for MultiTerm XML: a matched entry takes the
+  file's whole (its number kept).  `Of(columns)` for a spreadsheet: the term languages, entry fields, language fields
+  and term fields its columns fill (a sub-field goes with its field).  `Cover(existing, incoming, definition)` starts
+  from the termbase's entry and replaces only those places: covered entry fields; each covered language's terms, a term
+  the termbase had keeping its uncovered fields and its history; covered language and term fields.  A field whose values
+  are the same is left where it is, so an unedited file compares as unchanged.  A language left with no term is
+  removed.  Number and entry history are the termbase's.  `TermbaseImport.Compare` takes it as `coverage` and compares
+  the covered entry with the stored one.
+- **`EntryDiff.Between(before, after)`**: the differences for the review, as `EntryDifference` records: a term added or
+  removed (by language), and a field added, removed or changed (entry, language or term level, with the values before
+  and after).  No interface text; the window words them.
+- **`ApplyUpdate(comparison, accepted, deletions, user)`**: one transaction.  The accepted `New` entries are added and
+  the accepted `Changed` ones written through `UpdateInside` against the stored text the comparison saw; the chosen
+  entries only in the termbase are deleted, each checked against the text the review showed and for a lock.  Anything
+  changed since refuses the whole update (`EntryChangedException`).  Stopping rolls back.  Returns `UpdateResult`
+  (added, updated, deleted and a `BatchUndo` for `UndoBatch`, which also brings deleted entries back).
+- Tests (`TermbaseUpdateTests`): an unedited partial spreadsheet compares as unchanged; an edited one changes only its
+  columns' parts, with the differences listed; only accepted changes and chosen deletions are written, and Undo
+  restores them; matching by number falls back to the term; an entry changed since the comparison refuses the update;
+  a MultiTerm XML file replaces whole entries.
 
 ## 10. Updates
 
@@ -2021,7 +2065,8 @@ copy as the interface does.
 - Changing the type of a field entries use, and moving a used field to another level (its values would have to move
   in every entry).
 - Import and export definitions as catalogue objects, and more than one layout (new termbases get two filters, #53).
-  Import and export themselves are MultiTerm XML (9.15) and spreadsheets (9.16); other formats are #83 to #86.
+  Import and export themselves are MultiTerm XML (9.15) and spreadsheets (9.16), and updating from a changed file is
+  9.17; other formats are #83 to #85.
   For comparison, a new termbase in MultiTerm 19 gets six layouts, one filter ("Source contains synonyms"), no input models, three import
   definitions (default, synchronise on entry number, synchronise on term) and seven export definitions (MultiTerm
   XML, MultiTerm 5, HTML, RTF dictionary, tab-delimited, a term list and TBX).  Whether Studio's

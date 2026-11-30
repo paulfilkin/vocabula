@@ -5500,4 +5500,106 @@ Continuer ?</value>
   <data name="McpHelp_StillNeeded" xml:space="preserve">
     <value>Encore nécessaire : {0}.</value>
   </data>
+  <data name="Upf_Menu" xml:space="preserve">
+    <value>Mettre à jour depuis un fichier…</value>
+  </data>
+  <data name="Upf_Title" xml:space="preserve">
+    <value>Mettre à jour {0} depuis un fichier</value>
+  </data>
+  <data name="Upf_Heading" xml:space="preserve">
+    <value>Mettre à jour les fiches depuis un fichier modifié</value>
+  </data>
+  <data name="Upf_Intro" xml:space="preserve">
+    <value>Pour un fichier tenu à côté de la base terminologique, par exemple un tableur exporté depuis celle-ci puis modifié. Seul le contenu du fichier est comparé : pour un tableur, ses colonnes. Cochez les modifications à appliquer, puis choisissez Mettre à jour.</value>
+  </data>
+  <data name="Upf_MatchLabel" xml:space="preserve">
+    <value>Faire correspondre les fiches</value>
+  </data>
+  <data name="Upf_MatchBy" xml:space="preserve">
+    <value>Par numéro de fiche, puis par un terme en</value>
+  </data>
+  <data name="Upf_TermLanguage" xml:space="preserve">
+    <value>Langue des termes qui font correspondre les fiches sans numéro</value>
+  </data>
+  <data name="Upf_Summary" xml:space="preserve">
+    <value>{0} fiches dans le fichier : {1} modifiées, {2} nouvelles, {3} seulement dans la base terminologique, {4} identiques.</value>
+  </data>
+  <data name="Upf_Changes" xml:space="preserve">
+    <value>Modifications</value>
+  </data>
+  <data name="Upf_Detail" xml:space="preserve">
+    <value>Ce qui changerait</value>
+  </data>
+  <data name="Upf_GroupChanged" xml:space="preserve">
+    <value>Modifiées</value>
+  </data>
+  <data name="Upf_GroupNew" xml:space="preserve">
+    <value>Nouvelles</value>
+  </data>
+  <data name="Upf_GroupOnly" xml:space="preserve">
+    <value>Seulement dans la base terminologique</value>
+  </data>
+  <data name="Upf_GroupAmbiguous" xml:space="preserve">
+    <value>Correspondant à plusieurs fiches</value>
+  </data>
+  <data name="Upf_GroupCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Upf_All" xml:space="preserve">
+    <value>Toutes</value>
+  </data>
+  <data name="Upf_None" xml:space="preserve">
+    <value>Aucune</value>
+  </data>
+  <data name="Upf_AllOf" xml:space="preserve">
+    <value>Tout cocher : {0}</value>
+  </data>
+  <data name="Upf_NoneOf" xml:space="preserve">
+    <value>Tout décocher : {0}</value>
+  </data>
+  <data name="Upf_EntryLabel" xml:space="preserve">
+    <value>{0} (fiche {1})</value>
+  </data>
+  <data name="Upf_NewLabel" xml:space="preserve">
+    <value>{0} (nouvelle)</value>
+  </data>
+  <data name="Upf_DeleteLabel" xml:space="preserve">
+    <value>Supprimer {0}</value>
+  </data>
+  <data name="Upf_OnlyNote" xml:space="preserve">
+    <value>Absente du fichier. Cochée, elle est supprimée de la base terminologique.</value>
+  </data>
+  <data name="Upf_AmbiguousNote" xml:space="preserve">
+    <value>Ses termes figurent dans plusieurs fiches ({0}) : on ne sait pas laquelle elle met à jour. Elle est ignorée ; donnez-lui un numéro de fiche dans le fichier.</value>
+  </data>
+  <data name="Upf_DiffChanged" xml:space="preserve">
+    <value>{0} : {1} → {2}</value>
+  </data>
+  <data name="Upf_DiffFieldAdded" xml:space="preserve">
+    <value>{0} : {1} (ajouté)</value>
+  </data>
+  <data name="Upf_DiffFieldRemoved" xml:space="preserve">
+    <value>{0} : {1} (supprimé)</value>
+  </data>
+  <data name="Upf_DiffTermAdded" xml:space="preserve">
+    <value>{0} : terme {1} ajouté</value>
+  </data>
+  <data name="Upf_DiffTermRemoved" xml:space="preserve">
+    <value>{0} : terme {1} supprimé</value>
+  </data>
+  <data name="Upf_Update" xml:space="preserve">
+    <value>Mettre à jour</value>
+  </data>
+  <data name="Upf_UpdateCount" xml:space="preserve">
+    <value>Mettre à jour ({0})</value>
+  </data>
+  <data name="Upf_DeleteAsk" xml:space="preserve">
+    <value>{0} fiches cochées sous Seulement dans la base terminologique seront supprimées. Annuler dans la barre d'état les rétablit. Continuer ?</value>
+  </data>
+  <data name="Upf_Updating" xml:space="preserve">
+    <value>Mise à jour…</value>
+  </data>
+  <data name="Upf_Done" xml:space="preserve">
+    <value>{0} mise à jour depuis le fichier : {1} fiches modifiées, {2} ajoutées, {3} supprimées.</value>
+  </data>
 </root>

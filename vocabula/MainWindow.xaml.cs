@@ -487,6 +487,10 @@ public partial class MainWindow : Window, Updates.IUpdateHost
         : import is null ? TermbasesWorkspace.ExportWindowFor(t)
         : TermbasesWorkspace.ImportWindowFor(t, System.IO.Path.GetFullPath(import));
 
+    /// <summary>--update: the Update from file window on the chosen termbase, for check pictures (#15).</summary>
+    internal Ui.UpdateWindow? UpdateWindowForCheck(string file) =>
+        TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.UpdateWindowFor(t, System.IO.Path.GetFullPath(file)) : null;
+
     internal Ui.DuplicatesWindow? DuplicatesWindowForCheck() =>
         TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.DuplicatesWindowFor(t) : null;
 

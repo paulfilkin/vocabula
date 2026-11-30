@@ -5500,4 +5500,106 @@
   <data name="McpHelp_StillNeeded" xml:space="preserve">
     <value>仍需填写：{0}。</value>
   </data>
+  <data name="Upf_Menu" xml:space="preserve">
+    <value>从文件更新…</value>
+  </data>
+  <data name="Upf_Title" xml:space="preserve">
+    <value>从文件更新 {0}</value>
+  </data>
+  <data name="Upf_Heading" xml:space="preserve">
+    <value>从已更改的文件更新条目</value>
+  </data>
+  <data name="Upf_Intro" xml:space="preserve">
+    <value>适用于与术语库一同维护的文件，例如从术语库导出并编辑过的电子表格。只比较文件中包含的内容：对于电子表格，即其中的列。勾选要应用的更改，然后选择“更新”。</value>
+  </data>
+  <data name="Upf_MatchLabel" xml:space="preserve">
+    <value>匹配条目</value>
+  </data>
+  <data name="Upf_MatchBy" xml:space="preserve">
+    <value>先按条目编号，再按以下语言的术语：</value>
+  </data>
+  <data name="Upf_TermLanguage" xml:space="preserve">
+    <value>用于匹配无编号条目的术语语言</value>
+  </data>
+  <data name="Upf_Summary" xml:space="preserve">
+    <value>文件中有 {0} 个条目：已更改 {1}，新增 {2}，仅在术语库中 {3}，相同 {4}。</value>
+  </data>
+  <data name="Upf_Changes" xml:space="preserve">
+    <value>更改</value>
+  </data>
+  <data name="Upf_Detail" xml:space="preserve">
+    <value>将更改的内容</value>
+  </data>
+  <data name="Upf_GroupChanged" xml:space="preserve">
+    <value>已更改</value>
+  </data>
+  <data name="Upf_GroupNew" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="Upf_GroupOnly" xml:space="preserve">
+    <value>仅在术语库中</value>
+  </data>
+  <data name="Upf_GroupAmbiguous" xml:space="preserve">
+    <value>匹配多个条目</value>
+  </data>
+  <data name="Upf_GroupCount" xml:space="preserve">
+    <value>{0}（{1}）</value>
+  </data>
+  <data name="Upf_All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Upf_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Upf_AllOf" xml:space="preserve">
+    <value>全部勾选：{0}</value>
+  </data>
+  <data name="Upf_NoneOf" xml:space="preserve">
+    <value>全部取消勾选：{0}</value>
+  </data>
+  <data name="Upf_EntryLabel" xml:space="preserve">
+    <value>{0}（条目 {1}）</value>
+  </data>
+  <data name="Upf_NewLabel" xml:space="preserve">
+    <value>{0}（新增）</value>
+  </data>
+  <data name="Upf_DeleteLabel" xml:space="preserve">
+    <value>删除 {0}</value>
+  </data>
+  <data name="Upf_OnlyNote" xml:space="preserve">
+    <value>不在文件中。勾选后将从术语库中删除。</value>
+  </data>
+  <data name="Upf_AmbiguousNote" xml:space="preserve">
+    <value>其术语出现在多个条目中（{0}），无法确定要更新哪一个。已跳过；请在文件中为其指定条目编号。</value>
+  </data>
+  <data name="Upf_DiffChanged" xml:space="preserve">
+    <value>{0}：{1} → {2}</value>
+  </data>
+  <data name="Upf_DiffFieldAdded" xml:space="preserve">
+    <value>{0}：{1}（已添加）</value>
+  </data>
+  <data name="Upf_DiffFieldRemoved" xml:space="preserve">
+    <value>{0}：{1}（已移除）</value>
+  </data>
+  <data name="Upf_DiffTermAdded" xml:space="preserve">
+    <value>{0}：已添加术语 {1}</value>
+  </data>
+  <data name="Upf_DiffTermRemoved" xml:space="preserve">
+    <value>{0}：已移除术语 {1}</value>
+  </data>
+  <data name="Upf_Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Upf_UpdateCount" xml:space="preserve">
+    <value>更新 {0} 项</value>
+  </data>
+  <data name="Upf_DeleteAsk" xml:space="preserve">
+    <value>将删除在“仅在术语库中”下勾选的 {0} 个条目。状态栏中的“撤销”可恢复它们。是否继续？</value>
+  </data>
+  <data name="Upf_Updating" xml:space="preserve">
+    <value>正在更新…</value>
+  </data>
+  <data name="Upf_Done" xml:space="preserve">
+    <value>已从文件更新 {0}：更改 {1} 个条目，添加 {2} 个，删除 {3} 个。</value>
+  </data>
 </root>

@@ -5500,4 +5500,106 @@ Procedere?</value>
   <data name="McpHelp_StillNeeded" xml:space="preserve">
     <value>Ancora necessario: {0}.</value>
   </data>
+  <data name="Upf_Menu" xml:space="preserve">
+    <value>Aggiorna da file…</value>
+  </data>
+  <data name="Upf_Title" xml:space="preserve">
+    <value>Aggiorna {0} da un file</value>
+  </data>
+  <data name="Upf_Heading" xml:space="preserve">
+    <value>Aggiorna le voci da un file modificato</value>
+  </data>
+  <data name="Upf_Intro" xml:space="preserve">
+    <value>Per un file tenuto accanto alla termbase, ad esempio un foglio di calcolo esportato da essa e modificato. Si confronta solo ciò che il file contiene: per un foglio di calcolo, le sue colonne. Seleziona le modifiche da applicare, poi scegli Aggiorna.</value>
+  </data>
+  <data name="Upf_MatchLabel" xml:space="preserve">
+    <value>Abbina le voci</value>
+  </data>
+  <data name="Upf_MatchBy" xml:space="preserve">
+    <value>Per numero di voce, poi per un termine in</value>
+  </data>
+  <data name="Upf_TermLanguage" xml:space="preserve">
+    <value>Lingua dei termini che abbinano le voci senza numero</value>
+  </data>
+  <data name="Upf_Summary" xml:space="preserve">
+    <value>{0} voci nel file: {1} modificate, {2} nuove, {3} solo nella termbase, {4} uguali.</value>
+  </data>
+  <data name="Upf_Changes" xml:space="preserve">
+    <value>Modifiche</value>
+  </data>
+  <data name="Upf_Detail" xml:space="preserve">
+    <value>Che cosa cambierebbe</value>
+  </data>
+  <data name="Upf_GroupChanged" xml:space="preserve">
+    <value>Modificate</value>
+  </data>
+  <data name="Upf_GroupNew" xml:space="preserve">
+    <value>Nuove</value>
+  </data>
+  <data name="Upf_GroupOnly" xml:space="preserve">
+    <value>Solo nella termbase</value>
+  </data>
+  <data name="Upf_GroupAmbiguous" xml:space="preserve">
+    <value>Corrispondenti a più voci</value>
+  </data>
+  <data name="Upf_GroupCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Upf_All" xml:space="preserve">
+    <value>Tutte</value>
+  </data>
+  <data name="Upf_None" xml:space="preserve">
+    <value>Nessuna</value>
+  </data>
+  <data name="Upf_AllOf" xml:space="preserve">
+    <value>Seleziona tutte: {0}</value>
+  </data>
+  <data name="Upf_NoneOf" xml:space="preserve">
+    <value>Deseleziona tutte: {0}</value>
+  </data>
+  <data name="Upf_EntryLabel" xml:space="preserve">
+    <value>{0} (voce {1})</value>
+  </data>
+  <data name="Upf_NewLabel" xml:space="preserve">
+    <value>{0} (nuova)</value>
+  </data>
+  <data name="Upf_DeleteLabel" xml:space="preserve">
+    <value>Elimina {0}</value>
+  </data>
+  <data name="Upf_OnlyNote" xml:space="preserve">
+    <value>Non è nel file. Se selezionata, viene eliminata dalla termbase.</value>
+  </data>
+  <data name="Upf_AmbiguousNote" xml:space="preserve">
+    <value>I suoi termini sono in più voci ({0}), quindi non è chiaro quale aggiorni. Viene esclusa; assegnale un numero di voce nel file.</value>
+  </data>
+  <data name="Upf_DiffChanged" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="Upf_DiffFieldAdded" xml:space="preserve">
+    <value>{0}: {1} (aggiunto)</value>
+  </data>
+  <data name="Upf_DiffFieldRemoved" xml:space="preserve">
+    <value>{0}: {1} (rimosso)</value>
+  </data>
+  <data name="Upf_DiffTermAdded" xml:space="preserve">
+    <value>{0}: termine {1} aggiunto</value>
+  </data>
+  <data name="Upf_DiffTermRemoved" xml:space="preserve">
+    <value>{0}: termine {1} rimosso</value>
+  </data>
+  <data name="Upf_Update" xml:space="preserve">
+    <value>Aggiorna</value>
+  </data>
+  <data name="Upf_UpdateCount" xml:space="preserve">
+    <value>Aggiorna {0}</value>
+  </data>
+  <data name="Upf_DeleteAsk" xml:space="preserve">
+    <value>Verranno eliminate {0} voci selezionate in Solo nella termbase. Annulla nella barra di stato le ripristina. Continuare?</value>
+  </data>
+  <data name="Upf_Updating" xml:space="preserve">
+    <value>Aggiornamento…</value>
+  </data>
+  <data name="Upf_Done" xml:space="preserve">
+    <value>{0} aggiornata dal file: {1} voci modificate, {2} aggiunte, {3} eliminate.</value>
+  </data>
 </root>

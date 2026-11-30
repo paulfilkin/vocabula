@@ -25,7 +25,7 @@ public sealed class TermbasesWorkspace : ContentControl
         Actions = new TermbaseActions(termbases, status, () => Window.GetWindow(this));
         Terms = new TermsPanel(termbases, Selection, settings, status);
         // Upload to Trados Cloud (#17) goes through the Cloud workspace, which the main window gives.
-        var tools = new TermbaseTools(EditDefinition, FindDuplicates, t => Actions.Compact(t), t => UploadToCloud?.Invoke(t), Import, Export);
+        var tools = new TermbaseTools(EditDefinition, FindDuplicates, t => Actions.Compact(t), t => UploadToCloud?.Invoke(t), Import, Export, UpdateFromFile);
         Details = new TermbaseDetailsPanel(termbases, Selection, Actions, tools);
         _settings = settings;
         _status = status;
@@ -164,6 +164,24 @@ public sealed class TermbasesWorkspace : ContentControl
     }
 
     internal ImportWindow ImportWindowFor(OpenTermbase t, string? file = null) =>
+        new(t, _settings, (undo, text) => Terms.OfferUndo(t, undo, text), file) { Owner = Window.GetWindow(this) };
+
+    /// <summary>
+    /// Update from file (#15): the window that compares a changed file with a termbase and writes the changes accepted;
+    /// updating offers Undo in the status bar.  Not while an entry is being edited.
+    /// </summary>
+    public void UpdateFromFile(OpenTermbase t)
+    {
+        if (t.Termbase.ReadOnly) return;
+        if (Terms.IsEditing)
+        {
+            MessageDialog.Show(Window.GetWindow(this), Strings.Def_FinishEditing, Strings.App_Name, MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
+            return;
+        }
+        UpdateWindowFor(t).Show();
+    }
+
+    internal UpdateWindow UpdateWindowFor(OpenTermbase t, string? file = null) =>
         new(t, _settings, (undo, text) => Terms.OfferUndo(t, undo, text), file) { Owner = Window.GetWindow(this) };
 
     /// <summary>Export (#81): the Export window for a termbase; a filter's Source and Target are the Terms panel's.</summary>

@@ -119,11 +119,14 @@ public sealed class TermbaseListPanel : Grid
             import.Click += (_, _) => _tools.Import(t);
             var export = new MenuItem { Header = Strings.Exp_Menu };
             export.Click += (_, _) => _tools.Export(t);
+            // Update from a changed file (#15).
+            var update = new MenuItem { Header = Strings.Upf_Menu, IsEnabled = !t.Termbase.ReadOnly };
+            update.Click += (_, _) => _tools.UpdateFromFile(t);
             var upload = new MenuItem { Header = Strings.Cl_UploadMenu, IsEnabled = !t.IsCloud };
             upload.Click += (_, _) => _tools.UploadToCloud(t);
             var close = new MenuItem { Header = Strings.Tb_Close };
             close.Click += (_, _) => _actions.Close(t);
-            item.ContextMenu = new ContextMenu { Items = { details, definition, duplicates, compact, import, export, upload, close } };
+            item.ContextMenu = new ContextMenu { Items = { details, definition, duplicates, compact, import, update, export, upload, close } };
             _open.Items.Add(item);
         }
         _open.Visibility = _termbases.Items.Count == 0 ? Visibility.Collapsed : Visibility.Visible;

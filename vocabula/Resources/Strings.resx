@@ -5527,4 +5527,106 @@ Go ahead?</value>
   <data name="McpHelp_StillNeeded" xml:space="preserve">
     <value>Still needed: {0}.</value>
   </data>
+  <data name="Upf_Menu" xml:space="preserve">
+    <value>Update from file…</value>
+  </data>
+  <data name="Upf_Title" xml:space="preserve">
+    <value>Update {0} from a file</value>
+  </data>
+  <data name="Upf_Heading" xml:space="preserve">
+    <value>Update entries from a changed file</value>
+  </data>
+  <data name="Upf_Intro" xml:space="preserve">
+    <value>For a file kept beside the termbase, such as a spreadsheet exported from it and edited. Only what the file holds is compared: for a spreadsheet, the columns it has. Tick the changes to make, then choose Update.</value>
+  </data>
+  <data name="Upf_MatchLabel" xml:space="preserve">
+    <value>Match entries</value>
+  </data>
+  <data name="Upf_MatchBy" xml:space="preserve">
+    <value>By entry number, then by a term in</value>
+  </data>
+  <data name="Upf_TermLanguage" xml:space="preserve">
+    <value>Language of the terms that match entries without a number</value>
+  </data>
+  <data name="Upf_Summary" xml:space="preserve">
+    <value>{0} entries in the file: {1} changed, {2} new, {3} only in the termbase, {4} the same.</value>
+  </data>
+  <data name="Upf_Changes" xml:space="preserve">
+    <value>Changes</value>
+  </data>
+  <data name="Upf_Detail" xml:space="preserve">
+    <value>What would change</value>
+  </data>
+  <data name="Upf_GroupChanged" xml:space="preserve">
+    <value>Changed</value>
+  </data>
+  <data name="Upf_GroupNew" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="Upf_GroupOnly" xml:space="preserve">
+    <value>Only in the termbase</value>
+  </data>
+  <data name="Upf_GroupAmbiguous" xml:space="preserve">
+    <value>Matching more than one entry</value>
+  </data>
+  <data name="Upf_GroupCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Upf_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Upf_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Upf_AllOf" xml:space="preserve">
+    <value>Tick all: {0}</value>
+  </data>
+  <data name="Upf_NoneOf" xml:space="preserve">
+    <value>Tick none: {0}</value>
+  </data>
+  <data name="Upf_EntryLabel" xml:space="preserve">
+    <value>{0} (entry {1})</value>
+  </data>
+  <data name="Upf_NewLabel" xml:space="preserve">
+    <value>{0} (new)</value>
+  </data>
+  <data name="Upf_DeleteLabel" xml:space="preserve">
+    <value>Delete {0}</value>
+  </data>
+  <data name="Upf_OnlyNote" xml:space="preserve">
+    <value>Not in the file. Ticked, it is deleted from the termbase.</value>
+  </data>
+  <data name="Upf_AmbiguousNote" xml:space="preserve">
+    <value>Its terms are in more than one entry ({0}), so it isn't clear which it updates. It is left out; give it an entry number in the file.</value>
+  </data>
+  <data name="Upf_DiffChanged" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="Upf_DiffFieldAdded" xml:space="preserve">
+    <value>{0}: {1} (added)</value>
+  </data>
+  <data name="Upf_DiffFieldRemoved" xml:space="preserve">
+    <value>{0}: {1} (removed)</value>
+  </data>
+  <data name="Upf_DiffTermAdded" xml:space="preserve">
+    <value>{0}: term {1} added</value>
+  </data>
+  <data name="Upf_DiffTermRemoved" xml:space="preserve">
+    <value>{0}: term {1} removed</value>
+  </data>
+  <data name="Upf_Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Upf_UpdateCount" xml:space="preserve">
+    <value>Update {0}</value>
+  </data>
+  <data name="Upf_DeleteAsk" xml:space="preserve">
+    <value>{0} entries ticked under Only in the termbase will be deleted. Undo in the status bar brings them back. Go ahead?</value>
+  </data>
+  <data name="Upf_Updating" xml:space="preserve">
+    <value>Updating…</value>
+  </data>
+  <data name="Upf_Done" xml:space="preserve">
+    <value>Updated {0} from the file: {1} entries changed, {2} added, {3} deleted.</value>
+  </data>
 </root>

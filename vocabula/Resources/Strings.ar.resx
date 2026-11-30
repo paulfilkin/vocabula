@@ -5500,4 +5500,106 @@
   <data name="McpHelp_StillNeeded" xml:space="preserve">
     <value>لا يزال مطلوباً: {0}.</value>
   </data>
+  <data name="Upf_Menu" xml:space="preserve">
+    <value>تحديث من ملف…</value>
+  </data>
+  <data name="Upf_Title" xml:space="preserve">
+    <value>تحديث {0} من ملف</value>
+  </data>
+  <data name="Upf_Heading" xml:space="preserve">
+    <value>تحديث المدخلات من ملف معدَّل</value>
+  </data>
+  <data name="Upf_Intro" xml:space="preserve">
+    <value>لملف يُحتفظ به بجانب قاعدة المصطلحات، مثل جدول بيانات مُصدَّر منها ثم عُدِّل. لا تتم المقارنة إلا لما يحتويه الملف: في جدول البيانات، أعمدته. حدد التغييرات المطلوب إجراؤها، ثم اختر تحديث.</value>
+  </data>
+  <data name="Upf_MatchLabel" xml:space="preserve">
+    <value>مطابقة المدخلات</value>
+  </data>
+  <data name="Upf_MatchBy" xml:space="preserve">
+    <value>برقم المدخل، ثم بمصطلح باللغة</value>
+  </data>
+  <data name="Upf_TermLanguage" xml:space="preserve">
+    <value>لغة المصطلحات التي تطابق المدخلات التي ليس لها رقم</value>
+  </data>
+  <data name="Upf_Summary" xml:space="preserve">
+    <value>{0} من المدخلات في الملف: {1} متغيرة، {2} جديدة، {3} في قاعدة المصطلحات فقط، {4} مطابقة.</value>
+  </data>
+  <data name="Upf_Changes" xml:space="preserve">
+    <value>التغييرات</value>
+  </data>
+  <data name="Upf_Detail" xml:space="preserve">
+    <value>ما سيتغير</value>
+  </data>
+  <data name="Upf_GroupChanged" xml:space="preserve">
+    <value>متغيرة</value>
+  </data>
+  <data name="Upf_GroupNew" xml:space="preserve">
+    <value>جديدة</value>
+  </data>
+  <data name="Upf_GroupOnly" xml:space="preserve">
+    <value>في قاعدة المصطلحات فقط</value>
+  </data>
+  <data name="Upf_GroupAmbiguous" xml:space="preserve">
+    <value>تطابق أكثر من مدخل</value>
+  </data>
+  <data name="Upf_GroupCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Upf_All" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="Upf_None" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="Upf_AllOf" xml:space="preserve">
+    <value>تحديد الكل: {0}</value>
+  </data>
+  <data name="Upf_NoneOf" xml:space="preserve">
+    <value>إلغاء تحديد الكل: {0}</value>
+  </data>
+  <data name="Upf_EntryLabel" xml:space="preserve">
+    <value>{0} (المدخل {1})</value>
+  </data>
+  <data name="Upf_NewLabel" xml:space="preserve">
+    <value>{0} (جديد)</value>
+  </data>
+  <data name="Upf_DeleteLabel" xml:space="preserve">
+    <value>حذف {0}</value>
+  </data>
+  <data name="Upf_OnlyNote" xml:space="preserve">
+    <value>ليس في الملف. عند تحديده يُحذف من قاعدة المصطلحات.</value>
+  </data>
+  <data name="Upf_AmbiguousNote" xml:space="preserve">
+    <value>مصطلحاته موجودة في أكثر من مدخل ({0})، فلا يتضح أيها يحدّث. لذا يُتخطى؛ أعطه رقم مدخل في الملف.</value>
+  </data>
+  <data name="Upf_DiffChanged" xml:space="preserve">
+    <value>{0}: {1} ← {2}</value>
+  </data>
+  <data name="Upf_DiffFieldAdded" xml:space="preserve">
+    <value>{0}: {1} (مضاف)</value>
+  </data>
+  <data name="Upf_DiffFieldRemoved" xml:space="preserve">
+    <value>{0}: {1} (محذوف)</value>
+  </data>
+  <data name="Upf_DiffTermAdded" xml:space="preserve">
+    <value>{0}: أُضيف المصطلح {1}</value>
+  </data>
+  <data name="Upf_DiffTermRemoved" xml:space="preserve">
+    <value>{0}: حُذف المصطلح {1}</value>
+  </data>
+  <data name="Upf_Update" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="Upf_UpdateCount" xml:space="preserve">
+    <value>تحديث {0}</value>
+  </data>
+  <data name="Upf_DeleteAsk" xml:space="preserve">
+    <value>سيُحذف {0} من المدخلات المحددة ضمن في قاعدة المصطلحات فقط. يعيدها التراجع في شريط الحالة. هل تريد المتابعة؟</value>
+  </data>
+  <data name="Upf_Updating" xml:space="preserve">
+    <value>جارٍ التحديث…</value>
+  </data>
+  <data name="Upf_Done" xml:space="preserve">
+    <value>تم تحديث {0} من الملف: {1} مدخلات متغيرة، {2} مضافة، {3} محذوفة.</value>
+  </data>
 </root>

@@ -5500,4 +5500,106 @@ Fortfahren?</value>
   <data name="McpHelp_StillNeeded" xml:space="preserve">
     <value>Noch erforderlich: {0}.</value>
   </data>
+  <data name="Upf_Menu" xml:space="preserve">
+    <value>Aus Datei aktualisieren…</value>
+  </data>
+  <data name="Upf_Title" xml:space="preserve">
+    <value>{0} aus einer Datei aktualisieren</value>
+  </data>
+  <data name="Upf_Heading" xml:space="preserve">
+    <value>Einträge aus einer geänderten Datei aktualisieren</value>
+  </data>
+  <data name="Upf_Intro" xml:space="preserve">
+    <value>Für eine Datei, die neben der Terminologiedatenbank gepflegt wird, etwa eine daraus exportierte und bearbeitete Tabelle. Verglichen wird nur, was die Datei enthält: bei einer Tabelle ihre Spalten. Aktivieren Sie die Änderungen, die übernommen werden sollen, und wählen Sie dann Aktualisieren.</value>
+  </data>
+  <data name="Upf_MatchLabel" xml:space="preserve">
+    <value>Einträge abgleichen</value>
+  </data>
+  <data name="Upf_MatchBy" xml:space="preserve">
+    <value>Nach Eintragsnummer, dann nach einem Terminus in</value>
+  </data>
+  <data name="Upf_TermLanguage" xml:space="preserve">
+    <value>Sprache der Termini, über die Einträge ohne Nummer abgeglichen werden</value>
+  </data>
+  <data name="Upf_Summary" xml:space="preserve">
+    <value>{0} Einträge in der Datei: {1} geändert, {2} neu, {3} nur in der Terminologiedatenbank, {4} gleich.</value>
+  </data>
+  <data name="Upf_Changes" xml:space="preserve">
+    <value>Änderungen</value>
+  </data>
+  <data name="Upf_Detail" xml:space="preserve">
+    <value>Was sich ändern würde</value>
+  </data>
+  <data name="Upf_GroupChanged" xml:space="preserve">
+    <value>Geändert</value>
+  </data>
+  <data name="Upf_GroupNew" xml:space="preserve">
+    <value>Neu</value>
+  </data>
+  <data name="Upf_GroupOnly" xml:space="preserve">
+    <value>Nur in der Terminologiedatenbank</value>
+  </data>
+  <data name="Upf_GroupAmbiguous" xml:space="preserve">
+    <value>Mehr als einem Eintrag zugeordnet</value>
+  </data>
+  <data name="Upf_GroupCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Upf_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Upf_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="Upf_AllOf" xml:space="preserve">
+    <value>Alle aktivieren: {0}</value>
+  </data>
+  <data name="Upf_NoneOf" xml:space="preserve">
+    <value>Alle deaktivieren: {0}</value>
+  </data>
+  <data name="Upf_EntryLabel" xml:space="preserve">
+    <value>{0} (Eintrag {1})</value>
+  </data>
+  <data name="Upf_NewLabel" xml:space="preserve">
+    <value>{0} (neu)</value>
+  </data>
+  <data name="Upf_DeleteLabel" xml:space="preserve">
+    <value>{0} löschen</value>
+  </data>
+  <data name="Upf_OnlyNote" xml:space="preserve">
+    <value>Nicht in der Datei. Wenn aktiviert, wird der Eintrag aus der Terminologiedatenbank gelöscht.</value>
+  </data>
+  <data name="Upf_AmbiguousNote" xml:space="preserve">
+    <value>Seine Termini kommen in mehreren Einträgen vor ({0}), daher ist unklar, welchen er aktualisiert. Er wird ausgelassen; geben Sie ihm in der Datei eine Eintragsnummer.</value>
+  </data>
+  <data name="Upf_DiffChanged" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="Upf_DiffFieldAdded" xml:space="preserve">
+    <value>{0}: {1} (hinzugefügt)</value>
+  </data>
+  <data name="Upf_DiffFieldRemoved" xml:space="preserve">
+    <value>{0}: {1} (entfernt)</value>
+  </data>
+  <data name="Upf_DiffTermAdded" xml:space="preserve">
+    <value>{0}: Terminus {1} hinzugefügt</value>
+  </data>
+  <data name="Upf_DiffTermRemoved" xml:space="preserve">
+    <value>{0}: Terminus {1} entfernt</value>
+  </data>
+  <data name="Upf_Update" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Upf_UpdateCount" xml:space="preserve">
+    <value>{0} aktualisieren</value>
+  </data>
+  <data name="Upf_DeleteAsk" xml:space="preserve">
+    <value>{0} unter „Nur in der Terminologiedatenbank“ aktivierte Einträge werden gelöscht. Rückgängig in der Statusleiste stellt sie wieder her. Fortfahren?</value>
+  </data>
+  <data name="Upf_Updating" xml:space="preserve">
+    <value>Wird aktualisiert…</value>
+  </data>
+  <data name="Upf_Done" xml:space="preserve">
+    <value>{0} aus der Datei aktualisiert: {1} Einträge geändert, {2} hinzugefügt, {3} gelöscht.</value>
+  </data>
 </root>

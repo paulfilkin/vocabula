@@ -98,4 +98,78 @@ public sealed partial class TtbTermbase
         }
         return new ImportResult(added, merged, overwritten, unchanged, left, ambiguous, undo);
     }
+
+    /// <summary>
+    /// Updates the termbase from a compared file with only what the person accepted (#15, TDD 9.15): accepted new entries
+    /// added, accepted changed entries written as compared (the file's version of what it covers), and the chosen entries
+    /// that are only in the termbase deleted.  One transaction, with Undo.  Refused with
+    /// <see cref="EntryChangedException"/>, and nothing written, when an entry to update or delete changed or went since the
+    /// comparison; stopping leaves nothing written either.
+    /// </summary>
+    /// <param name="deletions">Entries only in the termbase to delete, each with its text when compared.</param>
+    public UpdateResult ApplyUpdate(ImportComparison comparison, IReadOnlyCollection<ImportChange> accepted,
+        IReadOnlyDictionary<int, string> deletions, string user, IProgress<double>? progress = null, CancellationToken cancel = default)
+    {
+        EnsureWritable();
+        var now = DateTime.Now;
+        var undo = new BatchUndo();
+        int added = 0, updated = 0, deleted = 0, done = 0;
+        var total = Math.Max(1, accepted.Count + deletions.Count);
+        var folder = comparison.MediaFolder;
+        var take = accepted.ToHashSet();
+        lock (_gate)
+        {
+            try
+            {
+                using var tx = _connection.BeginTransaction();
+                foreach (var change in comparison.Changes.Where(take.Contains))
+                {
+                    cancel.ThrowIfCancellationRequested();
+                    if (change.Kind == ImportChangeKind.New)
+                    {
+                        var entry = change.Incoming.Clone();
+                        entry.Id = 0;
+                        TermbaseImport.AttachMedia(entry, Definition, folder);
+                        AddInside(entry, user, now, undo);
+                        added++;
+                    }
+                    else if (change.Kind == ImportChangeKind.Changed)
+                    {
+                        var entry = change.Incoming.Clone();
+                        entry.Id = change.TargetId;
+                        TermbaseImport.AttachMedia(entry, Definition, folder);
+                        // Written only if the entry is still as it was compared.
+                        UpdateInside(entry, change.TargetStored, user, now, undo);
+                        updated++;
+                    }
+                    progress?.Report((double)++done / total);
+                }
+                foreach (var (id, compared) in deletions)
+                {
+                    cancel.ThrowIfCancellationRequested();
+                    var text = Scalar<string>(_connection, "SELECT Text FROM mtConcepts WHERE ConceptId = $id", ("$id", id))
+                        ?? throw new EntryChangedException(id, deleted: true);
+                    if (text != compared) throw new EntryChangedException(id, deleted: false);
+                    if (Scalar<long>(_connection, "SELECT COUNT(*) FROM mtLocks WHERE ConceptId = $id", ("$id", id)) > 0)
+                        throw new TermbaseException(TermbaseError.EntryLocked, id.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                    var files = Query(_connection, "SELECT ObjectId, Blob, Name FROM mtBlobs WHERE ConceptId = $id AND ObjectId > 0",
+                        r => (r.GetInt64(0), r.GetString(1), r.GetString(2)), ("$id", id)).ToList();
+                    DeleteRows(id);
+                    undo.Deleted.Add((id, text, files));
+                    deleted++;
+                    progress?.Report((double)++done / total);
+                }
+                cancel.ThrowIfCancellationRequested();
+                tx.Commit();
+            }
+            finally
+            {
+                TermsChanged();
+            }
+        }
+        return new UpdateResult(added, updated, deleted, undo);
+    }
 }
+
+/// <summary>What updating a termbase from a file did, and how to put it back (#15).</summary>
+public sealed record UpdateResult(int Added, int Updated, int Deleted, BatchUndo Undo);

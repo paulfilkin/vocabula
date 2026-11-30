@@ -14,6 +14,8 @@ public enum ImportMatch
     EntryNumber,
     /// <summary>The entry that has one of its terms in a chosen language.</summary>
     Term,
+    /// <summary>The entry with the same number; for an entry with no number, or one the termbase hasn't, by term (#15).</summary>
+    NumberThenTerm,
 }
 
 /// <summary>What happens to an imported entry that matches one in the termbase.</summary>
@@ -123,13 +125,17 @@ public static class TermbaseImport
     /// Compares entries read from a file in any format (MultiTerm XML, or a spreadsheet's rows through
     /// <see cref="Spreadsheet.ToConcepts"/>, #82) with the termbase, as <see cref="Compare(TtbTermbase, string, ImportOptions, IProgress{int}?, CancellationToken)"/> does.
     /// </summary>
+    /// <param name="coverage">
+    /// What the file holds (#15): with it, a matched entry is compared and updated only in what the file covers, the rest
+    /// of the termbase's entry kept (<see cref="FileCoverage.Cover"/>); null compares whole entries, as Import does.
+    /// </param>
     public static ImportComparison Compare(TtbTermbase termbase, IEnumerable<XElement> concepts, string path, ImportOptions options,
-        IProgress<int>? progress = null, CancellationToken cancel = default)
+        IProgress<int>? progress = null, CancellationToken cancel = default, FileCoverage? coverage = null)
     {
         var comparison = new ImportComparison { File = Path.GetFullPath(path), Options = options };
         var definition = termbase.Definition;
         var matched = new HashSet<int>();
-        var termIndex = options.Match == ImportMatch.Term && options.TermLanguage is { } language
+        var termIndex = options.Match is ImportMatch.Term or ImportMatch.NumberThenTerm && options.TermLanguage is { } language
             ? termbase.Indexes.FirstOrDefault(i => string.Equals(i.Name, language, StringComparison.OrdinalIgnoreCase))
             : null;
 
@@ -145,12 +151,15 @@ public static class TermbaseImport
                 continue;
             }
 
+            List<int> ByTerm() => termIndex is null ? [] : entry.Language(termIndex.Name)?.Terms
+                .Select(t => t.Text).Where(t => t.Length > 0).Distinct(StringComparer.Ordinal)
+                .SelectMany(t => termbase.EntriesWithTerm(termIndex.Id, t)).Distinct().Order().ToList() ?? [];
+            var byNumber = fileNumber > 0 && termbase.GetStoredText(fileNumber) is not null;
             List<int> targets = options.Match switch
             {
-                ImportMatch.EntryNumber when fileNumber > 0 && termbase.GetStoredText(fileNumber) is not null => [fileNumber],
-                ImportMatch.Term when termIndex is not null => entry.Language(termIndex.Name)?.Terms
-                    .Select(t => t.Text).Where(t => t.Length > 0).Distinct(StringComparer.Ordinal)
-                    .SelectMany(t => termbase.EntriesWithTerm(termIndex.Id, t)).Distinct().Order().ToList() ?? [],
+                ImportMatch.EntryNumber when byNumber => [fileNumber],
+                ImportMatch.Term => ByTerm(),
+                ImportMatch.NumberThenTerm => byNumber ? [fileNumber] : ByTerm(),
                 _ => [],
             };
 
@@ -162,7 +171,10 @@ public static class TermbaseImport
             else if (targets.Count == 1)
             {
                 var stored = termbase.GetStoredText(targets[0])!;
-                var same = Content(Entry.FromStored(stored).Xml) == Content(entry.Xml);
+                var existing = Entry.FromStored(stored);
+                // Only what the file covers is the file's; the rest of the entry stays as the termbase has it (#15).
+                if (coverage is not null) entry = coverage.Cover(existing, entry, definition);
+                var same = Content(existing.Xml) == Content(entry.Xml);
                 comparison.Changes.Add(new ImportChange
                 {
                     Kind = same ? ImportChangeKind.Unchanged : ImportChangeKind.Changed,
