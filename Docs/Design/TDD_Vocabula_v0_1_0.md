@@ -977,7 +977,9 @@ Vocabula aims at WCAG 2.2 level AA, read for a desktop program as WCAG2ICT does 
   Assistant and its MCP server (`Assistant`, 12.6; keys and the token encrypted), the Trados Cloud accounts
   (`TradosCloud`, 13.1; secrets and tokens encrypted).  A damaged file is
   replaced with
-  defaults.
+  defaults.  A number that isn't finite is written by name ("NaN"), so a window position not yet known doesn't fail
+  the save; on closing, a maximised window with no restored bounds keeps the last real position and size (#85).
+  Saving and deleting a Convert preset are logged with the number of presets.
 - Secrets: `Core/SecretStore.cs`, Windows DPAPI for the current user through crypt32, values prefixed `dpapi:`.  A saved
   API key or Trados Cloud secret is shown in its empty field masked (`SecretStore.Mask`: the first 3 and last 4
   characters, dots for a value under 16), drawn over the box (`UiKit.SecretBox`) and given to screen readers as its help

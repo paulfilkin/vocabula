@@ -838,10 +838,15 @@ public partial class MainWindow : Window, Updates.IUpdateHost
             return;
         }
         var bounds = WindowState == WindowState.Normal ? new Rect(Left, Top, Width, Height) : RestoreBounds;
-        _settings.WindowLeft = bounds.Left;
-        _settings.WindowTop = bounds.Top;
-        _settings.WindowWidth = bounds.Width;
-        _settings.WindowHeight = bounds.Height;
+        // A maximised window Windows has no restored size for gives empty bounds, whose numbers are infinite: the last
+        // real position and size are kept instead (#85).
+        if (!bounds.IsEmpty && double.IsFinite(bounds.Left) && double.IsFinite(bounds.Top) && double.IsFinite(bounds.Width) && double.IsFinite(bounds.Height))
+        {
+            _settings.WindowLeft = bounds.Left;
+            _settings.WindowTop = bounds.Top;
+            _settings.WindowWidth = bounds.Width;
+            _settings.WindowHeight = bounds.Height;
+        }
         _settings.WindowMaximised = WindowState == WindowState.Maximized;
         _settings.Save();
         // Before the termbases close: a request still running stops, and the conversation is saved (TDD 12).

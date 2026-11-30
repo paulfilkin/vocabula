@@ -2,6 +2,9 @@
 
 ## 0.1.4 - unreleased
 
+- Settings could stop saving for the rest of a session after vocabula was closed while maximised, or before it was
+  first closed, so choices such as Convert presets could be lost.  Settings now always save, and the window keeps its
+  last real position and size (#85).
 - Convert has format settings.  Pictures go in a folder beside a spreadsheet or TBX file, named in their fields, and
   come back into picture fields when the file is converted into a termbase, so a round trip keeps them; converting a
   termbase to a termbase, and merging, keep pictures too.  For spreadsheets: Glossary Converter's tags in the
