@@ -488,6 +488,8 @@ public sealed partial class ConvertWorkspace : ContentControl
         presets.Add(new ConvertPreset { Name = name, Choices = Choices() });
         _settings.Convert.Preset = name;
         _settings.Save();
+        // So a preset that goes missing can be traced (#85).
+        Log.Info($"Convert preset saved: {name}; {presets.Count} presets.");
         LoadPresets();
         _status(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_PresetSaved, LanguageManager.Data(name)));
     }
@@ -498,6 +500,7 @@ public sealed partial class ConvertWorkspace : ContentControl
         if (_settings.Convert.Presets.RemoveAll(p => string.Equals(p.Name, name, StringComparison.CurrentCultureIgnoreCase)) == 0) return;
         _settings.Convert.Preset = "";
         _settings.Save();
+        Log.Info($"Convert preset deleted: {name}; {_settings.Convert.Presets.Count} presets.");
         LoadPresets();
         _preset.Text = "";
     }

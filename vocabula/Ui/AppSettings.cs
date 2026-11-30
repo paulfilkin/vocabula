@@ -162,7 +162,16 @@ public sealed class AppSettings
     [JsonIgnore]
     public bool ReadOnly { get; set; }
 
-    private static readonly JsonSerializerOptions Options = new() { WriteIndented = true, AllowTrailingCommas = true };
+    /// <summary>
+    /// How settings.json is written and read.  A number that isn't finite (a position not yet known is NaN) is written as
+    /// a name, "NaN", rather than failing the whole save (#85).
+    /// </summary>
+    private static readonly JsonSerializerOptions Options = new()
+    {
+        WriteIndented = true,
+        AllowTrailingCommas = true,
+        NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals,
+    };
 
     public static AppSettings Load()
     {
