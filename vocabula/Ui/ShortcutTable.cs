@@ -126,6 +126,9 @@ public static class ShortcutTable
 
         // The Extract workspace (#16): run, review, ask the model, add.
         new("Extract.Run", "Kb_ExtractRun", ShortcutScope.Extract, S(Key.F5)),
+        new("Extract.New", "Kb_ExtractNew", ShortcutScope.Extract, S(Key.N, Ctrl)),
+        new("Extract.Open", "Kb_ExtractOpen", ShortcutScope.Extract, S(Key.O, Ctrl)),
+        new("Extract.SaveAs", "Kb_ExtractSaveAs", ShortcutScope.Extract, S(Key.S, Ctrl)),
         new("Extract.Accept", "Kb_ExtractAccept", ShortcutScope.Extract, S(Key.A, Alt)),
         new("Extract.Reject", "Kb_ExtractReject", ShortcutScope.Extract, S(Key.R, Alt)),
         new("Extract.RejectStop", "Kb_ExtractRejectStop", ShortcutScope.Extract, S(Key.R, Alt | Shift)),

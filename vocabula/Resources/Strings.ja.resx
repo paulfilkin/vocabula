@@ -5698,4 +5698,58 @@
   <data name="Ex_CardProjectedLimit" xml:space="preserve">
     <value>このペースでは合計で約 {0}: 支出上限 {1} を超えます。上限で AI モデルは停止します。</value>
   </data>
+  <data name="Exn_New" xml:space="preserve">
+    <value>新しい抽出</value>
+  </data>
+  <data name="Exn_NewName" xml:space="preserve">
+    <value>新しい抽出</value>
+  </data>
+  <data name="Exn_Open" xml:space="preserve">
+    <value>抽出を開く</value>
+  </data>
+  <data name="Exn_SaveAs" xml:space="preserve">
+    <value>抽出に名前を付けて保存…</value>
+  </data>
+  <data name="Exn_ChooseFile" xml:space="preserve">
+    <value>ファイルを選択…</value>
+  </data>
+  <data name="Exn_Filter" xml:space="preserve">
+    <value>vocabula の抽出 (*.vextract)</value>
+  </data>
+  <data name="Exn_LetGoAsk" xml:space="preserve">
+    <value>この抽出は専用のファイルに保存されていないため、候補と確認内容は失われます。続行しますか?</value>
+  </data>
+  <data name="Exn_NewDone" xml:space="preserve">
+    <value>新しい抽出を開始しました。</value>
+  </data>
+  <data name="Exn_Opened" xml:space="preserve">
+    <value>{0} を開きました: 候補 {1:N0} 件。</value>
+  </data>
+  <data name="Exn_Saved" xml:space="preserve">
+    <value>抽出を {0} として保存しました。作業中は自動で更新されます。</value>
+  </data>
+  <data name="Exn_SaveFailed" xml:space="preserve">
+    <value>抽出を {0} に保存できませんでした: {1}</value>
+  </data>
+  <data name="Exn_OpenFailed" xml:space="preserve">
+    <value>{0} を開けません。vocabula の抽出ではないか、破損しています。</value>
+  </data>
+  <data name="Exn_OpenNewer" xml:space="preserve">
+    <value>{0} は新しいバージョンの vocabula で保存されています。開くには vocabula を更新してください。</value>
+  </data>
+  <data name="Exn_Missing" xml:space="preserve">
+    <value>見つからないため、保存済みのセグメントを使います: {0}。読み直すには、もう一度追加してください。</value>
+  </data>
+  <data name="Exn_Changed" xml:space="preserve">
+    <value>抽出の保存後に変更されています: {0}。実行すると読み直し、引き続き見つかる候補の確認内容は保持されます。</value>
+  </data>
+  <data name="Kb_ExtractNew" xml:space="preserve">
+    <value>新しい抽出</value>
+  </data>
+  <data name="Kb_ExtractOpen" xml:space="preserve">
+    <value>抽出を開く</value>
+  </data>
+  <data name="Kb_ExtractSaveAs" xml:space="preserve">
+    <value>抽出に名前を付けて保存</value>
+  </data>
 </root>

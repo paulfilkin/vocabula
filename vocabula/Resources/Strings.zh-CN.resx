@@ -5698,4 +5698,58 @@
   <data name="Ex_CardProjectedLimit" xml:space="preserve">
     <value>按此速度，总计约 {0}：超出您的支出上限 {1}，AI 模型将在上限处停止。</value>
   </data>
+  <data name="Exn_New" xml:space="preserve">
+    <value>新建提取</value>
+  </data>
+  <data name="Exn_NewName" xml:space="preserve">
+    <value>新建提取</value>
+  </data>
+  <data name="Exn_Open" xml:space="preserve">
+    <value>打开提取</value>
+  </data>
+  <data name="Exn_SaveAs" xml:space="preserve">
+    <value>将提取另存为…</value>
+  </data>
+  <data name="Exn_ChooseFile" xml:space="preserve">
+    <value>选择文件…</value>
+  </data>
+  <data name="Exn_Filter" xml:space="preserve">
+    <value>vocabula 提取 (*.vextract)</value>
+  </data>
+  <data name="Exn_LetGoAsk" xml:space="preserve">
+    <value>此提取未保存到单独的文件，其候选项和您的审阅将丢失。是否继续？</value>
+  </data>
+  <data name="Exn_NewDone" xml:space="preserve">
+    <value>已开始新的提取。</value>
+  </data>
+  <data name="Exn_Opened" xml:space="preserve">
+    <value>已打开 {0}：{1:N0} 个候选项。</value>
+  </data>
+  <data name="Exn_Saved" xml:space="preserve">
+    <value>已将提取另存为 {0}；工作时会随时更新。</value>
+  </data>
+  <data name="Exn_SaveFailed" xml:space="preserve">
+    <value>无法将提取保存到 {0}：{1}</value>
+  </data>
+  <data name="Exn_OpenFailed" xml:space="preserve">
+    <value>无法打开 {0}：它不是 vocabula 提取，或已损坏。</value>
+  </data>
+  <data name="Exn_OpenNewer" xml:space="preserve">
+    <value>{0} 由更新版本的 vocabula 保存。请更新 vocabula 后再打开。</value>
+  </data>
+  <data name="Exn_Missing" xml:space="preserve">
+    <value>未找到，因此使用已保存的句段：{0}。如需重新读取，请再次添加。</value>
+  </data>
+  <data name="Exn_Changed" xml:space="preserve">
+    <value>自保存提取以来已更改：{0}。运行会重新读取，并保留对仍找到的候选项的审阅。</value>
+  </data>
+  <data name="Kb_ExtractNew" xml:space="preserve">
+    <value>新建提取</value>
+  </data>
+  <data name="Kb_ExtractOpen" xml:space="preserve">
+    <value>打开提取</value>
+  </data>
+  <data name="Kb_ExtractSaveAs" xml:space="preserve">
+    <value>将提取另存为</value>
+  </data>
 </root>

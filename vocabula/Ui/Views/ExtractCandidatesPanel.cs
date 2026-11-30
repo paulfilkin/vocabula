@@ -364,8 +364,11 @@ public sealed class ExtractCandidatesPanel : ContentControl
             LanguageManager.Data(string.Join(", ", words)), gone));
     }
 
-    private void RefreshCount() =>
+    private void RefreshCount()
+    {
+        _workspace.Changed();
         _info.Text = string.Format(CultureInfo.CurrentCulture, Strings.Ex_Count, _list.Items.Count, Session.Rows.Count, Session.Rows.Count(r => r.State == ReviewState.Accepted));
+    }
 
     private CandidateRowView? EditingRow() => _list.Items.OfType<CandidateRowView>().FirstOrDefault(v => v.IsEditing);
 

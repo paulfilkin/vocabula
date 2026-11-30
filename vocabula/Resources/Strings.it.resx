@@ -5698,4 +5698,58 @@ Procedere?</value>
   <data name="Ex_CardProjectedLimit" xml:space="preserve">
     <value>A questo ritmo, circa {0} in tutto: oltre il limite di spesa di {1}, dove il modello di IA si ferma.</value>
   </data>
+  <data name="Exn_New" xml:space="preserve">
+    <value>Nuova estrazione</value>
+  </data>
+  <data name="Exn_NewName" xml:space="preserve">
+    <value>Nuova estrazione</value>
+  </data>
+  <data name="Exn_Open" xml:space="preserve">
+    <value>Apri un'estrazione</value>
+  </data>
+  <data name="Exn_SaveAs" xml:space="preserve">
+    <value>Salva l'estrazione come…</value>
+  </data>
+  <data name="Exn_ChooseFile" xml:space="preserve">
+    <value>Scegli un file…</value>
+  </data>
+  <data name="Exn_Filter" xml:space="preserve">
+    <value>Estrazioni di vocabula (*.vextract)</value>
+  </data>
+  <data name="Exn_LetGoAsk" xml:space="preserve">
+    <value>Questa estrazione non è salvata in un file proprio: i candidati e la revisione andranno persi. Continuare?</value>
+  </data>
+  <data name="Exn_NewDone" xml:space="preserve">
+    <value>Nuova estrazione avviata.</value>
+  </data>
+  <data name="Exn_Opened" xml:space="preserve">
+    <value>{0} aperta: {1:N0} candidati.</value>
+  </data>
+  <data name="Exn_Saved" xml:space="preserve">
+    <value>Estrazione salvata come {0}; viene tenuta aggiornata mentre lavori.</value>
+  </data>
+  <data name="Exn_SaveFailed" xml:space="preserve">
+    <value>Impossibile salvare l'estrazione in {0}: {1}</value>
+  </data>
+  <data name="Exn_OpenFailed" xml:space="preserve">
+    <value>Impossibile aprire {0}: non è un'estrazione di vocabula oppure è danneggiata.</value>
+  </data>
+  <data name="Exn_OpenNewer" xml:space="preserve">
+    <value>{0} è stata salvata da una versione più recente di vocabula. Aggiorna vocabula per aprirla.</value>
+  </data>
+  <data name="Exn_Missing" xml:space="preserve">
+    <value>Non trovata, quindi i segmenti sono quelli salvati: {0}. Aggiungila di nuovo per rileggerla.</value>
+  </data>
+  <data name="Exn_Changed" xml:space="preserve">
+    <value>Modificato da quando l'estrazione è stata salvata: {0}. Esegui lo rilegge e mantiene la revisione dei candidati ancora trovati.</value>
+  </data>
+  <data name="Kb_ExtractNew" xml:space="preserve">
+    <value>Nuova estrazione</value>
+  </data>
+  <data name="Kb_ExtractOpen" xml:space="preserve">
+    <value>Apri un'estrazione</value>
+  </data>
+  <data name="Kb_ExtractSaveAs" xml:space="preserve">
+    <value>Salva l'estrazione come</value>
+  </data>
 </root>

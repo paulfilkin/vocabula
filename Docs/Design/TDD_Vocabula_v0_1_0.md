@@ -545,7 +545,7 @@ message box (6.4) follows the zoom like the other windows.
 Three folding panels (4.1) under the layout key `Extract`, like the Termbases workspace's; Menu › Panels lists them
 while the workspace is on show, F6 moves through them, and F1 opens the `extract` help page.  One
 `ExtractionSession` (no WPF, so the tests drive it) holds the sources, languages, termbase, the last run's rows and
-the model with its cost; results last until the next run or until vocabula closes.
+the model with its cost; results are kept in an extraction file (#49, below).
 
 - **Sources** (`ExtractSourcesPanel`, #29): three numbered steps (`Expander`s with a number badge), each open or
   folded as left (`ExtractOptions.SourcesOpen`, `LanguagesOpen`, `OptionsOpen`; Options folded at first), and folded
@@ -555,6 +555,19 @@ the model with its cost; results last until the next run or until vocabula close
   with no source language, or no termbase unless None was chosen here.  Below the steps, outside the scrolling, a
   footer with the estimate, Run, the progress, the cost and a Trados Cloud download's progress when the Assistant
   started it; each line is collapsed while empty.
+- **The extraction** (#49), above the steps: its name (the file's, or New extraction, the path as a tooltip) with New
+  (Ctrl+N), Open (Ctrl+O: a menu of the eight extractions opened or saved last, `ExtractOptions.Recent`, then Choose a
+  file…; the file dialog straight away without any) and Save as (Ctrl+S); the three are Extract's shortcuts.  New and
+  Open ask first when the extraction isn't in a file of its own and has candidates (`Exn_LetGoAsk`).  Below, in the
+  warning colour, the sources opening didn't find (their saved segments stay; a Trados Cloud project is always added
+  again) and those changed since the save.  `ExtractWorkspace.Changed` starts a two-second timer at each change (a
+  run's end, a review change through `RefreshCount`, the list rebuilt, the estimate after a source or language
+  change); when it fires, `SaveNow` writes the extraction to its file, or to `ExtractionProject.AutosavePath`
+  (`%LocalAppData%\Vocabula\Extract\autosave.vextract`), off the interface thread, a failure logged and said once in
+  the status bar, and `ExtractOptions.Current` names the file (empty for the autosave).  The first time the workspace
+  is shown, that file or the autosave is opened (`RestoreOnce`); not with `AppSettings.ReadOnly` (check pictures).
+  An opened extraction's languages stay in the lists while it has candidates, though its sources are missing.
+  `--extract-open <file>` opens one for check pictures.
 - **1 Sources**: the sources chosen, each with its kind (Studio project, Studio package, SDLXLIFF, TMX, document,
   Trados Cloud project) and languages and a remove button
   (`ExtractionSource.Open`: a TMX's languages are both its source and target choices; a document has none), and
@@ -1353,6 +1366,23 @@ The format is in `Docs/Research/TTB_Format_Findings.md` 8.8.
 - Models are catalogue objects, so they go to `.sdltb` and back with the catalogue.
 
 ### 9.14 Sources for term extraction (`Extraction/`, #16)
+
+Saved extractions (#49): `ExtractionFile.Write(segments, candidates, pairings)` and `Read` keep the segments (document,
+location, source, target, status, lock), each candidate (key, shown form, words, forms with counts, occurrences, segments,
+documents, C-value, methods, base form, draft definition) and its pairing (the segments that count, the fewest a
+variant needs, each suggestion with its forms, shared and target segments, Dice, methods, base form and the segments it
+is taken in) as JSON, rebuilt exactly (`CandidatePairing.Recount` gives preferred, variants and unmatched).  Known terms
+and the termbase's translations are not kept: they are compared again on opening.  `Stamp` is a file's size and last
+change.  The application's `ExtractionProject` (`vocabula/Ai/Extraction/`, no WPF) keeps around it `.vextract`: vocabula's
+own JSON with `vocabula: extraction` and a version (a later one is refused as `ProjectError.Newer`, anything else that
+can't be read as `Unreadable`), the languages, the termbase's path as opened (an `.sdltb`, not its copy), each
+source's path, kind, name and stamp, every row (the list's, then the merged ones) with its number, state, edits and
+the rows merged into it, how many are the list's, what the AI model used and cost in all (`SpentInAll`, carried across
+the models of several runs), and the library's part.  Written through `.part` and moved.  `Open` replaces the session
+(`Clear`, then `Restore`): the sources it can open (a Trados Cloud project and a missing file are reported), the
+segments counted as read for these sources and languages, the rows and the cost; sources whose stamp differs are
+reported and read again by the next run.  A run carries the review over by candidate key: the state and edits of
+each reviewed row go to the candidate with the same key.  Tests (`ExtractionProjectTests`).
 
 The plan is on #16; the research is in `Docs/Research/Term_Extraction_Research.md`.  The readers are read-only and
 give `SourceSegment`s one at a time: document, location (a number, a cell such as `Sheet1!B4`, or slide and paragraph

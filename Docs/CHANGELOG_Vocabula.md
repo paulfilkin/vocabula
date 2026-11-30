@@ -13,6 +13,11 @@
 - Term extraction asks reasoning models, such as OpenAI's gpt-5, to keep their reasoning low, which is billed as
   output and made runs cost more and take longer than estimated.  While a run goes on, the progress card says when,
   at the rate so far, it will cost well over the estimate or more than the spending limit (#48).
+- An extraction is kept as you work and opened again when vocabula starts, with its sources, candidates, the AI
+  model's results and your review, so a long job can be left and picked up later.  New, Open and Save as in the
+  Sources panel start one afresh, open one from the recent ones or a file, and save it to a .vextract file of its own.
+  Sources missing or changed since the save are said; Run reads changed ones again, and accepts, rejects and edits
+  stay with the candidates found again (#49).
 - Update from file… compares a changed file with a termbase, typically a spreadsheet exported from it and edited, and
   lists the differences entry by entry: changed, new, only in the termbase, and matching more than one entry, each
   change shown term by term and field by field.  Only the ticked changes are written, entries only in the termbase

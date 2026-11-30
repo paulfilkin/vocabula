@@ -37,8 +37,11 @@ public sealed class TermCandidate
         Documents = documents;
     }
 
-    /// <summary>The candidate's words folded and stemmed: forms with the same key are one candidate.</summary>
-    internal string Key { get; }
+    /// <summary>
+    /// The candidate's words folded and stemmed: forms with the same key are one candidate, so a review can follow a
+    /// candidate from one run to the next (#49).
+    /// </summary>
+    public string Key { get; }
 
     public string Text { get; }
 
@@ -63,13 +66,13 @@ public sealed class TermCandidate
     public ListedTerm? Known { get; internal set; }
 
     /// <summary>The dictionary form for the termbase, from the model and checked to be one of <see cref="Forms"/>; or null.</summary>
-    public string? BaseForm { get; private set; }
+    public string? BaseForm { get; internal set; }
 
     /// <summary>What goes into the termbase: the base form, or without one the most frequent form.</summary>
     public string Entry => BaseForm ?? Text;
 
     /// <summary>A definition the model drafted on request, or null.</summary>
-    public DraftDefinition? Definition { get; private set; }
+    public DraftDefinition? Definition { get; internal set; }
 
     /// <summary>Takes a base form the model gave if it is one of the forms in the text (ignoring case); returns whether it was.</summary>
     public bool UseBaseForm(string form)

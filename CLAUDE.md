@@ -102,8 +102,8 @@ Command line: `--workspace <Termbases|Convert|Extract|Cloud>`, `--theme <light|d
 `--entry-view terms|termfields|full` and `--entry-fields above|below|beside|off` its entry's layout.
 `--export-help <folder>` writes the help pages as HTML and exits.  `--definition new|multilingual|edit` opens the New termbase window or the chosen termbase's definition, `--batch change|pattern|delete` the Batch window with an example sentence, `--duplicates groups|merge` the Duplicates window, `--filter edit|list` the Filter window or a filter chosen in the Terms panel, `--input-model edit|new` the Input model window or a new entry started from an example model, `--import <file>` the Import window with that file compared, `--update <file>` the Update from file window with that file compared and `--export [xml|excel|csv|txt]` the Export window, and `--extract <file>` (with `--source <code>` and
 `--extract-select <term>`) the Extract workspace with that source run by statistics, `--extract-add studio|cloud|files`
-its Add sources window on that tab, and `--extract-stop-words` (with `--extract`) its Stop words window, for check
-pictures and reports.  `--zoom 200` zooms for one run (not saved).  `--high-contrast` uses the high-contrast palette for one run.
+its Add sources window on that tab, `--extract-stop-words` (with `--extract`) its Stop words window, and
+`--extract-open <file>` the Extract workspace with that extraction opened, for check pictures and reports.  `--zoom 200` zooms for one run (not saved).  `--high-contrast` uses the high-contrast palette for one run.
 `--mcp-relay` relays MCP between standard input and output and the running vocabula's server, with no window (for Claude Desktop; TDD 12).  `--a11y-report <file>` runs like `--screenshot` and writes the accessibility report instead (TDD 6.4).  `--screenshot <png>` opens the window behind the others, draws, saves its picture and exits without reading or
 writing settings or the log; `--size 1280x800` and `--scale 2` go with it.  Pictures go in `vocabula/shots/`
 (untracked).

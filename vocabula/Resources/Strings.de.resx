@@ -5698,4 +5698,58 @@ Fortfahren?</value>
   <data name="Ex_CardProjectedLimit" xml:space="preserve">
     <value>Bei diesem Verbrauch insgesamt etwa {0}: über Ihrem Ausgabenlimit von {1}, bei dem das KI-Modell anhält.</value>
   </data>
+  <data name="Exn_New" xml:space="preserve">
+    <value>Neue Extraktion</value>
+  </data>
+  <data name="Exn_NewName" xml:space="preserve">
+    <value>Neue Extraktion</value>
+  </data>
+  <data name="Exn_Open" xml:space="preserve">
+    <value>Extraktion öffnen</value>
+  </data>
+  <data name="Exn_SaveAs" xml:space="preserve">
+    <value>Extraktion speichern unter…</value>
+  </data>
+  <data name="Exn_ChooseFile" xml:space="preserve">
+    <value>Datei wählen…</value>
+  </data>
+  <data name="Exn_Filter" xml:space="preserve">
+    <value>vocabula-Extraktionen (*.vextract)</value>
+  </data>
+  <data name="Exn_LetGoAsk" xml:space="preserve">
+    <value>Diese Extraktion ist nicht in einer eigenen Datei gespeichert; ihre Kandidaten und Ihre Prüfung gehen verloren. Fortfahren?</value>
+  </data>
+  <data name="Exn_NewDone" xml:space="preserve">
+    <value>Neue Extraktion begonnen.</value>
+  </data>
+  <data name="Exn_Opened" xml:space="preserve">
+    <value>{0} geöffnet: {1:N0} Kandidaten.</value>
+  </data>
+  <data name="Exn_Saved" xml:space="preserve">
+    <value>Extraktion als {0} gespeichert; sie wird beim Arbeiten aktuell gehalten.</value>
+  </data>
+  <data name="Exn_SaveFailed" xml:space="preserve">
+    <value>Die Extraktion konnte nicht in {0} gespeichert werden: {1}</value>
+  </data>
+  <data name="Exn_OpenFailed" xml:space="preserve">
+    <value>{0} kann nicht geöffnet werden: Es ist keine vocabula-Extraktion oder ist beschädigt.</value>
+  </data>
+  <data name="Exn_OpenNewer" xml:space="preserve">
+    <value>{0} wurde von einer neueren vocabula-Version gespeichert. Aktualisieren Sie vocabula, um sie zu öffnen.</value>
+  </data>
+  <data name="Exn_Missing" xml:space="preserve">
+    <value>Nicht gefunden, daher gelten die gespeicherten Segmente: {0}. Fügen Sie die Quelle erneut hinzu, um sie neu zu lesen.</value>
+  </data>
+  <data name="Exn_Changed" xml:space="preserve">
+    <value>Seit dem Speichern der Extraktion geändert: {0}. Ausführen liest sie neu und behält Ihre Prüfung der weiterhin gefundenen Kandidaten.</value>
+  </data>
+  <data name="Kb_ExtractNew" xml:space="preserve">
+    <value>Neue Extraktion</value>
+  </data>
+  <data name="Kb_ExtractOpen" xml:space="preserve">
+    <value>Extraktion öffnen</value>
+  </data>
+  <data name="Kb_ExtractSaveAs" xml:space="preserve">
+    <value>Extraktion speichern unter</value>
+  </data>
 </root>

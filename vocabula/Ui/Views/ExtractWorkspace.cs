@@ -1,6 +1,10 @@
 using System.Globalization;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Threading;
+using Vocabula.Core;
 using Vocabula.Ai;
 using Vocabula.Ai.Extraction;
 using Vocabula.Resources;
@@ -19,6 +23,11 @@ public sealed class ExtractWorkspace : ContentControl
     private readonly FoldPanel _sourcesPanel, _candidatesPanel, _contextPanel;
     private readonly Action<string> _status;
     private CancellationTokenSource? _cancel;
+    private readonly OpenTermbases _termbases;
+    // Saving as the person works (#49): a change starts the timer again, and the extraction is written when it fires.
+    private readonly DispatcherTimer _saveTimer = new() { Interval = TimeSpan.FromSeconds(2) };
+    private bool _restored;
+    private bool _saveWarned;
 
     /// <param name="openSettings">Opens Settings on a page ("Assistant", "TradosCloud").</param>
     public ExtractWorkspace(OpenTermbases termbases, AppSettings settings, Action<string> status, Action<string> openSettings,
@@ -26,6 +35,7 @@ public sealed class ExtractWorkspace : ContentControl
     {
         Focusable = false;
         _status = status;
+        _termbases = termbases;
         Settings = settings;
         Session = new ExtractionSession(settings.Assistant, settings.Extract);
         Sources = new ExtractSourcesPanel(this, termbases, openSettings);
@@ -38,11 +48,16 @@ public sealed class ExtractWorkspace : ContentControl
         Layout = new FoldLayout(settings, "Extract") { Margin = new Thickness(12) };
         Layout.SetPanels(_sourcesPanel, _candidatesPanel, _contextPanel);
         Content = Layout;
+        _saveTimer.Tick += async (_, _) => await SaveNow();
+        IsVisibleChanged += async (_, _) => { if (IsVisible) await RestoreOnce(); };
 
         // The workspace's shortcuts, from the table (TDD 4.4), after the focused control has had the key.
         KeyDown += (_, e) => Shortcuts.Run(e,
         [
             ("Extract.Run", () => Sources.RunOrStop()),
+            ("Extract.New", () => NewExtraction()),
+            ("Extract.Open", async () => await ChooseExtraction()),
+            ("Extract.SaveAs", async () => await SaveAs()),
             ("Extract.Accept", () => Candidates.SetState(ReviewState.Accepted)),
             ("Extract.Reject", () => Candidates.SetState(ReviewState.Rejected)),
             ("Extract.RejectStop", () => Candidates.RejectAsStopWords()),
@@ -89,6 +104,191 @@ public sealed class ExtractWorkspace : ContentControl
     public event Action<string?>? StageChanged;
 
     public void SetStatus(string text) => _status(text);
+
+    // ---- The extraction kept in a file (#49) ----
+
+    /// <summary>The extraction changed: it is written a moment after the changes stop.  Not while vocabula only takes pictures.</summary>
+    public void Changed()
+    {
+        if (Settings.ReadOnly || !_restored) return;
+        _saveTimer.Stop();
+        _saveTimer.Start();
+    }
+
+    /// <summary>Writes the extraction to its file, or to the autosave; a failure is logged and said once.</summary>
+    public async Task SaveNow()
+    {
+        _saveTimer.Stop();
+        if (Settings.ReadOnly || IsBusy) return;
+        var json = ExtractionProject.ToJson(Session, Sources.ChosenTermbase?.Path);
+        var path = Session.FilePath ?? ExtractionProject.AutosavePath;
+        try
+        {
+            await Task.Run(() => ExtractionProject.Write(json, path));
+            _saveWarned = false;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Log.Warn($"Could not save the extraction to {path}: {ex.Message}");
+            if (_saveWarned) return;
+            _saveWarned = true;
+            SetStatus(string.Format(CultureInfo.CurrentCulture, Strings.Exn_SaveFailed, LanguageManager.Data(Path.GetFileName(path)), LanguageManager.Data(ex.Message)));
+        }
+        if (Settings.Extract.Current != (Session.FilePath ?? ""))
+        {
+            Settings.Extract.Current = Session.FilePath ?? "";
+            Settings.Save();
+        }
+    }
+
+    /// <summary>Whether the person agrees to lose an extraction not saved to a file of its own that has candidates.</summary>
+    private bool LetGo()
+    {
+        if (Session.FilePath is not null || Session.Rows.Count == 0) return true;
+        return MessageDialog.Show(Window.GetWindow(this), Strings.Exn_LetGoAsk, Strings.Ws_Extract,
+            MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;
+    }
+
+    /// <summary>New extraction (Ctrl+N): no sources, candidates or file; asks first when unsaved candidates would go.</summary>
+    public void NewExtraction()
+    {
+        if (IsBusy || !LetGo()) return;
+        _ = SaveNow();
+        Session.Clear();
+        Progress.Reset();
+        Sources.FromSession();
+        Sources.ShowProject();
+        Sources.ShowProgress();
+        Refresh();
+        SetStatus(Strings.Exn_NewDone);
+        Changed();
+    }
+
+    /// <summary>Open (Ctrl+O): the recent extractions as a menu, then Choose a file…; the file dialog straight away without any.</summary>
+    public async Task ChooseExtraction(UIElement? from = null)
+    {
+        if (IsBusy) return;
+        var recent = Settings.Extract.Recent.Where(File.Exists).Take(8).ToList();
+        if (recent.Count == 0 || from is null)
+        {
+            await OpenWithDialog();
+            return;
+        }
+        var menu = new ContextMenu { PlacementTarget = from, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+        foreach (var path in recent)
+        {
+            var item = new MenuItem { Header = LanguageManager.Data(Path.GetFileNameWithoutExtension(path)), ToolTip = new TextBlock { Text = path }.LeftToRight() };
+            item.Click += async (_, _) => await OpenExtraction(path);
+            menu.Items.Add(item);
+        }
+        menu.Items.Add(new Separator());
+        var choose = new MenuItem { Header = Strings.Exn_ChooseFile };
+        choose.Click += async (_, _) => await OpenWithDialog();
+        menu.Items.Add(choose);
+        menu.IsOpen = true;
+    }
+
+    private async Task OpenWithDialog()
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog { Filter = Strings.Exn_Filter + "|*" + ExtractionProject.Extension, CheckFileExists = true };
+        if (dialog.ShowDialog(Window.GetWindow(this)) == true) await OpenExtraction(dialog.FileName);
+    }
+
+    /// <summary>
+    /// Opens an extraction file: its sources, languages, candidates and review, and its termbase (opened if it isn't);
+    /// sources it can't find or that changed are said in the Sources panel.  <paramref name="quiet"/> at start-up.
+    /// </summary>
+    public async Task<bool> OpenExtraction(string path, bool quiet = false)
+    {
+        if (IsBusy || (!quiet && !LetGo())) return false;
+        if (!quiet) await SaveNow();
+        ProjectOpened opened;
+        try
+        {
+            Mouse.OverrideCursor = Cursors.Wait;
+            opened = ExtractionProject.Open(Session, path);
+        }
+        catch (Exception ex) when (ex is ProjectException or IOException or UnauthorizedAccessException)
+        {
+            Log.Warn($"Could not open the extraction {path}: {ex.Message}");
+            if (!quiet)
+                MessageDialog.Show(Window.GetWindow(this), string.Format(CultureInfo.CurrentCulture,
+                    ex is ProjectException { Error: ProjectError.Newer } ? Strings.Exn_OpenNewer : Strings.Exn_OpenFailed,
+                    LanguageManager.Data(Path.GetFileName(path))), Strings.Ws_Extract, MessageBoxButton.OK, MessageBoxImage.Warning, MessageBoxResult.OK);
+            return false;
+        }
+        finally
+        {
+            Mouse.OverrideCursor = null;
+        }
+        // The termbase it used: the open one, or opened now when its file is there.
+        if (opened.TermbasePath is { } termbasePath)
+        {
+            var open = _termbases.Items.FirstOrDefault(t => string.Equals(t.Path, termbasePath, StringComparison.OrdinalIgnoreCase));
+            if (open is null && File.Exists(termbasePath))
+            {
+                try { open = await _termbases.OpenAsync(termbasePath); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or Terminology.Storage.TermbaseException)
+                {
+                    Log.Warn($"Could not open the extraction's termbase {termbasePath}: {ex.Message}");
+                }
+            }
+            Session.Termbase = open?.Termbase;
+            Session.Recompare();
+        }
+        Progress.Reset();
+        Sources.FromSession();
+        Sources.ShowProject(opened.Missing, opened.Changed);
+        Sources.ShowProgress();
+        Refresh();
+        if (Session.FilePath is { } file) Remember(file);
+        if (!quiet)
+            SetStatus(string.Format(CultureInfo.CurrentCulture, Strings.Exn_Opened, LanguageManager.Data(Path.GetFileNameWithoutExtension(path)), Session.Rows.Count));
+        return true;
+    }
+
+    /// <summary>Save as… (Ctrl+S): the extraction to a file of its own, kept up to date from then on.</summary>
+    public async Task SaveAs()
+    {
+        if (IsBusy) return;
+        var name = Session.FilePath is { } current ? Path.GetFileName(current)
+            : (Session.Sources.FirstOrDefault()?.Name is { } first ? Path.GetFileNameWithoutExtension(first) : Strings.Exn_NewName) + ExtractionProject.Extension;
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            Filter = Strings.Exn_Filter + "|*" + ExtractionProject.Extension,
+            FileName = name,
+            DefaultExt = ExtractionProject.Extension,
+            AddExtension = true,
+        };
+        if (Session.FilePath is { } now) dialog.InitialDirectory = Path.GetDirectoryName(now);
+        if (dialog.ShowDialog(Window.GetWindow(this)) != true) return;
+        Session.FilePath = dialog.FileName;
+        await SaveNow();
+        Remember(dialog.FileName);
+        Sources.ShowProject();
+        SetStatus(string.Format(CultureInfo.CurrentCulture, Strings.Exn_Saved, LanguageManager.Data(Path.GetFileName(dialog.FileName))));
+    }
+
+    private void Remember(string path)
+    {
+        var recent = Settings.Extract.Recent;
+        recent.RemoveAll(p => string.Equals(p, path, StringComparison.OrdinalIgnoreCase));
+        recent.Insert(0, path);
+        if (recent.Count > 8) recent.RemoveRange(8, recent.Count - 8);
+        Settings.Save();
+    }
+
+    /// <summary>The first time the workspace is shown: the extraction left open last time, or the autosave (#49).</summary>
+    private async Task RestoreOnce()
+    {
+        if (_restored) return;
+        _restored = true;
+        if (Settings.ReadOnly) return;
+        var current = Settings.Extract.Current;
+        var path = current.Length > 0 && File.Exists(current) ? current : ExtractionProject.AutosavePath;
+        if (File.Exists(path) && Session.Rows.Count == 0 && Session.Sources.Count == 0) await OpenExtraction(path, quiet: true);
+        Sources.ShowProject();
+    }
 
     /// <summary>--extract-stop-words: the Stop words window on the source language, for check pictures (#47).</summary>
     internal Window StopWordsWindowForCheck() => new ExtractStopWordsWindow(Session, Session.SourceCulture) { Owner = UiKit.OwnerOf(this) };
@@ -137,6 +337,7 @@ public sealed class ExtractWorkspace : ContentControl
     {
         Candidates.Rebuild();
         Context.Show(Candidates.Current);
+        Changed();
     }
 
     /// <summary>
