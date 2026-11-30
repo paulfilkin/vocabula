@@ -74,6 +74,7 @@ public static class Shortcuts
         ShortcutScope.TermsList => Strings.Kb_ScopeTermsList,
         ShortcutScope.Editor => Strings.Kb_ScopeEditor,
         ShortcutScope.Extract => Strings.Kb_ScopeExtract,
+        ShortcutScope.Convert => Strings.Kb_ScopeConvert,
         _ => Strings.Kb_ScopeHelp,
     };
 

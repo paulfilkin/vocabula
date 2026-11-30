@@ -5785,4 +5785,154 @@
   <data name="TbErr_ImportWrongFormat" xml:space="preserve">
     <value>{0} ليس ملف {1}.</value>
   </data>
+  <data name="Cnv_Files" xml:space="preserve">
+    <value>الملفات</value>
+  </data>
+  <data name="Cnv_Output" xml:space="preserve">
+    <value>المخرجات</value>
+  </data>
+  <data name="Cnv_Log" xml:space="preserve">
+    <value>السجل</value>
+  </data>
+  <data name="Cnv_AddFiles" xml:space="preserve">
+    <value>إضافة ملفات…</value>
+  </data>
+  <data name="Cnv_AddFolder" xml:space="preserve">
+    <value>إضافة مجلد…</value>
+  </data>
+  <data name="Cnv_Remove" xml:space="preserve">
+    <value>إزالة</value>
+  </data>
+  <data name="Cnv_Clear" xml:space="preserve">
+    <value>مسح القائمة</value>
+  </data>
+  <data name="Cnv_DropHint" xml:space="preserve">
+    <value>أفلت المسارد أو قواعد المصطلحات أو المجلدات هنا، أو أضفها بالأزرار أعلاه.</value>
+  </data>
+  <data name="Cnv_FileCount" xml:space="preserve">
+    <value>{0:N0} ملف</value>
+  </data>
+  <data name="Cnv_FileFilter" xml:space="preserve">
+    <value>المسارد وقواعد المصطلحات (*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx)|*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx|كل الملفات (*.*)|*.*</value>
+  </data>
+  <data name="Cnv_Preset" xml:space="preserve">
+    <value>الإعداد المسبق</value>
+  </data>
+  <data name="Cnv_PresetHint" xml:space="preserve">
+    <value>اختر إعدادًا لاستخدام خياراته، أو اكتب اسمًا واختر حفظ للاحتفاظ بالخيارات أدناه.</value>
+  </data>
+  <data name="Cnv_SavePreset" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Cnv_DeletePreset" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Cnv_PresetSaved" xml:space="preserve">
+    <value>حُفظ الإعداد المسبق {0}.</value>
+  </data>
+  <data name="Cnv_Format" xml:space="preserve">
+    <value>التحويل إلى</value>
+  </data>
+  <data name="Cnv_FormatTtb" xml:space="preserve">
+    <value>قاعدة مصطلحات ‏(*.ttb)</value>
+  </data>
+  <data name="Cnv_FormatSdltb" xml:space="preserve">
+    <value>قاعدة مصطلحات MultiTerm ‏(*.sdltb)</value>
+  </data>
+  <data name="Cnv_Where" xml:space="preserve">
+    <value>حفظ الملفات</value>
+  </data>
+  <data name="Cnv_Beside" xml:space="preserve">
+    <value>بجوار كل ملف</value>
+  </data>
+  <data name="Cnv_InFolder" xml:space="preserve">
+    <value>في هذا المجلد</value>
+  </data>
+  <data name="Cnv_ChooseFolder" xml:space="preserve">
+    <value>اختر مجلدًا للملفات المحوّلة</value>
+  </data>
+  <data name="Cnv_Existing" xml:space="preserve">
+    <value>عند وجود الملف مسبقًا</value>
+  </data>
+  <data name="Cnv_Number" xml:space="preserve">
+    <value>إعطاء الملف الجديد رقمًا</value>
+  </data>
+  <data name="Cnv_Replace" xml:space="preserve">
+    <value>استبداله</value>
+  </data>
+  <data name="Cnv_Skip" xml:space="preserve">
+    <value>تركه والتخطي</value>
+  </data>
+  <data name="Cnv_Bilingual" xml:space="preserve">
+    <value>مخرجات ثنائية اللغة: لغتان في كل ملف</value>
+  </data>
+  <data name="Cnv_Source" xml:space="preserve">
+    <value>اللغة المصدر</value>
+  </data>
+  <data name="Cnv_Target" xml:space="preserve">
+    <value>اللغة الهدف</value>
+  </data>
+  <data name="Cnv_LanguageHint" xml:space="preserve">
+    <value>رمز أو اسم، مثل en-GB أو الإنجليزية. إذا تُركت اللغة المصدر فارغة فهي أول لغة في كل ملف، وإذا تُركت اللغة الهدف فارغة يُنشأ ملف لكل لغة أخرى.</value>
+  </data>
+  <data name="Cnv_Properties" xml:space="preserve">
+    <value>خصائص قاعدة المصطلحات</value>
+  </data>
+  <data name="Cnv_PropertiesHint" xml:space="preserve">
+    <value>لقاعدة مصطلحات أو ملف تعريف. يُبقي الحقل الفارغ قيمة كل ملف.</value>
+  </data>
+  <data name="Cnv_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Cnv_Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="Cnv_Copyright" xml:space="preserve">
+    <value>حقوق النشر</value>
+  </data>
+  <data name="Cnv_Convert" xml:space="preserve">
+    <value>تحويل</value>
+  </data>
+  <data name="Cnv_Converting" xml:space="preserve">
+    <value>جارٍ تحويل {0} ‏({1:N0} من {2:N0})…</value>
+  </data>
+  <data name="Cnv_NoFiles" xml:space="preserve">
+    <value>أضف ملفات للتحويل أولاً.</value>
+  </data>
+  <data name="Cnv_LogStart" xml:space="preserve">
+    <value>{0}: تحويل {1:N0} ملف إلى {2}.</value>
+  </data>
+  <data name="Cnv_LogFile" xml:space="preserve">
+    <value>{0}: قُرئ {1:N0} إدخالًا، واستُبعد {2:N0}، وفشل {3:N0}، وكُتب {4:N0} في {5}.</value>
+  </data>
+  <data name="Cnv_LogSkipped" xml:space="preserve">
+    <value>{0}: {1} موجود مسبقًا وتُرك كما هو.</value>
+  </data>
+  <data name="Cnv_LogError" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Cnv_LogStopped" xml:space="preserve">
+    <value>توقف.</value>
+  </data>
+  <data name="Cnv_LogEnd" xml:space="preserve">
+    <value>انتهى: حُوّل {0:N0} ملف، و{1:N0} بها أخطاء. حُفظ السجل باسم {2}.</value>
+  </data>
+  <data name="Cnv_Done" xml:space="preserve">
+    <value>حُوّل {0:N0} ملف، و{1:N0} بها أخطاء.</value>
+  </data>
+  <data name="Kb_ScopeConvert" xml:space="preserve">
+    <value>مساحة عمل التحويل</value>
+  </data>
+  <data name="Kb_ConvertRun" xml:space="preserve">
+    <value>تحويل أو إيقاف</value>
+  </data>
+  <data name="Kb_ConvertAdd" xml:space="preserve">
+    <value>إضافة ملفات للتحويل</value>
+  </data>
+  <data name="TbErr_ImportNoLanguageColumns" xml:space="preserve">
+    <value>لا يحتوي {0} على عمود مصطلحات بلغة ما.</value>
+  </data>
+  <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
+    <value>لا يحتوي {0} على اللغة {1}.</value>
+  </data>
 </root>

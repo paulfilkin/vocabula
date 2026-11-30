@@ -669,6 +669,29 @@ the model with its cost; results are kept in an extraction file (#49, below).
 - Tests (`ExtractionSessionTests`): sources and languages, reading once, a run by statistics with known terms and a
   translation differing from the termbase, merging and the entries with their fields, rough estimates.
 
+### 4.6 The Convert workspace (`Ui/Views/ConvertWorkspace.cs`, `ConvertSettings.cs`, #19)
+
+Three folding panels (4.1) under the layout key `Convert`; F1 opens the `convert` help page.  The conversion is the
+library's `Converter` (9.19), one file at a time on a background thread.
+
+- **Files**: a list (name, folder below it) of the files dropped anywhere on the workspace or added with Add files…
+  (Ctrl+O, the modern file dialog, several at once) and Add folder… (`OpenFolderDialog`, several); a folder adds the
+  files in it and its subfolders `Converter.CanRead` takes, each once.  Remove and Clear the list; the count, or a hint
+  when empty, below.
+- **Output**: Preset, an editable list of `ConvertSettings.Presets` by name (choosing one loads its choices; Save keeps
+  the choices under the name typed, replacing one of that name; Delete removes it); Convert to (the fourteen
+  `ConvertFormat`s, .ttb and .sdltb first, labelled as in the Export window); Save the files beside each file or in a
+  folder (typed or Choose…, `OpenFolderDialog`); When a file is already there (number, the default; replace; skip);
+  Bilingual output with source and target (code or name; UTX ticks and locks it); Termbase properties (name,
+  description, copyright) for .ttb, .sdltb and MultiTerm XML.  Every change is kept in `AppSettings.Convert.Current`.
+  Below, outside the scrolling: Convert (F5; Stop while it runs), a bar, and a polite live line with the file under
+  way and then the totals, also in the status bar.  Shortcuts are in the `Convert` scope, which overlaps only Window.
+- **Log**: a read-only text box: a line to start (date, files, format), a line per file (entries read, left out, failed
+  and written, and the outputs; or its error, worded by `LibraryText`; or the outputs skipped), Stopped, and the
+  totals.  Saved as `vocabula convert yyyy-MM-dd HHmmss.log` (UTF-8 with a byte order mark) in the output folder or
+  beside the first file.
+- `--convert <file>` (again for more files) converts them with the choices as they are, for check pictures.
+
 ## 5. Theme
 
 `ThemeManager` puts three dictionaries into the application's resources: the Fluent theme (Light, Dark or HC), the
@@ -1693,6 +1716,36 @@ first line starts `#UTX` is UTX).  A file that isn't the format its name says is
   (root and type, namespace, element names, categories and their levels, picklist values, no history in Core and
   Min, terms only in Core), a DCT-style TBX v3 from elsewhere, and the formats told apart.  The official TBX schemas
   are not used (their licence is to be checked first).
+
+### 9.19 Conversion (`Exchange/Converter.cs`, #19)
+
+`Converter.Convert(input, options, work)` converts one file through a termbase, so every format vocabula reads goes to
+every format it writes by the same readers and writers as import and export:
+
+- **Reading**: a `.ttb` is copied into the work folder (with its write-ahead log) and opened, so the input is never
+  touched; an `.sdltb` is imported there through the Jet helper (`ImportSdltb`); a spreadsheet is read with its
+  columns as `Spreadsheet.Guess` recognises them against an empty definition (no language column is
+  `ImportNoLanguageColumns`); MultiTerm XML, TBX, UTX and TMX through `ExchangeFormats.ReadEntries`.  Entries without a
+  term are left out.  `DefinitionOf` makes the definition from the entries: their languages in the order met and each
+  field at the levels it was met at (sub-fields under their field), text, more than once.  The entries go into a new
+  `.ttb` in the work folder in batches of 500; a batch refused is added one by one and each entry refused counted as
+  failed.
+- **Writing**: `ConvertOptions` (format, output folder or none for beside the input, existing files, bilingual with
+  source and target, name, description, copyright, the definition beside MultiTerm XML, the user).  `OutputPath`: the
+  input's name with the format's extension, `.output` before it when that is the input, a suffix for a bilingual
+  pair; an existing file replaced, numbered (`name (2).ext`) or skipped.  A .ttb or .sdltb is a new termbase with the
+  properties chosen (written as `.part.ttb` and moved, or exported to .sdltb from it); the others are
+  `MultiTermXml.Write` (and `Xdt.Write`), `Spreadsheet.Write`, `Tbx.Write`, `Utx.Write` and `TmxGlossary.Write`.
+- **Bilingual**: the source language (by code or name, `Spreadsheet.LanguageOf`; the first without one) with the
+  target, or with each other language in turn; per pair a termbase of the two languages with each entry's first term
+  of each, entries without both left out, the files named `_source_target` by their codes.  A language not in the
+  file is `ConvertNoLanguage`.  UTX is always bilingual.
+- `ConvertedFile`: the outputs, those skipped, the entries read, left out, failed and written, or the error (a
+  `TermbaseException`, I/O); stopping throws.  `FilesIn(folder)` lists a folder's readable files.
+- Tests (`ConverterTests`): a spreadsheet to a termbase with its languages, fields and properties; each written format
+  converted back to the same terms; bilingual output per pair and for one pair, and a missing language; existing files
+  numbered and skipped, and `.output`; a folder with a bad file and a subfolder; a termbase converted without being
+  touched.
 
 ## 10. Updates
 

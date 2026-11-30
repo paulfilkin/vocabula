@@ -46,6 +46,8 @@ public partial class MainWindow : Window, Updates.IUpdateHost
             OpenTermbase = () => TermbasesWorkspace.Actions.BrowseAndOpen(),
             NewTermbase = languages => TermbasesWorkspace.Actions.NewTermbase(languages),
         };
+        // The Convert workspace (#19).
+        ConvertWorkspace = new Ui.Views.ConvertWorkspace(settings, SetStatus);
         // While one of the Assistant's tools runs an extraction, its busy line says the step under way (#28).
         ExtractWorkspace.StageChanged += line => _assistant?.ShowProgress(line);
         // The Cloud workspace (#17): a downloaded termbase opens in the Termbases workspace.
@@ -125,12 +127,22 @@ public partial class MainWindow : Window, Updates.IUpdateHost
 
     private Ui.Views.CloudWorkspace CloudWorkspace { get; }
 
+    private Ui.Views.ConvertWorkspace ConvertWorkspace { get; }
+
     /// <summary>The folding panels of the workspace on show, or null for a workspace without them.</summary>
     private FoldLayout? CurrentLayout =>
         WorkspaceHost.Content == TermbasesWorkspace ? TermbasesWorkspace.Layout
         : WorkspaceHost.Content == ExtractWorkspace ? ExtractWorkspace.Layout
         : WorkspaceHost.Content == CloudWorkspace ? CloudWorkspace.Layout
+        : WorkspaceHost.Content == ConvertWorkspace ? ConvertWorkspace.Layout
         : null;
+
+    /// <summary>--convert: the Convert workspace with files added and converted, for check pictures (#19).</summary>
+    internal async Task ConvertForCheck(IEnumerable<string> files)
+    {
+        Navigate("Convert");
+        await ConvertWorkspace.ConvertForCheck(files.Select(System.IO.Path.GetFullPath));
+    }
 
     /// <summary>--extract and --extract-select: the Extract workspace with a source run, for check pictures (#16).</summary>
     internal async Task ExtractForCheck(string path, string? select, string? source = null)
@@ -278,6 +290,7 @@ public partial class MainWindow : Window, Updates.IUpdateHost
                 "Termbases" => TermbasesWorkspace,
                 "Extract" => ExtractWorkspace,
                 "Cloud" => CloudWorkspace,
+                "Convert" => ConvertWorkspace,
                 _ => new Border { Style = UiKit.Res<Style>("Panel"), Margin = new Thickness(WorkspaceMargin), Child = UiKit.EmptyState(ws.Icon, ws.Title(), ws.Text()) },
             };
             _views[ws.Name] = view;
@@ -600,6 +613,7 @@ public partial class MainWindow : Window, Updates.IUpdateHost
     {
         if (_assistantPanel is not null && _assistantPanel.IsKeyboardFocusWithin) return HelpTopics.Assistant;
         if (WorkspaceHost.Content == ExtractWorkspace) return HelpTopics.Extract;
+        if (WorkspaceHost.Content == ConvertWorkspace) return HelpTopics.Convert;
         if (WorkspaceHost.Content == CloudWorkspace) return HelpTopics.Cloud;
         if (WorkspaceHost.Content != TermbasesWorkspace) return HelpTopics.GettingStarted;
         for (var d = System.Windows.Input.Keyboard.FocusedElement as DependencyObject; d is not null; d = ParentOf(d))

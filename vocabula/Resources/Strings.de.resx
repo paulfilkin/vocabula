@@ -5785,4 +5785,154 @@ Fortfahren?</value>
   <data name="TbErr_ImportWrongFormat" xml:space="preserve">
     <value>{0} ist keine {1}-Datei.</value>
   </data>
+  <data name="Cnv_Files" xml:space="preserve">
+    <value>Dateien</value>
+  </data>
+  <data name="Cnv_Output" xml:space="preserve">
+    <value>Ausgabe</value>
+  </data>
+  <data name="Cnv_Log" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="Cnv_AddFiles" xml:space="preserve">
+    <value>Dateien hinzufügen…</value>
+  </data>
+  <data name="Cnv_AddFolder" xml:space="preserve">
+    <value>Ordner hinzufügen…</value>
+  </data>
+  <data name="Cnv_Remove" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="Cnv_Clear" xml:space="preserve">
+    <value>Liste leeren</value>
+  </data>
+  <data name="Cnv_DropHint" xml:space="preserve">
+    <value>Glossare, Termbanken oder Ordner hier ablegen oder mit den Schaltflächen oben hinzufügen.</value>
+  </data>
+  <data name="Cnv_FileCount" xml:space="preserve">
+    <value>{0:N0} Dateien</value>
+  </data>
+  <data name="Cnv_FileFilter" xml:space="preserve">
+    <value>Glossare und Termbanken (*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx)|*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx|Alle Dateien (*.*)|*.*</value>
+  </data>
+  <data name="Cnv_Preset" xml:space="preserve">
+    <value>Voreinstellung</value>
+  </data>
+  <data name="Cnv_PresetHint" xml:space="preserve">
+    <value>Wählen Sie eine, um ihre Einstellungen zu verwenden, oder geben Sie einen Namen ein und wählen Sie Speichern, um die Einstellungen unten zu behalten.</value>
+  </data>
+  <data name="Cnv_SavePreset" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Cnv_DeletePreset" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Cnv_PresetSaved" xml:space="preserve">
+    <value>Voreinstellung {0} gespeichert.</value>
+  </data>
+  <data name="Cnv_Format" xml:space="preserve">
+    <value>Konvertieren in</value>
+  </data>
+  <data name="Cnv_FormatTtb" xml:space="preserve">
+    <value>Termbank (*.ttb)</value>
+  </data>
+  <data name="Cnv_FormatSdltb" xml:space="preserve">
+    <value>MultiTerm-Termbank (*.sdltb)</value>
+  </data>
+  <data name="Cnv_Where" xml:space="preserve">
+    <value>Dateien speichern</value>
+  </data>
+  <data name="Cnv_Beside" xml:space="preserve">
+    <value>Neben jeder Datei</value>
+  </data>
+  <data name="Cnv_InFolder" xml:space="preserve">
+    <value>In diesem Ordner</value>
+  </data>
+  <data name="Cnv_ChooseFolder" xml:space="preserve">
+    <value>Ordner für die konvertierten Dateien wählen</value>
+  </data>
+  <data name="Cnv_Existing" xml:space="preserve">
+    <value>Wenn eine Datei schon vorhanden ist</value>
+  </data>
+  <data name="Cnv_Number" xml:space="preserve">
+    <value>Der neuen Datei eine Nummer geben</value>
+  </data>
+  <data name="Cnv_Replace" xml:space="preserve">
+    <value>Ersetzen</value>
+  </data>
+  <data name="Cnv_Skip" xml:space="preserve">
+    <value>Belassen und überspringen</value>
+  </data>
+  <data name="Cnv_Bilingual" xml:space="preserve">
+    <value>Zweisprachige Ausgabe: zwei Sprachen je Datei</value>
+  </data>
+  <data name="Cnv_Source" xml:space="preserve">
+    <value>Ausgangssprache</value>
+  </data>
+  <data name="Cnv_Target" xml:space="preserve">
+    <value>Zielsprache</value>
+  </data>
+  <data name="Cnv_LanguageHint" xml:space="preserve">
+    <value>Ein Code oder Name, etwa en-GB oder Englisch. Ohne Ausgangssprache gilt die erste Sprache jeder Datei; ohne Zielsprache entsteht je weitere Sprache eine Datei.</value>
+  </data>
+  <data name="Cnv_Properties" xml:space="preserve">
+    <value>Termbank-Eigenschaften</value>
+  </data>
+  <data name="Cnv_PropertiesHint" xml:space="preserve">
+    <value>Für eine Termbank oder eine Definitionsdatei. Leer bleibt der eigene Wert jeder Datei.</value>
+  </data>
+  <data name="Cnv_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Cnv_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Cnv_Copyright" xml:space="preserve">
+    <value>Copyright</value>
+  </data>
+  <data name="Cnv_Convert" xml:space="preserve">
+    <value>Konvertieren</value>
+  </data>
+  <data name="Cnv_Converting" xml:space="preserve">
+    <value>{0} wird konvertiert ({1:N0} von {2:N0})…</value>
+  </data>
+  <data name="Cnv_NoFiles" xml:space="preserve">
+    <value>Fügen Sie zuerst Dateien zum Konvertieren hinzu.</value>
+  </data>
+  <data name="Cnv_LogStart" xml:space="preserve">
+    <value>{0}: {1:N0} Dateien werden in {2} konvertiert.</value>
+  </data>
+  <data name="Cnv_LogFile" xml:space="preserve">
+    <value>{0}: {1:N0} Einträge gelesen, {2:N0} ausgelassen, {3:N0} fehlgeschlagen, {4:N0} in {5} geschrieben.</value>
+  </data>
+  <data name="Cnv_LogSkipped" xml:space="preserve">
+    <value>{0}: {1} ist schon vorhanden und wurde belassen.</value>
+  </data>
+  <data name="Cnv_LogError" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Cnv_LogStopped" xml:space="preserve">
+    <value>Angehalten.</value>
+  </data>
+  <data name="Cnv_LogEnd" xml:space="preserve">
+    <value>Fertig: {0:N0} Dateien konvertiert, {1:N0} mit Fehlern. Das Protokoll ist als {2} gespeichert.</value>
+  </data>
+  <data name="Cnv_Done" xml:space="preserve">
+    <value>{0:N0} Dateien konvertiert, {1:N0} mit Fehlern.</value>
+  </data>
+  <data name="Kb_ScopeConvert" xml:space="preserve">
+    <value>Arbeitsbereich Konvertieren</value>
+  </data>
+  <data name="Kb_ConvertRun" xml:space="preserve">
+    <value>Konvertieren oder anhalten</value>
+  </data>
+  <data name="Kb_ConvertAdd" xml:space="preserve">
+    <value>Dateien zum Konvertieren hinzufügen</value>
+  </data>
+  <data name="TbErr_ImportNoLanguageColumns" xml:space="preserve">
+    <value>{0} hat keine Spalte mit Termini in einer Sprache.</value>
+  </data>
+  <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
+    <value>{0} hat keine Sprache {1}.</value>
+  </data>
 </root>

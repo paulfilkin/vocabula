@@ -5785,4 +5785,154 @@
   <data name="TbErr_ImportWrongFormat" xml:space="preserve">
     <value>{0} אינו קובץ {1}.</value>
   </data>
+  <data name="Cnv_Files" xml:space="preserve">
+    <value>קבצים</value>
+  </data>
+  <data name="Cnv_Output" xml:space="preserve">
+    <value>פלט</value>
+  </data>
+  <data name="Cnv_Log" xml:space="preserve">
+    <value>יומן</value>
+  </data>
+  <data name="Cnv_AddFiles" xml:space="preserve">
+    <value>הוספת קבצים…</value>
+  </data>
+  <data name="Cnv_AddFolder" xml:space="preserve">
+    <value>הוספת תיקייה…</value>
+  </data>
+  <data name="Cnv_Remove" xml:space="preserve">
+    <value>הסרה</value>
+  </data>
+  <data name="Cnv_Clear" xml:space="preserve">
+    <value>ניקוי הרשימה</value>
+  </data>
+  <data name="Cnv_DropHint" xml:space="preserve">
+    <value>גררו לכאן מילוני מונחים, מאגרי מונחים או תיקיות, או הוסיפו אותם בלחצנים שלמעלה.</value>
+  </data>
+  <data name="Cnv_FileCount" xml:space="preserve">
+    <value>{0:N0} קבצים</value>
+  </data>
+  <data name="Cnv_FileFilter" xml:space="preserve">
+    <value>מילוני מונחים ומאגרי מונחים (*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx)|*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx|כל הקבצים (*.*)|*.*</value>
+  </data>
+  <data name="Cnv_Preset" xml:space="preserve">
+    <value>הגדרה שמורה</value>
+  </data>
+  <data name="Cnv_PresetHint" xml:space="preserve">
+    <value>בחרו הגדרה כדי להשתמש בבחירות שלה, או הקלידו שם ובחרו שמירה כדי לשמור את הבחירות שלמטה.</value>
+  </data>
+  <data name="Cnv_SavePreset" xml:space="preserve">
+    <value>שמירה</value>
+  </data>
+  <data name="Cnv_DeletePreset" xml:space="preserve">
+    <value>מחיקה</value>
+  </data>
+  <data name="Cnv_PresetSaved" xml:space="preserve">
+    <value>ההגדרה השמורה {0} נשמרה.</value>
+  </data>
+  <data name="Cnv_Format" xml:space="preserve">
+    <value>המרה ל</value>
+  </data>
+  <data name="Cnv_FormatTtb" xml:space="preserve">
+    <value>מאגר מונחים ‏(*.ttb)</value>
+  </data>
+  <data name="Cnv_FormatSdltb" xml:space="preserve">
+    <value>מאגר מונחים של MultiTerm ‏(*.sdltb)</value>
+  </data>
+  <data name="Cnv_Where" xml:space="preserve">
+    <value>שמירת הקבצים</value>
+  </data>
+  <data name="Cnv_Beside" xml:space="preserve">
+    <value>לצד כל קובץ</value>
+  </data>
+  <data name="Cnv_InFolder" xml:space="preserve">
+    <value>בתיקייה זו</value>
+  </data>
+  <data name="Cnv_ChooseFolder" xml:space="preserve">
+    <value>בחירת תיקייה לקבצים שהומרו</value>
+  </data>
+  <data name="Cnv_Existing" xml:space="preserve">
+    <value>כשקובץ כבר קיים</value>
+  </data>
+  <data name="Cnv_Number" xml:space="preserve">
+    <value>מתן מספר לקובץ החדש</value>
+  </data>
+  <data name="Cnv_Replace" xml:space="preserve">
+    <value>החלפה</value>
+  </data>
+  <data name="Cnv_Skip" xml:space="preserve">
+    <value>השארה ודילוג</value>
+  </data>
+  <data name="Cnv_Bilingual" xml:space="preserve">
+    <value>פלט דו־לשוני: שתי שפות בכל קובץ</value>
+  </data>
+  <data name="Cnv_Source" xml:space="preserve">
+    <value>שפת מקור</value>
+  </data>
+  <data name="Cnv_Target" xml:space="preserve">
+    <value>שפת יעד</value>
+  </data>
+  <data name="Cnv_LanguageHint" xml:space="preserve">
+    <value>קוד או שם, כמו en-GB או אנגלית. מקור ריק הוא השפה הראשונה בכל קובץ; יעד ריק יוצר קובץ לכל שפה אחרת.</value>
+  </data>
+  <data name="Cnv_Properties" xml:space="preserve">
+    <value>מאפייני מאגר המונחים</value>
+  </data>
+  <data name="Cnv_PropertiesHint" xml:space="preserve">
+    <value>למאגר מונחים או לקובץ הגדרה. ריק שומר את הערך של כל קובץ.</value>
+  </data>
+  <data name="Cnv_Name" xml:space="preserve">
+    <value>שם</value>
+  </data>
+  <data name="Cnv_Description" xml:space="preserve">
+    <value>תיאור</value>
+  </data>
+  <data name="Cnv_Copyright" xml:space="preserve">
+    <value>זכויות יוצרים</value>
+  </data>
+  <data name="Cnv_Convert" xml:space="preserve">
+    <value>המרה</value>
+  </data>
+  <data name="Cnv_Converting" xml:space="preserve">
+    <value>ממיר את {0} ‏({1:N0} מתוך {2:N0})…</value>
+  </data>
+  <data name="Cnv_NoFiles" xml:space="preserve">
+    <value>הוסיפו קודם קבצים להמרה.</value>
+  </data>
+  <data name="Cnv_LogStart" xml:space="preserve">
+    <value>{0}: ממיר {1:N0} קבצים ל-{2}.</value>
+  </data>
+  <data name="Cnv_LogFile" xml:space="preserve">
+    <value>{0}: נקראו {1:N0} רשומות, {2:N0} הושמטו, {3:N0} נכשלו, {4:N0} נכתבו ל-{5}.</value>
+  </data>
+  <data name="Cnv_LogSkipped" xml:space="preserve">
+    <value>{0}: {1} כבר קיים ונשאר כפי שהוא.</value>
+  </data>
+  <data name="Cnv_LogError" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Cnv_LogStopped" xml:space="preserve">
+    <value>נעצר.</value>
+  </data>
+  <data name="Cnv_LogEnd" xml:space="preserve">
+    <value>הסתיים: {0:N0} קבצים הומרו, {1:N0} עם שגיאות. היומן נשמר בשם {2}.</value>
+  </data>
+  <data name="Cnv_Done" xml:space="preserve">
+    <value>{0:N0} קבצים הומרו, {1:N0} עם שגיאות.</value>
+  </data>
+  <data name="Kb_ScopeConvert" xml:space="preserve">
+    <value>סביבת ההמרה</value>
+  </data>
+  <data name="Kb_ConvertRun" xml:space="preserve">
+    <value>המרה או עצירה</value>
+  </data>
+  <data name="Kb_ConvertAdd" xml:space="preserve">
+    <value>הוספת קבצים להמרה</value>
+  </data>
+  <data name="TbErr_ImportNoLanguageColumns" xml:space="preserve">
+    <value>ב-{0} אין עמודת מונחים בשפה כלשהי.</value>
+  </data>
+  <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
+    <value>ב-{0} אין את השפה {1}.</value>
+  </data>
 </root>
