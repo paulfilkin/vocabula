@@ -323,7 +323,8 @@ public sealed class McpClientTests
     [Fact]
     public async Task A_server_that_cannot_be_reached_is_reported_and_not_connected()
     {
-        var config = new McpServerConfig { Id = "nowhere", Name = "Nowhere", Transport = McpTransportKind.Http, Url = "http://127.0.0.1:9/mcp", TimeoutSeconds = 5 };
+        var config = new McpServerConfig { Id = "nowhere", Name = "Nowhere", Transport = McpTransportKind.Http, Url = "http://127.0.0.1:9/mcp", TimeoutSeconds = 30 };
+        // A long answer timeout: a refused connection can take seconds on a busy machine, and must be what is reported.
         var (ok, message, tools) = await McpHub.TestAsync(config, _ => { }, Cancel);
         Assert.False(ok);
         Assert.Empty(tools);

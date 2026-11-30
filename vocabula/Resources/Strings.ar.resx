@@ -5971,4 +5971,55 @@
   <data name="Mcp_NoteWeava" xml:space="preserve">
     <value>يسجّل الدخول بحساب Trados Cloud من الإعدادات › Trados Cloud، أو في المتصفح باسمك. يُفعّل المسؤول تطبيق الحساب لـ Weava.</value>
   </data>
+  <data name="Cnv_Merge" xml:space="preserve">
+    <value>دمج الملفات في ملف واحد</value>
+  </data>
+  <data name="Cnv_MergeHow" xml:space="preserve">
+    <value>كيفية جمع الإدخالات</value>
+  </data>
+  <data name="Cnv_MergeAppend" xml:space="preserve">
+    <value>الإبقاء على كل إدخال كما هو</value>
+  </data>
+  <data name="Cnv_MergeTerm" xml:space="preserve">
+    <value>جمع الإدخالات التي تشترك في مصطلح بلغة ما</value>
+  </data>
+  <data name="Cnv_MergeField" xml:space="preserve">
+    <value>جمع الإدخالات ذات القيمة نفسها لحقل</value>
+  </data>
+  <data name="Cnv_MergeBy" xml:space="preserve">
+    <value>اللغة (رمز أو اسم) أو اسم حقل الإدخال</value>
+  </data>
+  <data name="Cnv_SubLanguages" xml:space="preserve">
+    <value>معاملة التنويعات الإقليمية كلغة واحدة (en-GB وen-US كالإنجليزية)</value>
+  </data>
+  <data name="Cnv_Master" xml:space="preserve">
+    <value>في قاعدة مصطلحات رئيسية</value>
+  </data>
+  <data name="Cnv_MasterHint" xml:space="preserve">
+    <value>ملف .ttb أو .sdltb تذهب إليه الإدخالات، وتُطابق بالمصطلح عند الجمع بالمصطلح. اتركه فارغًا لملف جديد باسم الأول مع _merged.</value>
+  </data>
+  <data name="Cnv_MasterFilter" xml:space="preserve">
+    <value>قواعد المصطلحات (*.ttb;*.sdltb)|*.ttb;*.sdltb</value>
+  </data>
+  <data name="Cnv_MasterAsk" xml:space="preserve">
+    <value>ستُضاف الإدخالات إلى {0}، وسيتغيّر في مكانه. هل تريد المتابعة؟</value>
+  </data>
+  <data name="Cnv_Filter" xml:space="preserve">
+    <value>عامل تصفية المحتوى</value>
+  </data>
+  <data name="Cnv_FilterHint" xml:space="preserve">
+    <value>لا تُحوَّل إلا الإدخالات التي تجتاز العامل، مثل: German.Term = *any* AND NOT Status = Forbidden. الفراغ يُبقي كل الإدخالات.</value>
+  </data>
+  <data name="Cnv_LogFiltered" xml:space="preserve">
+    <value>{0}: استبعد العامل {1:N0} إدخالًا.</value>
+  </data>
+  <data name="Cnv_LogMergeFile" xml:space="preserve">
+    <value>{0}: قُرئ {1:N0} إدخالًا، واستُبعد {2:N0}.</value>
+  </data>
+  <data name="Cnv_LogMerged" xml:space="preserve">
+    <value>دُمج: جُمع {0:N0} إدخالًا مع غيرها، وفشل {1:N0}، وكُتب {2:N0} في {3}.</value>
+  </data>
+  <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
+    <value>لا يمكن قراءة عامل التصفية عند الحرف {0}: {1}</value>
+  </data>
 </root>

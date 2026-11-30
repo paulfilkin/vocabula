@@ -19,6 +19,17 @@ public sealed class ConvertChoices
     public string Description { get; set; } = "";
     public string Copyright { get; set; } = "";
 
+    /// <summary>Merging the files into one (#57): how (<see cref="MergeMode"/> name), by which language or field, regional varieties as one, into which master termbase.</summary>
+    public bool Merge { get; set; }
+    public string MergeMode { get; set; } = nameof(Terminology.Exchange.MergeMode.Append);
+    public string MergeLanguage { get; set; } = "";
+    public string MergeField { get; set; } = "";
+    public bool SubLanguages { get; set; }
+    public string Master { get; set; } = "";
+
+    /// <summary>The content filter (#57), empty for none.</summary>
+    public string Filter { get; set; } = "";
+
     public ConvertChoices Copy() => (ConvertChoices)MemberwiseClone();
 }
 

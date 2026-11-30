@@ -105,7 +105,8 @@ Command line: `--workspace <Termbases|Convert|Extract|Cloud>`, `--theme <light|d
 `--extract-select <term>`) the Extract workspace with that source run by statistics, `--extract-add studio|cloud|files`
 its Add sources window on that tab, `--extract-stop-words` (with `--extract`) its Stop words window, and
 `--extract-open <file>` the Extract workspace with that extraction opened, and `--convert <file>` (again for more) the
-Convert workspace with those files converted, for check pictures and reports.  `--zoom 200` zooms for one run (not saved).  `--high-contrast` uses the high-contrast palette for one run.
+Convert workspace with those files converted (`--convert-merge <language>` merged by a term in it, `--convert-filter
+<text>` filtered), for check pictures and reports.  `--zoom 200` zooms for one run (not saved).  `--high-contrast` uses the high-contrast palette for one run.
 `--mcp-relay` relays MCP between standard input and output and the running vocabula's server, with no window (for Claude Desktop; TDD 12).  `--a11y-report <file>` runs like `--screenshot` and writes the accessibility report instead (TDD 6.4).  `--screenshot <png>` opens the window behind the others, draws, saves its picture and exits without reading or
 writing settings or the log; `--size 1280x800` and `--scale 2` go with it.  Pictures go in `vocabula/shots/`
 (untracked).

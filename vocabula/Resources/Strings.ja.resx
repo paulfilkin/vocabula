@@ -5971,4 +5971,55 @@
   <data name="Mcp_NoteWeava" xml:space="preserve">
     <value>[設定] › [Trados Cloud] の Trados Cloud アカウントで、またはブラウザーでご自身としてサインインします。管理者がアカウントのアプリケーションを Weava で有効にします。</value>
   </data>
+  <data name="Cnv_Merge" xml:space="preserve">
+    <value>ファイルを 1 つに結合</value>
+  </data>
+  <data name="Cnv_MergeHow" xml:space="preserve">
+    <value>エントリのまとめ方</value>
+  </data>
+  <data name="Cnv_MergeAppend" xml:space="preserve">
+    <value>各エントリをそのまま残す</value>
+  </data>
+  <data name="Cnv_MergeTerm" xml:space="preserve">
+    <value>ある言語で用語を共有するエントリを結合</value>
+  </data>
+  <data name="Cnv_MergeField" xml:space="preserve">
+    <value>フィールドの値が同じエントリを結合</value>
+  </data>
+  <data name="Cnv_MergeBy" xml:space="preserve">
+    <value>言語 (コードまたは名前)、またはエントリ フィールドの名前</value>
+  </data>
+  <data name="Cnv_SubLanguages" xml:space="preserve">
+    <value>地域による違いを 1 つの言語として扱う (en-GB と en-US を英語として)</value>
+  </data>
+  <data name="Cnv_Master" xml:space="preserve">
+    <value>マスター用語ベースへ</value>
+  </data>
+  <data name="Cnv_MasterHint" xml:space="preserve">
+    <value>エントリを入れる .ttb または .sdltb。用語で結合する場合は用語で照合します。空欄なら最初のファイル名に _merged を付けた新しいファイルになります。</value>
+  </data>
+  <data name="Cnv_MasterFilter" xml:space="preserve">
+    <value>用語ベース (*.ttb;*.sdltb)|*.ttb;*.sdltb</value>
+  </data>
+  <data name="Cnv_MasterAsk" xml:space="preserve">
+    <value>エントリを {0} に追加します。このファイルは直接変更されます。続行しますか?</value>
+  </data>
+  <data name="Cnv_Filter" xml:space="preserve">
+    <value>コンテンツ フィルター</value>
+  </data>
+  <data name="Cnv_FilterHint" xml:space="preserve">
+    <value>条件に合うエントリだけを変換します。例: German.Term = *any* AND NOT Status = Forbidden。空欄ならすべて残します。</value>
+  </data>
+  <data name="Cnv_LogFiltered" xml:space="preserve">
+    <value>{0}: フィルターで {1:N0} 件を除外しました。</value>
+  </data>
+  <data name="Cnv_LogMergeFile" xml:space="preserve">
+    <value>{0}: 読み込み {1:N0} 件、除外 {2:N0} 件。</value>
+  </data>
+  <data name="Cnv_LogMerged" xml:space="preserve">
+    <value>結合: {0:N0} 件をほかのエントリに統合、失敗 {1:N0} 件、{3} に書き込み {2:N0} 件。</value>
+  </data>
+  <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
+    <value>フィルターの {0} 文字目を読み取れません: {1}</value>
+  </data>
 </root>

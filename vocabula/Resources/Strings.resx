@@ -5998,4 +5998,55 @@ Go ahead?</value>
   <data name="Mcp_NoteWeava" xml:space="preserve">
     <value>Signs in with your Trados Cloud account from Settings › Trados Cloud, or in the browser as yourself. An administrator enables the account's application for Weava.</value>
   </data>
+  <data name="Cnv_Merge" xml:space="preserve">
+    <value>Merge the files into one</value>
+  </data>
+  <data name="Cnv_MergeHow" xml:space="preserve">
+    <value>How entries come together</value>
+  </data>
+  <data name="Cnv_MergeAppend" xml:space="preserve">
+    <value>Keep every entry as it is</value>
+  </data>
+  <data name="Cnv_MergeTerm" xml:space="preserve">
+    <value>Combine entries sharing a term in a language</value>
+  </data>
+  <data name="Cnv_MergeField" xml:space="preserve">
+    <value>Combine entries with the same value of a field</value>
+  </data>
+  <data name="Cnv_MergeBy" xml:space="preserve">
+    <value>The language (code or name), or the entry field's name</value>
+  </data>
+  <data name="Cnv_SubLanguages" xml:space="preserve">
+    <value>Treat regional varieties as one language (en-GB and en-US as English)</value>
+  </data>
+  <data name="Cnv_Master" xml:space="preserve">
+    <value>Into a master termbase</value>
+  </data>
+  <data name="Cnv_MasterHint" xml:space="preserve">
+    <value>A .ttb or .sdltb that the entries go into, matched by term when combining by term. Empty for a new file named after the first, with _merged.</value>
+  </data>
+  <data name="Cnv_MasterFilter" xml:space="preserve">
+    <value>Termbases (*.ttb;*.sdltb)|*.ttb;*.sdltb</value>
+  </data>
+  <data name="Cnv_MasterAsk" xml:space="preserve">
+    <value>The entries will be added to {0}, which is changed in place. Go on?</value>
+  </data>
+  <data name="Cnv_Filter" xml:space="preserve">
+    <value>Content filter</value>
+  </data>
+  <data name="Cnv_FilterHint" xml:space="preserve">
+    <value>Only entries that pass are converted, such as: German.Term = *any* AND NOT Status = Forbidden. Empty keeps every entry.</value>
+  </data>
+  <data name="Cnv_LogFiltered" xml:space="preserve">
+    <value>{0}: {1:N0} entries left out by the filter.</value>
+  </data>
+  <data name="Cnv_LogMergeFile" xml:space="preserve">
+    <value>{0}: {1:N0} entries read, {2:N0} left out.</value>
+  </data>
+  <data name="Cnv_LogMerged" xml:space="preserve">
+    <value>Merged: {0:N0} entries combined into others, {1:N0} failed, {2:N0} written to {3}.</value>
+  </data>
+  <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
+    <value>The filter can't be read at character {0}: {1}</value>
+  </data>
 </root>

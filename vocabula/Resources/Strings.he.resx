@@ -5971,4 +5971,55 @@
   <data name="Mcp_NoteWeava" xml:space="preserve">
     <value>נכנס עם חשבון Trados Cloud שלך מהגדרות › Trados Cloud, או בדפדפן בשמך. מנהל מפעיל את היישום של החשבון עבור Weava.</value>
   </data>
+  <data name="Cnv_Merge" xml:space="preserve">
+    <value>מיזוג הקבצים לקובץ אחד</value>
+  </data>
+  <data name="Cnv_MergeHow" xml:space="preserve">
+    <value>איך רשומות מתאחדות</value>
+  </data>
+  <data name="Cnv_MergeAppend" xml:space="preserve">
+    <value>שמירת כל רשומה כפי שהיא</value>
+  </data>
+  <data name="Cnv_MergeTerm" xml:space="preserve">
+    <value>איחוד רשומות שחולקות מונח בשפה</value>
+  </data>
+  <data name="Cnv_MergeField" xml:space="preserve">
+    <value>איחוד רשומות עם אותו ערך בשדה</value>
+  </data>
+  <data name="Cnv_MergeBy" xml:space="preserve">
+    <value>השפה (קוד או שם), או שם שדה הרשומה</value>
+  </data>
+  <data name="Cnv_SubLanguages" xml:space="preserve">
+    <value>התייחסות לגרסאות אזוריות כשפה אחת (en-GB ו-en-US כאנגלית)</value>
+  </data>
+  <data name="Cnv_Master" xml:space="preserve">
+    <value>לתוך מאגר מונחים ראשי</value>
+  </data>
+  <data name="Cnv_MasterHint" xml:space="preserve">
+    <value>קובץ .ttb או .sdltb שהרשומות נכנסות אליו, מותאמות לפי מונח באיחוד לפי מונח. ריק לקובץ חדש בשם הראשון עם _merged.</value>
+  </data>
+  <data name="Cnv_MasterFilter" xml:space="preserve">
+    <value>מאגרי מונחים (*.ttb;*.sdltb)|*.ttb;*.sdltb</value>
+  </data>
+  <data name="Cnv_MasterAsk" xml:space="preserve">
+    <value>הרשומות יתווספו ל-{0}, שישתנה במקומו. להמשיך?</value>
+  </data>
+  <data name="Cnv_Filter" xml:space="preserve">
+    <value>מסנן תוכן</value>
+  </data>
+  <data name="Cnv_FilterHint" xml:space="preserve">
+    <value>רק רשומות שעוברות את המסנן מומרות, למשל: German.Term = *any* AND NOT Status = Forbidden. ריק שומר את כל הרשומות.</value>
+  </data>
+  <data name="Cnv_LogFiltered" xml:space="preserve">
+    <value>{0}: המסנן השמיט {1:N0} רשומות.</value>
+  </data>
+  <data name="Cnv_LogMergeFile" xml:space="preserve">
+    <value>{0}: נקראו {1:N0} רשומות, {2:N0} הושמטו.</value>
+  </data>
+  <data name="Cnv_LogMerged" xml:space="preserve">
+    <value>מוזג: {0:N0} רשומות אוחדו עם אחרות, {1:N0} נכשלו, {2:N0} נכתבו ל-{3}.</value>
+  </data>
+  <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
+    <value>לא ניתן לקרוא את המסנן בתו {0}: {1}</value>
+  </data>
 </root>

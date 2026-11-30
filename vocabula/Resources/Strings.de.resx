@@ -5971,4 +5971,55 @@ Fortfahren?</value>
   <data name="Mcp_NoteWeava" xml:space="preserve">
     <value>Meldet sich mit Ihrem Trados Cloud-Konto aus Einstellungen › Trados Cloud an oder im Browser als Sie selbst. Eine Administratorin oder ein Administrator gibt die Anwendung des Kontos für Weava frei.</value>
   </data>
+  <data name="Cnv_Merge" xml:space="preserve">
+    <value>Dateien zu einer zusammenführen</value>
+  </data>
+  <data name="Cnv_MergeHow" xml:space="preserve">
+    <value>Wie Einträge zusammenkommen</value>
+  </data>
+  <data name="Cnv_MergeAppend" xml:space="preserve">
+    <value>Jeden Eintrag unverändert übernehmen</value>
+  </data>
+  <data name="Cnv_MergeTerm" xml:space="preserve">
+    <value>Einträge mit gemeinsamem Terminus in einer Sprache vereinen</value>
+  </data>
+  <data name="Cnv_MergeField" xml:space="preserve">
+    <value>Einträge mit gleichem Wert eines Felds vereinen</value>
+  </data>
+  <data name="Cnv_MergeBy" xml:space="preserve">
+    <value>Die Sprache (Code oder Name) oder der Name des Eintragsfelds</value>
+  </data>
+  <data name="Cnv_SubLanguages" xml:space="preserve">
+    <value>Regionale Varianten als eine Sprache behandeln (en-GB und en-US als Englisch)</value>
+  </data>
+  <data name="Cnv_Master" xml:space="preserve">
+    <value>In eine Master-Termbank</value>
+  </data>
+  <data name="Cnv_MasterHint" xml:space="preserve">
+    <value>Eine .ttb oder .sdltb, in die die Einträge gehen, bei Vereinigung nach Terminus nach Terminus abgeglichen. Leer für eine neue Datei, benannt nach der ersten mit _merged.</value>
+  </data>
+  <data name="Cnv_MasterFilter" xml:space="preserve">
+    <value>Termbanken (*.ttb;*.sdltb)|*.ttb;*.sdltb</value>
+  </data>
+  <data name="Cnv_MasterAsk" xml:space="preserve">
+    <value>Die Einträge werden zu {0} hinzugefügt; die Datei wird direkt geändert. Fortfahren?</value>
+  </data>
+  <data name="Cnv_Filter" xml:space="preserve">
+    <value>Inhaltsfilter</value>
+  </data>
+  <data name="Cnv_FilterHint" xml:space="preserve">
+    <value>Nur Einträge, die passen, werden konvertiert, etwa: German.Term = *any* AND NOT Status = Forbidden. Leer behält jeden Eintrag.</value>
+  </data>
+  <data name="Cnv_LogFiltered" xml:space="preserve">
+    <value>{0}: {1:N0} Einträge vom Filter ausgelassen.</value>
+  </data>
+  <data name="Cnv_LogMergeFile" xml:space="preserve">
+    <value>{0}: {1:N0} Einträge gelesen, {2:N0} ausgelassen.</value>
+  </data>
+  <data name="Cnv_LogMerged" xml:space="preserve">
+    <value>Zusammengeführt: {0:N0} Einträge mit anderen vereint, {1:N0} fehlgeschlagen, {2:N0} in {3} geschrieben.</value>
+  </data>
+  <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
+    <value>Der Filter ist an Zeichen {0} nicht lesbar: {1}</value>
+  </data>
 </root>

@@ -5971,4 +5971,55 @@
   <data name="Mcp_NoteWeava" xml:space="preserve">
     <value>Вход с вашей учётной записью Trados Cloud из «Параметры › Trados Cloud» или в браузере от вашего имени. Администратор разрешает приложение учётной записи для Weava.</value>
   </data>
+  <data name="Cnv_Merge" xml:space="preserve">
+    <value>Объединить файлы в один</value>
+  </data>
+  <data name="Cnv_MergeHow" xml:space="preserve">
+    <value>Как объединять записи</value>
+  </data>
+  <data name="Cnv_MergeAppend" xml:space="preserve">
+    <value>Оставить каждую запись как есть</value>
+  </data>
+  <data name="Cnv_MergeTerm" xml:space="preserve">
+    <value>Объединить записи с общим термином на языке</value>
+  </data>
+  <data name="Cnv_MergeField" xml:space="preserve">
+    <value>Объединить записи с одинаковым значением поля</value>
+  </data>
+  <data name="Cnv_MergeBy" xml:space="preserve">
+    <value>Язык (код или название) или имя поля записи</value>
+  </data>
+  <data name="Cnv_SubLanguages" xml:space="preserve">
+    <value>Считать региональные варианты одним языком (en-GB и en-US как английский)</value>
+  </data>
+  <data name="Cnv_Master" xml:space="preserve">
+    <value>В основную термбазу</value>
+  </data>
+  <data name="Cnv_MasterHint" xml:space="preserve">
+    <value>.ttb или .sdltb, куда идут записи; при объединении по термину они сопоставляются по термину. Пусто: новый файл с именем первого и _merged.</value>
+  </data>
+  <data name="Cnv_MasterFilter" xml:space="preserve">
+    <value>Термбазы (*.ttb;*.sdltb)|*.ttb;*.sdltb</value>
+  </data>
+  <data name="Cnv_MasterAsk" xml:space="preserve">
+    <value>Записи будут добавлены в {0}, и он будет изменён на месте. Продолжить?</value>
+  </data>
+  <data name="Cnv_Filter" xml:space="preserve">
+    <value>Фильтр содержимого</value>
+  </data>
+  <data name="Cnv_FilterHint" xml:space="preserve">
+    <value>Преобразуются только подходящие записи, например: German.Term = *any* AND NOT Status = Forbidden. Пусто: все записи.</value>
+  </data>
+  <data name="Cnv_LogFiltered" xml:space="preserve">
+    <value>{0}: фильтр исключил записей: {1:N0}.</value>
+  </data>
+  <data name="Cnv_LogMergeFile" xml:space="preserve">
+    <value>{0}: прочитано записей {1:N0}, пропущено {2:N0}.</value>
+  </data>
+  <data name="Cnv_LogMerged" xml:space="preserve">
+    <value>Объединено: записей слито с другими {0:N0}, с ошибкой {1:N0}, записано в {3}: {2:N0}.</value>
+  </data>
+  <data name="TbErr_ConvertFilterInvalid" xml:space="preserve">
+    <value>Фильтр не читается с символа {0}: {1}</value>
+  </data>
 </root>
