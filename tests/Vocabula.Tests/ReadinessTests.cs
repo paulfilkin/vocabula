@@ -158,4 +158,31 @@ public sealed class ReadinessTests : IDisposable
         Assert.Equal(["toner"], report.Findings.Where(f => f.Kind == ReadinessKind.NoStatus).Select(f => f.Term));
         Assert.DoesNotContain(report.Findings, f => f.Kind == ReadinessKind.SameTermNothingApart);
     }
+
+    [Fact]
+    public void A_check_of_the_entries_again_tells_which_findings_were_fixed()
+    {
+        using var tb = TtbTermbase.Create(Path.Combine(_folder, "Again.ttb"), Definition());
+        var scanner = tb.AddEntry(Make(null, null, ("English", "EN-GB", "scanner", "Approved")), "test");
+        var toner = tb.AddEntry(Make(null, null, ("English", "EN-GB", "toner", null), ("English", "EN-GB", "toner powder", null)), "test");
+        var report = tb.CheckReadiness(cancel: Cancel);
+        var noDefinition = report.Findings.Single(f => f.Kind == ReadinessKind.ApprovedNoDefinition);
+        var variants = report.Findings.Single(f => f.Kind == ReadinessKind.VariantsNotMarked);
+        var region = report.Findings.Single(f => f.Kind == ReadinessKind.LanguageNoRegion);
+
+        // The scanner gets a definition; the toner's first term changes, its variants still unmarked.
+        var e = tb.GetEntry(scanner)!;
+        e.AddField("Definition", "Reads a page");
+        tb.UpdateEntry(e, "test");
+        e = tb.GetEntry(toner)!;
+        e.Language("English")!.Terms.First().Text = "dry toner";
+        tb.UpdateEntry(e, "test");
+
+        var later = tb.CheckReadiness(report.Findings.SelectMany(f => f.Entries).ToHashSet(), cancel: Cancel).Findings;
+        Assert.False(noDefinition.StillIn(later));
+        Assert.True(variants.StillIn(later));
+        Assert.True(region.StillIn(later));
+        Assert.False(report.Findings.Single(f => f is { Kind: ReadinessKind.NoStatus, Term: "toner" }).StillIn(later));
+        Assert.True(report.Findings.Single(f => f is { Kind: ReadinessKind.NoStatus, Term: "toner powder" }).StillIn(later));
+    }
 }

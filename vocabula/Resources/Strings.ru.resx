@@ -6028,9 +6028,6 @@
   <data name="Rdy_MenuTip" xml:space="preserve">
     <value>Проверяет статус, определения и формы, которые перевод с моделью ИИ читает помимо терминов</value>
   </data>
-  <data name="Rdy_Title" xml:space="preserve">
-    <value>Готовность к переводу с ИИ: {0}</value>
-  </data>
   <data name="Rdy_Heading" xml:space="preserve">
     <value>Готовность к переводу с ИИ</value>
   </data>
@@ -6963,6 +6960,33 @@
   </data>
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>Изменить «{0}» в 1 записи…</value>
+  </data>
+  <data name="Rdy_Done" xml:space="preserve">
+    <value>Выполнено: {0} из {1}.</value>
+  </data>
+  <data name="Rdy_Next" xml:space="preserve">
+    <value>Далее</value>
+  </data>
+  <data name="Rdy_NextTip" xml:space="preserve">
+    <value>Показывает следующее невыполненное замечание и его запись</value>
+  </data>
+  <data name="Rdy_Previous" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Rdy_PreviousTip" xml:space="preserve">
+    <value>Показывает предыдущее невыполненное замечание и его запись</value>
+  </data>
+  <data name="Rdy_MarkName" xml:space="preserve">
+    <value>Отметить как выполненное: {0}</value>
+  </data>
+  <data name="Rdy_DoneName" xml:space="preserve">
+    <value>Выполнено: {0}</value>
+  </data>
+  <data name="Rdy_EmptyTitle" xml:space="preserve">
+    <value>Терминологическая база не проверена</value>
+  </data>
+  <data name="Rdy_EmptyText" xml:space="preserve">
+    <value>Выберите «Готовность к переводу с ИИ…» для терминологической базы, чтобы проверить её здесь. Замечания остаются рядом с терминами, пока вы меняете записи, и отмечаются по мере исправления.</value>
   </data>
   <data name="Cnv_FormatSettings" xml:space="preserve">
     <value>Параметры формата</value>

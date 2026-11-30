@@ -1,5 +1,11 @@
 # Vocabula changelog
 
+## 0.1.5 - unreleased
+
+- Ready for AI translation is a panel beside the Terms panel instead of a window, so the entries its findings show are
+  no longer hidden behind it.  Next and Previous step through the findings, and saving an entry checks it again: the
+  findings it fixed are ticked off.  A finding can be ticked by hand too (#91).
+
 ## 0.1.4 - 30 November 2026
 
 - Convert has a field list, as Glossary Converter does: what each language and field of the files is, by its name in

@@ -544,9 +544,9 @@ public partial class MainWindow : Window, Updates.IUpdateHost
     internal Ui.GlossaryWindow? GlossaryWindowForCheck() =>
         TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.GlossaryWindowFor(t) : null;
 
-    /// <summary>--readiness: the Readiness window on the chosen termbase, for check pictures (#62).</summary>
-    internal Ui.ReadinessWindow? ReadinessWindowForCheck() =>
-        TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.ReadinessWindowFor(t) : null;
+    /// <summary>--readiness: the Ready for AI translation panel on the chosen termbase, checked, for check pictures (#62, #91).</summary>
+    internal Task ReadinessForCheck() =>
+        TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.StartReadiness(t) : Task.CompletedTask;
 
     internal Window DefinitionWindowForCheck(string which)
     {

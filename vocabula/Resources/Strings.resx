@@ -6055,9 +6055,6 @@ Go ahead?</value>
   <data name="Rdy_MenuTip" xml:space="preserve">
     <value>Checks the status, definitions and forms that translation with an AI model reads besides the terms</value>
   </data>
-  <data name="Rdy_Title" xml:space="preserve">
-    <value>Ready for AI translation: {0}</value>
-  </data>
   <data name="Rdy_Heading" xml:space="preserve">
     <value>Ready for AI translation</value>
   </data>
@@ -6990,6 +6987,33 @@ Go ahead?</value>
   </data>
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>Change “{0}” in 1 entry…</value>
+  </data>
+  <data name="Rdy_Done" xml:space="preserve">
+    <value>{0} of {1} done.</value>
+  </data>
+  <data name="Rdy_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Rdy_NextTip" xml:space="preserve">
+    <value>Shows the next finding not done, and its entry</value>
+  </data>
+  <data name="Rdy_Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Rdy_PreviousTip" xml:space="preserve">
+    <value>Shows the previous finding not done, and its entry</value>
+  </data>
+  <data name="Rdy_MarkName" xml:space="preserve">
+    <value>Mark as done: {0}</value>
+  </data>
+  <data name="Rdy_DoneName" xml:space="preserve">
+    <value>Done: {0}</value>
+  </data>
+  <data name="Rdy_EmptyTitle" xml:space="preserve">
+    <value>No termbase checked</value>
+  </data>
+  <data name="Rdy_EmptyText" xml:space="preserve">
+    <value>Choose Ready for AI translation… for a termbase to check it here. The findings stay beside the terms while you change the entries, and are ticked off as they are fixed.</value>
   </data>
   <data name="Cnv_FormatSettings" xml:space="preserve">
     <value>Format settings</value>

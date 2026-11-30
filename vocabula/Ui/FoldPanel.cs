@@ -80,6 +80,12 @@ public sealed class FoldPanel : Border
     /// <summary>Whether the panel has a button that removes it from its layout (<see cref="RemoveRequested"/>).</summary>
     public bool CanRemove { get; set; }
 
+    /// <summary>
+    /// A panel that holds work of the moment, such as a check's findings (#91): removed when the layout starts, and
+    /// whether it is on show isn't remembered.
+    /// </summary>
+    public bool Transient { get; set; }
+
     /// <summary>Whether the remove button is offered now: not on the last panel of a layout on show.</summary>
     public bool RemoveAllowed { get; set; } = true;
 
@@ -334,9 +340,12 @@ public sealed class FoldLayout : Grid
             _removed.Add(panel);
             if (Shown.All(p => p.IsFolded)) Shown.Last().SetFolded(false);
         }
-        _settings.HiddenPanels.Remove(KeyFor(panel));
-        if (!shown) _settings.HiddenPanels.Add(KeyFor(panel));
-        _settings.Save();
+        if (!panel.Transient)
+        {
+            _settings.HiddenPanels.Remove(KeyFor(panel));
+            if (!shown) _settings.HiddenPanels.Add(KeyFor(panel));
+            _settings.Save();
+        }
         UpdateColumns();
         if (shown && focus) Dispatcher.BeginInvoke(panel.FocusInside, DispatcherPriority.Input);
         else if (hadFocus) Dispatcher.BeginInvoke(() => Shown.FirstOrDefault()?.FocusInside(), DispatcherPriority.Input);
@@ -353,9 +362,9 @@ public sealed class FoldLayout : Grid
             if (_settings.PanelWidths.TryGetValue(KeyFor(panel), out var width) && panel.Size.IsAbsolute)
                 _widths[panel] = Math.Max(panel.MinSize, width);
             panel.SetFolded(_settings.FoldedPanels.Contains(KeyFor(panel)));
-            if (_settings.HiddenPanels.Contains(KeyFor(panel))) _removed.Add(panel);
+            if (panel.Transient || _settings.HiddenPanels.Contains(KeyFor(panel))) _removed.Add(panel);
         }
-        if (_panels.Count > 0 && !Shown.Any()) _removed.Clear();
+        if (_panels.Count > 0 && !Shown.Any()) _removed.RemoveWhere(p => !p.Transient);
         // At least one panel stays open.
         if (Shown.Any() && Shown.All(p => p.IsFolded)) Shown.Last().SetFolded(false);
         UpdateColumns();

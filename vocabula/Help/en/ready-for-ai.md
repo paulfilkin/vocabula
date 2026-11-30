@@ -4,11 +4,15 @@ Translation services that apply a termbase with an AI model read more than the t
 
 ## Checking a termbase
 
-Select **Ready for AI translation…** in Termbase details, or right-click a termbase in the Termbases panel.  The window opens beside the main window and checks straight away.  When the termbase has filters, **Check** can be narrowed to a filter's entries.
+Select **Ready for AI translation…** in Termbase details, or right-click a termbase in the Termbases panel.  The Ready for AI translation panel opens beside the Terms panel and checks straight away.  When the termbase has filters, **Check** can be narrowed to a filter's entries.  The panel folds and closes like the others; Menu › Panels brings it back and checks the termbase chosen.
 
-The line under the heading says how many findings there are, and which fields were read as status, definition and subject.  vocabula recognises them by name: Status, Term status or Usage status; Definition; Subject, Subject field or Domain, for example.  **Check again** runs the check once more.
+The line under the check says how many findings there are, and which fields were read as status, definition and subject.  vocabula recognises them by name: Status, Term status or Usage status; Definition; Subject, Subject field or Domain, for example.  **Check again** runs the check once more.
 
-The kinds of finding are listed on the left with their counts.  Choose one, and the right side says what it means and what to do, and lists the findings, each with its entries.  Select an entry number to show it in the Terms panel.
+Choose a kind of finding in the list under it, with how many are still to do.  The panel says what it means and what to do, and lists the findings, each with its entries.  Select a finding, or one of its entry numbers, and the entry is shown in the Terms panel beside it.  **Next** and **Previous** step through the findings not yet done, across all the kinds.
+
+## Ticking off findings
+
+When you save an entry, or the termbase changes in any other way, the findings' entries are checked again.  A finding that is no longer found is ticked and greyed, and the line under the check says how many are done.  One that comes back is unticked.  You can tick a finding yourself too, such as an inflected form you mean to keep.  The ticks last until you check again or close the panel.
 
 ## What it finds
 
@@ -27,6 +31,6 @@ The kinds of finding are listed on the left with their counts.  Choose one, and 
 
 ## Changing the entries
 
-For terms without a status, **Change these entries…** opens the [Batch window](batch-changes.md) on their entries, ready to add a status to the terms that have none; the statuses already there stay as they are.  For a status value that isn't one to use, **Change "value" in N entries…** opens it ready to change that value, and only that value, to one you choose.  Variants, missing definitions, terms in several entries and inflected forms need a decision for each entry, so open their entries from the list instead.  When a batch change has run, the check runs again, and the status bar offers **Undo**.  For findings about the termbase as a whole, **Termbase definition…** opens its definition.
+For terms without a status, **Change these entries…** opens the [Batch window](batch-changes.md) on their entries, ready to add a status to the terms that have none; the statuses already there stay as they are.  For a status value that isn't one to use, **Change "value" in N entries…** opens it ready to change that value, and only that value, to one you choose.  Variants, missing definitions, terms in several entries and inflected forms need a decision for each entry, so open their entries from the list instead.  When a batch change has run, the findings it fixed are ticked, and the status bar offers **Undo**.  For findings about the termbase as a whole, **Termbase definition…** opens its definition.
 
 The [Assistant](assistant.md) can run the same check when you ask whether a termbase is ready for AI translation.

@@ -100,14 +100,15 @@ public partial class App : Application
             {
                 window.HideVersion();
                 // With --definition, the picture or report is of the definition window instead.
-                if (args.Definition is null && args.Batch is null && args.Duplicates is null && !args.Readiness && !args.TranslationCheck && !args.ExtractMemory && !args.Glossary && args.History is null && !args.ConvertFields && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null && args.Update is null && !args.ExtractStopWords) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
+                if (args.Definition is null && args.Batch is null && args.Duplicates is null && !args.TranslationCheck && !args.ExtractMemory && !args.Glossary && args.History is null && !args.ConvertFields && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null && args.Update is null && !args.ExtractStopWords) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
             }
             window.Show();
             var opening = window.OpenAtStartAsync(args.Files, showTermbases: args.Workspace is null, edit: args.Edit, search: args.Search, all: args.All, source: args.Source);
             if (args.Definition is { } which) _ = ShowDefinitionAsync(window, opening, which, args, output);
             if (args.Batch is { } batch) _ = ShowBatchAsync(window, opening, batch, args, output);
             if (args.Duplicates is { } duplicates) _ = ShowDuplicatesAsync(window, opening, duplicates, args, output);
-            if (args.Readiness) _ = ShowReadinessAsync(window, opening, args, output);
+            // The picture is of the main window, taken once the check is done.
+            if (args.Readiness) ScreenshotRunner.Hold(ShowReadinessAsync(window, opening));
             if (args.Glossary) _ = ShowGlossaryAsync(window, opening, args, output);
             if (args.History is { } history) _ = ShowHistoryAsync(window, opening, history == "entry", args, output);
             if (args.TranslationCheck) _ = ShowTranslationCheckAsync(window, opening, args, output);
@@ -253,14 +254,11 @@ public partial class App : Application
         window.Show();
     }
 
-    /// <summary>--readiness: the Readiness window on the chosen termbase, checked, for check pictures (#62).</summary>
-    private static async Task ShowReadinessAsync(Vocabula.MainWindow main, Task opening, CommandLine args, string? output)
+    /// <summary>--readiness: the Ready for AI translation panel on the chosen termbase, checked, for check pictures (#62, #91).</summary>
+    private static async Task ShowReadinessAsync(Vocabula.MainWindow main, Task opening)
     {
         await opening;
-        if (main.ReadinessWindowForCheck() is not { } window) return;
-        await window.Check();
-        if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
-        window.Show();
+        await main.ReadinessForCheck();
     }
 
     /// <summary>--import file or --export: the Import window with that file compared, or the Export window, on the chosen termbase (#81).</summary>
@@ -392,7 +390,7 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
     /// <summary><c>--duplicates groups|merge</c>: the Duplicates window, for check pictures (#52).</summary>
     public string? Duplicates { get; init; }
 
-    /// <summary><c>--readiness</c>: the Readiness window, for check pictures (#62).</summary>
+    /// <summary><c>--readiness</c>: the Ready for AI translation panel, checked, for check pictures (#62, #91).</summary>
     public bool Readiness { get; init; }
 
     /// <summary><c>--translation-check</c>: the Translation check window, for check pictures (#63).</summary>

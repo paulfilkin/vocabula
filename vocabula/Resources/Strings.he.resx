@@ -6028,9 +6028,6 @@
   <data name="Rdy_MenuTip" xml:space="preserve">
     <value>בודק את הסטטוס, ההגדרות והצורות שתרגום במודל בינה מלאכותית קורא מלבד המונחים</value>
   </data>
-  <data name="Rdy_Title" xml:space="preserve">
-    <value>מוכנות לתרגום בבינה מלאכותית: {0}</value>
-  </data>
   <data name="Rdy_Heading" xml:space="preserve">
     <value>מוכנות לתרגום בבינה מלאכותית</value>
   </data>
@@ -6963,6 +6960,33 @@
   </data>
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>שינוי „{0}” בערך אחד…</value>
+  </data>
+  <data name="Rdy_Done" xml:space="preserve">
+    <value>{0} מתוך {1} טופלו.</value>
+  </data>
+  <data name="Rdy_Next" xml:space="preserve">
+    <value>הבא</value>
+  </data>
+  <data name="Rdy_NextTip" xml:space="preserve">
+    <value>מציג את הממצא הבא שלא טופל ואת הערך שלו</value>
+  </data>
+  <data name="Rdy_Previous" xml:space="preserve">
+    <value>הקודם</value>
+  </data>
+  <data name="Rdy_PreviousTip" xml:space="preserve">
+    <value>מציג את הממצא הקודם שלא טופל ואת הערך שלו</value>
+  </data>
+  <data name="Rdy_MarkName" xml:space="preserve">
+    <value>סימון כמטופל: {0}</value>
+  </data>
+  <data name="Rdy_DoneName" xml:space="preserve">
+    <value>טופל: {0}</value>
+  </data>
+  <data name="Rdy_EmptyTitle" xml:space="preserve">
+    <value>לא נבדק מאגר מונחים</value>
+  </data>
+  <data name="Rdy_EmptyText" xml:space="preserve">
+    <value>בחרו &quot;מוכנות לתרגום בבינה מלאכותית…&quot; עבור מאגר מונחים כדי לבדוק אותו כאן. הממצאים נשארים לצד המונחים בזמן שאתם משנים את הערכים, ומסומנים כשהם מתוקנים.</value>
   </data>
   <data name="Cnv_FormatSettings" xml:space="preserve">
     <value>הגדרות התבנית</value>

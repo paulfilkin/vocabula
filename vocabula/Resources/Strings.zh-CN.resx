@@ -6028,9 +6028,6 @@
   <data name="Rdy_MenuTip" xml:space="preserve">
     <value>检查 AI 模型翻译除术语外还会读取的状态、定义和词形</value>
   </data>
-  <data name="Rdy_Title" xml:space="preserve">
-    <value>AI 翻译准备：{0}</value>
-  </data>
   <data name="Rdy_Heading" xml:space="preserve">
     <value>AI 翻译准备</value>
   </data>
@@ -6963,6 +6960,33 @@
   </data>
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>更改 1 个条目中的“{0}”…</value>
+  </data>
+  <data name="Rdy_Done" xml:space="preserve">
+    <value>已完成 {0} 项，共 {1} 项。</value>
+  </data>
+  <data name="Rdy_Next" xml:space="preserve">
+    <value>下一个</value>
+  </data>
+  <data name="Rdy_NextTip" xml:space="preserve">
+    <value>显示下一个未完成的发现及其条目</value>
+  </data>
+  <data name="Rdy_Previous" xml:space="preserve">
+    <value>上一个</value>
+  </data>
+  <data name="Rdy_PreviousTip" xml:space="preserve">
+    <value>显示上一个未完成的发现及其条目</value>
+  </data>
+  <data name="Rdy_MarkName" xml:space="preserve">
+    <value>标记为已完成：{0}</value>
+  </data>
+  <data name="Rdy_DoneName" xml:space="preserve">
+    <value>已完成：{0}</value>
+  </data>
+  <data name="Rdy_EmptyTitle" xml:space="preserve">
+    <value>未检查任何术语库</value>
+  </data>
+  <data name="Rdy_EmptyText" xml:space="preserve">
+    <value>为术语库选择“AI 翻译准备…”即可在此检查。更改条目时，发现会一直显示在术语旁边，修正后会被勾选。</value>
   </data>
   <data name="Cnv_FormatSettings" xml:space="preserve">
     <value>格式设置</value>

@@ -6028,9 +6028,6 @@ Procedere?</value>
   <data name="Rdy_MenuTip" xml:space="preserve">
     <value>Controlla lo stato, le definizioni e le forme che la traduzione con un modello di IA legge oltre ai termini</value>
   </data>
-  <data name="Rdy_Title" xml:space="preserve">
-    <value>Pronta per la traduzione con IA: {0}</value>
-  </data>
   <data name="Rdy_Heading" xml:space="preserve">
     <value>Pronta per la traduzione con IA</value>
   </data>
@@ -6963,6 +6960,33 @@ Procedere?</value>
   </data>
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>Modifica «{0}» in 1 voce…</value>
+  </data>
+  <data name="Rdy_Done" xml:space="preserve">
+    <value>{0} di {1} risolti.</value>
+  </data>
+  <data name="Rdy_Next" xml:space="preserve">
+    <value>Successivo</value>
+  </data>
+  <data name="Rdy_NextTip" xml:space="preserve">
+    <value>Mostra il rilievo successivo non risolto e la sua voce</value>
+  </data>
+  <data name="Rdy_Previous" xml:space="preserve">
+    <value>Precedente</value>
+  </data>
+  <data name="Rdy_PreviousTip" xml:space="preserve">
+    <value>Mostra il rilievo precedente non risolto e la sua voce</value>
+  </data>
+  <data name="Rdy_MarkName" xml:space="preserve">
+    <value>Segna come risolto: {0}</value>
+  </data>
+  <data name="Rdy_DoneName" xml:space="preserve">
+    <value>Risolto: {0}</value>
+  </data>
+  <data name="Rdy_EmptyTitle" xml:space="preserve">
+    <value>Nessuna termbase controllata</value>
+  </data>
+  <data name="Rdy_EmptyText" xml:space="preserve">
+    <value>Scegli «Pronta per la traduzione con IA…» per una termbase per controllarla qui. I rilievi restano accanto ai termini mentre modifichi le voci e vengono spuntati man mano che sono corretti.</value>
   </data>
   <data name="Cnv_FormatSettings" xml:space="preserve">
     <value>Impostazioni del formato</value>
