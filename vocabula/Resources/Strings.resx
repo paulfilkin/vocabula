@@ -5962,4 +5962,40 @@ Go ahead?</value>
   <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
     <value>{0} has no language {1}.</value>
   </data>
+  <data name="McpOpt_AddWeava" xml:space="preserve">
+    <value>Add Weava</value>
+  </data>
+  <data name="McpOpt_AddWeavaTip" xml:space="preserve">
+    <value>RWS's Weava: its address filled in, signed in with your Trados Cloud account</value>
+  </data>
+  <data name="McpOpt_TradosAccount" xml:space="preserve">
+    <value>Sign in with a Trados Cloud account</value>
+  </data>
+  <data name="McpOpt_TradosAccountHint" xml:space="preserve">
+    <value>For Weava and other RWS servers: the account's client ID and secret from Settings › Trados Cloud sign in, with the token vocabula already keeps for it. An administrator enables the account's application for the server.</value>
+  </data>
+  <data name="McpOpt_TradosNone" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="McpOpt_WeavaThere" xml:space="preserve">
+    <value>Weava is already in the list.</value>
+  </data>
+  <data name="McpOpt_WeavaAdded" xml:space="preserve">
+    <value>Weava added, signing in with your default Trados Cloud account. Choose Test the connection to see its tools.</value>
+  </data>
+  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
+    <value>Weava added, signing in in the browser as yourself. Choose Sign in, or set up a Trados Cloud account in Settings › Trados Cloud to sign in with it.</value>
+  </data>
+  <data name="McpSrv_TradosNoAccount" xml:space="preserve">
+    <value>The Trados Cloud account this server signs in with is no longer set up. Choose another in Settings › MCP servers.</value>
+  </data>
+  <data name="McpSrv_TradosSignInFailed" xml:space="preserve">
+    <value>The Trados Cloud account couldn't sign in: {0}</value>
+  </data>
+  <data name="McpSrv_TradosRefused" xml:space="preserve">
+    <value>The server didn't accept the Trados Cloud account's sign-in. An administrator has to enable the account's application for this server; the account itself signed in.</value>
+  </data>
+  <data name="Mcp_NoteWeava" xml:space="preserve">
+    <value>Signs in with your Trados Cloud account from Settings › Trados Cloud, or in the browser as yourself. An administrator enables the account's application for Weava.</value>
+  </data>
 </root>

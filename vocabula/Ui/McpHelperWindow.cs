@@ -374,6 +374,8 @@ public sealed class McpHelperWindow : Window
                 return;
             }
 
+            // Weava by name (#66): its published address.
+            if (query.Equals("Weava", StringComparison.OrdinalIgnoreCase)) query = McpPresets.WeavaUrl;
             if (Uri.TryCreate(query, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp))
             {
                 Progress(F(Strings.McpHelp_Checking, LanguageManager.Data(uri.Host)));

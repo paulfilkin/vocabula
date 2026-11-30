@@ -68,6 +68,8 @@ The Assistant can also use the tools of other MCP servers: machine translation, 
 
 - **MCP Helper…** sets a server up for you: type its name, its address, its documentation page or a configuration snippet.  It looks the server up in the MCP Registry, finds out how it signs in, and, with an AI model set up, explains what to do and answers questions.  **Fill in the settings** puts what it found into the list.
 - **Add** starts an empty server; **Import…** reads the servers you set up for Claude Desktop, Claude Code, Cursor or VS Code.
+- **Add Weava** adds RWS's Weava with its address filled in.  It signs in with your default Trados Cloud account from [Settings › Trados Cloud](settings.md), sharing the token vocabula already keeps for it, or in the browser when no account is set up.  An administrator enables the account's application for Weava.  Tools that only read are allowed; the others ask first.
+- For a web address, **Trados Cloud account** chooses an account whose client ID and secret sign in to the server, in place of the browser or a header.
 - A server is either **a command on this computer**, which vocabula starts, or **a web address**.  For a web address, sign in with the browser (**Sign in**), or set a header with a key the service gave you.  Keys, secrets and tokens are kept encrypted.
 - **Test connection** connects once and lists the server's tools.  Each tool can be allowed, asked about first, or switched off; **Its tools** sets the rest, and tools the server marks as only reading can be allowed together.
 

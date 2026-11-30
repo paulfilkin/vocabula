@@ -5935,4 +5935,40 @@
   <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
     <value>لا يحتوي {0} على اللغة {1}.</value>
   </data>
+  <data name="McpOpt_AddWeava" xml:space="preserve">
+    <value>إضافة Weava</value>
+  </data>
+  <data name="McpOpt_AddWeavaTip" xml:space="preserve">
+    <value>Weava من RWS: العنوان مُعبأ، وتسجيل الدخول بحساب Trados Cloud</value>
+  </data>
+  <data name="McpOpt_TradosAccount" xml:space="preserve">
+    <value>تسجيل الدخول بحساب Trados Cloud</value>
+  </data>
+  <data name="McpOpt_TradosAccountHint" xml:space="preserve">
+    <value>لـ Weava وخوادم RWS الأخرى: يُسجَّل الدخول بمعرّف العميل والسر للحساب من الإعدادات › Trados Cloud، مع الرمز الذي يحتفظ به vocabula. يُفعّل المسؤول تطبيق الحساب للخادم.</value>
+  </data>
+  <data name="McpOpt_TradosNone" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="McpOpt_WeavaThere" xml:space="preserve">
+    <value>Weava موجود في القائمة بالفعل.</value>
+  </data>
+  <data name="McpOpt_WeavaAdded" xml:space="preserve">
+    <value>أُضيف Weava، ويُسجَّل الدخول بحساب Trados Cloud الافتراضي. اختر اختبار الاتصال لرؤية أدواته.</value>
+  </data>
+  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
+    <value>أُضيف Weava، ويُسجَّل الدخول في المتصفح باسمك. اختر تسجيل الدخول، أو أعدّ حسابًا في الإعدادات › Trados Cloud لتسجيل الدخول به.</value>
+  </data>
+  <data name="McpSrv_TradosNoAccount" xml:space="preserve">
+    <value>لم يعد حساب Trados Cloud الذي يسجّل به هذا الخادم الدخول مُعدًّا. اختر حسابًا آخر في الإعدادات › خوادم MCP.</value>
+  </data>
+  <data name="McpSrv_TradosSignInFailed" xml:space="preserve">
+    <value>تعذّر تسجيل الدخول بحساب Trados Cloud: {0}</value>
+  </data>
+  <data name="McpSrv_TradosRefused" xml:space="preserve">
+    <value>لم يقبل الخادم تسجيل دخول حساب Trados Cloud. يجب على المسؤول تفعيل تطبيق الحساب لهذا الخادم؛ أما الحساب نفسه فقد سجّل الدخول.</value>
+  </data>
+  <data name="Mcp_NoteWeava" xml:space="preserve">
+    <value>يسجّل الدخول بحساب Trados Cloud من الإعدادات › Trados Cloud، أو في المتصفح باسمك. يُفعّل المسؤول تطبيق الحساب لـ Weava.</value>
+  </data>
 </root>

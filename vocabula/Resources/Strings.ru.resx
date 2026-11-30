@@ -5935,4 +5935,40 @@
   <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
     <value>В {0} нет языка {1}.</value>
   </data>
+  <data name="McpOpt_AddWeava" xml:space="preserve">
+    <value>Добавить Weava</value>
+  </data>
+  <data name="McpOpt_AddWeavaTip" xml:space="preserve">
+    <value>Weava от RWS: адрес уже указан, вход с вашей учётной записью Trados Cloud</value>
+  </data>
+  <data name="McpOpt_TradosAccount" xml:space="preserve">
+    <value>Войти с учётной записью Trados Cloud</value>
+  </data>
+  <data name="McpOpt_TradosAccountHint" xml:space="preserve">
+    <value>Для Weava и других серверов RWS: вход выполняется с ID клиента и секретом учётной записи из «Параметры › Trados Cloud» и токеном, который vocabula уже хранит. Администратор разрешает приложение учётной записи для сервера.</value>
+  </data>
+  <data name="McpOpt_TradosNone" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="McpOpt_WeavaThere" xml:space="preserve">
+    <value>Weava уже есть в списке.</value>
+  </data>
+  <data name="McpOpt_WeavaAdded" xml:space="preserve">
+    <value>Weava добавлен; вход с учётной записью Trados Cloud по умолчанию. Выберите «Проверить подключение», чтобы увидеть инструменты.</value>
+  </data>
+  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
+    <value>Weava добавлен; вход в браузере от вашего имени. Выберите «Войти» или настройте учётную запись в «Параметры › Trados Cloud», чтобы входить с ней.</value>
+  </data>
+  <data name="McpSrv_TradosNoAccount" xml:space="preserve">
+    <value>Учётная запись Trados Cloud, с которой входит этот сервер, больше не настроена. Выберите другую в «Параметры › Серверы MCP».</value>
+  </data>
+  <data name="McpSrv_TradosSignInFailed" xml:space="preserve">
+    <value>Не удалось войти с учётной записью Trados Cloud: {0}</value>
+  </data>
+  <data name="McpSrv_TradosRefused" xml:space="preserve">
+    <value>Сервер не принял вход учётной записи Trados Cloud. Администратор должен разрешить приложение учётной записи для этого сервера; сама учётная запись вошла успешно.</value>
+  </data>
+  <data name="Mcp_NoteWeava" xml:space="preserve">
+    <value>Вход с вашей учётной записью Trados Cloud из «Параметры › Trados Cloud» или в браузере от вашего имени. Администратор разрешает приложение учётной записи для Weava.</value>
+  </data>
 </root>

@@ -5935,4 +5935,40 @@
   <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
     <value>ב-{0} אין את השפה {1}.</value>
   </data>
+  <data name="McpOpt_AddWeava" xml:space="preserve">
+    <value>הוספת Weava</value>
+  </data>
+  <data name="McpOpt_AddWeavaTip" xml:space="preserve">
+    <value>Weava של RWS: הכתובת ממולאת, כניסה עם חשבון Trados Cloud שלך</value>
+  </data>
+  <data name="McpOpt_TradosAccount" xml:space="preserve">
+    <value>כניסה עם חשבון Trados Cloud</value>
+  </data>
+  <data name="McpOpt_TradosAccountHint" xml:space="preserve">
+    <value>ל-Weava ולשרתי RWS אחרים: הכניסה נעשית במזהה הלקוח ובסוד של החשבון מהגדרות › Trados Cloud, עם האסימון ש-vocabula כבר שומר. מנהל מפעיל את היישום של החשבון עבור השרת.</value>
+  </data>
+  <data name="McpOpt_TradosNone" xml:space="preserve">
+    <value>ללא</value>
+  </data>
+  <data name="McpOpt_WeavaThere" xml:space="preserve">
+    <value>Weava כבר ברשימה.</value>
+  </data>
+  <data name="McpOpt_WeavaAdded" xml:space="preserve">
+    <value>Weava נוסף, עם כניסה בחשבון Trados Cloud ברירת המחדל שלך. בחרו בדיקת חיבור כדי לראות את הכלים.</value>
+  </data>
+  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
+    <value>Weava נוסף, עם כניסה בדפדפן בשמך. בחרו כניסה, או הגדירו חשבון בהגדרות › Trados Cloud כדי להיכנס איתו.</value>
+  </data>
+  <data name="McpSrv_TradosNoAccount" xml:space="preserve">
+    <value>חשבון Trados Cloud שהשרת הזה נכנס איתו כבר לא מוגדר. בחרו אחר בהגדרות › שרתי MCP.</value>
+  </data>
+  <data name="McpSrv_TradosSignInFailed" xml:space="preserve">
+    <value>חשבון Trados Cloud לא הצליח להיכנס: {0}</value>
+  </data>
+  <data name="McpSrv_TradosRefused" xml:space="preserve">
+    <value>השרת לא קיבל את הכניסה של חשבון Trados Cloud. מנהל צריך להפעיל את היישום של החשבון עבור השרת הזה; החשבון עצמו נכנס.</value>
+  </data>
+  <data name="Mcp_NoteWeava" xml:space="preserve">
+    <value>נכנס עם חשבון Trados Cloud שלך מהגדרות › Trados Cloud, או בדפדפן בשמך. מנהל מפעיל את היישום של החשבון עבור Weava.</value>
+  </data>
 </root>

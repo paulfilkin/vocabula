@@ -5935,4 +5935,40 @@
   <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
     <value>{0} に言語 {1} はありません。</value>
   </data>
+  <data name="McpOpt_AddWeava" xml:space="preserve">
+    <value>Weava を追加</value>
+  </data>
+  <data name="McpOpt_AddWeavaTip" xml:space="preserve">
+    <value>RWS の Weava: アドレスを入力済み、Trados Cloud アカウントでサインイン</value>
+  </data>
+  <data name="McpOpt_TradosAccount" xml:space="preserve">
+    <value>Trados Cloud アカウントでサインイン</value>
+  </data>
+  <data name="McpOpt_TradosAccountHint" xml:space="preserve">
+    <value>Weava などの RWS サーバー用: [設定] › [Trados Cloud] のアカウントのクライアント ID とシークレットで、vocabula が保持しているトークンを使ってサインインします。管理者がアカウントのアプリケーションをサーバーで有効にします。</value>
+  </data>
+  <data name="McpOpt_TradosNone" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="McpOpt_WeavaThere" xml:space="preserve">
+    <value>Weava は既に一覧にあります。</value>
+  </data>
+  <data name="McpOpt_WeavaAdded" xml:space="preserve">
+    <value>Weava を追加しました。既定の Trados Cloud アカウントでサインインします。ツールを見るには [接続をテスト] を選んでください。</value>
+  </data>
+  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
+    <value>Weava を追加しました。ブラウザーでご自身としてサインインします。[サインイン] を選ぶか、[設定] › [Trados Cloud] でアカウントを設定してください。</value>
+  </data>
+  <data name="McpSrv_TradosNoAccount" xml:space="preserve">
+    <value>このサーバーがサインインに使う Trados Cloud アカウントは設定されていません。[設定] › [MCP サーバー] で別のアカウントを選んでください。</value>
+  </data>
+  <data name="McpSrv_TradosSignInFailed" xml:space="preserve">
+    <value>Trados Cloud アカウントでサインインできませんでした: {0}</value>
+  </data>
+  <data name="McpSrv_TradosRefused" xml:space="preserve">
+    <value>サーバーは Trados Cloud アカウントのサインインを受け付けませんでした。管理者がこのサーバーでアカウントのアプリケーションを有効にする必要があります。アカウント自体のサインインは成功しています。</value>
+  </data>
+  <data name="Mcp_NoteWeava" xml:space="preserve">
+    <value>[設定] › [Trados Cloud] の Trados Cloud アカウントで、またはブラウザーでご自身としてサインインします。管理者がアカウントのアプリケーションを Weava で有効にします。</value>
+  </data>
 </root>

@@ -593,13 +593,13 @@ internal sealed class HttpTransport : IMcpTransport
 
     public async Task SendAsync(JsonObject message, CancellationToken cancel)
     {
-        // With browser sign-in: the token (refreshed first when it has expired); a refused token is refreshed and the
-        // request sent once more (McpOAuth).
+        // With a Trados Cloud account (#66) or browser sign-in: the token (refreshed first when it has expired); a refused
+        // token is refreshed and the request sent once more.
         bool retried = false;
         string? refreshed = null;
         while (true)
         {
-            string? token = refreshed ?? (_config.OAuth.Enabled ? await McpOAuth.AccessTokenAsync(_config, _http, force: false, _log, cancel) : null);
+            string? token = refreshed ?? await TokenAsync(force: false, cancel);
             refreshed = null;
             using var request = NewRequest(HttpMethod.Post, token);
             request.Content = new StringContent(message.ToJsonString(), new UTF8Encoding(false), "application/json");
@@ -625,7 +625,7 @@ internal sealed class HttpTransport : IMcpTransport
                 {
                     retried = true;
                     _log("The server refused the token; refreshing it.");
-                    refreshed = await McpOAuth.AccessTokenAsync(_config, _http, force: true, _log, cancel);
+                    refreshed = await TokenAsync(force: true, cancel);
                     if (refreshed != null)
                         continue;
                 }
@@ -643,7 +643,12 @@ internal sealed class HttpTransport : IMcpTransport
                     if (body.Length > 300)
                         body = body[..300] + "…";
                     string hint = string.Empty;
-                    if (response.StatusCode == HttpStatusCode.Unauthorized)
+                    if (_config.TradosAccount.Length > 0 && response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+                    {
+                        // Signed in with a Trados Cloud account: the account's application isn't enabled for this server.
+                        hint = " " + Strings.McpSrv_TradosRefused;
+                    }
+                    else if (response.StatusCode == HttpStatusCode.Unauthorized)
                     {
                         // A server that names its resource metadata signs in through the browser (MCP authorization).
                         bool browser = _config.OAuth.Enabled || McpOAuth.ChallengeParameters(response).ContainsKey("resource_metadata");
@@ -666,7 +671,14 @@ internal sealed class HttpTransport : IMcpTransport
         }
     }
 
-    /// <summary>Why the server couldn't be reached, in words a person can act on.</summary>
+    /// <summary>The token to send: a Trados Cloud account's (#66), a browser sign-in's, or none.</summary>
+    private async Task<string?> TokenAsync(bool force, CancellationToken cancel)
+    {
+        if (_config.TradosAccount.Length > 0) return await McpTradosSignIn.TokenAsync(_config.TradosAccount, force, cancel);
+        return _config.OAuth.Enabled ? await McpOAuth.AccessTokenAsync(_config, _http, force, _log, cancel) : null;
+    }
+
+    /// <summary>Why the server couldn't be reached, in words a person can act on.
     private string Unreachable(Exception ex)
     {
         var uri = new Uri(_config.Url.Trim());
@@ -720,7 +732,8 @@ internal sealed class HttpTransport : IMcpTransport
         {
             try
             {
-                string? token = _config.OAuth is { Enabled: true, IsSignedIn: true } ? SecretStore.Unprotect(_config.OAuth.AccessToken) : null;
+                string? token = _config.TradosAccount.Length > 0 ? McpTradosSignIn.KeptToken(_config.TradosAccount)
+                    : _config.OAuth is { Enabled: true, IsSignedIn: true } ? SecretStore.Unprotect(_config.OAuth.AccessToken) : null;
                 using var request = NewRequest(HttpMethod.Delete, token);
                 using var wait = new CancellationTokenSource(TimeSpan.FromSeconds(2));
                 using var _ = await _http.SendAsync(request, wait.Token);

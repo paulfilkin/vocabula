@@ -75,6 +75,11 @@ public sealed partial class SettingsWindow
     private FrameworkElement McpPage()
     {
         _servers = _settings.Assistant.McpServers.Select(s => s.Clone()).ToList();
+        // While this window is open, a server signed in with a Trados Cloud account (#66) uses the accounts it edits.
+        CloudCopy();
+        var accounts = McpTradosSignIn.Accounts;
+        McpTradosSignIn.Accounts = () => _cloud;
+        Closed += (_, _) => McpTradosSignIn.Accounts = accounts;
         var page = new StackPanel { Margin = new Thickness(4, 0, 4, 4) };
         page.Children.Add(Note(Strings.McpOpt_Intro, above: 0));
 
@@ -89,9 +94,11 @@ public sealed partial class SettingsWindow
         var buttons = new WrapPanel { Margin = new Thickness(0, 8, 0, 0) };
         var helper = UiKit.Button("PrimaryButton", Strings.McpOpt_Helper, (_, _) => ShowHelper(), tooltip: Strings.McpOpt_HelperTip);
         var add = UiKit.Button("SecondaryButton", Strings.McpOpt_Add, (_, _) => AddServer(new McpServerConfig { Name = Strings.McpOpt_NewServer }), icon: "Plus");
+        // Weava (#66): its address and policies filled in, signed in with the default Trados Cloud account if there is one.
+        var weava = UiKit.Button("SecondaryButton", Strings.McpOpt_AddWeava, (_, _) => AddWeava(), icon: "Cloud", tooltip: Strings.McpOpt_AddWeavaTip);
         var import = UiKit.Button("SecondaryButton", Strings.McpOpt_Import, (_, _) => ImportServers(), icon: "Open");
         _serverRemove = UiKit.Button("GhostButton", Strings.McpOpt_Remove, (_, _) => RemoveServer());
-        foreach (var b in new[] { helper, add, import, _serverRemove })
+        foreach (var b in new[] { helper, add, weava, import, _serverRemove })
         {
             b.Margin = new Thickness(0, 0, 8, 6);
             b.IsEnabled = !_settings.ReadOnly;
@@ -115,6 +122,10 @@ public sealed partial class SettingsWindow
         _serverEditor.Children.Add(_stdioFields);
 
         Field(_httpFields, Strings.McpOpt_Address, _url, Strings.McpOpt_AddressHint);
+        // Signing in with a Trados Cloud account (#66).
+        AutomationProperties.SetName(_tradosAccount, Strings.McpOpt_TradosAccount);
+        Field(_httpFields, Strings.McpOpt_TradosAccount, _tradosAccount, Strings.McpOpt_TradosAccountHint);
+        _tradosAccount.SelectionChanged += (_, _) => CommitServerEditor();
         _httpFields.Children.Add(BrowserSignIn());
         _httpFields.Children.Add(Label(Strings.McpOpt_HeaderSignIn, 12));
         _httpFields.Children.Add(HeaderSignIn());
@@ -238,6 +249,7 @@ public sealed partial class SettingsWindow
             _workingFolder.Text = config.WorkingDirectory ?? "";
             _environment.Text = string.Join(Environment.NewLine, config.Environment.Select(p => $"{p.Key}={SecretStore.Unprotect(p.Value)}"));
             _url.Text = config.Url;
+            FillTradosAccounts(config.TradosAccount);
             _headers.Text = string.Join(Environment.NewLine, config.Headers.Select(p => $"{p.Key}: {SecretStore.Unprotect(p.Value)}"));
             _timeout.Text = config.TimeoutSeconds.ToString(CultureInfo.CurrentCulture);
             _defaultPolicy.SelectedItem = _defaultPolicy.Items.Cast<ComboBoxItem>().First(i => (ToolPolicy)i.Tag == config.DefaultPolicy);
@@ -318,6 +330,7 @@ public sealed partial class SettingsWindow
         c.WorkingDirectory = _workingFolder.Text.Trim().Length > 0 ? _workingFolder.Text.Trim() : null;
         c.Environment = Pairs(_environment.Text, '=');
         c.Url = _url.Text.Trim();
+        if (_tradosAccount.Items.Count > 0) c.TradosAccount = (_tradosAccount.SelectedItem as ComboBoxItem)?.Tag as string ?? "";
         c.Headers = Pairs(_headers.Text, ':');
         c.TimeoutSeconds = int.TryParse(_timeout.Text, NumberStyles.Integer, CultureInfo.CurrentCulture, out var seconds) ? Math.Clamp(seconds, 5, 3600) : 60;
         if ((_defaultPolicy.SelectedItem as ComboBoxItem)?.Tag is ToolPolicy policy) c.DefaultPolicy = policy;
@@ -356,6 +369,45 @@ public sealed partial class SettingsWindow
         _serverName.SelectAll();
     }
 
+    // ---- Weava and Trados Cloud accounts (#66) ----
+
+    private readonly ComboBox _tradosAccount = new() { Width = 360, HorizontalAlignment = HorizontalAlignment.Left };
+
+    /// <summary>The Trados Cloud accounts set up (in this window), with None first, the server's chosen.</summary>
+    private void FillTradosAccounts(string chosen)
+    {
+        _tradosAccount.Items.Clear();
+        _tradosAccount.Items.Add(new ComboBoxItem { Content = Strings.McpOpt_TradosNone, Tag = "" });
+        foreach (var account in _cloud.Ready)
+            _tradosAccount.Items.Add(new ComboBoxItem { Content = LanguageManager.Data(account.Name.Trim().Length > 0 ? account.Name : account.ClientId), Tag = account.Id });
+        _tradosAccount.SelectedItem = _tradosAccount.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == chosen) ?? _tradosAccount.Items[0];
+    }
+
+    /// <summary>Add Weava: a new server from the preset, or the chosen one when it is Weava already.</summary>
+    private void AddWeava()
+    {
+        CommitServerEditor();
+        if (_servers.FirstOrDefault(McpPresets.IsWeava) is { } existing)
+        {
+            FillServers(existing);
+            _mcpTestResult.Text = Strings.McpOpt_WeavaThere;
+            return;
+        }
+        var server = McpPresets.Weava(_cloud.Default?.Id, _servers.Select(s => s.Id));
+        AddServer(server);
+        _mcpTestResult.Text = server.TradosAccount.Length > 0 ? Strings.McpOpt_WeavaAdded : Strings.McpOpt_WeavaAddedBrowser;
+    }
+
+    /// <summary>A Weava server the MCP Helper set up gets the preset's policies and sign-in.</summary>
+    private void Weava(McpServerConfig server)
+    {
+        var preset = McpPresets.Weava(_cloud.Default?.Id, []);
+        server.AllowReadOnlyTools = preset.AllowReadOnlyTools;
+        server.DefaultPolicy = preset.DefaultPolicy;
+        server.TradosAccount = preset.TradosAccount;
+        server.OAuth.Enabled = preset.OAuth.Enabled;
+    }
+
     private void RemoveServer()
     {
         if (_editing is not { } config) return;
@@ -385,6 +437,7 @@ public sealed partial class SettingsWindow
         {
             var server = new McpServerConfig { Name = plan.Name };
             plan.FillIn(server, window.Answers);
+            if (McpPresets.IsWeava(server)) Weava(server);
             AddServer(server);
         }
         _mcpTestResult.Text = plan.BrowserSignIn ? Strings.McpOpt_FilledSignIn : Strings.McpOpt_Filled;

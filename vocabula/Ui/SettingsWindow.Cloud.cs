@@ -16,6 +16,18 @@ namespace Vocabula.Ui;
 public sealed partial class SettingsWindow
 {
     private CloudSettings _cloud = new();
+    private bool _cloudCopied;
+
+    /// <summary>The accounts this window edits, copied once from the settings (the MCP page, built first, uses them too: #66).</summary>
+    private CloudSettings CloudCopy()
+    {
+        if (!_cloudCopied)
+        {
+            _cloud = _settings.TradosCloud.Clone();
+            _cloudCopied = true;
+        }
+        return _cloud;
+    }
     private readonly ListBox _cloudAccounts = new() { MinHeight = 60, MaxHeight = 180, HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly StackPanel _cloudEditor = new();
     private readonly TextBox _cloudName = new() { Width = 320, HorizontalAlignment = HorizontalAlignment.Left, MaxLength = 100 };
@@ -35,7 +47,7 @@ public sealed partial class SettingsWindow
 
     private FrameworkElement CloudPage()
     {
-        _cloud = _settings.TradosCloud.Clone();
+        CloudCopy();
         AutomationProperties.SetName(_cloudAccounts, Strings.Opt_CloudAccounts);
         _cloudAccounts.SelectionChanged += (_, _) => ShowCloudAccount();
         foreach (var (box, name) in new[] { (_cloudName, Strings.Opt_CloudName), (_cloudTenant, Strings.Opt_CloudTenant), (_cloudClientId, Strings.Opt_CloudClientId) })

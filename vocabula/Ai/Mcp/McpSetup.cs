@@ -226,8 +226,11 @@ public sealed class SetupPlan
     public static SetupPlan FromUrl(string url)
     {
         var uri = new Uri(url.Trim());
-        var plan = new SetupPlan { Name = NameFromHost(uri), Source = Strings.Mcp_SourceAddress, Transport = McpTransportKind.Http, Url = uri.AbsoluteUri };
+        var weava = McpPresets.IsWeava(url);
+        var plan = new SetupPlan { Name = weava ? "Weava" : NameFromHost(uri), Source = Strings.Mcp_SourceAddress, Transport = McpTransportKind.Http, Url = uri.AbsoluteUri };
         plan.Notes.Add(Text(Strings.Mcp_NoteConnectsHttp, uri.AbsoluteUri));
+        // Weava (#66): signed in with a Trados Cloud account from Settings › Trados Cloud, or in the browser.
+        if (weava) plan.Notes.Add(Strings.Mcp_NoteWeava);
         return plan;
     }
 

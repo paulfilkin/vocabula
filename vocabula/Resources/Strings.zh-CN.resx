@@ -5935,4 +5935,40 @@
   <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
     <value>{0} 中没有语言 {1}。</value>
   </data>
+  <data name="McpOpt_AddWeava" xml:space="preserve">
+    <value>添加 Weava</value>
+  </data>
+  <data name="McpOpt_AddWeavaTip" xml:space="preserve">
+    <value>RWS 的 Weava：已填入地址，使用您的 Trados Cloud 帐户登录</value>
+  </data>
+  <data name="McpOpt_TradosAccount" xml:space="preserve">
+    <value>使用 Trados Cloud 帐户登录</value>
+  </data>
+  <data name="McpOpt_TradosAccountHint" xml:space="preserve">
+    <value>用于 Weava 和其他 RWS 服务器：使用“设置 › Trados Cloud”中帐户的客户端 ID 和密钥登录，并使用 vocabula 已保存的令牌。管理员为服务器启用该帐户的应用程序。</value>
+  </data>
+  <data name="McpOpt_TradosNone" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="McpOpt_WeavaThere" xml:space="preserve">
+    <value>Weava 已在列表中。</value>
+  </data>
+  <data name="McpOpt_WeavaAdded" xml:space="preserve">
+    <value>已添加 Weava，将使用您的默认 Trados Cloud 帐户登录。选择“测试连接”以查看其工具。</value>
+  </data>
+  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
+    <value>已添加 Weava，将在浏览器中以您本人身份登录。选择“登录”，或在“设置 › Trados Cloud”中设置帐户以使用该帐户登录。</value>
+  </data>
+  <data name="McpSrv_TradosNoAccount" xml:space="preserve">
+    <value>此服务器用于登录的 Trados Cloud 帐户已不再设置。请在“设置 › MCP 服务器”中选择其他帐户。</value>
+  </data>
+  <data name="McpSrv_TradosSignInFailed" xml:space="preserve">
+    <value>Trados Cloud 帐户无法登录：{0}</value>
+  </data>
+  <data name="McpSrv_TradosRefused" xml:space="preserve">
+    <value>服务器未接受 Trados Cloud 帐户的登录。管理员需要为此服务器启用该帐户的应用程序；帐户本身已登录。</value>
+  </data>
+  <data name="Mcp_NoteWeava" xml:space="preserve">
+    <value>使用“设置 › Trados Cloud”中的 Trados Cloud 帐户登录，或在浏览器中以您本人身份登录。管理员为 Weava 启用该帐户的应用程序。</value>
+  </data>
 </root>

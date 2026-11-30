@@ -5935,4 +5935,40 @@ Fortfahren?</value>
   <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
     <value>{0} hat keine Sprache {1}.</value>
   </data>
+  <data name="McpOpt_AddWeava" xml:space="preserve">
+    <value>Weava hinzufügen</value>
+  </data>
+  <data name="McpOpt_AddWeavaTip" xml:space="preserve">
+    <value>Weava von RWS: Adresse eingetragen, Anmeldung mit Ihrem Trados Cloud-Konto</value>
+  </data>
+  <data name="McpOpt_TradosAccount" xml:space="preserve">
+    <value>Mit einem Trados Cloud-Konto anmelden</value>
+  </data>
+  <data name="McpOpt_TradosAccountHint" xml:space="preserve">
+    <value>Für Weava und andere RWS-Server: Client-ID und Secret des Kontos aus Einstellungen › Trados Cloud melden an, mit dem Token, das vocabula dafür schon hat. Eine Administratorin oder ein Administrator gibt die Anwendung des Kontos für den Server frei.</value>
+  </data>
+  <data name="McpOpt_TradosNone" xml:space="preserve">
+    <value>Keines</value>
+  </data>
+  <data name="McpOpt_WeavaThere" xml:space="preserve">
+    <value>Weava ist bereits in der Liste.</value>
+  </data>
+  <data name="McpOpt_WeavaAdded" xml:space="preserve">
+    <value>Weava hinzugefügt; Anmeldung mit Ihrem Standard-Trados Cloud-Konto. Wählen Sie Verbindung testen, um die Tools zu sehen.</value>
+  </data>
+  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
+    <value>Weava hinzugefügt; Anmeldung im Browser als Sie selbst. Wählen Sie Anmelden, oder richten Sie unter Einstellungen › Trados Cloud ein Konto ein, um sich damit anzumelden.</value>
+  </data>
+  <data name="McpSrv_TradosNoAccount" xml:space="preserve">
+    <value>Das Trados Cloud-Konto, mit dem sich dieser Server anmeldet, ist nicht mehr eingerichtet. Wählen Sie unter Einstellungen › MCP-Server ein anderes.</value>
+  </data>
+  <data name="McpSrv_TradosSignInFailed" xml:space="preserve">
+    <value>Das Trados Cloud-Konto konnte sich nicht anmelden: {0}</value>
+  </data>
+  <data name="McpSrv_TradosRefused" xml:space="preserve">
+    <value>Der Server hat die Anmeldung des Trados Cloud-Kontos nicht angenommen. Eine Administratorin oder ein Administrator muss die Anwendung des Kontos für diesen Server freigeben; das Konto selbst hat sich angemeldet.</value>
+  </data>
+  <data name="Mcp_NoteWeava" xml:space="preserve">
+    <value>Meldet sich mit Ihrem Trados Cloud-Konto aus Einstellungen › Trados Cloud an oder im Browser als Sie selbst. Eine Administratorin oder ein Administrator gibt die Anwendung des Kontos für Weava frei.</value>
+  </data>
 </root>

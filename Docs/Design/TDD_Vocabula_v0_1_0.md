@@ -2021,8 +2021,18 @@ and what is written for the model stay English.
   (registry.modelcontextprotocol.io), asks the address how it signs in (`McpProbe`), reads its documentation, has the AI
   model (when one is set up) explain what to do, asks for the details still needed, and Fill in the settings fills in the
   chosen server when it is empty, otherwise a new one.
+- **Trados Cloud accounts and Weava** (`McpTradosSignIn`, `McpPresets`, #66): a server at a web address can name a
+  Trados Cloud account (`McpServerConfig.TradosAccount`, its id).  Its token is the account's client-credentials token
+  (`TradosCloudClient.AccessTokenAsync`, 13.1), kept with the account and shared with the Cloud workspace, so the server
+  costs no extra sign-ins; it takes the place of browser sign-in and is renewed once when the server answers 401.  A
+  401 or 403 then says an administrator has to enable the account's application for the server.  The main window points
+  `McpTradosSignIn.Accounts` at the saved accounts, and Settings at its working copy while it is open.  Add Weava adds
+  `McpPresets.Weava`: Weava's published address, read-only tools allowed, the rest Ask, the default Trados Cloud account,
+  or browser sign-in without one; when a Weava server exists it is selected instead.  The MCP Helper knows Weava by name
+  and by its address (a host under `t2.trados.com`) and gives a server it sets up the same settings.
 - Tests (`McpClientTests`): importing a Claude configuration, tool policies, model names, ToolBudget and find_tools, and
-  the client and hub against a stand-in Streamable HTTP server (connect, list, call, switch off, unreachable, refused).
+  the client and hub against a stand-in Streamable HTTP server (connect, list, call, switch off, unreachable, refused;
+  signed in with a Trados Cloud account's kept token, refused, the account missing), and the Weava preset.
 
 ## 13. Trados Cloud (#17)
 

@@ -35,6 +35,12 @@ public sealed class McpServerConfig
     /// <summary>Browser sign-in (OAuth) for a server at a web address; off unless switched on.</summary>
     public McpOAuthSettings OAuth { get; set; } = new();
 
+    /// <summary>
+    /// The Trados Cloud account (its id) whose client ID and secret sign in to a server at a web address, such as Weava
+    /// (#66); empty for none.  Its token takes the place of a typed Authorization header and of browser sign-in.
+    /// </summary>
+    public string TradosAccount { get; set; } = string.Empty;
+
     /// <summary>Seconds to wait for any one answer from the server.</summary>
     public int TimeoutSeconds { get; set; } = 60;
 

@@ -266,6 +266,12 @@ public sealed class TradosCloudClient
 
     private string ClientKey => Account.ClientId.Trim();
 
+    /// <summary>
+    /// The account's access token, kept and reused as for every request (#66: an MCP server signed in with this account
+    /// shares it); renewed when <paramref name="renew"/>.
+    /// </summary>
+    public Task<string> AccessTokenAsync(bool renew, CancellationToken cancel) => TokenAsync(renew, cancel);
+
     private async Task<string> TokenAsync(bool renew, CancellationToken cancel)
     {
         if (!Account.IsConfigured) throw new CloudException(new CloudFailure(CloudProblem.NotSetUp));
