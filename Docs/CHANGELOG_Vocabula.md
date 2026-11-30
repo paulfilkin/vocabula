@@ -2,6 +2,10 @@
 
 ## 0.1.2 - unreleased
 
+- vocabula's window fits the monitor it is moved to.  On a monitor with higher display scaling it used to keep its
+  size and spread onto the monitors beside it; it is now made no larger than the monitor and kept inside its edges,
+  and the same happens at start-up when the size remembered no longer fits (#26).
+
 - Opening a large termbase shows its progress in a row of the Termbases panel: reading the file (or downloading it,
   when it is a OneDrive file kept online only), copying the tables, building the index, building the terms and
   opening, with a bar and a button that stops it and leaves nothing behind.  Opening a second file with the same

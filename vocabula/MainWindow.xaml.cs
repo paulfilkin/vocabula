@@ -85,6 +85,9 @@ public partial class MainWindow : Window, Updates.IUpdateHost
         StatusLeft.Text = Strings.Status_Ready;
 
         RestorePlacement();
+        // The window fits the monitor it is on, after a move to one with other scaling and at start-up (#26).
+        // Screenshot mode places and sizes the window itself.
+        if (!settings.ReadOnly) Ui.WindowFit.Attach(this, MinWidth, MinHeight);
         Navigate(settings.Workspace);
         if (settings.AssistantOpen) ShowAssistant();
         Body.SizeChanged += (_, _) => UpdateAssistantColumn();

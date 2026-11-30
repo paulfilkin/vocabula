@@ -22,7 +22,7 @@ documents name the project as before.
 |---|---|
 | Runtime | .NET 10, `net10.0-windows`, WPF with the Fluent theme |
 | Architecture | x64 only (`PlatformTarget` and `RuntimeIdentifier` win-x64) |
-| DPI | Per-monitor V2 in `app.manifest`; layout rounding on; all icons are vector geometry |
+| DPI | Per-monitor V2 in `app.manifest`; layout rounding on; all icons are vector geometry.  The main window fits the monitor it is on (`Ui/WindowFit.cs`, #26): after its scaling changes (when a drag ends, or at once otherwise) and when it first appears, a window in its normal state is made no larger than the monitor's working area and moved inside it, in screen pixels, and its minimum size (960 × 600) is lowered to the working area; maximised windows are Windows' to fit.  Not in screenshot mode |
 | Packages | None in 0.1.0.  Allowed later: `Microsoft.Data.Sqlite` (Phase 1), `DocumentFormat.OpenXml` (Phase 5) |
 | .sdltb helper | `Vocabula.Jet.exe`, .NET Framework 4.8, x86, beside the application (3) |
 | Distribution | Self-contained publish, Inno Setup per-user installer (`vocabula/Vocabula.iss`) |
