@@ -142,6 +142,12 @@ public sealed class McpClientTests
         public string Url { get; }
         public List<string> Methods { get; } = [];
 
+        /// <summary>The Authorization header of each request (#66).</summary>
+        public List<string> Authorizations { get; } = [];
+
+        /// <summary>Every request is refused with 403, as a server that hasn't enabled the caller (#66).</summary>
+        public bool Refuse { get; set; }
+
         private static int FreePort()
         {
             var socket = new TcpListener(IPAddress.Loopback, 0);
@@ -165,6 +171,13 @@ public sealed class McpClientTests
         private async Task Answer(HttpListenerContext context)
         {
             var response = context.Response;
+            lock (Authorizations) Authorizations.Add(context.Request.Headers["Authorization"] ?? "");
+            if (Refuse)
+            {
+                response.StatusCode = 403;
+                response.Close();
+                return;
+            }
             if (context.Request.HttpMethod == "DELETE")
             {
                 response.StatusCode = 200;
@@ -212,6 +225,71 @@ public sealed class McpClientTests
         {
             _stop.Cancel();
             _listener.Close();
+        }
+    }
+
+    // ---- Weava and Trados Cloud accounts (#66) ----
+
+    [Fact]
+    public void Weava_is_added_with_its_address_and_signs_in_with_a_Trados_Cloud_account_or_the_browser()
+    {
+        var weava = McpPresets.Weava("acc-1", ["weava"]);
+        Assert.Equal(("Weava", "weava2", McpTransportKind.Http, McpPresets.WeavaUrl), (weava.Name, weava.Id, weava.Transport, weava.Url));
+        Assert.True(weava.AllowReadOnlyTools);
+        Assert.Equal(ToolPolicy.Ask, weava.DefaultPolicy);
+        Assert.Equal("acc-1", weava.TradosAccount);
+        Assert.False(weava.OAuth.Enabled);
+        Assert.True(McpPresets.IsWeava(weava));
+        var browser = McpPresets.Weava(null, []);
+        Assert.Equal("", browser.TradosAccount);
+        Assert.True(browser.OAuth.Enabled);
+        Assert.False(McpPresets.IsWeava(new McpServerConfig { Url = "https://mcp.example.com/mcp" }));
+        Assert.Equal("Weava", SetupPlan.FromUrl(McpPresets.WeavaUrl).Name);
+    }
+
+    /// <summary>A Trados Cloud account with a token kept and still good, so no sign-in request is made.</summary>
+    private static Vocabula.Cloud.CloudSettings Accounts(out string id)
+    {
+        var account = new Vocabula.Cloud.CloudAccount { Name = "Test", TenantId = "tenant", ClientId = "client" };
+        account.SetSecret("secret");
+        account.SetToken("kept-token");
+        account.TokenClient = "client";
+        account.TokenExpiresUtc = DateTime.UtcNow.AddHours(2);
+        id = account.Id;
+        return new Vocabula.Cloud.CloudSettings { Accounts = [account] };
+    }
+
+    [Fact]
+    public async Task A_server_signed_in_with_a_Trados_Cloud_account_gets_the_token_kept_for_it()
+    {
+        var accounts = McpTradosSignIn.Accounts;
+        try
+        {
+            var cloud = Accounts(out var id);
+            McpTradosSignIn.Accounts = () => cloud;
+            using var server = new StandIn();
+            var config = new McpServerConfig { Id = "weava", Name = "Weava", Transport = McpTransportKind.Http, Url = server.Url, TimeoutSeconds = 10, TradosAccount = id };
+            var (ok, _, tools) = await McpHub.TestAsync(config, _ => { }, Cancel);
+            Assert.True(ok);
+            Assert.Equal(2, tools.Count);
+            Assert.Contains("Bearer kept-token", server.Authorizations);
+            Assert.All(server.Authorizations.Where(a => a.Length > 0), a => Assert.Equal("Bearer kept-token", a));
+
+            // Refused: the words say the account's application isn't enabled for the server.
+            server.Refuse = true;
+            var (refused, message, _) = await McpHub.TestAsync(config, _ => { }, Cancel);
+            Assert.False(refused);
+            Assert.Contains(Vocabula.Resources.Strings.McpSrv_TradosRefused, message);
+
+            // An account no longer set up.
+            config.TradosAccount = "gone";
+            var (missing, why, _) = await McpHub.TestAsync(config, _ => { }, Cancel);
+            Assert.False(missing);
+            Assert.Contains(Vocabula.Resources.Strings.McpSrv_TradosNoAccount, why);
+        }
+        finally
+        {
+            McpTradosSignIn.Accounts = accounts;
         }
     }
 

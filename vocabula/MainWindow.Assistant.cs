@@ -26,7 +26,11 @@ public partial class MainWindow : IAssistantHost, ITermHost, IExtractHost, IClou
     {
         // Values put into translated sentences keep their own direction in Arabic and Hebrew (TDD 6.2).
         AssistantText.Data = LanguageManager.Data;
-        AssistantText.Describe = ex => ex is Terminology.Storage.TermbaseException te ? LibraryText.Describe(te) : ex.Message;
+        AssistantText.Describe = ex => ex is Terminology.Storage.TermbaseException te ? LibraryText.Describe(te)
+            : ex is Vocabula.Cloud.CloudException ce ? CloudText.Describe(ce.Failure) : ex.Message;
+        // MCP servers signed in with a Trados Cloud account, such as Weava (#66), share its kept token.
+        Ai.Mcp.McpTradosSignIn.Accounts = () => _settings.TradosCloud;
+        Ai.Mcp.McpTradosSignIn.Save = () => _settings.Save();
         // Screenshot mode keeps no conversation.
         var session = new AssistantSession(this, _settings.ReadOnly ? null : ConversationStore.DefaultPath);
         session.Status += SetStatus;

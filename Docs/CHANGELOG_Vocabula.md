@@ -2,6 +2,10 @@
 
 ## 0.1.3 - unreleased
 
+- Settings › MCP servers adds RWS's Weava with one button, its address filled in, signing in with your Trados Cloud
+  account and sharing the token vocabula already keeps for it, or in the browser without one.  Any server at a web
+  address can sign in with a Trados Cloud account, and the MCP Helper knows Weava by name (#66).
+
 - A saved API key in Settings › Assistant, and a saved Trados Cloud client secret, show masked in their field, such as
   `sk-…X9aQ`, so you can tell which key is saved (#51).
 - Term extraction leaves grammar words out of Welsh candidates with a stop word list of its own, and out of a

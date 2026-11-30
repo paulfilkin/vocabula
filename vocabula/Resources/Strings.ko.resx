@@ -5935,6 +5935,42 @@
   <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
     <value>{0}에 {1} 언어가 없습니다.</value>
   </data>
+  <data name="McpOpt_AddWeava" xml:space="preserve">
+    <value>Weava 추가</value>
+  </data>
+  <data name="McpOpt_AddWeavaTip" xml:space="preserve">
+    <value>RWS의 Weava: 주소가 채워지고 Trados Cloud 계정으로 로그인합니다</value>
+  </data>
+  <data name="McpOpt_TradosAccount" xml:space="preserve">
+    <value>Trados Cloud 계정으로 로그인</value>
+  </data>
+  <data name="McpOpt_TradosAccountHint" xml:space="preserve">
+    <value>Weava 및 기타 RWS 서버용: 설정 › Trados Cloud의 계정 클라이언트 ID와 시크릿으로, vocabula가 이미 보관한 토큰을 사용해 로그인합니다. 관리자가 계정의 애플리케이션을 서버에 사용하도록 설정합니다.</value>
+  </data>
+  <data name="McpOpt_TradosNone" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="McpOpt_WeavaThere" xml:space="preserve">
+    <value>Weava가 이미 목록에 있습니다.</value>
+  </data>
+  <data name="McpOpt_WeavaAdded" xml:space="preserve">
+    <value>Weava를 추가했습니다. 기본 Trados Cloud 계정으로 로그인합니다. 도구를 보려면 연결 테스트를 선택하세요.</value>
+  </data>
+  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
+    <value>Weava를 추가했습니다. 브라우저에서 본인으로 로그인합니다. 로그인을 선택하거나 설정 › Trados Cloud에서 계정을 설정하세요.</value>
+  </data>
+  <data name="McpSrv_TradosNoAccount" xml:space="preserve">
+    <value>이 서버가 로그인에 사용하는 Trados Cloud 계정이 더 이상 설정되어 있지 않습니다. 설정 › MCP 서버에서 다른 계정을 선택하세요.</value>
+  </data>
+  <data name="McpSrv_TradosSignInFailed" xml:space="preserve">
+    <value>Trados Cloud 계정으로 로그인하지 못했습니다: {0}</value>
+  </data>
+  <data name="McpSrv_TradosRefused" xml:space="preserve">
+    <value>서버가 Trados Cloud 계정의 로그인을 받아들이지 않았습니다. 관리자가 이 서버에 계정의 애플리케이션을 사용하도록 설정해야 합니다. 계정 자체는 로그인되었습니다.</value>
+  </data>
+  <data name="Mcp_NoteWeava" xml:space="preserve">
+    <value>설정 › Trados Cloud의 Trados Cloud 계정으로, 또는 브라우저에서 본인으로 로그인합니다. 관리자가 계정의 애플리케이션을 Weava에 사용하도록 설정합니다.</value>
+  </data>
   <data name="Cnv_Merge" xml:space="preserve">
     <value>파일을 하나로 병합</value>
   </data>

@@ -5935,6 +5935,42 @@ Continuer ?</value>
   <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
     <value>{0} n'a pas la langue {1}.</value>
   </data>
+  <data name="McpOpt_AddWeava" xml:space="preserve">
+    <value>Ajouter Weava</value>
+  </data>
+  <data name="McpOpt_AddWeavaTip" xml:space="preserve">
+    <value>Weava de RWS : son adresse remplie, connexion avec votre compte Trados Cloud</value>
+  </data>
+  <data name="McpOpt_TradosAccount" xml:space="preserve">
+    <value>Se connecter avec un compte Trados Cloud</value>
+  </data>
+  <data name="McpOpt_TradosAccountHint" xml:space="preserve">
+    <value>Pour Weava et d'autres serveurs RWS : l'ID client et le secret du compte de Paramètres › Trados Cloud servent à la connexion, avec le jeton que vocabula garde déjà. Un administrateur active l'application du compte pour le serveur.</value>
+  </data>
+  <data name="McpOpt_TradosNone" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="McpOpt_WeavaThere" xml:space="preserve">
+    <value>Weava est déjà dans la liste.</value>
+  </data>
+  <data name="McpOpt_WeavaAdded" xml:space="preserve">
+    <value>Weava ajouté, connexion avec votre compte Trados Cloud par défaut. Choisissez Tester la connexion pour voir ses outils.</value>
+  </data>
+  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
+    <value>Weava ajouté, connexion dans le navigateur en votre nom. Choisissez Se connecter, ou configurez un compte dans Paramètres › Trados Cloud pour vous connecter avec lui.</value>
+  </data>
+  <data name="McpSrv_TradosNoAccount" xml:space="preserve">
+    <value>Le compte Trados Cloud avec lequel ce serveur se connecte n'est plus configuré. Choisissez-en un autre dans Paramètres › Serveurs MCP.</value>
+  </data>
+  <data name="McpSrv_TradosSignInFailed" xml:space="preserve">
+    <value>Le compte Trados Cloud n'a pas pu se connecter : {0}</value>
+  </data>
+  <data name="McpSrv_TradosRefused" xml:space="preserve">
+    <value>Le serveur n'a pas accepté la connexion du compte Trados Cloud. Un administrateur doit activer l'application du compte pour ce serveur ; le compte lui-même s'est connecté.</value>
+  </data>
+  <data name="Mcp_NoteWeava" xml:space="preserve">
+    <value>Se connecte avec votre compte Trados Cloud de Paramètres › Trados Cloud, ou dans le navigateur en votre nom. Un administrateur active l'application du compte pour Weava.</value>
+  </data>
   <data name="Cnv_Merge" xml:space="preserve">
     <value>Fusionner les fichiers en un seul</value>
   </data>

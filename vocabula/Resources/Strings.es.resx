@@ -5935,6 +5935,42 @@ No se puede deshacer.</value>
   <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
     <value>{0} no tiene el idioma {1}.</value>
   </data>
+  <data name="McpOpt_AddWeava" xml:space="preserve">
+    <value>Añadir Weava</value>
+  </data>
+  <data name="McpOpt_AddWeavaTip" xml:space="preserve">
+    <value>Weava de RWS: su dirección rellenada, con inicio de sesión mediante su cuenta de Trados Cloud</value>
+  </data>
+  <data name="McpOpt_TradosAccount" xml:space="preserve">
+    <value>Iniciar sesión con una cuenta de Trados Cloud</value>
+  </data>
+  <data name="McpOpt_TradosAccountHint" xml:space="preserve">
+    <value>Para Weava y otros servidores de RWS: inician sesión el ID de cliente y el secreto de la cuenta de Configuración › Trados Cloud, con el token que vocabula ya guarda. Un administrador habilita la aplicación de la cuenta para el servidor.</value>
+  </data>
+  <data name="McpOpt_TradosNone" xml:space="preserve">
+    <value>Ninguna</value>
+  </data>
+  <data name="McpOpt_WeavaThere" xml:space="preserve">
+    <value>Weava ya está en la lista.</value>
+  </data>
+  <data name="McpOpt_WeavaAdded" xml:space="preserve">
+    <value>Weava añadido, con inicio de sesión mediante su cuenta predeterminada de Trados Cloud. Elija Probar la conexión para ver sus herramientas.</value>
+  </data>
+  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
+    <value>Weava añadido, con inicio de sesión en el navegador como usted. Elija Iniciar sesión, o configure una cuenta en Configuración › Trados Cloud para iniciar sesión con ella.</value>
+  </data>
+  <data name="McpSrv_TradosNoAccount" xml:space="preserve">
+    <value>La cuenta de Trados Cloud con la que inicia sesión este servidor ya no está configurada. Elija otra en Configuración › Servidores MCP.</value>
+  </data>
+  <data name="McpSrv_TradosSignInFailed" xml:space="preserve">
+    <value>La cuenta de Trados Cloud no pudo iniciar sesión: {0}</value>
+  </data>
+  <data name="McpSrv_TradosRefused" xml:space="preserve">
+    <value>El servidor no aceptó el inicio de sesión de la cuenta de Trados Cloud. Un administrador debe habilitar la aplicación de la cuenta para este servidor; la cuenta en sí inició sesión.</value>
+  </data>
+  <data name="Mcp_NoteWeava" xml:space="preserve">
+    <value>Inicia sesión con su cuenta de Trados Cloud de Configuración › Trados Cloud, o en el navegador como usted. Un administrador habilita la aplicación de la cuenta para Weava.</value>
+  </data>
   <data name="Cnv_Merge" xml:space="preserve">
     <value>Combinar los archivos en uno</value>
   </data>
