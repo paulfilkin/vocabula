@@ -20,7 +20,7 @@ Press F1 anywhere in vocabula to open help on what you are working on.  Search t
 - [Glossary document](glossary-document.md): a Word glossary for a customer, with a cover page, the content and formatting you choose, and saved layouts.
 - [Translation check](translation-check.md): checking that a translation service used through an MCP server applies the termbase's terms.
 - [Ready for AI translation](ready-for-ai.md): checking a termbase's status values, definitions, term forms and language codes for translation with an AI model.
-- [Importing and exporting](import-export.md): bringing entries in from MultiTerm XML and spreadsheets, matching them with entries you have, and exporting entries and the definition.
+- [Importing and exporting](import-export.md): bringing entries in from MultiTerm XML, spreadsheets, TBX, UTX and TMX, matching them with entries you have, updating a termbase from a changed file, and exporting entries and the definition.
 - [Filters](filters.md): showing only some entries, and making filters that Trados Studio and MultiTerm read too.
 - [Converting glossaries](convert.md): converting many glossaries and termbases between formats at once, with presets, bilingual output and a log.
 - [Extracting terms](extract.md): finding candidate terms and their translations in documents, Studio projects and translation memories, reviewing them and adding them to a termbase.
