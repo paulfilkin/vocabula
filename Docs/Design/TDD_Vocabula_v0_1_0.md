@@ -552,8 +552,20 @@ the model with its cost; results last until the next run or until vocabula close
   the model options are off and a note at the top of the group leads to Settings › Assistant.
 - **The footer**: the estimate reads the sources in the
   background and shows `EstimateRun` (candidates exactly; targets and base forms by `RoughEstimate` from the
-  segments' average length).  Run becomes Stop; the progress names the stage and the requests done; the run's cost
-  shows as replies come back.
+  segments' average length).  Run becomes Stop.  Below it, the progress card (`ExtractProgressCard`, #28), shown
+  from the first operation on and kept as a summary until the next: the operation's steps
+  (`ExtractionSession.Plan`, set as `RunAsync`, `AskAboutAsync` and `DraftDefinitionsAsync` start; `PlannedRun` and
+  `PlannedAsk` give them from the options, in the run's order), each with a mark and its state (`RunProgress`:
+  waiting, under way with requests done of all, done, stopped, skipped), a bar under the step under way
+  (indeterminate until a model step knows its requests), the time, and for an operation with a model step the
+  tokens and the cost since it started (`RunProgress.Follow` takes the model in use; asking about rows reuses the
+  run's model, so what it had used before is left out).  The cost is "about X of about Y" against the estimate when
+  every step had a price, with a note that it comes from the prices set and isn't the service's bill; a model on
+  this computer costs nothing; a hosted model with no price says so, with Set prices (Settings › Assistant).  The
+  heading names the step under way, or Finished or Stopped, and is a polite live region.  `ExtractWorkspace.Busy` and
+  `RunForTool` start and end it (`Begin`, `End`); while the workspace is out of view the status bar shows each step
+  (`ExtractionTexts.StageLine`) and then Finished or Stopped, and `StageChanged` passes the step to the Assistant's
+  busy line (12.7).
 - **The run** (`ExtractionSession.RunAsync`): reading and statistics off the interface thread; the model's candidates;
   known terms marked from the termbase's source index; pairing; the model's targets and base forms for the best
   `ModelTerms`; translations compared with the termbase's target index.  Stop during reading or statistics ends the
@@ -1717,7 +1729,14 @@ header.
   none ("at least" then); `TokenCost.Line` words it (`Cost_*` strings), tokens only when nothing had a price.
 - The Assistant's conversation keeps its tally (`AssistantSession.Spent`, saved with the conversation as
   `SavedSpending`, cleared with it); the pane shows it under the tools line, "This conversation: …".
-- Term extraction keeps a tally per run (`ExtractionModel.Spent`, 9.14).
+- Term extraction keeps a tally per run (`ExtractionModel.Spent`, 9.14); the Extract workspace's progress card shows
+  an operation's share of it (4.5).
+- No price (#28): when a hosted request had none and the model has none (`AssistantSession.PriceMissing`), the
+  conversation's line adds "no price set for <model>" and the pane shows Set prices under it, which opens Settings.
+  vocabula has no price list of its own: prices change and would be wrong.
+- The busy line (#28): the pane shows the seconds a request has taken from two on, beside the busy line and not
+  announced; while one of the Extract tools runs, `AssistantSession.ShowProgress` adds the Extract step to the tool's
+  name ("Run extraction… AI model: finding translations, 12 of 40 requests").
 
 ### 12.8 Not built
 

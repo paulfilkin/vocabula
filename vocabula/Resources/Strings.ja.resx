@@ -3316,8 +3316,74 @@
   <data name="Ex_StageDefinitions" xml:space="preserve">
     <value>AI モデル: 定義の草案を作成しています ({1} 件中 {0} 件)</value>
   </data>
-  <data name="Ex_RunCost" xml:space="preserve">
-    <value>今回の抽出: {0}</value>
+  <data name="Ex_PlanReading" xml:space="preserve">
+    <value>ソースを読み込む</value>
+  </data>
+  <data name="Ex_PlanCandidates" xml:space="preserve">
+    <value>統計で候補を探す</value>
+  </data>
+  <data name="Ex_PlanModelCandidates" xml:space="preserve">
+    <value>AI モデル: 追加の候補</value>
+  </data>
+  <data name="Ex_PlanPairing" xml:space="preserve">
+    <value>用語を訳語と対応付ける</value>
+  </data>
+  <data name="Ex_PlanModelTargets" xml:space="preserve">
+    <value>AI モデル: 訳語</value>
+  </data>
+  <data name="Ex_PlanModelBaseForms" xml:space="preserve">
+    <value>AI モデル: 基本形</value>
+  </data>
+  <data name="Ex_PlanDefinitions" xml:space="preserve">
+    <value>AI モデル: 定義</value>
+  </data>
+  <data name="Ex_StepDone" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Ex_StepCount" xml:space="preserve">
+    <value>{1} 件中 {0} 件</value>
+  </data>
+  <data name="Ex_StepStopped" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Ex_StepSkipped" xml:space="preserve">
+    <value>スキップ</value>
+  </data>
+  <data name="Ex_CardTitle" xml:space="preserve">
+    <value>進行状況</value>
+  </data>
+  <data name="Ex_CardFinished" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Ex_CardTime" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="Ex_CardTokens" xml:space="preserve">
+    <value>トークン</value>
+  </data>
+  <data name="Ex_CardCost" xml:space="preserve">
+    <value>AI のコスト</value>
+  </data>
+  <data name="Ex_CardCostOf" xml:space="preserve">
+    <value>約 {0} (見積もり 約 {1})</value>
+  </data>
+  <data name="Ex_CardCostAbout" xml:space="preserve">
+    <value>約 {0}</value>
+  </data>
+  <data name="Cost_Note" xml:space="preserve">
+    <value>設定の価格から計算した値で、サービスの請求額ではありません。</value>
+  </data>
+  <data name="Cost_NoPrice" xml:space="preserve">
+    <value>{0} の価格が設定されていません</value>
+  </data>
+  <data name="Cost_SetPrices" xml:space="preserve">
+    <value>価格を設定</value>
+  </data>
+  <data name="Cost_Local" xml:space="preserve">
+    <value>このコンピューター: コストなし</value>
+  </data>
+  <data name="Asst_BusyElapsed" xml:space="preserve">
+    <value>{0} 秒</value>
   </data>
   <data name="Ex_Done" xml:space="preserve">
     <value>{1:N0} 分節から {0:N0} 件の候補が見つかりました。</value>

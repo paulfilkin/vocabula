@@ -6,6 +6,11 @@
   Each folds to a one-line summary, and a step that needs something opens itself.  Run, the estimate, the progress
   and the cost stay in view below them.  Add sources… opens a window with a tab each for Trados Studio projects,
   Trados Cloud projects and files and folders, and one Add button for everything chosen (#29).
+- The Extract workspace shows a progress card under Run: the steps of the run, or of asking the AI model about
+  candidates, each marked as waiting, under way, done, stopped or skipped, with the AI model's requests counted, the
+  time taken, and the tokens and cost against the estimate.  Without a price for the model, the card and the
+  Assistant say so and offer Set prices.  The Assistant's busy line shows how long a request has taken and, while it
+  runs an extraction, the step under way (#28).
 
 ## 0.1.1 - 29 November 2026
 
