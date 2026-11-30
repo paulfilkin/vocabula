@@ -26,7 +26,9 @@ What the Assistant writes itself, such as a definition or a translation, is its 
 - At the end of a request that changed entries, **Changed in this request** lists each change, with **Revert**, which puts them all back.  Revert works while nothing else has changed those entries since.
 - If the reply says something was changed and nothing was, a note says so.
 
-Under the model's name, the panel shows the tokens this conversation has used and, if you have set the model's prices in Settings, what they cost.  The services report tokens but not costs, so the cost is worked out from your prices and is approximate.  "At least" means some requests went to a model without prices.
+Under the model's name, the panel shows the tokens this conversation has used and, if you have set the model's prices in Settings, what they cost.  The services report tokens but not costs, so the cost is worked out from your prices and is approximate.  "At least" means some requests went to a model without prices.  Without a price for the model, the line says so and **Set prices** under it opens Settings.
+
+While the Assistant works, the line above the box says what it is doing (thinking, or the tool it is running) and, after a couple of seconds, how long it has taken.  When it runs a term extraction, the line also gives the step under way.
 
 **Copy the conversation** and **New conversation** are in the panel's header.  The conversation is kept, encrypted for your Windows account, until you start a new one; typing `/clear` does the same.
 

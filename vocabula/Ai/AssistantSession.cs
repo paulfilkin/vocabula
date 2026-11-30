@@ -107,21 +107,40 @@ public sealed class AssistantSession
 
     /// <summary>The conversation's cost as the pane shows it, or empty before the first reply.</summary>
     public string SpentLine => TokenCost.Line(Spent, Settings.Currency) is { Length: > 0 } line
-        ? string.Format(CultureInfo.CurrentCulture, Strings.Asst_ConversationCost, line)
+        ? string.Format(CultureInfo.CurrentCulture, Strings.Asst_ConversationCost, PriceMissing
+            ? line + " · " + string.Format(CultureInfo.CurrentCulture, Strings.Cost_NoPrice, AssistantText.Data(Settings.Model))
+            : line)
         : string.Empty;
 
+    /// <summary>Some request to a hosted model had no price, so the conversation's cost is missing or short (#28).</summary>
+    public bool PriceMissing => Spent.Unpriced && !Settings.IsLocal && Settings.Price is null;
+
     private AssistantSettings Settings => _host.Settings;
+
+    // The busy line as the request loop set it, before any progress of a tool's work is added (#28).
+    private string _busyBase = string.Empty;
 
     private void SetBusy(bool busy, string text)
     {
         IsBusy = busy;
-        BusyText = text;
+        BusyText = _busyBase = text;
         BusyChanged?.Invoke();
     }
 
     private void SetBusyText(string text)
     {
-        BusyText = text;
+        BusyText = _busyBase = text;
+        BusyChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// The progress of a tool's work, after the tool's name on the busy line ("Run extraction… AI model: finding
+    /// translations, 12 of 40 requests"); null takes it away (#28).
+    /// </summary>
+    public void ShowProgress(string? detail)
+    {
+        if (!IsBusy) return;
+        BusyText = string.IsNullOrEmpty(detail) ? _busyBase : $"{_busyBase} {detail}";
         BusyChanged?.Invoke();
     }
 

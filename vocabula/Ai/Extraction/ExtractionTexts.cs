@@ -15,6 +15,30 @@ public static class ExtractionTexts
         _ => Strings.Ex_StepDefinitions,
     };
 
+    /// <summary>A stage's name in the progress card's list (#28).</summary>
+    public static string StageName(RunStage stage) => stage switch
+    {
+        RunStage.Reading => Strings.Ex_PlanReading,
+        RunStage.Candidates => Strings.Ex_PlanCandidates,
+        RunStage.ModelCandidates => Strings.Ex_PlanModelCandidates,
+        RunStage.Pairing => Strings.Ex_PlanPairing,
+        RunStage.ModelTargets => Strings.Ex_PlanModelTargets,
+        RunStage.ModelBaseForms => Strings.Ex_PlanModelBaseForms,
+        _ => Strings.Ex_PlanDefinitions,
+    };
+
+    /// <summary>A stage as one line, with requests done for a model step: for the status bar and the Assistant's busy line.</summary>
+    public static string StageLine(RunStage stage, int done, int total) => stage switch
+    {
+        RunStage.Reading => Strings.Ex_StageReading,
+        RunStage.Candidates => Strings.Ex_StageCandidates,
+        RunStage.Pairing => Strings.Ex_StagePairing,
+        RunStage.ModelCandidates => string.Format(CultureInfo.CurrentCulture, Strings.Ex_StageModelCandidates, done, total),
+        RunStage.ModelTargets => string.Format(CultureInfo.CurrentCulture, Strings.Ex_StageModelTargets, done, total),
+        RunStage.ModelBaseForms => string.Format(CultureInfo.CurrentCulture, Strings.Ex_StageModelBaseForms, done, total),
+        _ => string.Format(CultureInfo.CurrentCulture, Strings.Ex_StageDefinitions, done, total),
+    };
+
     /// <summary>
     /// An estimate in words: requests and tokens for all the steps, with the cost where the model has a price, or that
     /// it stays on this computer; "statistics only" when there is none.

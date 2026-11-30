@@ -46,6 +46,8 @@ public partial class MainWindow : Window, Updates.IUpdateHost
             OpenTermbase = () => TermbasesWorkspace.Actions.BrowseAndOpen(),
             NewTermbase = languages => TermbasesWorkspace.Actions.NewTermbase(languages),
         };
+        // While one of the Assistant's tools runs an extraction, its busy line says the step under way (#28).
+        ExtractWorkspace.StageChanged += line => _assistant?.ShowProgress(line);
         // The Cloud workspace (#17): a downloaded termbase opens in the Termbases workspace.
         CloudWorkspace = new Ui.Views.CloudWorkspace(settings, Termbases, SetStatus, () => ShowSettings("TradosCloud"),
             async path => await OpenAtStartAsync([path], showTermbases: true),

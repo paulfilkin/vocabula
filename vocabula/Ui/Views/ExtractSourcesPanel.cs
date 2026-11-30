@@ -49,8 +49,7 @@ public sealed partial class ExtractSourcesPanel : ContentControl
     private readonly StackPanel _modelOptions = new();
     private readonly Border _noModel;
     private readonly TextBlock _estimate = new() { TextWrapping = TextWrapping.Wrap };
-    private readonly TextBlock _progress = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0) };
-    private readonly TextBlock _cost = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) };
+    private readonly ExtractProgressCard _card;
     private readonly Button _run;
     private List<StudioProjectInfo> _allProjects = [];
     private bool _quiet;
@@ -163,13 +162,13 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         _run.Margin = new Thickness(0, 10, 0, 0);
         Shortcuts.Show(_run, "Extract.Run", Strings.Ex_RunTip);
         footer.Children.Add(_run);
-        AutomationProperties.SetLiveSetting(_progress, AutomationLiveSetting.Polite);
-        footer.Children.Add(_progress.Themed(TextBlock.ForegroundProperty, "Ink"));
-        footer.Children.Add(_cost.Themed(TextBlock.ForegroundProperty, "Muted"));
+        // The progress card: the steps of the operation under way or done last, the time, the tokens and the cost (#28).
+        _card = new ExtractProgressCard(workspace, openSettings);
+        footer.Children.Add(_card);
         AutomationProperties.SetLiveSetting(_fetchState, AutomationLiveSetting.Polite);
         footer.Children.Add(_fetchState.Themed(TextBlock.ForegroundProperty, "Muted"));
         // An empty line takes no room, so the footer is only as tall as what it says.
-        foreach (var line in new[] { _estimate, _progress, _cost, _fetchState }) HideWhenEmpty(line);
+        foreach (var line in new[] { _estimate, _fetchState }) HideWhenEmpty(line);
         var foot = new Border { BorderThickness = new Thickness(0, 1, 0, 0), Child = footer }.Themed(Border.BorderBrushProperty, "Border");
         DockPanel.SetDock(foot, Dock.Bottom);
 
@@ -611,46 +610,24 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         _run.Content = busy ? UiKit.IconText("Stop", Strings.Ex_Stop) : UiKit.IconText("Extract", Strings.Ex_Run);
         AutomationProperties.SetName(_run, busy ? Strings.Ex_Stop : Strings.Ex_Run);
         foreach (var box in new Control[] { _source, _target, _termbase, _addSources }) box.IsEnabled = !busy;
-        if (Session.Model is { } model)
-        {
-            model.SpentChanged -= ShowCost;
-            if (busy) model.SpentChanged += ShowCost;
-        }
-        ShowCost();
         if (!busy) UpdateEstimate();
     }
 
-    /// <summary>What the run has cost so far, as replies come back.</summary>
-    private void ShowCost()
-    {
-        if (!Dispatcher.CheckAccess())
-        {
-            Dispatcher.BeginInvoke(ShowCost);
-            return;
-        }
-        var line = Session.Model is { } model ? TokenCost.Line(model.Spent, _workspace.Settings.Assistant.Currency) : "";
-        _cost.Text = line.Length > 0 ? string.Format(CultureInfo.CurrentCulture, Strings.Ex_RunCost, line) : "";
-    }
+    private ExtractionModel? _followed;
 
-    /// <summary>The progress line: the stage, with requests done for a model step; null clears it.</summary>
-    public void ShowProgress(RunStage? stage, int done, int total)
+    /// <summary>
+    /// The progress card drawn again (#28): when an operation starts, at each stage and at the end, and as the model's
+    /// replies come back with their tokens and cost.
+    /// </summary>
+    public void ShowProgress()
     {
-        // The model is made when the run starts: follow its cost from then.
-        if (stage is not null && Session.Model is { } model)
+        // The model is made when a run starts: follow its spending from then.
+        if (!ReferenceEquals(_followed, Session.Model))
         {
-            model.SpentChanged -= ShowCost;
-            model.SpentChanged += ShowCost;
+            if (_followed is not null) _followed.SpentChanged -= _card.Refresh;
+            _followed = Session.Model;
+            if (_followed is not null) _followed.SpentChanged += _card.Refresh;
         }
-        _progress.Text = stage switch
-        {
-            null => "",
-            RunStage.Reading => Strings.Ex_StageReading,
-            RunStage.Candidates => Strings.Ex_StageCandidates,
-            RunStage.Pairing => Strings.Ex_StagePairing,
-            RunStage.ModelCandidates => string.Format(CultureInfo.CurrentCulture, Strings.Ex_StageModelCandidates, done, total),
-            RunStage.ModelTargets => string.Format(CultureInfo.CurrentCulture, Strings.Ex_StageModelTargets, done, total),
-            RunStage.ModelBaseForms => string.Format(CultureInfo.CurrentCulture, Strings.Ex_StageModelBaseForms, done, total),
-            _ => string.Format(CultureInfo.CurrentCulture, Strings.Ex_StageDefinitions, done, total),
-        };
+        _card.Refresh();
     }
 }

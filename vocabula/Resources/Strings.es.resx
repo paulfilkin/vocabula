@@ -3316,8 +3316,74 @@ No se puede deshacer.</value>
   <data name="Ex_StageDefinitions" xml:space="preserve">
     <value>Modelo de IA: redactando definiciones, {0} de {1} solicitudes</value>
   </data>
-  <data name="Ex_RunCost" xml:space="preserve">
-    <value>Esta extracción: {0}</value>
+  <data name="Ex_PlanReading" xml:space="preserve">
+    <value>Leer las fuentes</value>
+  </data>
+  <data name="Ex_PlanCandidates" xml:space="preserve">
+    <value>Buscar candidatos por estadística</value>
+  </data>
+  <data name="Ex_PlanModelCandidates" xml:space="preserve">
+    <value>Modelo de IA: más candidatos</value>
+  </data>
+  <data name="Ex_PlanPairing" xml:space="preserve">
+    <value>Emparejar términos con traducciones</value>
+  </data>
+  <data name="Ex_PlanModelTargets" xml:space="preserve">
+    <value>Modelo de IA: traducciones</value>
+  </data>
+  <data name="Ex_PlanModelBaseForms" xml:space="preserve">
+    <value>Modelo de IA: formas base</value>
+  </data>
+  <data name="Ex_PlanDefinitions" xml:space="preserve">
+    <value>Modelo de IA: definiciones</value>
+  </data>
+  <data name="Ex_StepDone" xml:space="preserve">
+    <value>Hecho</value>
+  </data>
+  <data name="Ex_StepCount" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
+  <data name="Ex_StepStopped" xml:space="preserve">
+    <value>Detenido</value>
+  </data>
+  <data name="Ex_StepSkipped" xml:space="preserve">
+    <value>Omitido</value>
+  </data>
+  <data name="Ex_CardTitle" xml:space="preserve">
+    <value>Progreso</value>
+  </data>
+  <data name="Ex_CardFinished" xml:space="preserve">
+    <value>Terminado</value>
+  </data>
+  <data name="Ex_CardTime" xml:space="preserve">
+    <value>Tiempo</value>
+  </data>
+  <data name="Ex_CardTokens" xml:space="preserve">
+    <value>Tokens</value>
+  </data>
+  <data name="Ex_CardCost" xml:space="preserve">
+    <value>Coste de IA</value>
+  </data>
+  <data name="Ex_CardCostOf" xml:space="preserve">
+    <value>unos {0} de unos {1}</value>
+  </data>
+  <data name="Ex_CardCostAbout" xml:space="preserve">
+    <value>unos {0}</value>
+  </data>
+  <data name="Cost_Note" xml:space="preserve">
+    <value>Calculado con los precios de la configuración, no con la factura del servicio.</value>
+  </data>
+  <data name="Cost_NoPrice" xml:space="preserve">
+    <value>No hay precio para {0}</value>
+  </data>
+  <data name="Cost_SetPrices" xml:space="preserve">
+    <value>Fijar precios</value>
+  </data>
+  <data name="Cost_Local" xml:space="preserve">
+    <value>En este equipo: sin coste</value>
+  </data>
+  <data name="Asst_BusyElapsed" xml:space="preserve">
+    <value>{0} s</value>
   </data>
   <data name="Ex_Done" xml:space="preserve">
     <value>{0:N0} candidatos encontrados en {1:N0} segmentos.</value>

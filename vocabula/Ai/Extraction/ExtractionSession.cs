@@ -293,6 +293,31 @@ public sealed class ExtractionSession(AssistantSettings assistant, ExtractOption
 
     // ---- The run ----
 
+    /// <summary>The steps of the operation under way or done last, in order (#28); set as each operation starts.</summary>
+    public IReadOnlyList<RunStage> Plan { get; private set; } = [];
+
+    /// <summary>
+    /// The steps a run will take as the sources and options stand: reading and the statistics always; the model's
+    /// candidates, targets and base forms when a model is ready and the step is on (targets only with a target
+    /// language, targets and base forms only when terms are sent); pairing with a target language.  In the order
+    /// <see cref="RunAsync"/> takes them.
+    /// </summary>
+    public IReadOnlyList<RunStage> PlannedRun()
+    {
+        var model = ModelReady;
+        var sent = Options.ModelTerms > 0;
+        var plan = new List<RunStage> { RunStage.Reading, RunStage.Candidates };
+        if (model && Options.ModelCandidates) plan.Add(RunStage.ModelCandidates);
+        if (TargetLanguage is not null) plan.Add(RunStage.Pairing);
+        if (model && sent && TargetLanguage is not null && Options.ModelTargets) plan.Add(RunStage.ModelTargets);
+        if (model && sent && Options.ModelBaseForms) plan.Add(RunStage.ModelBaseForms);
+        return plan;
+    }
+
+    /// <summary>The steps asking about chosen rows takes: targets when some rows are paired in a bilingual run, then base forms.</summary>
+    public IReadOnlyList<RunStage> PlannedAsk(IReadOnlyList<CandidateRow> rows) =>
+        TargetLanguage is not null && rows.Any(r => r.Pairing is not null) ? [RunStage.ModelTargets, RunStage.ModelBaseForms] : [RunStage.ModelBaseForms];
+
     /// <summary>
     /// A run: the segments, candidates by statistics, then (with a model ready and switched on) the model's candidates,
     /// the termbase's known terms marked, pairing, and the model's targets and base forms for the best
@@ -302,6 +327,7 @@ public sealed class ExtractionSession(AssistantSettings assistant, ExtractOption
     /// </summary>
     public async Task RunAsync(IProgress<(RunStage Stage, int Done, int Total)>? progress, CancellationToken cancel)
     {
+        Plan = PlannedRun();
         Rows.Clear();
         Reports.Clear();
         var source = SourceCulture;
@@ -375,6 +401,7 @@ public sealed class ExtractionSession(AssistantSettings assistant, ExtractOption
     /// <summary>Targets (when paired) and base forms for the rows chosen in review.</summary>
     public async Task<List<StepReport>> AskAboutAsync(IReadOnlyList<CandidateRow> rows, IProgress<(RunStage Stage, int Done, int Total)>? progress, CancellationToken cancel)
     {
+        Plan = PlannedAsk(rows);
         Model ??= NewModel();
         var reports = new List<StepReport>();
         var pairings = rows.Select(r => r.Pairing).OfType<CandidatePairing>().ToList();
@@ -393,6 +420,7 @@ public sealed class ExtractionSession(AssistantSettings assistant, ExtractOption
     /// <summary>Draft definitions for the rows chosen.</summary>
     public async Task<StepReport> DraftDefinitionsAsync(IReadOnlyList<CandidateRow> rows, IProgress<(RunStage Stage, int Done, int Total)>? progress, CancellationToken cancel)
     {
+        Plan = [RunStage.Definitions];
         Model ??= NewModel();
         return await Model.DraftDefinitionsAsync(rows.Select(r => r.Candidate).ToList(), _segments, SourceCulture, Stage(progress, RunStage.Definitions), cancel);
     }

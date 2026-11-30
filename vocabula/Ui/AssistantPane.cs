@@ -31,6 +31,12 @@ public sealed class AssistantPane : Border
     private readonly TextBlock _costLine = UiKit.Text("", "Caption");
     private readonly Border _keyBanner;
     private readonly TextBlock _busy = UiKit.Text("", "Caption");
+    // How long the request has taken, beside the busy line; not announced, as it changes every second (#28).
+    private readonly TextBlock _elapsed = UiKit.Text("", "Caption");
+    private readonly DispatcherTimer _clock = new() { Interval = TimeSpan.FromSeconds(1) };
+    private DateTime _busySince;
+    // Set prices, beside the cost line when the model has no price (#28).
+    private readonly Button _setPrices;
     private readonly TextBox _input;
     private readonly Button _send;
     private readonly Dictionary<ChatItem, ContentControl> _hosts = [];
@@ -56,8 +62,14 @@ public sealed class AssistantPane : Border
         // The service and model are left-to-right data, kept in order in Arabic and Hebrew (TDD 6.2).
         info.Children.Add(_modelLine.LeftToRight());
         info.Children.Add(_toolsLine);
-        // What the conversation has used and cost so far (#16).
+        // What the conversation has used and cost so far (#16), and Set prices when the model has none (#28).
+        _costLine.TextWrapping = TextWrapping.Wrap;
+        _setPrices = UiKit.Button("GhostButton", Strings.Cost_SetPrices, (_, _) => _openSettings());
+        _setPrices.Padding = new Thickness(6, 0, 6, 0);
+        _setPrices.HorizontalAlignment = HorizontalAlignment.Left;
+        _setPrices.Margin = new Thickness(-6, 2, 0, 0);
         info.Children.Add(_costLine);
+        info.Children.Add(_setPrices);
         DockPanel.SetDock(info, Dock.Top);
         root.Children.Add(info);
 
@@ -82,9 +94,14 @@ public sealed class AssistantPane : Border
 
         // The box to type in, with Send (Stop while a request runs).
         var footer = new DockPanel { Margin = new Thickness(12, 10, 12, 10) };
-        _busy.Margin = new Thickness(0, 0, 0, 6);
-        DockPanel.SetDock(_busy, Dock.Top);
-        footer.Children.Add(_busy);
+        var busyLine = new DockPanel { Margin = new Thickness(0, 0, 0, 6) };
+        _elapsed.Margin = new Thickness(8, 0, 0, 0);
+        DockPanel.SetDock(_elapsed, Dock.Right);
+        busyLine.Children.Add(_elapsed);
+        busyLine.Children.Add(_busy);
+        DockPanel.SetDock(busyLine, Dock.Top);
+        footer.Children.Add(busyLine);
+        _clock.Tick += (_, _) => ShowElapsed();
         _send = new Button { Style = UiKit.Res<Style>("PrimaryButton"), Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Bottom, Height = 36, MinWidth = 44 };
         _send.Click += (_, _) => SendOrStop();
         DockPanel.SetDock(_send, Dock.Right);
@@ -152,8 +169,10 @@ public sealed class AssistantPane : Border
         _costLine.Text = _session.SpentLine;
         _costLine.Visibility = _costLine.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         _keyBanner.Visibility = _settings.HasKey ? Visibility.Collapsed : Visibility.Visible;
+        _setPrices.Visibility = _session.PriceMissing && _costLine.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         _busy.Text = _session.BusyText;
         _busy.Visibility = _session.IsBusy ? Visibility.Visible : Visibility.Collapsed;
+        ShowElapsed();
         _send.Content = _session.IsBusy ? UiKit.IconText("Stop", Strings.Asst_Stop, 14) : UiKit.Icon("Send", 16);
         var tip = _session.IsBusy ? Strings.Asst_StopTip : Strings.Asst_SendTip;
         _send.ToolTip = tip;
@@ -163,8 +182,23 @@ public sealed class AssistantPane : Border
 
     private bool _wasBusy;
 
+    /// <summary>The seconds a request has taken, from two seconds on, while it runs.</summary>
+    private void ShowElapsed()
+    {
+        var seconds = (int)(DateTime.UtcNow - _busySince).TotalSeconds;
+        _elapsed.Text = _session.IsBusy && seconds >= 2 ? string.Format(CultureInfo.CurrentCulture, Strings.Asst_BusyElapsed, seconds) : "";
+        _elapsed.Visibility = _elapsed.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
     private void OnBusyChanged()
     {
+        // The clock starts with a request and stops with it.
+        if (_session.IsBusy && !_wasBusy)
+        {
+            _busySince = DateTime.UtcNow;
+            _clock.Start();
+        }
+        if (!_session.IsBusy) _clock.Stop();
         Refresh();
         // The end of a request, for screen readers: the reply is in the pane.
         if (_wasBusy && !_session.IsBusy) Announce?.Invoke(Strings.Asst_ReplyReady);

@@ -42,7 +42,9 @@ Without an AI model, the run uses statistics only: the list is longer and noisie
 
 ### The estimate and Run
 
-Before a run, the panel shows what the AI model's steps will send: requests and tokens, and the cost if you have set the model's prices in [Settings › Assistant](assistant.md#settings), or that a model on this computer is used.  **Run** (F5) finds the candidates; while it runs it becomes **Stop**, and the progress and the cost so far show under it.  A run whose estimate is over your spending limit asks first, and one that reaches the limit stops the AI model there and keeps what it found.
+Before a run, the panel shows what the AI model's steps will send: requests and tokens, and the cost if you have set the model's prices in [Settings › Assistant](assistant.md#settings), or that a model on this computer is used.  **Run** (F5) finds the candidates; while it runs it becomes **Stop**.  A run whose estimate is over your spending limit asks first, and one that reaches the limit stops the AI model there and keeps what it found.
+
+Under **Run**, the progress card lists the steps of the run, or of **Ask the AI model** and **Draft definitions**: reading the sources, finding candidates by statistics, pairing them with translations, and each AI model step that is on.  Each step is marked as waiting, under way, done, stopped or skipped, and the AI model's steps count their requests ("12 of 40"), with a bar under the step under way.  Below the steps are the time taken and, when the AI model is used, its tokens and cost: "about €0.03 of about €0.05" against the estimate.  The cost is worked out from the prices you set in [Settings › Assistant](assistant.md#settings), not from the service's bill.  Without a price for the model the card says so, and **Set prices** opens Settings.  The card stays after the run until the next one.  While you are in another workspace, the status bar shows the step under way.
 
 ## How candidates are found
 

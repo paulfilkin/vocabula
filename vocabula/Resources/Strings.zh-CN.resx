@@ -3316,8 +3316,74 @@
   <data name="Ex_StageDefinitions" xml:space="preserve">
     <value>AI 模型：正在起草定义，第 {0} 个请求，共 {1} 个</value>
   </data>
-  <data name="Ex_RunCost" xml:space="preserve">
-    <value>本次提取：{0}</value>
+  <data name="Ex_PlanReading" xml:space="preserve">
+    <value>读取来源</value>
+  </data>
+  <data name="Ex_PlanCandidates" xml:space="preserve">
+    <value>通过统计查找候选</value>
+  </data>
+  <data name="Ex_PlanModelCandidates" xml:space="preserve">
+    <value>AI 模型：更多候选</value>
+  </data>
+  <data name="Ex_PlanPairing" xml:space="preserve">
+    <value>将术语与译文配对</value>
+  </data>
+  <data name="Ex_PlanModelTargets" xml:space="preserve">
+    <value>AI 模型：译文</value>
+  </data>
+  <data name="Ex_PlanModelBaseForms" xml:space="preserve">
+    <value>AI 模型：原形</value>
+  </data>
+  <data name="Ex_PlanDefinitions" xml:space="preserve">
+    <value>AI 模型：定义</value>
+  </data>
+  <data name="Ex_StepDone" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Ex_StepCount" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="Ex_StepStopped" xml:space="preserve">
+    <value>已停止</value>
+  </data>
+  <data name="Ex_StepSkipped" xml:space="preserve">
+    <value>已跳过</value>
+  </data>
+  <data name="Ex_CardTitle" xml:space="preserve">
+    <value>进度</value>
+  </data>
+  <data name="Ex_CardFinished" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Ex_CardTime" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="Ex_CardTokens" xml:space="preserve">
+    <value>令牌</value>
+  </data>
+  <data name="Ex_CardCost" xml:space="preserve">
+    <value>AI 费用</value>
+  </data>
+  <data name="Ex_CardCostOf" xml:space="preserve">
+    <value>约 {0}，预计约 {1}</value>
+  </data>
+  <data name="Ex_CardCostAbout" xml:space="preserve">
+    <value>约 {0}</value>
+  </data>
+  <data name="Cost_Note" xml:space="preserve">
+    <value>根据设置中的价格计算，并非服务的账单。</value>
+  </data>
+  <data name="Cost_NoPrice" xml:space="preserve">
+    <value>未设置 {0} 的价格</value>
+  </data>
+  <data name="Cost_SetPrices" xml:space="preserve">
+    <value>设置价格</value>
+  </data>
+  <data name="Cost_Local" xml:space="preserve">
+    <value>在此计算机上：无费用</value>
+  </data>
+  <data name="Asst_BusyElapsed" xml:space="preserve">
+    <value>{0} 秒</value>
   </data>
   <data name="Ex_Done" xml:space="preserve">
     <value>在 {1:N0} 个句段中找到 {0:N0} 个候选。</value>

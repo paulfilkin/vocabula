@@ -3316,8 +3316,74 @@
   <data name="Ex_StageDefinitions" xml:space="preserve">
     <value>Модель ИИ: составление определений, {0} из {1} запросов</value>
   </data>
-  <data name="Ex_RunCost" xml:space="preserve">
-    <value>Это извлечение: {0}</value>
+  <data name="Ex_PlanReading" xml:space="preserve">
+    <value>Чтение источников</value>
+  </data>
+  <data name="Ex_PlanCandidates" xml:space="preserve">
+    <value>Поиск кандидатов по статистике</value>
+  </data>
+  <data name="Ex_PlanModelCandidates" xml:space="preserve">
+    <value>Модель ИИ: дополнительные кандидаты</value>
+  </data>
+  <data name="Ex_PlanPairing" xml:space="preserve">
+    <value>Сопоставление терминов с переводами</value>
+  </data>
+  <data name="Ex_PlanModelTargets" xml:space="preserve">
+    <value>Модель ИИ: переводы</value>
+  </data>
+  <data name="Ex_PlanModelBaseForms" xml:space="preserve">
+    <value>Модель ИИ: начальные формы</value>
+  </data>
+  <data name="Ex_PlanDefinitions" xml:space="preserve">
+    <value>Модель ИИ: определения</value>
+  </data>
+  <data name="Ex_StepDone" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Ex_StepCount" xml:space="preserve">
+    <value>{0} из {1}</value>
+  </data>
+  <data name="Ex_StepStopped" xml:space="preserve">
+    <value>Остановлено</value>
+  </data>
+  <data name="Ex_StepSkipped" xml:space="preserve">
+    <value>Пропущено</value>
+  </data>
+  <data name="Ex_CardTitle" xml:space="preserve">
+    <value>Ход выполнения</value>
+  </data>
+  <data name="Ex_CardFinished" xml:space="preserve">
+    <value>Завершено</value>
+  </data>
+  <data name="Ex_CardTime" xml:space="preserve">
+    <value>Время</value>
+  </data>
+  <data name="Ex_CardTokens" xml:space="preserve">
+    <value>Токены</value>
+  </data>
+  <data name="Ex_CardCost" xml:space="preserve">
+    <value>Стоимость ИИ</value>
+  </data>
+  <data name="Ex_CardCostOf" xml:space="preserve">
+    <value>около {0} из примерно {1}</value>
+  </data>
+  <data name="Ex_CardCostAbout" xml:space="preserve">
+    <value>около {0}</value>
+  </data>
+  <data name="Cost_Note" xml:space="preserve">
+    <value>Рассчитано по ценам из параметров, а не по счёту сервиса.</value>
+  </data>
+  <data name="Cost_NoPrice" xml:space="preserve">
+    <value>Цена для {0} не задана</value>
+  </data>
+  <data name="Cost_SetPrices" xml:space="preserve">
+    <value>Задать цены</value>
+  </data>
+  <data name="Cost_Local" xml:space="preserve">
+    <value>На этом компьютере: бесплатно</value>
+  </data>
+  <data name="Asst_BusyElapsed" xml:space="preserve">
+    <value>{0} с</value>
   </data>
   <data name="Ex_Done" xml:space="preserve">
     <value>Найдено кандидатов: {0:N0} в {1:N0} сегментах.</value>

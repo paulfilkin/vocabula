@@ -77,6 +77,15 @@ public sealed class ExtractWorkspace : ContentControl
     /// <summary>A run or a request started or ended: the panels' buttons follow.</summary>
     public event Action? BusyChanged;
 
+    /// <summary>The progress of the operation under way or done last, which the Sources panel's card shows (#28).</summary>
+    public RunProgress Progress { get; } = new();
+
+    // A step of the operation under way was written to the status bar.
+    private bool _stageInStatus;
+
+    /// <summary>The stage under way as one line (null at the end), for the Assistant's busy line while one of its tools runs (#28).</summary>
+    public event Action<string?>? StageChanged;
+
     public void SetStatus(string text) => _status(text);
 
     private void Bring(FoldPanel panel)
@@ -124,7 +133,7 @@ public sealed class ExtractWorkspace : ContentControl
         }
         _cancel = new CancellationTokenSource();
         BusyChanged?.Invoke();
-        var progress = new Progress<(RunStage Stage, int Done, int Total)>(p => Sources.ShowProgress(p.Stage, p.Done, p.Total));
+        var progress = Begin(estimates);
         try
         {
             await work(progress, _cancel.Token);
@@ -147,15 +156,50 @@ public sealed class ExtractWorkspace : ContentControl
         }
         finally
         {
-            _cancel.Dispose();
-            _cancel = null;
-            BusyChanged?.Invoke();
-            Sources.ShowProgress(null, 0, 0);
-            ShowReports();
+            End();
         }
     }
 
     public void Stop() => _cancel?.Cancel();
+
+    /// <summary>An operation starts: the card starts again, and each stage reported goes to it, the status bar and the Assistant.</summary>
+    private IProgress<(RunStage Stage, int Done, int Total)> Begin(IReadOnlyList<StepEstimate>? estimates)
+    {
+        Progress.Start(DateTime.UtcNow, estimates, Session.Model);
+        Sources.ShowProgress();
+        return new Progress<(RunStage Stage, int Done, int Total)>(p =>
+        {
+            // A run makes its model when it starts; the card follows the one in use.
+            Progress.Follow(Session.Model);
+            Progress.Report(Session.Plan, p.Stage, p.Done, p.Total);
+            Sources.ShowProgress();
+            var line = ExtractionTexts.StageLine(p.Stage, p.Done, p.Total);
+            // The status bar follows the steps while the workspace, and so the card, is out of view.
+            if (!IsVisible)
+            {
+                SetStatus(line);
+                _stageInStatus = true;
+            }
+            StageChanged?.Invoke(line);
+        });
+    }
+
+    /// <summary>An operation ended: the card keeps it as a summary, stopped if Stop was chosen.</summary>
+    private void End()
+    {
+        Progress.Follow(Session.Model);
+        var stopped = _cancel?.IsCancellationRequested == true;
+        Progress.Finish(DateTime.UtcNow, stopped);
+        // A step left in the status bar gives way to how the operation ended (a run then says what it found).
+        if (_stageInStatus) SetStatus(stopped ? Strings.Ex_Stopped : Strings.Ex_CardFinished);
+        _stageInStatus = false;
+        _cancel?.Dispose();
+        _cancel = null;
+        BusyChanged?.Invoke();
+        Sources.ShowProgress();
+        StageChanged?.Invoke(null);
+        ShowReports();
+    }
 
     /// <summary>
     /// Runs work for one of the Assistant's tools (#16, TDD 12.3) as Run does (busy, progress, the cost as it goes), with
@@ -167,18 +211,14 @@ public sealed class ExtractWorkspace : ContentControl
         if (IsBusy) throw new InvalidOperationException("The Extract workspace is busy.");
         _cancel = CancellationTokenSource.CreateLinkedTokenSource(cancel);
         BusyChanged?.Invoke();
-        var progress = new Progress<(RunStage Stage, int Done, int Total)>(p => Sources.ShowProgress(p.Stage, p.Done, p.Total));
+        var progress = Begin(null);
         try
         {
             await work(progress, _cancel.Token);
         }
         finally
         {
-            _cancel.Dispose();
-            _cancel = null;
-            BusyChanged?.Invoke();
-            Sources.ShowProgress(null, 0, 0);
-            ShowReports();
+            End();
         }
     }
 

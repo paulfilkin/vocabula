@@ -139,13 +139,14 @@ public sealed class AssistantTests : IDisposable
         Assert.True(reopened.Spent.Usage.IsEmpty);
         Assert.Equal("", reopened.SpentLine);
 
-        // Without a price, tokens only.
-        var (unpriced, _, unpricedModel) = Make();
+        // Without a price, the tokens and that the model has none (#28).
+        var (unpriced, unpricedHost, unpricedModel) = Make();
         unpricedModel.Say("Three.");
         await unpriced.SendAsync("Hi");
         Assert.False(unpriced.Spent.Priced);
         Assert.True(unpriced.Spent.Unpriced);
-        Assert.DoesNotContain("·", unpriced.SpentLine);
+        Assert.True(unpriced.PriceMissing);
+        Assert.Contains(string.Format(Vocabula.Resources.Strings.Cost_NoPrice, unpricedHost.Settings.Model), unpriced.SpentLine);
     }
 
     [Fact]
