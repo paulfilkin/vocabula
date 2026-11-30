@@ -6178,4 +6178,142 @@
   <data name="Asst_ReadinessHeading" xml:space="preserve">
     <value>{0:N0} من الملاحظات عن الجاهزية للترجمة بالذكاء الاصطناعي</value>
   </data>
+  <data name="Tc_Menu" xml:space="preserve">
+    <value>التحقق من الترجمة…</value>
+  </data>
+  <data name="Tc_MenuTip" xml:space="preserve">
+    <value>يرسل نصًا تجريبيًا قصيرًا إلى خدمة ترجمة ويتحقق من استخدامها لمصطلحات قاعدة المصطلحات هذه</value>
+  </data>
+  <data name="Tc_Title" xml:space="preserve">
+    <value>التحقق من الترجمة: {0}</value>
+  </data>
+  <data name="Tc_Heading" xml:space="preserve">
+    <value>التحقق من الترجمة</value>
+  </data>
+  <data name="Tc_Caption" xml:space="preserve">
+    <value>يُرسل نص قصير مُعدّ من مدخلات قاعدة المصطلحات هذه عبر أداة ترجمة في أحد خوادم MCP لديك. ثم يُتحقق في الترجمة من المصطلحات المفضّلة، بصيغها الأخرى أيضًا، ومن الممنوعة.</value>
+  </data>
+  <data name="Tc_Tool" xml:space="preserve">
+    <value>أداة الترجمة</value>
+  </data>
+  <data name="Tc_TextParam" xml:space="preserve">
+    <value>يُرسل النص في</value>
+  </data>
+  <data name="Tc_SourceParam" xml:space="preserve">
+    <value>تُرسل لغة المصدر في</value>
+  </data>
+  <data name="Tc_TargetParam" xml:space="preserve">
+    <value>تُرسل اللغة الهدف في</value>
+  </data>
+  <data name="Tc_Codes" xml:space="preserve">
+    <value>رموز اللغات</value>
+  </data>
+  <data name="Tc_CodesFull" xml:space="preserve">
+    <value>مع المنطقة (de-DE)</value>
+  </data>
+  <data name="Tc_CodesLanguage" xml:space="preserve">
+    <value>اللغة فقط (de)</value>
+  </data>
+  <data name="Tc_Source" xml:space="preserve">
+    <value>لغة المصدر</value>
+  </data>
+  <data name="Tc_Targets" xml:space="preserve">
+    <value>اللغات الهدف</value>
+  </data>
+  <data name="Tc_Count" xml:space="preserve">
+    <value>المدخلات المستخدمة</value>
+  </data>
+  <data name="Tc_CountAll" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="Tc_Among" xml:space="preserve">
+    <value>من</value>
+  </data>
+  <data name="Tc_Prepare" xml:space="preserve">
+    <value>تجهيز</value>
+  </data>
+  <data name="Tc_NoTools" xml:space="preserve">
+    <value>لا يملك أي خادم MCP متصل أداة تقبل نصًا. أعدّ خدمة ترجمة في الإعدادات › خوادم MCP.</value>
+  </data>
+  <data name="Tc_Connecting" xml:space="preserve">
+    <value>جارٍ الاتصال بخوادم MCP لديك…</value>
+  </data>
+  <data name="Tc_ParamNone" xml:space="preserve">
+    <value>(لا شيء)</value>
+  </data>
+  <data name="Tc_StartTitle" xml:space="preserve">
+    <value>اختر أداة ولغات</value>
+  </data>
+  <data name="Tc_StartText" xml:space="preserve">
+    <value>يعرض «تجهيز» ما سيُرسل قبل إرسال أي شيء.</value>
+  </data>
+  <data name="Tc_NoTargetTitle" xml:space="preserve">
+    <value>لا توجد لغة هدف</value>
+  </data>
+  <data name="Tc_NoTargetText" xml:space="preserve">
+    <value>حدد لغة هدف واحدة على الأقل.</value>
+  </data>
+  <data name="Tc_FailedTitle" xml:space="preserve">
+    <value>تعذّر تجهيز التحقق</value>
+  </data>
+  <data name="Tc_PreviewHeading" xml:space="preserve">
+    <value>ما سيُرسل</value>
+  </data>
+  <data name="Tc_NoItemsTitle" xml:space="preserve">
+    <value>لا توجد مدخلات للاختبار</value>
+  </data>
+  <data name="Tc_NoItemsText" xml:space="preserve">
+    <value>لا يحتوي أي مدخل على مصطلح بلغة المصدر ومصطلح مفضّل بلغة هدف.</value>
+  </data>
+  <data name="Tc_PreviewLine" xml:space="preserve">
+    <value>{0} من المصطلحات، في {1} من الاستدعاءات و{2} من الأحرف، إلى {3} › {4}.</value>
+  </data>
+  <data name="Tc_CreditsNote" xml:space="preserve">
+    <value>قد تحتسب الخدمة هذه الاستدعاءات من حدودها أو أرصدتها.</value>
+  </data>
+  <data name="Tc_Send" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="Tc_FirstCall" xml:space="preserve">
+    <value>الاستدعاء لـ {0}:</value>
+  </data>
+  <data name="Tc_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Tc_Sending" xml:space="preserve">
+    <value>جارٍ الإرسال…</value>
+  </data>
+  <data name="Tc_SendingLanguage" xml:space="preserve">
+    <value>جارٍ الترجمة إلى {0} ({1} من {2})…</value>
+  </data>
+  <data name="Tc_CallFailed" xml:space="preserve">
+    <value>{0}: فشل الاستدعاء. {1}</value>
+  </data>
+  <data name="Tc_Cancelled" xml:space="preserve">
+    <value>أُلغي. تُعرض النتائج حتى الآن.</value>
+  </data>
+  <data name="Tc_OutcomeUsed" xml:space="preserve">
+    <value>مُستخدم</value>
+  </data>
+  <data name="Tc_OutcomeUsedInflected" xml:space="preserve">
+    <value>مُستخدم بصيغة أخرى</value>
+  </data>
+  <data name="Tc_OutcomeAdmittedUsed" xml:space="preserve">
+    <value>استُخدم مصطلح مقبول</value>
+  </data>
+  <data name="Tc_OutcomeNotUsed" xml:space="preserve">
+    <value>غير مُستخدم</value>
+  </data>
+  <data name="Tc_ResultsHeading" xml:space="preserve">
+    <value>النتائج</value>
+  </data>
+  <data name="Tc_Summary" xml:space="preserve">
+    <value>تم التحقق من {0} من المصطلحات: {1} مُستخدم، و{2} بمصطلح مقبول، و{3} غير مُستخدم، و{4} بمصطلح ممنوع.</value>
+  </data>
+  <data name="Tc_LinesLost" xml:space="preserve">
+    <value>فقدت الترجمة أرقام الأسطر، لذا بُحث عن كل مصطلح في الترجمة كلها.</value>
+  </data>
+  <data name="Tc_ForbiddenUsed" xml:space="preserve">
+    <value>استُخدم مصطلح ممنوع: {0}</value>
+  </data>
 </root>

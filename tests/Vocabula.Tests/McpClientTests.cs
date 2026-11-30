@@ -125,7 +125,7 @@ public sealed class McpClientTests
     /// A stand-in MCP server over Streamable HTTP on this computer: initialize gives a session id, tools/list two tools
     /// (one read-only), tools/call echoes its argument; a request without the session id after initialize is refused.
     /// </summary>
-    private sealed class StandIn : IDisposable
+    internal sealed class StandIn : IDisposable
     {
         private readonly HttpListener _listener = new();
         private readonly CancellationTokenSource _stop = new();

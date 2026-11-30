@@ -6178,4 +6178,142 @@
   <data name="Asst_ReadinessHeading" xml:space="preserve">
     <value>Замечаний о готовности к переводу с ИИ: {0:N0}</value>
   </data>
+  <data name="Tc_Menu" xml:space="preserve">
+    <value>Проверка перевода…</value>
+  </data>
+  <data name="Tc_MenuTip" xml:space="preserve">
+    <value>Отправляет короткий тестовый текст в службу перевода и проверяет, использовала ли она термины этой терминологической базы</value>
+  </data>
+  <data name="Tc_Title" xml:space="preserve">
+    <value>Проверка перевода: {0}</value>
+  </data>
+  <data name="Tc_Heading" xml:space="preserve">
+    <value>Проверка перевода</value>
+  </data>
+  <data name="Tc_Caption" xml:space="preserve">
+    <value>Короткий текст из записей этой терминологической базы переводится инструментом одного из ваших серверов MCP. Затем в переводе проверяются предпочтительные термины, в том числе в других формах, и запрещённые.</value>
+  </data>
+  <data name="Tc_Tool" xml:space="preserve">
+    <value>Инструмент перевода</value>
+  </data>
+  <data name="Tc_TextParam" xml:space="preserve">
+    <value>Текст передаётся в</value>
+  </data>
+  <data name="Tc_SourceParam" xml:space="preserve">
+    <value>Исходный язык передаётся в</value>
+  </data>
+  <data name="Tc_TargetParam" xml:space="preserve">
+    <value>Целевой язык передаётся в</value>
+  </data>
+  <data name="Tc_Codes" xml:space="preserve">
+    <value>Коды языков</value>
+  </data>
+  <data name="Tc_CodesFull" xml:space="preserve">
+    <value>С регионом (de-DE)</value>
+  </data>
+  <data name="Tc_CodesLanguage" xml:space="preserve">
+    <value>Только язык (de)</value>
+  </data>
+  <data name="Tc_Source" xml:space="preserve">
+    <value>Исходный язык</value>
+  </data>
+  <data name="Tc_Targets" xml:space="preserve">
+    <value>Целевые языки</value>
+  </data>
+  <data name="Tc_Count" xml:space="preserve">
+    <value>Сколько записей использовать</value>
+  </data>
+  <data name="Tc_CountAll" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="Tc_Among" xml:space="preserve">
+    <value>Из</value>
+  </data>
+  <data name="Tc_Prepare" xml:space="preserve">
+    <value>Подготовить</value>
+  </data>
+  <data name="Tc_NoTools" xml:space="preserve">
+    <value>Ни у одного подключённого сервера MCP нет инструмента, принимающего текст. Настройте службу перевода в разделе «Параметры › Серверы MCP».</value>
+  </data>
+  <data name="Tc_Connecting" xml:space="preserve">
+    <value>Подключение к серверам MCP…</value>
+  </data>
+  <data name="Tc_ParamNone" xml:space="preserve">
+    <value>(нет)</value>
+  </data>
+  <data name="Tc_StartTitle" xml:space="preserve">
+    <value>Выберите инструмент и языки</value>
+  </data>
+  <data name="Tc_StartText" xml:space="preserve">
+    <value>«Подготовить» показывает, что будет отправлено, до отправки.</value>
+  </data>
+  <data name="Tc_NoTargetTitle" xml:space="preserve">
+    <value>Нет целевого языка</value>
+  </data>
+  <data name="Tc_NoTargetText" xml:space="preserve">
+    <value>Отметьте хотя бы один целевой язык.</value>
+  </data>
+  <data name="Tc_FailedTitle" xml:space="preserve">
+    <value>Не удалось подготовить проверку</value>
+  </data>
+  <data name="Tc_PreviewHeading" xml:space="preserve">
+    <value>Что будет отправлено</value>
+  </data>
+  <data name="Tc_NoItemsTitle" xml:space="preserve">
+    <value>Нет записей для проверки</value>
+  </data>
+  <data name="Tc_NoItemsText" xml:space="preserve">
+    <value>Ни в одной записи нет термина на исходном языке и предпочтительного термина на целевом.</value>
+  </data>
+  <data name="Tc_PreviewLine" xml:space="preserve">
+    <value>Терминов: {0}, вызовов: {1}, символов: {2}, получатель: {3} › {4}.</value>
+  </data>
+  <data name="Tc_CreditsNote" xml:space="preserve">
+    <value>Служба может учитывать эти вызовы в своих лимитах или кредитах.</value>
+  </data>
+  <data name="Tc_Send" xml:space="preserve">
+    <value>Отправить</value>
+  </data>
+  <data name="Tc_FirstCall" xml:space="preserve">
+    <value>Вызов для языка {0}:</value>
+  </data>
+  <data name="Tc_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Tc_Sending" xml:space="preserve">
+    <value>Отправка…</value>
+  </data>
+  <data name="Tc_SendingLanguage" xml:space="preserve">
+    <value>Перевод на язык {0} ({1} из {2})…</value>
+  </data>
+  <data name="Tc_CallFailed" xml:space="preserve">
+    <value>{0}: вызов не удался. {1}</value>
+  </data>
+  <data name="Tc_Cancelled" xml:space="preserve">
+    <value>Отменено. Показаны полученные результаты.</value>
+  </data>
+  <data name="Tc_OutcomeUsed" xml:space="preserve">
+    <value>Использован</value>
+  </data>
+  <data name="Tc_OutcomeUsedInflected" xml:space="preserve">
+    <value>Использован в другой форме</value>
+  </data>
+  <data name="Tc_OutcomeAdmittedUsed" xml:space="preserve">
+    <value>Использован допустимый термин</value>
+  </data>
+  <data name="Tc_OutcomeNotUsed" xml:space="preserve">
+    <value>Не использован</value>
+  </data>
+  <data name="Tc_ResultsHeading" xml:space="preserve">
+    <value>Результаты</value>
+  </data>
+  <data name="Tc_Summary" xml:space="preserve">
+    <value>Проверено терминов: {0}. Использовано: {1}, допустимый термин: {2}, не использовано: {3}, с запрещённым термином: {4}.</value>
+  </data>
+  <data name="Tc_LinesLost" xml:space="preserve">
+    <value>В переводе пропали номера строк, поэтому каждый термин искали во всём переводе.</value>
+  </data>
+  <data name="Tc_ForbiddenUsed" xml:space="preserve">
+    <value>Использован запрещённый термин: {0}</value>
+  </data>
 </root>

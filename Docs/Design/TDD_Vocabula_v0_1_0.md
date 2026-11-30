@@ -323,6 +323,20 @@ into a working copy and written only on an explicit Save as .sdltb.
   field (status and variants) or the definition field (missing definitions, same term with nothing apart), terms
   otherwise; after a change the check runs again and the status bar offers Undo.  Findings about the termbase as a
   whole offer Termbase definition….  `--readiness` shows it for check pictures and reports.
+- **Translation check** (`Ui/TranslationCheckWindow.cs`, #63, 9.21): a window beside the main window for one termbase,
+  not while an entry is being edited.  Translation check… in the Termbase details panel and a row's right-click.  On the
+  left: the connected servers' tools that take a text (`McpTranslation.TakesText`, ordered by `Rank`), refilled when the
+  hub changes, with a line when none is connected; which parameters take the text and the languages (guessed by
+  `McpTranslation.Guess`, (none) for a language); the code form; the source language and target languages (check
+  boxes, the Terms panel's target ticked); 20, 50, 100 or all entries (at random, a seed per Prepare); a filter's entries.
+  **Prepare** builds the items on a background thread and shows what will be sent: terms, calls and characters, the
+  server and tool, the note that calls may count against the service's limits or credits, and the first call's
+  arguments as JSON.  **Send** makes one call per target language (`McpTranslation.CheckAsync`) with progress and
+  Cancel; a failed call is reported and the others go on.  The results: counts by outcome, a line when the numbers were
+  lost, and a row per term and language (forbidden first, then by outcome) with the expected term, the outcome
+  (`Tc_Outcome<outcome>`; Brand, Ink or Warning), forbidden terms found (Danger), the translated line and the entry to
+  open.  The hub is the Assistant's (`TermbasesWorkspace.McpHub`, given by the main window), so the servers connect
+  when first needed.  `--translation-check` shows it for check pictures.
 - **Import…** (`Ui/ImportWindow.cs`, #81): beside the main window, not while an entry is being edited.  The file (typed
   or chosen, `.xml`); the entries in it added as new (the default, since another termbase's numbers mean nothing here),
   matched on entry number, or matched on a term in a chosen language; for those that match, Merge, Overwrite or Leave
@@ -939,6 +953,7 @@ Vocabula aims at WCAG 2.2 level AA, read for a desktop program as WCAG2ICT does 
 | `--import <file>`, `--export [xml\|excel\|csv\|txt]` | For check pictures and reports: the Import window on the chosen termbase with that file compared, or the Export window in that format (#81, #82) |
 | `--duplicates groups\|merge` | For check pictures and reports: the Duplicates window on the chosen termbase with its groups found, and with `merge` the first group's merge |
 | `--readiness` | For check pictures and reports: the Ready for AI translation window on the chosen termbase, checked (#62) |
+| `--translation-check` | For check pictures and reports: the Translation check window on the chosen termbase (#63) |
 | `--batch change\|pattern\|delete` | For check pictures and reports: the Batch window on the chosen termbase with an example sentence (terms containing "e" to "E", a pattern with a group, deleting entries whose terms start with "a") and its preview |
 | `--definition new\|multilingual\|edit` | For check pictures and reports: the New termbase window (from the glossary or the multilingual template) or the chosen termbase's definition, with the first field of each level open |
 | `--entry-view terms\|termfields\|full`, `--entry-fields above\|below\|beside\|off` | The entry view's layout (4), for check pictures; in an ordinary run it is kept like a choice in the toolbar |
@@ -1819,6 +1834,33 @@ kind has its string).
 - Tests (`ReadinessTests`): each kind on a termbase made for it and none on a ready entry, a termbase without status
   or definition fields, a text status field read by meaning, and checking only some entries.  `AssistantToolTests`
   call `check_readiness`.
+
+### 9.21 Translation check (`Exchange/TranslationCheck.cs`, `Ai/Mcp/McpTranslation.cs`, #63)
+
+Whether a translation service applies a termbase's terms: a short test text from the termbase goes through another MCP
+server's translation tool (12.9) and the translation is checked.
+
+- **The items** (`TranslationCheck.Build`): up to N entries (all when N is null), in entry order or shuffled by a seed,
+  from a filter's entries when given; an entry gives an item when it has a source term and a target term marked
+  preferred (status by `DataCategories`; without a status field, or no target term with a status, the first target
+  term is the one expected).  The item keeps the first source term, the sentence (the source term's first context
+  sentence containing it, on one line, otherwise the term) and the preferred, admitted (and unmarked) and forbidden
+  (deprecated, superseded) target terms.  `Text` numbers the sentences one per line ("1. …").
+- **Reading the translation** (`Evaluate`): the lines by their numbers (`1.`, `1)`, `1:` and full-width forms) when
+  each is there once, otherwise the whole translation for every item (`LineFound` false).  Terms are found folded as
+  searching folds them (`TermKey.Fold`, accents counting), as whole words, or anywhere in languages written without
+  spaces; with the target language's stemmer, word by word by their stems.  Outcomes: `Used` (a preferred term as it
+  is), `UsedInflected` (by stems), `AdmittedUsed`, `NotUsed`; forbidden terms found are listed apart, by stems too.
+- **The tool** (`McpTranslation`, no interface text): `TextParameters` (string or string-array parameters), `Rank`
+  ("translat" in the name, then the description; file and document tools last), `Guess` (the text, source and target
+  parameters by their names, then by "lang" or "locale"; two-letter codes when a language parameter's allowed values
+  are all short), `Code` (the culture's name or language, matched to the parameter's allowed values when it has them),
+  `Arguments` (the text as a one-item list where the parameter takes a list), `ReadTranslation` (from JSON, the first
+  field named like a translation, breadth first, string lists joined by lines; otherwise the answer as it is), and
+  `CheckAsync` (one call through `McpHub.CallAsync`; a tool error is an `McpException` with its text).
+- Tests (`TranslationCheckTests`): the items from context sentences and statuses, a filter, a count and a seed; reading
+  back by lines and as a whole, inflected, admitted and forbidden terms; whole words and unspaced scripts; guessing the
+  parameters, codes, arguments and reading answers; a run against the stand-in MCP server (`McpClientTests.StandIn`).
 
 ## 10. Updates
 

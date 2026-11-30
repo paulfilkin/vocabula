@@ -113,8 +113,10 @@ public sealed class TermbaseDetailsPanel : ContentControl
             update.IsEnabled = !t.Termbase.ReadOnly;
             // Ready for AI translation (#62).
             var readiness = UiKit.Button("SecondaryButton", Strings.Rdy_Menu, (_, _) => _tools.CheckReadiness(t), icon: "Check", tooltip: Strings.Rdy_MenuTip);
+            // Translation check (#63).
+            var translation = UiKit.Button("SecondaryButton", Strings.Tc_Menu, (_, _) => _tools.CheckTranslation(t), icon: "Language", tooltip: Strings.Tc_MenuTip);
             var tools = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
-            foreach (var b in new[] { definition, duplicates, readiness, compact, import, update, export })
+            foreach (var b in new[] { definition, duplicates, readiness, translation, compact, import, update, export })
             {
                 b.Margin = new Thickness(0, 0, 8, 8);
                 tools.Children.Add(b);

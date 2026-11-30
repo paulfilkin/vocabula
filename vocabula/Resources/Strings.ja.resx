@@ -6178,4 +6178,142 @@
   <data name="Asst_ReadinessHeading" xml:space="preserve">
     <value>AI 翻訳の準備に関する指摘 {0:N0} 件</value>
   </data>
+  <data name="Tc_Menu" xml:space="preserve">
+    <value>翻訳チェック…</value>
+  </data>
+  <data name="Tc_MenuTip" xml:space="preserve">
+    <value>短いテスト テキストを翻訳サービスに送り、この用語ベースの用語が使われたかを確認します</value>
+  </data>
+  <data name="Tc_Title" xml:space="preserve">
+    <value>翻訳チェック: {0}</value>
+  </data>
+  <data name="Tc_Heading" xml:space="preserve">
+    <value>翻訳チェック</value>
+  </data>
+  <data name="Tc_Caption" xml:space="preserve">
+    <value>この用語ベースのエントリから作った短いテキストを、MCP サーバーの翻訳ツールに通します。その後、訳文に推奨用語 (別の語形を含む) と禁止用語があるかを確認します。</value>
+  </data>
+  <data name="Tc_Tool" xml:space="preserve">
+    <value>翻訳ツール</value>
+  </data>
+  <data name="Tc_TextParam" xml:space="preserve">
+    <value>テキストの引数</value>
+  </data>
+  <data name="Tc_SourceParam" xml:space="preserve">
+    <value>ソース言語の引数</value>
+  </data>
+  <data name="Tc_TargetParam" xml:space="preserve">
+    <value>ターゲット言語の引数</value>
+  </data>
+  <data name="Tc_Codes" xml:space="preserve">
+    <value>言語コード</value>
+  </data>
+  <data name="Tc_CodesFull" xml:space="preserve">
+    <value>地域付き (de-DE)</value>
+  </data>
+  <data name="Tc_CodesLanguage" xml:space="preserve">
+    <value>言語のみ (de)</value>
+  </data>
+  <data name="Tc_Source" xml:space="preserve">
+    <value>ソース言語</value>
+  </data>
+  <data name="Tc_Targets" xml:space="preserve">
+    <value>ターゲット言語</value>
+  </data>
+  <data name="Tc_Count" xml:space="preserve">
+    <value>使用するエントリ数</value>
+  </data>
+  <data name="Tc_CountAll" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="Tc_Among" xml:space="preserve">
+    <value>対象</value>
+  </data>
+  <data name="Tc_Prepare" xml:space="preserve">
+    <value>準備</value>
+  </data>
+  <data name="Tc_NoTools" xml:space="preserve">
+    <value>接続中の MCP サーバーに、テキストを受け取るツールがありません。[設定] › [MCP サーバー] で翻訳サービスを設定してください。</value>
+  </data>
+  <data name="Tc_Connecting" xml:space="preserve">
+    <value>MCP サーバーに接続しています…</value>
+  </data>
+  <data name="Tc_ParamNone" xml:space="preserve">
+    <value>(なし)</value>
+  </data>
+  <data name="Tc_StartTitle" xml:space="preserve">
+    <value>ツールと言語を選択</value>
+  </data>
+  <data name="Tc_StartText" xml:space="preserve">
+    <value>[準備] で、送信する前に送信内容を確認できます。</value>
+  </data>
+  <data name="Tc_NoTargetTitle" xml:space="preserve">
+    <value>ターゲット言語がありません</value>
+  </data>
+  <data name="Tc_NoTargetText" xml:space="preserve">
+    <value>ターゲット言語を 1 つ以上選択してください。</value>
+  </data>
+  <data name="Tc_FailedTitle" xml:space="preserve">
+    <value>チェックを準備できませんでした</value>
+  </data>
+  <data name="Tc_PreviewHeading" xml:space="preserve">
+    <value>送信内容</value>
+  </data>
+  <data name="Tc_NoItemsTitle" xml:space="preserve">
+    <value>テストするエントリがありません</value>
+  </data>
+  <data name="Tc_NoItemsText" xml:space="preserve">
+    <value>ソース言語の用語とターゲット言語の推奨用語の両方を持つエントリがありません。</value>
+  </data>
+  <data name="Tc_PreviewLine" xml:space="preserve">
+    <value>{0} 個の用語を、{1} 回の呼び出し、{2} 文字で {3} › {4} に送信します。</value>
+  </data>
+  <data name="Tc_CreditsNote" xml:space="preserve">
+    <value>サービスによっては、これらの呼び出しが利用上限やクレジットに加算されます。</value>
+  </data>
+  <data name="Tc_Send" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="Tc_FirstCall" xml:space="preserve">
+    <value>{0} の呼び出し:</value>
+  </data>
+  <data name="Tc_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Tc_Sending" xml:space="preserve">
+    <value>送信しています…</value>
+  </data>
+  <data name="Tc_SendingLanguage" xml:space="preserve">
+    <value>{0} に翻訳しています ({2} 件中 {1} 件目)…</value>
+  </data>
+  <data name="Tc_CallFailed" xml:space="preserve">
+    <value>{0}: 呼び出しに失敗しました。{1}</value>
+  </data>
+  <data name="Tc_Cancelled" xml:space="preserve">
+    <value>キャンセルしました。ここまでの結果を表示しています。</value>
+  </data>
+  <data name="Tc_OutcomeUsed" xml:space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="Tc_OutcomeUsedInflected" xml:space="preserve">
+    <value>別の語形で使用</value>
+  </data>
+  <data name="Tc_OutcomeAdmittedUsed" xml:space="preserve">
+    <value>許容用語を使用</value>
+  </data>
+  <data name="Tc_OutcomeNotUsed" xml:space="preserve">
+    <value>未使用</value>
+  </data>
+  <data name="Tc_ResultsHeading" xml:space="preserve">
+    <value>結果</value>
+  </data>
+  <data name="Tc_Summary" xml:space="preserve">
+    <value>{0} 個の用語を確認: 使用 {1}、許容用語 {2}、未使用 {3}、禁止用語あり {4}。</value>
+  </data>
+  <data name="Tc_LinesLost" xml:space="preserve">
+    <value>訳文で行番号が失われたため、各用語を訳文全体で検索しました。</value>
+  </data>
+  <data name="Tc_ForbiddenUsed" xml:space="preserve">
+    <value>禁止用語を使用: {0}</value>
+  </data>
 </root>

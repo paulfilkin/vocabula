@@ -2,6 +2,11 @@
 
 ## 0.1.3 - unreleased
 
+- Translation check… sends a short text made from a termbase's entries through a translation tool of one of your MCP
+  servers and checks the translation: for each term and target language, whether the preferred term was used, in
+  another form, an admitted one instead, none, or a forbidden one.  It shows what will be sent first, since the
+  service may count the calls against its limits or credits (#63).
+
 - Ready for AI translation… checks a termbase for what translation with an AI model reads besides the terms: terms
   without a status or with one the termbase doesn't have, preferred terms without a definition, a term in several
   entries with nothing to tell them apart, variants whose status doesn't say which to use, possible inflected forms,

@@ -114,6 +114,9 @@ public sealed class TermbaseListPanel : Grid
             // Ready for AI translation (#62).
             var readiness = new MenuItem { Header = Strings.Rdy_Menu };
             readiness.Click += (_, _) => _tools.CheckReadiness(t);
+            // Translation check (#63).
+            var translation = new MenuItem { Header = Strings.Tc_Menu };
+            translation.Click += (_, _) => _tools.CheckTranslation(t);
             var compact = new MenuItem { Header = Strings.Cmp_Menu, IsEnabled = !t.Termbase.ReadOnly && !t.IsSdltb };
             compact.Click += (_, _) => _tools.Compact(t);
             // Upload to Trados Cloud (#17).
@@ -129,7 +132,7 @@ public sealed class TermbaseListPanel : Grid
             upload.Click += (_, _) => _tools.UploadToCloud(t);
             var close = new MenuItem { Header = Strings.Tb_Close };
             close.Click += (_, _) => _actions.Close(t);
-            item.ContextMenu = new ContextMenu { Items = { details, definition, duplicates, readiness, compact, import, update, export, upload, close } };
+            item.ContextMenu = new ContextMenu { Items = { details, definition, duplicates, readiness, translation, compact, import, update, export, upload, close } };
             _open.Items.Add(item);
         }
         _open.Visibility = _termbases.Items.Count == 0 ? Visibility.Collapsed : Visibility.Visible;

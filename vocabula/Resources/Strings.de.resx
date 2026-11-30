@@ -6178,4 +6178,142 @@ Fortfahren?</value>
   <data name="Asst_ReadinessHeading" xml:space="preserve">
     <value>{0:N0} Befunde zur Bereitschaft für KI-Übersetzung</value>
   </data>
+  <data name="Tc_Menu" xml:space="preserve">
+    <value>Übersetzungsprüfung…</value>
+  </data>
+  <data name="Tc_MenuTip" xml:space="preserve">
+    <value>Sendet einen kurzen Testtext an einen Übersetzungsdienst und prüft, ob er die Termini dieser Terminologiedatenbank verwendet hat</value>
+  </data>
+  <data name="Tc_Title" xml:space="preserve">
+    <value>Übersetzungsprüfung: {0}</value>
+  </data>
+  <data name="Tc_Heading" xml:space="preserve">
+    <value>Übersetzungsprüfung</value>
+  </data>
+  <data name="Tc_Caption" xml:space="preserve">
+    <value>Ein kurzer Text aus den Einträgen dieser Terminologiedatenbank wird über ein Übersetzungswerkzeug eines Ihrer MCP-Server übersetzt. Die Übersetzung wird dann auf die bevorzugten Termini, auch in anderen Formen, und auf verbotene geprüft.</value>
+  </data>
+  <data name="Tc_Tool" xml:space="preserve">
+    <value>Übersetzungswerkzeug</value>
+  </data>
+  <data name="Tc_TextParam" xml:space="preserve">
+    <value>Text geht in</value>
+  </data>
+  <data name="Tc_SourceParam" xml:space="preserve">
+    <value>Ausgangssprache geht in</value>
+  </data>
+  <data name="Tc_TargetParam" xml:space="preserve">
+    <value>Zielsprache geht in</value>
+  </data>
+  <data name="Tc_Codes" xml:space="preserve">
+    <value>Sprachcodes</value>
+  </data>
+  <data name="Tc_CodesFull" xml:space="preserve">
+    <value>Mit Region (de-DE)</value>
+  </data>
+  <data name="Tc_CodesLanguage" xml:space="preserve">
+    <value>Nur Sprache (de)</value>
+  </data>
+  <data name="Tc_Source" xml:space="preserve">
+    <value>Ausgangssprache</value>
+  </data>
+  <data name="Tc_Targets" xml:space="preserve">
+    <value>Zielsprachen</value>
+  </data>
+  <data name="Tc_Count" xml:space="preserve">
+    <value>Zu verwendende Einträge</value>
+  </data>
+  <data name="Tc_CountAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Tc_Among" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="Tc_Prepare" xml:space="preserve">
+    <value>Vorbereiten</value>
+  </data>
+  <data name="Tc_NoTools" xml:space="preserve">
+    <value>Kein verbundener MCP-Server hat ein Werkzeug, das einen Text annimmt. Richten Sie unter Einstellungen › MCP-Server einen Übersetzungsdienst ein.</value>
+  </data>
+  <data name="Tc_Connecting" xml:space="preserve">
+    <value>Verbindung zu Ihren MCP-Servern wird hergestellt…</value>
+  </data>
+  <data name="Tc_ParamNone" xml:space="preserve">
+    <value>(keiner)</value>
+  </data>
+  <data name="Tc_StartTitle" xml:space="preserve">
+    <value>Werkzeug und Sprachen wählen</value>
+  </data>
+  <data name="Tc_StartText" xml:space="preserve">
+    <value>Vorbereiten zeigt, was gesendet wird, bevor etwas gesendet wird.</value>
+  </data>
+  <data name="Tc_NoTargetTitle" xml:space="preserve">
+    <value>Keine Zielsprache</value>
+  </data>
+  <data name="Tc_NoTargetText" xml:space="preserve">
+    <value>Wählen Sie mindestens eine Zielsprache.</value>
+  </data>
+  <data name="Tc_FailedTitle" xml:space="preserve">
+    <value>Die Prüfung konnte nicht vorbereitet werden</value>
+  </data>
+  <data name="Tc_PreviewHeading" xml:space="preserve">
+    <value>Was gesendet wird</value>
+  </data>
+  <data name="Tc_NoItemsTitle" xml:space="preserve">
+    <value>Keine Einträge zum Testen</value>
+  </data>
+  <data name="Tc_NoItemsText" xml:space="preserve">
+    <value>Kein Eintrag hat einen Terminus in der Ausgangssprache und einen bevorzugten Terminus in einer Zielsprache.</value>
+  </data>
+  <data name="Tc_PreviewLine" xml:space="preserve">
+    <value>{0} Termini in {1} Aufrufen mit {2} Zeichen an {3} › {4}.</value>
+  </data>
+  <data name="Tc_CreditsNote" xml:space="preserve">
+    <value>Der Dienst rechnet diese Aufrufe möglicherweise auf seine Limits oder Guthaben an.</value>
+  </data>
+  <data name="Tc_Send" xml:space="preserve">
+    <value>Senden</value>
+  </data>
+  <data name="Tc_FirstCall" xml:space="preserve">
+    <value>Der Aufruf für {0}:</value>
+  </data>
+  <data name="Tc_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Tc_Sending" xml:space="preserve">
+    <value>Wird gesendet…</value>
+  </data>
+  <data name="Tc_SendingLanguage" xml:space="preserve">
+    <value>Übersetzung: {0} ({1} von {2})…</value>
+  </data>
+  <data name="Tc_CallFailed" xml:space="preserve">
+    <value>{0}: Der Aufruf ist fehlgeschlagen. {1}</value>
+  </data>
+  <data name="Tc_Cancelled" xml:space="preserve">
+    <value>Abgebrochen. Die bisherigen Ergebnisse werden angezeigt.</value>
+  </data>
+  <data name="Tc_OutcomeUsed" xml:space="preserve">
+    <value>Verwendet</value>
+  </data>
+  <data name="Tc_OutcomeUsedInflected" xml:space="preserve">
+    <value>In anderer Form verwendet</value>
+  </data>
+  <data name="Tc_OutcomeAdmittedUsed" xml:space="preserve">
+    <value>Zugelassener Terminus verwendet</value>
+  </data>
+  <data name="Tc_OutcomeNotUsed" xml:space="preserve">
+    <value>Nicht verwendet</value>
+  </data>
+  <data name="Tc_ResultsHeading" xml:space="preserve">
+    <value>Ergebnisse</value>
+  </data>
+  <data name="Tc_Summary" xml:space="preserve">
+    <value>{0} Termini geprüft: {1} verwendet, {2} mit zugelassenem Terminus, {3} nicht verwendet, {4} mit verbotenem Terminus.</value>
+  </data>
+  <data name="Tc_LinesLost" xml:space="preserve">
+    <value>Die Übersetzung hat die Zeilennummern verloren, daher wurde jeder Terminus in der gesamten Übersetzung gesucht.</value>
+  </data>
+  <data name="Tc_ForbiddenUsed" xml:space="preserve">
+    <value>Verbotener Terminus verwendet: {0}</value>
+  </data>
 </root>

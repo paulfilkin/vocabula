@@ -90,6 +90,7 @@ public sealed partial class InterfaceStringsTests
         { "SrcErr_", Enum.GetNames<Terminology.Extraction.SourceError>() },
         { "Cloud_Err", Enum.GetNames<Cloud.CloudProblem>() },
         { "Rdy_", Enum.GetNames<Terminology.Storage.ReadinessKind>() },
+        { "Tc_Outcome", Enum.GetNames<Terminology.Exchange.TranslationOutcome>() },
     };
 
     [Theory]
