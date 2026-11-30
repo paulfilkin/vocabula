@@ -5692,4 +5692,10 @@
   <data name="Esw_Count" xml:space="preserve">
     <value>{0:N0} 个停用词：您添加的 {1:N0} 个，已移除 {2:N0} 个。</value>
   </data>
+  <data name="Ex_CardProjected" xml:space="preserve">
+    <value>按此速度，总计约 {0}：超出估算。</value>
+  </data>
+  <data name="Ex_CardProjectedLimit" xml:space="preserve">
+    <value>按此速度，总计约 {0}：超出您的支出上限 {1}，AI 模型将在上限处停止。</value>
+  </data>
 </root>

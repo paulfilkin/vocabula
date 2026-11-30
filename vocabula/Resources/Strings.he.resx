@@ -5692,4 +5692,10 @@
   <data name="Esw_Count" xml:space="preserve">
     <value>{0:N0} מילות עצירה: {1:N0} שלך, {2:N0} הוצאו.</value>
   </data>
+  <data name="Ex_CardProjected" xml:space="preserve">
+    <value>בקצב הזה, כ-{0} בסך הכול: יותר מההערכה.</value>
+  </data>
+  <data name="Ex_CardProjectedLimit" xml:space="preserve">
+    <value>בקצב הזה, כ-{0} בסך הכול: מעל מגבלת ההוצאה שלך, {1}, שבה מודל הבינה המלאכותית נעצר.</value>
+  </data>
 </root>

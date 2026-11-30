@@ -5692,4 +5692,10 @@ Procedere?</value>
   <data name="Esw_Count" xml:space="preserve">
     <value>{0:N0} parole vuote: {1:N0} tue, {2:N0} tolte.</value>
   </data>
+  <data name="Ex_CardProjected" xml:space="preserve">
+    <value>A questo ritmo, circa {0} in tutto: più della stima.</value>
+  </data>
+  <data name="Ex_CardProjectedLimit" xml:space="preserve">
+    <value>A questo ritmo, circa {0} in tutto: oltre il limite di spesa di {1}, dove il modello di IA si ferma.</value>
+  </data>
 </root>

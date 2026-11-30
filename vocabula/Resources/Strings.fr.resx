@@ -5692,4 +5692,10 @@ Continuer ?</value>
   <data name="Esw_Count" xml:space="preserve">
     <value>{0:N0} mots vides : {1:N0} à vous, {2:N0} retirés.</value>
   </data>
+  <data name="Ex_CardProjected" xml:space="preserve">
+    <value>À ce rythme, environ {0} au total : plus que l'estimation.</value>
+  </data>
+  <data name="Ex_CardProjectedLimit" xml:space="preserve">
+    <value>À ce rythme, environ {0} au total : au-delà de votre limite de dépense de {1}, où le modèle d'IA s'arrête.</value>
+  </data>
 </root>

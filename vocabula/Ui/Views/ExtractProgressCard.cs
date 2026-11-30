@@ -25,7 +25,7 @@ public sealed class ExtractProgressCard : Border
     private readonly TextBlock _heading = new() { FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6) };
     private readonly StackPanel _steps = new();
     private readonly Grid _totals = new() { Margin = new Thickness(0, 8, 0, 0) };
-    private readonly TextBlock _time = Value(), _tokens = Value(), _cost = Value();
+    private readonly TextBlock _time = Value(), _tokens = Value(), _cost = Value(), _projection = Value();
     private readonly TextBlock _tokensLabel, _costLabel;
     private readonly StackPanel _noPrice = new() { Orientation = Orientation.Horizontal };
     private readonly TextBlock _noPriceText = Value();
@@ -59,7 +59,10 @@ public sealed class ExtractProgressCard : Border
         setPrices.VerticalAlignment = VerticalAlignment.Top;
         _noPrice.Children.Add(_noPriceText);
         _noPrice.Children.Add(setPrices);
-        var cost = new StackPanel { Children = { _cost, _noPrice } };
+        // At this rate (#48): the cost the operation is heading for, when it is well over the estimate or the limit.
+        _projection.Themed(TextBlock.ForegroundProperty, "Warning");
+        AutomationProperties.SetLiveSetting(_projection, AutomationLiveSetting.Polite);
+        var cost = new StackPanel { Children = { _cost, _projection, _noPrice } };
         Row(2, _costLabel, cost);
         _note.Text = Strings.Cost_Note;
         _note.Themed(TextBlock.ForegroundProperty, "Muted");
@@ -180,6 +183,22 @@ public sealed class ExtractProgressCard : Border
     /// The model's tokens and the cost, shown when the operation has a model step: the cost so far (against the estimate
     /// when it had one), nothing for a model on this computer, or that the model has no price, with Set prices.
     /// </summary>
+    /// <summary>
+    /// While the operation runs, the cost at the rate seen so far, when it goes past the spending limit (which stops the
+    /// AI model there) or is well over the estimate (#48).
+    /// </summary>
+    private void ShowProjection(AssistantSettings settings)
+    {
+        if (!Progress.Running || Progress.ProjectedCost is not { } projected) return;
+        var amount = TokenCost.Amount(projected, settings.Currency);
+        if (settings.ExtractionLimit is { } limit && projected > limit)
+            _projection.Text = string.Format(CultureInfo.CurrentCulture, Strings.Ex_CardProjectedLimit, amount, TokenCost.Amount(limit, settings.Currency));
+        else if (Progress.OverEstimate)
+            _projection.Text = string.Format(CultureInfo.CurrentCulture, Strings.Ex_CardProjected, amount);
+        else return;
+        _projection.Visibility = Visibility.Visible;
+    }
+
     private void ShowCost()
     {
         var settings = _workspace.Settings.Assistant;
@@ -188,6 +207,7 @@ public sealed class ExtractProgressCard : Border
             e.Visibility = model ? Visibility.Visible : Visibility.Collapsed;
         _note.Visibility = Visibility.Collapsed;
         _noPrice.Visibility = Visibility.Collapsed;
+        _projection.Visibility = Visibility.Collapsed;
         _cost.Visibility = Visibility.Visible;
         if (!model) return;
 
@@ -205,6 +225,7 @@ public sealed class ExtractProgressCard : Border
                 ? string.Format(CultureInfo.CurrentCulture, Strings.Ex_CardCostOf, amount, TokenCost.Amount(estimate, settings.Currency))
                 : string.Format(CultureInfo.CurrentCulture, Strings.Ex_CardCostAbout, amount);
             _note.Visibility = Visibility.Visible;
+            ShowProjection(settings);
             return;
         }
         // A hosted model with no price: say so, and where to set one.

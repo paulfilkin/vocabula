@@ -603,7 +603,11 @@ the model with its cost; results last until the next run or until vocabula close
   (indeterminate until a model step knows its requests), the time, and for an operation with a model step the
   tokens and the cost since it started (`RunProgress.Follow` takes the model in use; asking about rows reuses the
   run's model, so what it had used before is left out).  The cost is "about X of about Y" against the estimate when
-  every step had a price, with a note that it comes from the prices set and isn't the service's bill; a model on
+  every step had a price, with a note that it comes from the prices set and isn't the service's bill.  While it runs,
+  `RunProgress.ProjectedCost` (#48) scales the estimate by what the requests back cost against what was estimated for
+  them (each model step's estimated cost times its share of requests done), from three requests on; a line in the
+  warning colour, a polite live region, gives it when it passes the spending limit ("where the AI model stops") or is
+  more than a quarter over the estimate.  A model on
   this computer costs nothing; a hosted model with no price says so, with Set prices (Settings › Assistant).  The
   heading names the step under way, or Finished or Stopped, and is a polite live region.  `ExtractWorkspace.Busy` and
   `RunForTool` start and end it (`Begin`, `End`); while the workspace is out of view the status bar shows each step
@@ -1461,7 +1465,10 @@ The AI model steps (`vocabula/Ai/Extraction/`, no WPF; the checks in the library
 
 - `ExtractionModel` calls the model chosen in Settings › Assistant directly, not through the chat, with
   `ChatProviderOptions.Temperature` 0 until a service refuses it (a `ChatException` naming temperature: OpenAI's
-  reasoning models), then without it for the rest of the run.  `ExtractionPrompts` holds the four fixed prompts
+  reasoning models), then without it for the rest of the run.  Likewise `ReasoningEffort` "low" (#48), sent to OpenAI
+  and compatible services as `reasoning_effort` (a reasoning model's thinking is billed as output), until a service
+  refuses it (a `ChatException` naming reasoning: models that don't reason); Anthropic and Ollama run without extended
+  thinking already.  `ExtractionPrompts` holds the four fixed prompts
   (English, the languages named in each request) and the four reply tools; a reply is the tool call's arguments, or
   JSON written as text from the first brace to the last.  Each request's tokens go into `Spent` (`CostTally`, 12.7),
   and no request is sent once the run has cost the spending limit; a step stopped by the limit or by the person keeps

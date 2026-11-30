@@ -27,6 +27,13 @@ public sealed class RunProgress
     private ExtractionModel? _model;
     private TokenUsage _usageBefore;
     private decimal _costBefore;
+    private IReadOnlyList<StepEstimate> _estimates = [];
+
+    /// <summary>The fewest requests back before <see cref="ProjectedCost"/> says anything.</summary>
+    public const int ProjectAfter = 3;
+
+    /// <summary>How far over the estimate the projection must be for the card to say so: a quarter.</summary>
+    public const decimal OverBy = 1.25m;
 
     /// <summary>The steps of the operation, in order.</summary>
     public IReadOnlyList<RunStep> Steps => _steps;
@@ -57,6 +64,7 @@ public sealed class RunProgress
         _started = now;
         Running = Started = true;
         EstimatedCost = estimates is { Count: > 0 } e && e.Any(x => x.Requests > 0) && e.All(x => x.Cost is not null) ? e.Sum(x => x.Cost!.Value) : null;
+        _estimates = estimates ?? [];
         Follow(model);
     }
 
@@ -121,6 +129,43 @@ public sealed class RunProgress
 
     /// <summary>Some hosted request in this operation had no price, so the cost is less than the whole or unknown.</summary>
     public bool Unpriced => _model?.Spent.Unpriced == true && !Usage.IsEmpty;
+
+    /// <summary>
+    /// What the operation will cost at the rate seen so far (#48): the estimate scaled by what the requests back have
+    /// cost against what was estimated for them (each model step's estimated cost times the share of its requests
+    /// done).  Null until <see cref="ProjectAfter"/> requests are back, or without an estimate with prices.  A reasoning
+    /// model's thinking, billed as output, makes it come out above the estimate.
+    /// </summary>
+    public decimal? ProjectedCost
+    {
+        get
+        {
+            if (EstimatedCost is not { } estimate || estimate <= 0 || Cost is not { } cost) return null;
+            var requests = 0;
+            var estimatedDone = 0m;
+            foreach (var e in _estimates)
+            {
+                if (e.Cost is not { } stepCost || e.Requests == 0) continue;
+                if (_steps.FirstOrDefault(s => s.Stage == StageOf(e.Step)) is not { } step) continue;
+                var share = step.State is StepState.Done or StepState.Stopped && step.Total == 0 ? 1m
+                    : step.Total > 0 ? Math.Min(1m, (decimal)step.Done / step.Total) : 0m;
+                estimatedDone += stepCost * share;
+                requests += step.Done;
+            }
+            return requests < ProjectAfter || estimatedDone <= 0 ? null : estimate * (cost / estimatedDone);
+        }
+    }
+
+    /// <summary>The projection is more than a quarter over the estimate, so the card says so.</summary>
+    public bool OverEstimate => ProjectedCost is { } projected && EstimatedCost is { } estimate && projected > estimate * OverBy;
+
+    private static RunStage StageOf(ExtractionStep step) => step switch
+    {
+        ExtractionStep.Candidates => RunStage.ModelCandidates,
+        ExtractionStep.Targets => RunStage.ModelTargets,
+        ExtractionStep.BaseForms => RunStage.ModelBaseForms,
+        _ => RunStage.Definitions,
+    };
 
     private static TokenUsage Minus(TokenUsage a, TokenUsage b) =>
         new(a.Input - b.Input, a.CacheRead - b.CacheRead, a.CacheWrite - b.CacheWrite, a.Output - b.Output);
