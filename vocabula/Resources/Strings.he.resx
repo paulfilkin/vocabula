@@ -5698,4 +5698,58 @@
   <data name="Ex_CardProjectedLimit" xml:space="preserve">
     <value>בקצב הזה, כ-{0} בסך הכול: מעל מגבלת ההוצאה שלך, {1}, שבה מודל הבינה המלאכותית נעצר.</value>
   </data>
+  <data name="Exn_New" xml:space="preserve">
+    <value>חילוץ חדש</value>
+  </data>
+  <data name="Exn_NewName" xml:space="preserve">
+    <value>חילוץ חדש</value>
+  </data>
+  <data name="Exn_Open" xml:space="preserve">
+    <value>פתיחת חילוץ</value>
+  </data>
+  <data name="Exn_SaveAs" xml:space="preserve">
+    <value>שמירת החילוץ בשם…</value>
+  </data>
+  <data name="Exn_ChooseFile" xml:space="preserve">
+    <value>בחירת קובץ…</value>
+  </data>
+  <data name="Exn_Filter" xml:space="preserve">
+    <value>חילוצי vocabula ‏(*.vextract)</value>
+  </data>
+  <data name="Exn_LetGoAsk" xml:space="preserve">
+    <value>החילוץ הזה לא נשמר בקובץ משלו, והמועמדים והסקירה שלו יאבדו. להמשיך?</value>
+  </data>
+  <data name="Exn_NewDone" xml:space="preserve">
+    <value>התחיל חילוץ חדש.</value>
+  </data>
+  <data name="Exn_Opened" xml:space="preserve">
+    <value>{0} נפתח: {1:N0} מועמדים.</value>
+  </data>
+  <data name="Exn_Saved" xml:space="preserve">
+    <value>החילוץ נשמר בשם {0}; הוא מתעדכן תוך כדי עבודה.</value>
+  </data>
+  <data name="Exn_SaveFailed" xml:space="preserve">
+    <value>לא ניתן היה לשמור את החילוץ ב-{0}: {1}</value>
+  </data>
+  <data name="Exn_OpenFailed" xml:space="preserve">
+    <value>לא ניתן לפתוח את {0}: זה אינו חילוץ של vocabula, או שהוא פגום.</value>
+  </data>
+  <data name="Exn_OpenNewer" xml:space="preserve">
+    <value>{0} נשמר בגרסה חדשה יותר של vocabula. עדכנו את vocabula כדי לפתוח אותו.</value>
+  </data>
+  <data name="Exn_Missing" xml:space="preserve">
+    <value>לא נמצא, ולכן משמשים המקטעים השמורים: {0}. הוסיפו אותו שוב כדי לקרוא אותו מחדש.</value>
+  </data>
+  <data name="Exn_Changed" xml:space="preserve">
+    <value>השתנה מאז שהחילוץ נשמר: {0}. הרצה קוראת אותו מחדש ושומרת את הסקירה של המועמדים שעדיין נמצאים.</value>
+  </data>
+  <data name="Kb_ExtractNew" xml:space="preserve">
+    <value>חילוץ חדש</value>
+  </data>
+  <data name="Kb_ExtractOpen" xml:space="preserve">
+    <value>פתיחת חילוץ</value>
+  </data>
+  <data name="Kb_ExtractSaveAs" xml:space="preserve">
+    <value>שמירת החילוץ בשם</value>
+  </data>
 </root>

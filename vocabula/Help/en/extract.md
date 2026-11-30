@@ -4,6 +4,20 @@ The Extract workspace finds candidate terms in your documents, Trados Studio pro
 
 The workspace has three panels, which fold, widen and close like those of the [Termbases workspace](termbases-workspace.md): **Sources**, **Candidates** and **Context**.
 
+## Saving and opening an extraction
+
+An extraction is kept as you work: its sources, languages and termbase, the candidates with their translations and what the AI model found, and your review.  vocabula opens it again the next time you start, so you can leave a long job and come back to it.  What the AI model found is kept, so it is never paid for twice.
+
+At the top of the Sources panel are the extraction's name and three buttons:
+
+- **New extraction** (Ctrl+N) starts again with nothing.
+- **Open an extraction** (Ctrl+O) lists the ones you opened or saved last, then **Choose a file…**.
+- **Save the extraction as…** (Ctrl+S) puts it in a file of its own (`.vextract`), named after it.  From then on that file is kept up to date.
+
+An extraction not saved to a file of its own is kept for you until you start a new one, so vocabula asks first before New or Open would let one with candidates go.
+
+When you open an extraction, the panel says which sources weren't found, such as a Trados Cloud project, which you add again, and which have changed since it was saved.  Their segments as they were saved stay, so the candidates and Context still work.  **Run** reads changed sources again, and your accepts, rejects and edits stay with the candidates still found.  This is so for every Run.
+
 ## Sources
 
 The Sources panel takes you through three numbered steps.  Each one folds away with a click on its heading and then shows a one-line summary of what it holds: the sources, the languages and termbase, and whether the AI model is used.  A step that still needs something opens by itself.  **Run**, the estimate, the progress and the cost stay in view below the steps.

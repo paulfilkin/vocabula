@@ -58,7 +58,7 @@ public sealed class TargetSuggestion
     public CandidateMethods Methods { get; internal set; }
 
     /// <summary>The dictionary form for the termbase, from the model and checked to be one of <see cref="Forms"/>; or null.</summary>
-    public string? BaseForm { get; private set; }
+    public string? BaseForm { get; internal set; }
 
     /// <summary>What goes into the termbase: the base form, or without one the most frequent form.</summary>
     public string Entry => BaseForm ?? Text;
@@ -98,6 +98,9 @@ public sealed class CandidatePairing
 {
     private readonly List<TargetSuggestion> _suggestions;
     private readonly int _minVariant;
+
+    /// <summary>The fewest segments a variant needs, kept with an extraction (#49).</summary>
+    internal int MinVariant => _minVariant;
 
     internal CandidatePairing(TermCandidate candidate, IReadOnlyList<int> pairedSegments, IReadOnlyList<TargetSuggestion> suggestions, int minVariant)
     {

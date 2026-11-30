@@ -139,6 +139,13 @@ public partial class MainWindow : Window, Updates.IUpdateHost
         await ExtractWorkspace.RunForCheck(path, select, source);
     }
 
+    /// <summary>--extract-open: the Extract workspace with an extraction file opened, for check pictures (#49).</summary>
+    internal async Task ExtractOpenForCheck(string path)
+    {
+        Navigate("Extract");
+        await ExtractWorkspace.OpenExtraction(System.IO.Path.GetFullPath(path), quiet: true);
+    }
+
     /// <summary>--extract-stop-words: the Stop words window of the Extract workspace's source language, for check pictures (#47).</summary>
     internal Window StopWordsWindowForCheck() => ExtractWorkspace.StopWordsWindowForCheck();
 

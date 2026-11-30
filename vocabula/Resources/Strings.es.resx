@@ -5698,4 +5698,58 @@ No se puede deshacer.</value>
   <data name="Ex_CardProjectedLimit" xml:space="preserve">
     <value>A este ritmo, unos {0} en total: por encima de su límite de gasto de {1}, donde el modelo de IA se detiene.</value>
   </data>
+  <data name="Exn_New" xml:space="preserve">
+    <value>Nueva extracción</value>
+  </data>
+  <data name="Exn_NewName" xml:space="preserve">
+    <value>Nueva extracción</value>
+  </data>
+  <data name="Exn_Open" xml:space="preserve">
+    <value>Abrir una extracción</value>
+  </data>
+  <data name="Exn_SaveAs" xml:space="preserve">
+    <value>Guardar la extracción como…</value>
+  </data>
+  <data name="Exn_ChooseFile" xml:space="preserve">
+    <value>Elegir un archivo…</value>
+  </data>
+  <data name="Exn_Filter" xml:space="preserve">
+    <value>Extracciones de vocabula (*.vextract)</value>
+  </data>
+  <data name="Exn_LetGoAsk" xml:space="preserve">
+    <value>Esta extracción no está guardada en un archivo propio y se perderán sus candidatos y su revisión. ¿Continuar?</value>
+  </data>
+  <data name="Exn_NewDone" xml:space="preserve">
+    <value>Se inició una nueva extracción.</value>
+  </data>
+  <data name="Exn_Opened" xml:space="preserve">
+    <value>{0} abierta: {1:N0} candidatos.</value>
+  </data>
+  <data name="Exn_Saved" xml:space="preserve">
+    <value>Extracción guardada como {0}; se mantiene al día mientras trabaja.</value>
+  </data>
+  <data name="Exn_SaveFailed" xml:space="preserve">
+    <value>No se pudo guardar la extracción en {0}: {1}</value>
+  </data>
+  <data name="Exn_OpenFailed" xml:space="preserve">
+    <value>No se puede abrir {0}: no es una extracción de vocabula o está dañada.</value>
+  </data>
+  <data name="Exn_OpenNewer" xml:space="preserve">
+    <value>{0} se guardó con una versión posterior de vocabula. Actualice vocabula para abrirla.</value>
+  </data>
+  <data name="Exn_Missing" xml:space="preserve">
+    <value>No encontrada, así que se usan los segmentos guardados: {0}. Añádala de nuevo para volver a leerla.</value>
+  </data>
+  <data name="Exn_Changed" xml:space="preserve">
+    <value>Cambiado desde que se guardó la extracción: {0}. Ejecutar vuelve a leerlo y conserva su revisión de los candidatos que se sigan encontrando.</value>
+  </data>
+  <data name="Kb_ExtractNew" xml:space="preserve">
+    <value>Nueva extracción</value>
+  </data>
+  <data name="Kb_ExtractOpen" xml:space="preserve">
+    <value>Abrir una extracción</value>
+  </data>
+  <data name="Kb_ExtractSaveAs" xml:space="preserve">
+    <value>Guardar la extracción como</value>
+  </data>
 </root>

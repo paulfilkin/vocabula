@@ -112,6 +112,17 @@ public sealed class RunProgress
         }
     }
 
+    /// <summary>A new extraction (#49): the card has nothing to show until the next operation.</summary>
+    public void Reset()
+    {
+        _steps.Clear();
+        _plan = null;
+        _estimates = [];
+        Running = Started = false;
+        EstimatedCost = null;
+        Follow(null);
+    }
+
     /// <summary>The model the operation uses: a new one starts from nothing, the one it started with from what it had then.</summary>
     public void Follow(ExtractionModel? model)
     {

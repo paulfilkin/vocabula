@@ -49,6 +49,8 @@ public sealed partial class ExtractSourcesPanel : ContentControl
     private readonly StackPanel _modelOptions = new();
     private readonly Border _noModel;
     private readonly TextBlock _estimate = new() { TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _projectName = new() { FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+    private readonly TextBlock _projectNote = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8), Visibility = Visibility.Collapsed };
     // Stop words (#47): the source language's list in a line, and the AI model run on the current list.
     private readonly TextBlock _stopWords = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
     private readonly Button _runModel;
@@ -67,6 +69,20 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         _openSettings = openSettings;
         Focusable = false;
         var page = new StackPanel { Margin = new Thickness(14, 10, 14, 14) };
+
+        // The extraction (#49): its name, New, Open and Save as, and what opening it found.
+        var newExtraction = UiKit.IconButton("Plus", Strings.Exn_New, (_, _) => _workspace.NewExtraction());
+        var openExtraction = UiKit.IconButton("Open", Strings.Exn_Open, async (s, _) => await _workspace.ChooseExtraction(s as UIElement));
+        var saveExtraction = UiKit.IconButton("Upload", Strings.Exn_SaveAs, async (_, _) => await _workspace.SaveAs());
+        Shortcuts.Show(newExtraction, "Extract.New", Strings.Exn_New);
+        Shortcuts.Show(openExtraction, "Extract.Open", Strings.Exn_Open);
+        Shortcuts.Show(saveExtraction, "Extract.SaveAs", Strings.Exn_SaveAs);
+        var projectButtons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Children = { newExtraction, openExtraction, saveExtraction } };
+        DockPanel.SetDock(projectButtons, Dock.Right);
+        _projectName.Themed(TextBlock.ForegroundProperty, "Ink");
+        page.Children.Add(new DockPanel { Margin = new Thickness(0, 0, 0, 6), Children = { projectButtons, _projectName } });
+        _projectNote.Themed(TextBlock.ForegroundProperty, "Warning");
+        page.Children.Add(_projectNote);
 
         // 1 Sources: those chosen, and Add sources… for more.
         var sources = new StackPanel { Margin = new Thickness(0, 6, 0, 0) };
@@ -412,9 +428,12 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         var sources = Session.SourceLanguages.ToList();
         if (Session.Sources.Any(s => s.Kind == SourceKind.Document) && Session.Termbase is { } tb)
             sources.AddRange(tb.Indexes.Select(i => i.Locale).Where(l => !sources.Contains(l, StringComparer.OrdinalIgnoreCase)));
+        // An opened extraction's languages stay while its candidates are there, though a source is missing (#49).
+        if (Session.Rows.Count > 0 && Session.SourceLanguage is { } kept && !sources.Contains(kept, StringComparer.OrdinalIgnoreCase)) sources.Insert(0, kept);
         Fill(_source, sources, Session.SourceLanguage, null);
         Session.SourceLanguage = (_source.SelectedItem as ComboBoxItem)?.Tag as string;
         var targets = Session.TargetLanguages.ToList();
+        if (Session.Rows.Count > 0 && Session.TargetLanguage is { } keptTarget && !targets.Contains(keptTarget, StringComparer.OrdinalIgnoreCase)) targets.Insert(0, keptTarget);
         Fill(_target, targets, Session.TargetLanguage ?? (_singleChosen ? null : targets.FirstOrDefault()), Strings.Ex_NoTarget);
         Session.TargetLanguage = (_target.SelectedItem as ComboBoxItem)?.Tag as string;
         _quiet = false;
@@ -528,6 +547,21 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         ShowStopWords();
     }
 
+    /// <summary>
+    /// The extraction's name (its file's, or New extraction) and, after opening, the sources it couldn't find or that
+    /// changed since it was saved (#49).
+    /// </summary>
+    public void ShowProject(IReadOnlyList<string>? missing = null, IReadOnlyList<string>? changed = null)
+    {
+        _projectName.Text = Session.FilePath is { } path ? LanguageManager.Data(System.IO.Path.GetFileNameWithoutExtension(path)) : Strings.Exn_NewName;
+        _projectName.ToolTip = Session.FilePath is { } shown ? new TextBlock { Text = shown }.LeftToRight() : null;
+        var lines = new List<string>();
+        if (missing is { Count: > 0 }) lines.Add(string.Format(CultureInfo.CurrentCulture, Strings.Exn_Missing, LanguageManager.Data(string.Join(", ", missing))));
+        if (changed is { Count: > 0 }) lines.Add(string.Format(CultureInfo.CurrentCulture, Strings.Exn_Changed, LanguageManager.Data(string.Join(", ", changed))));
+        _projectNote.Text = string.Join("\n", lines);
+        _projectNote.Visibility = lines.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
     /// <summary>The source language's stop words in a line: how many, and how many are the person's (#47).</summary>
     public void ShowStopWords()
     {
@@ -594,6 +628,7 @@ public sealed partial class ExtractSourcesPanel : ContentControl
             }
             _run.IsEnabled = true;
             _estimate.Text = Session.ModelReady ? _workspace.EstimateText(Session.EstimateRun()) : Strings.Ex_EstimateNone;
+            _workspace.Changed();
             ShowStopWords();
             ShowRunModel();
         }

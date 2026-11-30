@@ -5698,4 +5698,58 @@
   <data name="Ex_CardProjectedLimit" xml:space="preserve">
     <value>بهذا المعدل، نحو {0} إجمالاً: فوق حد الإنفاق لديك البالغ {1}، حيث يتوقف نموذج الذكاء الاصطناعي.</value>
   </data>
+  <data name="Exn_New" xml:space="preserve">
+    <value>استخراج جديد</value>
+  </data>
+  <data name="Exn_NewName" xml:space="preserve">
+    <value>استخراج جديد</value>
+  </data>
+  <data name="Exn_Open" xml:space="preserve">
+    <value>فتح استخراج</value>
+  </data>
+  <data name="Exn_SaveAs" xml:space="preserve">
+    <value>حفظ الاستخراج باسم…</value>
+  </data>
+  <data name="Exn_ChooseFile" xml:space="preserve">
+    <value>اختيار ملف…</value>
+  </data>
+  <data name="Exn_Filter" xml:space="preserve">
+    <value>استخراجات vocabula ‏(*.vextract)</value>
+  </data>
+  <data name="Exn_LetGoAsk" xml:space="preserve">
+    <value>هذا الاستخراج غير محفوظ في ملف خاص به، وستضيع مرشحاته ومراجعتك. هل تريد المتابعة؟</value>
+  </data>
+  <data name="Exn_NewDone" xml:space="preserve">
+    <value>بدأ استخراج جديد.</value>
+  </data>
+  <data name="Exn_Opened" xml:space="preserve">
+    <value>فُتح {0}: {1:N0} مرشحًا.</value>
+  </data>
+  <data name="Exn_Saved" xml:space="preserve">
+    <value>حُفظ الاستخراج باسم {0}؛ ويبقى محدَّثًا أثناء عملك.</value>
+  </data>
+  <data name="Exn_SaveFailed" xml:space="preserve">
+    <value>تعذّر حفظ الاستخراج في {0}: {1}</value>
+  </data>
+  <data name="Exn_OpenFailed" xml:space="preserve">
+    <value>لا يمكن فتح {0}: ليس استخراجًا من vocabula أو أنه تالف.</value>
+  </data>
+  <data name="Exn_OpenNewer" xml:space="preserve">
+    <value>حُفظ {0} بإصدار أحدث من vocabula. حدّث vocabula لفتحه.</value>
+  </data>
+  <data name="Exn_Missing" xml:space="preserve">
+    <value>غير موجود، لذا تُستخدم المقاطع المحفوظة: {0}. أضفه من جديد لقراءته مرة أخرى.</value>
+  </data>
+  <data name="Exn_Changed" xml:space="preserve">
+    <value>تغيّر منذ حفظ الاستخراج: {0}. يعيد التشغيل قراءته ويُبقي مراجعتك للمرشحات التي لا تزال موجودة.</value>
+  </data>
+  <data name="Kb_ExtractNew" xml:space="preserve">
+    <value>استخراج جديد</value>
+  </data>
+  <data name="Kb_ExtractOpen" xml:space="preserve">
+    <value>فتح استخراج</value>
+  </data>
+  <data name="Kb_ExtractSaveAs" xml:space="preserve">
+    <value>حفظ الاستخراج باسم</value>
+  </data>
 </root>

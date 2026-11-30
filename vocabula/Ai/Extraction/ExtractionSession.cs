@@ -43,6 +43,12 @@ public sealed class ExtractOptions
     /// words taken out of it.  A language with no list of its own changes the frequent short words of its sources.
     /// </summary>
     public Dictionary<string, StopWordChanges> StopWords { get; set; } = [];
+
+    /// <summary>The extraction file open when vocabula closed, reopened at start; empty for the one kept in the autosave (#49).</summary>
+    public string Current { get; set; } = "";
+
+    /// <summary>The extraction files opened or saved last, newest first (#49).</summary>
+    public List<string> Recent { get; set; } = [];
 }
 
 /// <summary>A language's stop words as the person changed them (#47), in lower case.</summary>
@@ -207,7 +213,86 @@ public sealed class ExtractionSession(AssistantSettings assistant, ExtractOption
     public List<CandidateRow> Rows { get; } = [];
 
     /// <summary>The model of the last run or request, with what it has cost; null before one.</summary>
-    public ExtractionModel? Model { get; private set; }
+    public ExtractionModel? Model
+    {
+        get => _model;
+        private set
+        {
+            // What the model it replaces used stays in the extraction's total (#49).
+            if (_model is not null && !ReferenceEquals(_model, value))
+            {
+                _spentBefore += _model.Spent.Usage;
+                _costBefore += _model.Spent.Cost;
+            }
+            _model = value;
+        }
+    }
+
+    private ExtractionModel? _model;
+    private TokenUsage _spentBefore;
+    private decimal _costBefore;
+    private bool _readAgain;
+
+    /// <summary>What the AI model has used and cost in this extraction in all, across runs and saves (#49).</summary>
+    public (TokenUsage Usage, decimal Cost) SpentInAll =>
+        (_spentBefore + (_model?.Spent.Usage ?? default), _costBefore + (_model?.Spent.Cost ?? 0));
+
+    /// <summary>The file the extraction is kept in, or null for one not saved to a file of its own (#49).</summary>
+    public string? FilePath { get; set; }
+
+    /// <summary>The sources changed since the extraction was saved; the next run reads them again (#49).</summary>
+    public IReadOnlyList<string> ChangedSources { get; private set; } = [];
+
+    /// <summary>Whether there is anything to lose: candidates, or sources added.</summary>
+    public bool HasWork => Rows.Count > 0 || Sources.Count > 0;
+
+    /// <summary>New extraction (#49): no sources, languages, termbase, candidates, file or cost.</summary>
+    public void Clear()
+    {
+        Sources.Clear();
+        Rows.Clear();
+        Reports.Clear();
+        _segments = [];
+        _readFor = "";
+        _model = null;
+        _spentBefore = default;
+        _costBefore = 0;
+        _readAgain = false;
+        Plan = [];
+        SourceLanguage = TargetLanguage = null;
+        Termbase = null;
+        FilePath = null;
+        ChangedSources = [];
+    }
+
+    /// <summary>
+    /// An extraction opened (#49): its segments as they were read, its rows, and what it had cost.  The sources and
+    /// languages are set first, so the segments count as read for them; sources changed since are read again by the
+    /// next run.
+    /// </summary>
+    internal void Restore(List<SourceSegment> segments, IEnumerable<CandidateRow> rows, TokenUsage spent, decimal cost, IReadOnlyList<string> changed)
+    {
+        _segments = segments;
+        _readFor = ReadKey();
+        Rows.Clear();
+        Rows.AddRange(rows);
+        Reports.Clear();
+        Plan = [];
+        _model = null;
+        _spentBefore = spent;
+        _costBefore = cost;
+        ChangedSources = changed;
+        _readAgain = changed.Count > 0;
+        Recompare();
+    }
+
+    /// <summary>Known terms and translations compared again with the termbase as it is now (after opening, or choosing another).</summary>
+    public void Recompare()
+    {
+        var all = Rows.SelectMany(r => r.Merged.Prepend(r)).ToList();
+        MarkKnown(all.Select(r => r.Candidate).ToList(), SourceCulture);
+        if (TargetCulture is { } target) CompareTargets(all.Select(r => r.Pairing).OfType<CandidatePairing>().ToList(), target);
+    }
 
     /// <summary>What each model step did in the last run.</summary>
     public List<StepReport> Reports { get; } = [];
@@ -243,7 +328,7 @@ public sealed class ExtractionSession(AssistantSettings assistant, ExtractOption
     /// <summary>Reads the sources' segments in the languages chosen; kept until the sources or languages change.</summary>
     public IReadOnlyList<SourceSegment> Read(CancellationToken cancel = default)
     {
-        var key = $"{SourceLanguage}|{TargetLanguage}|{string.Join("|", Sources.Select(s => s.Path))}";
+        var key = ReadKey();
         if (key == _readFor) return _segments;
         var segments = new List<SourceSegment>();
         if (SourceLanguage is { } source)
@@ -261,6 +346,8 @@ public sealed class ExtractionSession(AssistantSettings assistant, ExtractOption
         _readFor = key;
         return segments;
     }
+
+    private string ReadKey() => $"{SourceLanguage}|{TargetLanguage}|{string.Join("|", Sources.Select(s => s.Path))}";
 
     /// <summary>The sources or languages changed: the segments are read again before the next estimate or run.</summary>
     public void Forget() => _readFor = "";
@@ -341,8 +428,19 @@ public sealed class ExtractionSession(AssistantSettings assistant, ExtractOption
     public async Task RunAsync(IProgress<(RunStage Stage, int Done, int Total)>? progress, CancellationToken cancel)
     {
         Plan = PlannedRun();
+        // The review so far, to carry over to the candidates found again (#49).
+        var reviewed = Rows.SelectMany(r => r.Merged.Prepend(r))
+            .Where(r => r.State != ReviewState.None || r.EditedTerm is not null || r.EditedTarget is not null)
+            .GroupBy(r => r.Candidate.Key, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal);
         Rows.Clear();
         Reports.Clear();
+        if (_readAgain)
+        {
+            // Sources changed since the extraction was saved are read again now.
+            Forget();
+            _readAgain = false;
+            ChangedSources = [];
+        }
         var source = SourceCulture;
         var target = TargetCulture;
         progress?.Report((RunStage.Reading, 0, 0));
@@ -381,7 +479,17 @@ public sealed class ExtractionSession(AssistantSettings assistant, ExtractOption
             Ended(await Model.FindBaseFormsAsync(candidates.Take(best).ToList(), pairings?.Take(best).ToList(), source, target, Stage(progress, RunStage.ModelBaseForms), cancel));
         if (pairings is not null) CompareTargets(pairings, target!);
 
-        for (var i = 0; i < candidates.Count; i++) Rows.Add(new CandidateRow(candidates[i], pairings?[i]) { Number = i + 1 });
+        for (var i = 0; i < candidates.Count; i++)
+        {
+            var row = new CandidateRow(candidates[i], pairings?[i]) { Number = i + 1 };
+            if (reviewed.TryGetValue(candidates[i].Key, out var before))
+            {
+                row.State = before.State;
+                row.EditedTerm = before.EditedTerm;
+                row.EditedTarget = before.EditedTarget;
+            }
+            Rows.Add(row);
+        }
     }
 
     /// <summary>Keeps a step's report; true when it ended the model's part of the run (the limit, or Stop).</summary>
