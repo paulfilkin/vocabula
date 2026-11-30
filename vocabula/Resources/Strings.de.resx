@@ -82,9 +82,6 @@
   <data name="Tb_UnsavedShort" xml:space="preserve">
     <value>Nicht gespeichert</value>
   </data>
-  <data name="Tb_Converting" xml:space="preserve">
-    <value>{0} wird konvertiert… {1:P0}</value>
-  </data>
   <data name="Tb_KeepChanges" xml:space="preserve">
     <value>{0} wurde seit dem Öffnen in vocabula von einem anderen Programm geändert, und die Kopie in vocabula enthält nicht gespeicherte Änderungen.
 
@@ -168,6 +165,42 @@ Trotzdem speichern?</value>
   </data>
   <data name="Tb_Opening" xml:space="preserve">
     <value>{0} wird geöffnet…</value>
+  </data>
+  <data name="Tb_StageDownloading" xml:space="preserve">
+    <value>Datei wird heruntergeladen (nur online)</value>
+  </data>
+  <data name="Tb_StageReading" xml:space="preserve">
+    <value>Datei wird gelesen</value>
+  </data>
+  <data name="Tb_StageCopying" xml:space="preserve">
+    <value>Tabellen werden kopiert</value>
+  </data>
+  <data name="Tb_StageIndexing" xml:space="preserve">
+    <value>Index wird erstellt</value>
+  </data>
+  <data name="Tb_StageTerms" xml:space="preserve">
+    <value>Termini werden erstellt</value>
+  </data>
+  <data name="Tb_StageOpening" xml:space="preserve">
+    <value>Wird geöffnet</value>
+  </data>
+  <data name="Tb_StageMegabytes" xml:space="preserve">
+    <value>{0}: {1:N1} von {2:N1} MB</value>
+  </data>
+  <data name="Tb_StageCount" xml:space="preserve">
+    <value>{0}: {1:N0} von {2:N0}</value>
+  </data>
+  <data name="Tb_OpeningStage" xml:space="preserve">
+    <value>{0} wird geöffnet: {1}</value>
+  </data>
+  <data name="Tb_OpenStopped" xml:space="preserve">
+    <value>Das Öffnen von {0} wurde angehalten.</value>
+  </data>
+  <data name="Tb_CancelOpening" xml:space="preserve">
+    <value>Öffnen von {0} anhalten</value>
+  </data>
+  <data name="Tb_SameName" xml:space="preserve">
+    <value>Eine Terminologiedatenbank namens {0} ist bereits aus {1} geöffnet. Diese ebenfalls öffnen?</value>
   </data>
   <data name="Tb_Opened" xml:space="preserve">
     <value>{0} ist geöffnet</value>

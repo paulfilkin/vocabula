@@ -31,9 +31,10 @@ public sealed partial class TtbTermbase
 
     /// <summary>
     /// Makes a new .ttb from an .sdltb.  The .ttb must not exist; if anything fails it is not left behind.
-    /// <paramref name="progress"/> gets 0 to 1.
+    /// <paramref name="progress"/> gets each stage (#30): copying the tables (rows, once Jet has counted them), building
+    /// the indexes, and making the terms (entries).  <paramref name="cancel"/> stops it, and nothing is left behind.
     /// </summary>
-    public static SdltbImportReport ImportSdltb(string sdltbPath, string ttbPath, IProgress<double>? progress = null, CancellationToken cancel = default)
+    public static SdltbImportReport ImportSdltb(string sdltbPath, string ttbPath, IProgress<OpenProgress>? progress = null, CancellationToken cancel = default)
     {
         if (!File.Exists(sdltbPath)) throw new TermbaseException(TermbaseError.NotFound, Path.GetFileName(sdltbPath));
         if (File.Exists(ttbPath)) throw new TermbaseException(TermbaseError.AlreadyExists, Path.GetFileName(ttbPath));
@@ -48,12 +49,13 @@ public sealed partial class TtbTermbase
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             using (var tx = connection.BeginTransaction())
             {
-                long total = 1, done = 0;
+                long total = 0, done = 0;
+                progress?.Report(new OpenProgress(OpenStage.Copying, 0, 0));
                 SqliteCommand? insert = null;
                 string? table = null;
                 try
                 {
-                    JetHelper.Read(sdltbPath, ["I_*", "mtFieldsValues"], t => total = Math.Max(1, t),
+                    JetHelper.Read(sdltbPath, ["I_*", "mtFieldsValues"], t => total = Math.Max(0, t),
                         (name, columns) =>
                         {
                             insert?.Dispose();
@@ -67,7 +69,7 @@ public sealed partial class TtbTermbase
                         },
                         values =>
                         {
-                            if (++done % 1000 == 0) progress?.Report(0.7 * done / total);
+                            if (++done % 1000 == 0) progress?.Report(new OpenProgress(OpenStage.Copying, Math.Min(done, total), total));
                             if (insert is null) return;
                             if (table == "UniqueIDs" && values[0] is null) return;
                             for (var i = 0; i < values.Length; i++)
@@ -86,11 +88,15 @@ public sealed partial class TtbTermbase
                 tx.Commit();
             }
 
-            foreach (var sql in TtbSchema.Indexes) Execute(connection, sql);
+            progress?.Report(new OpenProgress(OpenStage.Indexing, 0, 0));
+            foreach (var sql in TtbSchema.Indexes)
+            {
+                cancel.ThrowIfCancellationRequested();
+                Execute(connection, sql);
+            }
             foreach (var sql in TtbSchema.FullText) Execute(connection, sql);
             var report = RebuildTerms(connection, progress, cancel);
             connection.Dispose();
-            progress?.Report(1);
             return report;
         }
         catch
@@ -115,11 +121,12 @@ public sealed partial class TtbTermbase
     };
 
     /// <summary>The term table and field index, from the entries, by .ttb rules (as <see cref="WriteEntry"/> writes them).</summary>
-    private static SdltbImportReport RebuildTerms(SqliteConnection c, IProgress<double>? progress, CancellationToken cancel)
+    private static SdltbImportReport RebuildTerms(SqliteConnection c, IProgress<OpenProgress>? progress, CancellationToken cancel)
     {
         var indexes = Query(c, "SELECT Id, Name, Locale FROM mtIndexes ORDER BY Id", r => new TermIndex(r.GetInt64(0), r.GetString(1), r.GetString(2))).ToList();
         var count = (int)Scalar<long>(c, "SELECT COUNT(*) FROM mtConcepts");
         var unreadable = 0;
+        progress?.Report(new OpenProgress(OpenStage.Terms, 0, count));
         using var tx = c.BeginTransaction();
         using var term = c.CreateCommand();
         term.CommandText = "INSERT INTO mtTerms (TermText, IndexId, ConceptId) VALUES ($t, $i, $c)";
@@ -136,7 +143,7 @@ public sealed partial class TtbTermbase
             if (++done % 500 == 0)
             {
                 cancel.ThrowIfCancellationRequested();
-                progress?.Report(0.7 + 0.3 * done / Math.Max(1, count));
+                progress?.Report(new OpenProgress(OpenStage.Terms, done, count));
             }
             Entry entry;
             try

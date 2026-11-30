@@ -20,6 +20,8 @@ public sealed class TermbaseListPanel : Grid
     private readonly ListBox _open = new();
     private readonly TextBlock _openHint = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(16, 12, 16, 12) };
     private readonly ListBox _recent = new();
+    // The termbases being opened (#30), under the open ones: name, stage, bar and Cancel.
+    private readonly StackPanel _opening = new() { Margin = new Thickness(8, 0, 8, 4) };
     private bool _quiet;
 
     /// <summary>The marker for "All open termbases" among the rows.</summary>
@@ -49,10 +51,10 @@ public sealed class TermbaseListPanel : Grid
         _open.SelectionChanged += (_, _) => Chosen();
         _open.KeyDown += (_, e) => { if (e.Key == Key.Enter) { browse(); e.Handled = true; } };
         _open.MouseDoubleClick += (_, _) => browse();
-        Children.Add(_open);
         _openHint.Style = UiKit.Res<Style>("Caption");
         _openHint.Text = Strings.Tb_EmptyText;
-        Children.Add(_openHint);
+        DockPanel.SetDock(_opening, Dock.Bottom);
+        Children.Add(new DockPanel { Children = { _opening, new Grid { Children = { _open, _openHint } } } });
 
         var recentTitle = UiKit.Text(Strings.Tb_Recent.ToUpper(CultureInfo.CurrentCulture), "SectionLabel");
         recentTitle.Margin = new Thickness(20, 12, 16, 6);
@@ -74,6 +76,7 @@ public sealed class TermbaseListPanel : Grid
         termbases.DefinitionChanged += _ => Refresh();
         // The entry counts after entries were added or deleted (#27).
         termbases.SummaryChanged += _ => Refresh();
+        termbases.Opening.CollectionChanged += (_, _) => RefreshOpening();
         selection.Changed += ShowSelection;
         Refresh();
         RefreshRecent();
@@ -94,6 +97,9 @@ public sealed class TermbaseListPanel : Grid
             var caption = string.Format(CultureInfo.CurrentCulture, Strings.Tb_EntryCount, t.Summary.EntryCount);
             if (t.IsSdltb) caption += " · .sdltb";
             if (t.IsCloud) caption += " · Trados Cloud";
+            // Two open termbases with the same name are told apart by their folder (#30).
+            if (!t.IsCloud && _termbases.Items.Count(o => o.Summary.Name == t.Summary.Name) > 1)
+                caption += " · " + LanguageManager.Data(System.IO.Path.GetDirectoryName(t.Path));
             var item = Row(t.Summary.Name, caption, t, t.Unsaved);
             item.Tag = t;
             item.ToolTip = t.Place;
@@ -121,9 +127,49 @@ public sealed class TermbaseListPanel : Grid
             _open.Items.Add(item);
         }
         _open.Visibility = _termbases.Items.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
-        _openHint.Visibility = _termbases.Items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        _openHint.Visibility = _termbases.Items.Count == 0 && !_termbases.Opening.Any(o => o.Shown) ? Visibility.Visible : Visibility.Collapsed;
         _quiet = false;
         ShowSelection();
+    }
+
+    /// <summary>The rows of the termbases being opened that have taken long enough to show.</summary>
+    private void RefreshOpening()
+    {
+        _opening.Children.Clear();
+        foreach (var o in _termbases.Opening)
+        {
+            o.Changed -= RefreshOpeningLater;
+            o.Changed += RefreshOpeningLater;
+            if (o.Shown) _opening.Children.Add(OpeningRow(o));
+        }
+        _openHint.Visibility = _termbases.Items.Count == 0 && _opening.Children.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    // A row's progress moved: its row is drawn again (or shown for the first time).
+    private void RefreshOpeningLater() => Dispatcher.BeginInvoke(RefreshOpening);
+
+    /// <summary>A termbase being opened: its name, the stage and how far it has got, a bar, and Cancel.</summary>
+    private static Border OpeningRow(OpeningTermbase o)
+    {
+        var stage = LibraryText.Describe(o.Progress);
+        var cancel = UiKit.IconButton("Close", string.Format(Strings.Tb_CancelOpening, LanguageManager.Data(o.Name)), (_, _) => o.Cancel(), 14);
+        cancel.Width = cancel.Height = 28;
+        cancel.VerticalAlignment = VerticalAlignment.Top;
+        DockPanel.SetDock(cancel, Dock.Right);
+        var text = new StackPanel();
+        text.Children.Add(new TextBlock { Text = o.Name, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis }
+            .InDirection(LanguageManager.DirectionOfText(o.Name, LanguageManager.Direction)).Themed(TextBlock.ForegroundProperty, "Ink"));
+        text.Children.Add(UiKit.Text(stage, "Caption"));
+        var bar = new ProgressBar { Height = 4, Minimum = 0, Maximum = 1, Margin = new Thickness(0, 6, 0, 2) };
+        if (o.Progress.Total > 0) bar.Value = (double)o.Progress.Done / o.Progress.Total;
+        else bar.IsIndeterminate = true;
+        System.Windows.Automation.AutomationProperties.SetName(bar, stage);
+        text.Children.Add(bar);
+        var row = new DockPanel { Children = { cancel, text } };
+        var border = new Border { Padding = new Thickness(12, 8, 4, 8), Margin = new Thickness(0, 4, 0, 0), CornerRadius = new CornerRadius(8), Child = row };
+        border.SetResourceReference(Border.BackgroundProperty, "BrandSoft");
+        System.Windows.Automation.AutomationProperties.SetName(border, $"{o.Name}, {stage}");
+        return border;
     }
 
     /// <summary>One row: the name, a line under it, an unsaved marker, and for a termbase its close button.</summary>

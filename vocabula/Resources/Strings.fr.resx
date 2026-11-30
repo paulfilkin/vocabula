@@ -82,9 +82,6 @@
   <data name="Tb_UnsavedShort" xml:space="preserve">
     <value>Non enregistrée</value>
   </data>
-  <data name="Tb_Converting" xml:space="preserve">
-    <value>Conversion de {0}… {1:P0}</value>
-  </data>
   <data name="Tb_KeepChanges" xml:space="preserve">
     <value>{0} a été modifié par un autre programme depuis son ouverture dans vocabula, et la copie de vocabula contient des modifications non enregistrées.
 
@@ -168,6 +165,42 @@ Enregistrer quand même ?</value>
   </data>
   <data name="Tb_Opening" xml:space="preserve">
     <value>Ouverture de {0}…</value>
+  </data>
+  <data name="Tb_StageDownloading" xml:space="preserve">
+    <value>Téléchargement du fichier (en ligne uniquement)</value>
+  </data>
+  <data name="Tb_StageReading" xml:space="preserve">
+    <value>Lecture du fichier</value>
+  </data>
+  <data name="Tb_StageCopying" xml:space="preserve">
+    <value>Copie des tables</value>
+  </data>
+  <data name="Tb_StageIndexing" xml:space="preserve">
+    <value>Création de l'index</value>
+  </data>
+  <data name="Tb_StageTerms" xml:space="preserve">
+    <value>Création des termes</value>
+  </data>
+  <data name="Tb_StageOpening" xml:space="preserve">
+    <value>Ouverture</value>
+  </data>
+  <data name="Tb_StageMegabytes" xml:space="preserve">
+    <value>{0} : {1:N1} Mo sur {2:N1}</value>
+  </data>
+  <data name="Tb_StageCount" xml:space="preserve">
+    <value>{0} : {1:N0} sur {2:N0}</value>
+  </data>
+  <data name="Tb_OpeningStage" xml:space="preserve">
+    <value>Ouverture de {0} : {1}</value>
+  </data>
+  <data name="Tb_OpenStopped" xml:space="preserve">
+    <value>L'ouverture de {0} a été arrêtée.</value>
+  </data>
+  <data name="Tb_CancelOpening" xml:space="preserve">
+    <value>Arrêter l'ouverture de {0}</value>
+  </data>
+  <data name="Tb_SameName" xml:space="preserve">
+    <value>Une base terminologique nommée {0} est déjà ouverte depuis {1}. Ouvrir aussi celle-ci ?</value>
   </data>
   <data name="Tb_Opened" xml:space="preserve">
     <value>{0} est ouverte</value>

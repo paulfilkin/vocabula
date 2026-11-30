@@ -82,9 +82,6 @@
   <data name="Tb_UnsavedShort" xml:space="preserve">
     <value>저장 안 됨</value>
   </data>
-  <data name="Tb_Converting" xml:space="preserve">
-    <value>{0} 변환 중… {1:P0}</value>
-  </data>
   <data name="Tb_KeepChanges" xml:space="preserve">
     <value>vocabula에서 연 후 다른 프로그램이 {0}을(를) 변경했으며, vocabula의 사본에는 저장되지 않은 변경 내용이 있습니다.
 
@@ -168,6 +165,42 @@
   </data>
   <data name="Tb_Opening" xml:space="preserve">
     <value>{0}을(를) 여는 중…</value>
+  </data>
+  <data name="Tb_StageDownloading" xml:space="preserve">
+    <value>파일 다운로드 중(온라인 전용)</value>
+  </data>
+  <data name="Tb_StageReading" xml:space="preserve">
+    <value>파일 읽는 중</value>
+  </data>
+  <data name="Tb_StageCopying" xml:space="preserve">
+    <value>테이블 복사 중</value>
+  </data>
+  <data name="Tb_StageIndexing" xml:space="preserve">
+    <value>색인 만드는 중</value>
+  </data>
+  <data name="Tb_StageTerms" xml:space="preserve">
+    <value>용어 만드는 중</value>
+  </data>
+  <data name="Tb_StageOpening" xml:space="preserve">
+    <value>여는 중</value>
+  </data>
+  <data name="Tb_StageMegabytes" xml:space="preserve">
+    <value>{0}: {2:N1}MB 중 {1:N1}MB</value>
+  </data>
+  <data name="Tb_StageCount" xml:space="preserve">
+    <value>{0}: {2:N0}개 중 {1:N0}개</value>
+  </data>
+  <data name="Tb_OpeningStage" xml:space="preserve">
+    <value>{0} 여는 중: {1}</value>
+  </data>
+  <data name="Tb_OpenStopped" xml:space="preserve">
+    <value>{0} 열기를 중지했습니다.</value>
+  </data>
+  <data name="Tb_CancelOpening" xml:space="preserve">
+    <value>{0} 열기 중지</value>
+  </data>
+  <data name="Tb_SameName" xml:space="preserve">
+    <value>{0}(이)라는 텀베이스가 이미 {1}에서 열려 있습니다. 이것도 여시겠습니까?</value>
   </data>
   <data name="Tb_Opened" xml:space="preserve">
     <value>{0}이(가) 열렸습니다</value>

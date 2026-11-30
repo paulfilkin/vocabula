@@ -2,6 +2,11 @@
 
 ## 0.1.2 - unreleased
 
+- Opening a large termbase shows its progress in a row of the Termbases panel: reading the file (or downloading it,
+  when it is a OneDrive file kept online only), copying the tables, building the index, building the terms and
+  opening, with a bar and a button that stops it and leaves nothing behind.  Opening a second file with the same
+  name asks first, and two open termbases with the same name show their folders (#30).
+
 - The Termbases panel and Termbase details now update their entry and term counts after entries are added, changed
   or deleted, whether in the editor, by a batch change, import, merging duplicates, Extract or the Assistant (#27).
 

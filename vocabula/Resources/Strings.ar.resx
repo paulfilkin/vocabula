@@ -82,9 +82,6 @@
   <data name="Tb_UnsavedShort" xml:space="preserve">
     <value>غير محفوظة</value>
   </data>
-  <data name="Tb_Converting" xml:space="preserve">
-    <value>جارٍ تحويل {0}… {1:P0}</value>
-  </data>
   <data name="Tb_KeepChanges" xml:space="preserve">
     <value>غيّر برنامج آخر الملف {0} منذ أن فتحه vocabula، وفي نسخة vocabula تغييرات غير محفوظة.
 
@@ -168,6 +165,42 @@
   </data>
   <data name="Tb_Opening" xml:space="preserve">
     <value>جارٍ فتح {0}…</value>
+  </data>
+  <data name="Tb_StageDownloading" xml:space="preserve">
+    <value>جارٍ تنزيل الملف (عبر الإنترنت فقط)</value>
+  </data>
+  <data name="Tb_StageReading" xml:space="preserve">
+    <value>جارٍ قراءة الملف</value>
+  </data>
+  <data name="Tb_StageCopying" xml:space="preserve">
+    <value>جارٍ نسخ الجداول</value>
+  </data>
+  <data name="Tb_StageIndexing" xml:space="preserve">
+    <value>جارٍ إنشاء الفهرس</value>
+  </data>
+  <data name="Tb_StageTerms" xml:space="preserve">
+    <value>جارٍ إنشاء المصطلحات</value>
+  </data>
+  <data name="Tb_StageOpening" xml:space="preserve">
+    <value>جارٍ الفتح</value>
+  </data>
+  <data name="Tb_StageMegabytes" xml:space="preserve">
+    <value>{0}: {1:N1} من {2:N1} ميغابايت</value>
+  </data>
+  <data name="Tb_StageCount" xml:space="preserve">
+    <value>{0}: {1:N0} من {2:N0}</value>
+  </data>
+  <data name="Tb_OpeningStage" xml:space="preserve">
+    <value>جارٍ فتح {0}: {1}</value>
+  </data>
+  <data name="Tb_OpenStopped" xml:space="preserve">
+    <value>تم إيقاف فتح {0}.</value>
+  </data>
+  <data name="Tb_CancelOpening" xml:space="preserve">
+    <value>إيقاف فتح {0}</value>
+  </data>
+  <data name="Tb_SameName" xml:space="preserve">
+    <value>قاعدة مصطلحات باسم {0} مفتوحة بالفعل من {1}. هل تريد فتح هذه أيضاً؟</value>
   </data>
   <data name="Tb_Opened" xml:space="preserve">
     <value>تم فتح {0}</value>

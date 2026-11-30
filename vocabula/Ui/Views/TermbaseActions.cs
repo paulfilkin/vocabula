@@ -40,14 +40,24 @@ public sealed class TermbaseActions(OpenTermbases termbases, Action<string> stat
             if (!quiet) MessageDialog.Show(owner()!, string.Format(Strings.Tb_Missing, LanguageManager.Data(name)), Strings.App_Name, MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
             return;
         }
+        // Another file of the same name already open or opening: asked first, so the same termbase isn't opened twice by
+        // mistake (#30).  At start-up both are opened as they were.
+        if (!quiet && SameName(path) is { } other
+            && !Ask(string.Format(Strings.Tb_SameName, LanguageManager.Data(Path.GetFileNameWithoutExtension(path)), LanguageManager.Data(Path.GetDirectoryName(other)))))
+            return;
         status(string.Format(Strings.Tb_Opening, LanguageManager.Data(name)));
         Mouse.OverrideCursor = Cursors.AppStarting;
         try
         {
-            // An .sdltb is converted into a working copy first (TDD 3); the status bar follows it.
-            var progress = new Progress<double>(p => status(string.Format(CultureInfo.CurrentCulture, Strings.Tb_Converting, LanguageManager.Data(name), p)));
+            // Each stage of opening (an .sdltb is converted into a working copy first, TDD 3) shows in the status bar, as
+            // in the termbase's row in the Termbases panel (#30).
+            var progress = new Progress<OpenProgress>(p => status(string.Format(CultureInfo.CurrentCulture, Strings.Tb_OpeningStage, LanguageManager.Data(name), LibraryText.Describe(p))));
             var open = await termbases.OpenAsync(path, progress, quiet ? null : () => Ask(string.Format(Strings.Tb_KeepChanges, LanguageManager.Data(name))));
             status(string.Format(Strings.Tb_Opened, LanguageManager.Data(open.Summary.Name)));
+        }
+        catch (OperationCanceledException)
+        {
+            status(string.Format(Strings.Tb_OpenStopped, LanguageManager.Data(name)));
         }
         catch (TermbaseException ex)
         {
@@ -127,6 +137,17 @@ public sealed class TermbaseActions(OpenTermbases termbases, Action<string> stat
             }
         }) { Owner = owner() };
         window.ShowDialog();
+    }
+
+    /// <summary>The path of another termbase open or being opened whose file has the same name as this one, if any.</summary>
+    private string? SameName(string path)
+    {
+        if (Cloud.CloudCopies.IsAddress(path)) return null;
+        var full = Path.GetFullPath(path);
+        var stem = Path.GetFileNameWithoutExtension(full);
+        bool Same(string other) => !string.Equals(other, full, StringComparison.OrdinalIgnoreCase)
+            && string.Equals(Path.GetFileNameWithoutExtension(other), stem, StringComparison.OrdinalIgnoreCase);
+        return termbases.Items.Where(t => !t.IsCloud).Select(t => t.Path).Concat(termbases.Opening.Select(o => o.Path)).FirstOrDefault(Same);
     }
 
     private bool Ask(string question) =>

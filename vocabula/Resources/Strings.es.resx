@@ -82,9 +82,6 @@
   <data name="Tb_UnsavedShort" xml:space="preserve">
     <value>Sin guardar</value>
   </data>
-  <data name="Tb_Converting" xml:space="preserve">
-    <value>Convirtiendo {0}… {1:P0}</value>
-  </data>
   <data name="Tb_KeepChanges" xml:space="preserve">
     <value>Otro programa ha modificado {0} desde que vocabula lo abrió, y la copia de vocabula tiene cambios sin guardar.
 
@@ -168,6 +165,42 @@
   </data>
   <data name="Tb_Opening" xml:space="preserve">
     <value>Abriendo {0}…</value>
+  </data>
+  <data name="Tb_StageDownloading" xml:space="preserve">
+    <value>Descargando el archivo (solo en línea)</value>
+  </data>
+  <data name="Tb_StageReading" xml:space="preserve">
+    <value>Leyendo el archivo</value>
+  </data>
+  <data name="Tb_StageCopying" xml:space="preserve">
+    <value>Copiando las tablas</value>
+  </data>
+  <data name="Tb_StageIndexing" xml:space="preserve">
+    <value>Creando el índice</value>
+  </data>
+  <data name="Tb_StageTerms" xml:space="preserve">
+    <value>Creando los términos</value>
+  </data>
+  <data name="Tb_StageOpening" xml:space="preserve">
+    <value>Abriendo</value>
+  </data>
+  <data name="Tb_StageMegabytes" xml:space="preserve">
+    <value>{0}: {1:N1} de {2:N1} MB</value>
+  </data>
+  <data name="Tb_StageCount" xml:space="preserve">
+    <value>{0}: {1:N0} de {2:N0}</value>
+  </data>
+  <data name="Tb_OpeningStage" xml:space="preserve">
+    <value>Abriendo {0}: {1}</value>
+  </data>
+  <data name="Tb_OpenStopped" xml:space="preserve">
+    <value>Se ha detenido la apertura de {0}.</value>
+  </data>
+  <data name="Tb_CancelOpening" xml:space="preserve">
+    <value>Detener la apertura de {0}</value>
+  </data>
+  <data name="Tb_SameName" xml:space="preserve">
+    <value>Ya hay abierta una base de datos terminológica llamada {0} desde {1}. ¿Abrir también esta?</value>
   </data>
   <data name="Tb_Opened" xml:space="preserve">
     <value>{0} está abierta</value>
