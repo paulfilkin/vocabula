@@ -348,7 +348,10 @@ into a working copy and written only on an explicit Save as .sdltb.
   the file" (ticked).  A spreadsheet also takes its languages (ticked, the Terms panel's source and target first), the
   separator, each synonym on a row of its own, the history columns and, for Excel, grouped field columns (ticked).
   Asks before replacing either file; writes on a background thread with Stop; the status bar says how many entries
-  (and multimedia files, and where) were exported.  `--export [xml|excel|csv|txt]` shows it.
+  (and multimedia files, and where) were exported.  `--export [xml|excel|csv|txt|tbx3basic|tbx3min|tbx3core|tbx2basic|
+  tbx2|tbx2002|utx|tmx]` shows it.  The glossary formats (#17, 9.18): TBX v3 (TBX-Basic, TBX-Min, TBX-Core), TBX v2
+  (TBX-Basic, default template) and TBX 2002, UTX (the languages, two of them: the first two ticked on choosing it,
+  the first the source) and TMX (the languages); the definition is offered for MultiTerm XML and spreadsheets only.
 - **Compact…** (`TermbaseActions.Compact`, #52): says the file's size and its free space (one decimal, in MB) and on
   Yes compacts it on a background thread, then says the size before and after; with no free space it says so.
   Refused, with nothing changed, while another program uses the file.  It doesn't end a batch's Undo.
@@ -1644,7 +1647,52 @@ the import comparison (9.15).
 - Tests (`TermbaseUpdateTests`): an unedited partial spreadsheet compares as unchanged; an edited one changes only its
   columns' parts, with the differences listed; only accepted changes and chosen deletions are written, and Undo
   restores them; matching by number falls back to the term; an entry changed since the comparison refuses the update;
-  a MultiTerm XML file replaces whole entries.
+  a MultiTerm XML file replaces whole entries.  TBX, UTX and TMX (#17, 9.18) replace what their entries hold:
+  `FileCoverage.Found` takes the languages they have terms in and the fields they have at each level.
+
+### 9.18 TBX, UTX and TMX glossaries (`Exchange/Tbx.cs`, `Utx.cs`, `TmxGlossary.cs`, `DataCategories.cs`, #17)
+
+The standard exchange formats, read into entries as MultiTerm XML holds them, so import (9.15), its compare, merge and
+Undo, and Update from file (9.17) take them as they are (`ExchangeFormats.ReadEntries`, by extension; a `.txt` whose
+first line starts `#UTX` is UTX).  A file that isn't the format its name says is `ImportWrongFormat`.
+
+- **`DataCategories`**: the TBX data categories vocabula maps (definition, context, subjectField, partOfSpeech,
+  administrativeStatus, grammaticalGender, termType, geographicalUsage, source, customerSubset, projectSubset, note),
+  each with its element (`termNote`, `descrip`, `admin`, `note`), the levels it may sit at, its picklist, the field
+  name a termbase gets for it, and the field names that stand for it (Status, Gender, Subject, Comment…).  A field is a
+  category by its name; a value a picklist value by its meaning (Noun, Approved → preferredTerm-admn-sts, Forbidden →
+  deprecatedTerm-admn-sts, Masculine…), and back as the termbase field's own picklist value with that meaning.
+  TBX-Basic has all of them; TBX-Min subjectField, partOfSpeech, administrativeStatus and customerSubset; TBX-Core
+  none.  Languages: a code as the termbase's language of that code or language (`Spreadsheet.LanguageOf`), written as
+  the culture's name (en-GB).
+- **`Tbx.ReadConcepts`**: TBX 2002 (`martif`, `ntig`/`termGrp`), v2 (`martif`, `tig`) and v3 (`tbx`, `conceptEntry`,
+  `langSec`, `termSec`; DCA style, and DCT style with a category as an element of its module's namespace), no DTDs.
+  `descrip`, `admin` and `termNote` by their type, groups flattened, `<note>name::value</note>` as that field and
+  another note as the Note field, `transacGrp` (origination and modification) as history.  An entry whose id ends in
+  a number takes it (`c12`), for matching by number.
+- **`Tbx.Write(termbase, path, dialect)`**: `TbxDialect` Tbx2002, V2Default, V2Basic, V3Core, V3Min, V3Basic; UTF-8,
+  through `.part`.  The header names the termbase (and for 2002 and v2 the DCS or XCS); entries are `c` and their
+  number.  At each level the fields in the order termNote, descrip, admin, note; a category the dialect has, at a level
+  it may sit at, with a value its picklist has, goes in its element; otherwise TBX 2002 and the v2 default template
+  write `descrip` with the field's name (or the category's element as it is), the others `<note>name::value</note>`.
+  Sub-fields follow their field at the same level.  History as `transacGrp` (`transactionType`, the date as
+  yyyy-MM-dd, `responsibility`), except in TBX-Core and TBX-Min.  TBX 2002 puts the term and its term notes in
+  `termGrp` inside `ntig`.
+- **`Utx`**: UTX 1.11, tab-separated, UTF-8 with a byte order mark: `#UTX 1.11; en-GB/de-DE; date; dictionary name: …`,
+  then `#src  tgt  src:pos  term status  src:comment  concept ID`.  A row per pair of terms (each source term with
+  its translation; extra translations with the first source term), part of speech in UTX's words (noun, properNoun,
+  verb, adjective, adverb), status as approved, provisional, forbidden or non-standard (from the four TBX statuses),
+  the source term's note as the comment, the entry's number as the concept ID.  Reading groups rows by concept ID and
+  takes `tgt:pos`, `tgt:comment`, `comment`, and other `src:`/`tgt:` columns as term fields.
+- **`TmxGlossary`**: TMX 1.4, `creationtool="vocabula"`; a `tu` per entry (`tuid` its number, `creationdate`/`creationid`
+  and `changedate`/`changeid` its history), the entry's fields as its `prop`s, a `tuv` per chosen language with its
+  first term in `seg` and the language's and term's fields as its `prop`s.  Reading takes any TMX this way, a Trados
+  `prop` type (`x-Status:SinglePicklist`) as its name, a `note` as the Note field.
+- Without test files from other programs, the tests check vocabula's own: `GlossaryExchangeTests` writes and reads each
+  dialect, UTX and TMX back (terms, fields, picklist values, history where kept), checks each TBX dialect's rules
+  (root and type, namespace, element names, categories and their levels, picklist values, no history in Core and
+  Min, terms only in Core), a DCT-style TBX v3 from elsewhere, and the formats told apart.  The official TBX schemas
+  are not used (their licence is to be checked first).
 
 ## 10. Updates
 

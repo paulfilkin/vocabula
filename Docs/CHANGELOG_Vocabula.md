@@ -18,6 +18,10 @@
   Sources panel start one afresh, open one from the recent ones or a file, and save it to a .vextract file of its own.
   Sources missing or changed since the save are said; Run reads changed ones again, and accepts, rejects and edits
   stay with the candidates found again (#49).
+- Import, export and Update from file take the glossary formats: TBX (reading every version; writing TBX v3 Basic,
+  Min and Core, TBX v2 Basic and default, and TBX 2002), UTX 1.11 and TMX.  Fields are matched to TBX's data categories
+  by name and their values to its picklists, and fields a dialect doesn't have travel as notes that come back as the
+  fields (#17).
 - Update from file… compares a changed file with a termbase, typically a spreadsheet exported from it and edited, and
   lists the differences entry by entry: changed, new, only in the termbase, and matching more than one entry, each
   change shown term by term and field by field.  Only the ticked changes are written, entries only in the termbase

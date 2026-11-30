@@ -1,6 +1,6 @@
 # Importing and exporting
 
-vocabula imports and exports MultiTerm XML, the format Trados Studio and MultiTerm use to move entries between termbases, and spreadsheets: Excel (`.xlsx`), CSV and tab-separated text, and OpenDocument (`.ods`, import only).  A termbase definition file (`.xdt`) can go with an export, so that a new termbase has the same languages and fields.
+vocabula imports and exports MultiTerm XML, the format Trados Studio and MultiTerm use to move entries between termbases; spreadsheets: Excel (`.xlsx`), CSV and tab-separated text, and OpenDocument (`.ods`, import only); and the glossary formats [TBX, UTX and TMX](#tbx-utx-and-tmx).  A termbase definition file (`.xdt`) can go with an export, so that a new termbase has the same languages and fields.
 
 ## Importing
 
@@ -76,7 +76,7 @@ Only the ticked entries are changed.  The update is written in one go, so stoppi
 
 Select **Export…** in Termbase details, or right-click a termbase in the Termbases panel.
 
-- The **format**: MultiTerm XML, an Excel workbook, comma-separated values or tab-separated text.
+- The **format**: MultiTerm XML, an Excel workbook, comma-separated values, tab-separated text, or one of the [glossary formats](#tbx-utx-and-tmx).
 - The **file** starts beside the termbase, named after it.  Choose another with **Choose…**.
 - **Entries**: all of them, or the entries of one of the termbase's [filters](filters.md).
 - **Also save the termbase definition (.xdt) beside the file** is ticked to start with.  With it, MultiTerm or vocabula can make a termbase with the same languages and fields before importing.
@@ -92,6 +92,16 @@ A spreadsheet has an `entry number` column, then the entry fields, then for each
 - For Excel, **Group the field columns** so they can be folded away and only the terms shown.
 
 Multimedia fields give their file names only.  The header row stays in view in Excel.
+
+## TBX, UTX and TMX
+
+These are the formats other terminology tools exchange glossaries in.  Import reads any of them, and Update from file too; Export writes them.
+
+- **TBX** comes in versions and dialects.  vocabula reads all of them and writes TBX v3 (TBX-Basic, TBX-Min, TBX-Core), TBX v2 (TBX-Basic, or the default template) and TBX 2002.  If you're not sure, choose TBX v3, TBX-Basic: it holds the most and most tools read it.
+- **UTX 1.11** is a simple bilingual list: a source term and its translation on each line, with part of speech and status.  Tick the two languages, the source first.  A `.txt` file that starts `#UTX` is read as UTX.
+- **TMX** is the translation memory format, used here as a glossary: each entry becomes a unit with the first term of each language you tick.
+
+TBX names its fields by standard data categories.  vocabula matches your fields to them by name: Definition, Context, Part of speech, Status, Gender, Term type, Subject, Source, Customer and Note, among others.  Values such as Noun, Approved or Forbidden become TBX's own (noun, preferredTerm-admn-sts, deprecatedTerm-admn-sts) and come back as your termbase's.  A field TBX-Basic, TBX-Min or TBX-Core doesn't have is written as a note, `Product::Photo printer`, which vocabula reads back into the field; TBX-Core keeps only terms.  When importing, a data category goes into your field that stands for it, or into a field of its name, which you add to the [termbase definition](termbase-definition.md) first if you want it.
 
 ## A new termbase from a definition file
 

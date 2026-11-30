@@ -4424,7 +4424,7 @@
     <value>选择要导入的文件</value>
   </data>
   <data name="Imp_FileFilter" xml:space="preserve">
-    <value>术语文件 (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods|MultiTerm XML (*.xml)|*.xml|电子表格 (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|文本 (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|所有文件 (*.*)|*.*</value>
+    <value>术语文件 (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx|MultiTerm XML (*.xml)|*.xml|TBX, UTX, TMX (*.tbx;*.utx;*.tmx)|*.tbx;*.utx;*.tmx|电子表格 (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|文本 (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|所有文件 (*.*)|*.*</value>
   </data>
   <data name="Imp_MatchLabel" xml:space="preserve">
     <value>文件中的条目</value>
@@ -5751,5 +5751,38 @@
   </data>
   <data name="Kb_ExtractSaveAs" xml:space="preserve">
     <value>将提取另存为</value>
+  </data>
+  <data name="Exp_FormatTbx3Basic" xml:space="preserve">
+    <value>TBX v3，TBX-Basic (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx3Min" xml:space="preserve">
+    <value>TBX v3，TBX-Min (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx3Core" xml:space="preserve">
+    <value>TBX v3，TBX-Core：仅术语 (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2Basic" xml:space="preserve">
+    <value>TBX v2，TBX-Basic (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2" xml:space="preserve">
+    <value>TBX v2，默认模板 (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2002" xml:space="preserve">
+    <value>TBX 2002，LISA (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatUtx" xml:space="preserve">
+    <value>UTX 1.11，两种语言 (*.utx)</value>
+  </data>
+  <data name="Exp_FormatTmx" xml:space="preserve">
+    <value>TMX 词汇表 (*.tmx)</value>
+  </data>
+  <data name="Exp_UtxLanguages" xml:space="preserve">
+    <value>UTX 包含两种语言：请勾选源语言和目标语言，列表中靠前的为源语言。</value>
+  </data>
+  <data name="Exp_TmxLanguages" xml:space="preserve">
+    <value>每个条目成为一个单元，包含所勾选的每种语言的第一个术语。</value>
+  </data>
+  <data name="TbErr_ImportWrongFormat" xml:space="preserve">
+    <value>{0} 不是 {1} 文件。</value>
   </data>
 </root>

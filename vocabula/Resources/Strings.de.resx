@@ -4424,7 +4424,7 @@ Fortfahren?</value>
     <value>Datei für den Import auswählen</value>
   </data>
   <data name="Imp_FileFilter" xml:space="preserve">
-    <value>Terminologiedateien (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods|MultiTerm XML (*.xml)|*.xml|Tabellen (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|Text (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|Alle Dateien (*.*)|*.*</value>
+    <value>Terminologiedateien (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx|MultiTerm XML (*.xml)|*.xml|TBX, UTX, TMX (*.tbx;*.utx;*.tmx)|*.tbx;*.utx;*.tmx|Tabellen (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|Text (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|Alle Dateien (*.*)|*.*</value>
   </data>
   <data name="Imp_MatchLabel" xml:space="preserve">
     <value>Einträge in der Datei</value>
@@ -5751,5 +5751,38 @@ Fortfahren?</value>
   </data>
   <data name="Kb_ExtractSaveAs" xml:space="preserve">
     <value>Extraktion speichern unter</value>
+  </data>
+  <data name="Exp_FormatTbx3Basic" xml:space="preserve">
+    <value>TBX v3, TBX-Basic (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx3Min" xml:space="preserve">
+    <value>TBX v3, TBX-Min (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx3Core" xml:space="preserve">
+    <value>TBX v3, TBX-Core: nur Termini (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2Basic" xml:space="preserve">
+    <value>TBX v2, TBX-Basic (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2" xml:space="preserve">
+    <value>TBX v2, Standardvorlage (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2002" xml:space="preserve">
+    <value>TBX 2002, LISA (*.tbx)</value>
+  </data>
+  <data name="Exp_FormatUtx" xml:space="preserve">
+    <value>UTX 1.11, zwei Sprachen (*.utx)</value>
+  </data>
+  <data name="Exp_FormatTmx" xml:space="preserve">
+    <value>TMX-Glossar (*.tmx)</value>
+  </data>
+  <data name="Exp_UtxLanguages" xml:space="preserve">
+    <value>UTX enthält zwei Sprachen: Kreuzen Sie die Ausgangs- und die Zielsprache an; die Ausgangssprache steht in der Liste zuerst.</value>
+  </data>
+  <data name="Exp_TmxLanguages" xml:space="preserve">
+    <value>Jeder Eintrag wird zu einer Einheit mit dem ersten Terminus jeder angekreuzten Sprache.</value>
+  </data>
+  <data name="TbErr_ImportWrongFormat" xml:space="preserve">
+    <value>{0} ist keine {1}-Datei.</value>
   </data>
 </root>

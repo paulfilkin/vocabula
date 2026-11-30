@@ -17,23 +17,48 @@ public enum ExchangeFormat
     Csv,
     Txt,
     OpenDocument,
+    /// <summary>TBX, any version (#17).</summary>
+    Tbx,
+    /// <summary>UTX 1.11 (#17).</summary>
+    Utx,
+    /// <summary>TMX as a glossary (#17).</summary>
+    Tmx,
 }
 
 public static class ExchangeFormats
 {
-    /// <summary>The format a file's extension names, or null for one the engine doesn't know.</summary>
+    /// <summary>
+    /// The format a file's extension names, or null for one the engine doesn't know.  A <c>.txt</c> file whose first
+    /// line starts <c>#UTX</c> is UTX (#17).
+    /// </summary>
     public static ExchangeFormat? Of(string path) => Path.GetExtension(path).ToLowerInvariant() switch
     {
         ".xml" or ".mtf" => ExchangeFormat.MultiTermXml,
         ".xlsx" or ".xlsm" => ExchangeFormat.Excel,
         ".csv" => ExchangeFormat.Csv,
+        ".txt" when File.Exists(path) && Utx.Is(path) => ExchangeFormat.Utx,
         ".txt" or ".tsv" or ".tab" => ExchangeFormat.Txt,
         ".ods" => ExchangeFormat.OpenDocument,
+        ".tbx" => ExchangeFormat.Tbx,
+        ".utx" => ExchangeFormat.Utx,
+        ".tmx" => ExchangeFormat.Tmx,
         _ => null,
     };
 
     /// <summary>A spreadsheet: read as a table and mapped by columns (#82).</summary>
-    public static bool IsTable(ExchangeFormat format) => format != ExchangeFormat.MultiTermXml;
+    public static bool IsTable(ExchangeFormat format) => format is ExchangeFormat.Excel or ExchangeFormat.Csv or ExchangeFormat.Txt or ExchangeFormat.OpenDocument;
+
+    /// <summary>
+    /// The entries of a file that holds entries rather than a table: MultiTerm XML, TBX, UTX or TMX (#17), by its
+    /// format; MultiTerm XML for a name the engine doesn't know.
+    /// </summary>
+    public static IEnumerable<System.Xml.Linq.XElement> ReadEntries(string path, Definition.TermbaseDefinition definition) => Of(path) switch
+    {
+        ExchangeFormat.Tbx => Tbx.ReadConcepts(path, definition),
+        ExchangeFormat.Utx => Utx.ReadConcepts(path, definition),
+        ExchangeFormat.Tmx => TmxGlossary.ReadConcepts(path, definition),
+        _ => MultiTermXml.ReadConcepts(path),
+    };
 }
 
 /// <summary>

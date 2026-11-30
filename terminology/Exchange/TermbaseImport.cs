@@ -114,12 +114,12 @@ public sealed record ImportResult(int Added, int Merged, int Overwritten, int Un
 public static class TermbaseImport
 {
     /// <summary>
-    /// Reads a MultiTerm XML file and compares each entry with the termbase.  Nothing is written.  Languages are matched
-    /// by name, then by language code; fields by name.
+    /// Reads a file of entries (MultiTerm XML, TBX, UTX or TMX, #17) and compares each entry with the termbase.  Nothing
+    /// is written.  Languages are matched by name, then by language code; fields by name.
     /// </summary>
     public static ImportComparison Compare(TtbTermbase termbase, string path, ImportOptions options,
         IProgress<int>? progress = null, CancellationToken cancel = default) =>
-        Compare(termbase, MultiTermXml.ReadConcepts(path), path, options, progress, cancel);
+        Compare(termbase, ExchangeFormats.ReadEntries(path, termbase.Definition), path, options, progress, cancel);
 
     /// <summary>
     /// Compares entries read from a file in any format (MultiTerm XML, or a spreadsheet's rows through

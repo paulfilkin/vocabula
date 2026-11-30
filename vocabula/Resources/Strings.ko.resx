@@ -4424,7 +4424,7 @@
     <value>가져올 파일 선택</value>
   </data>
   <data name="Imp_FileFilter" xml:space="preserve">
-    <value>용어 파일 (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods|MultiTerm XML (*.xml)|*.xml|스프레드시트 (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|텍스트 (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|모든 파일 (*.*)|*.*</value>
+    <value>용어 파일 (*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx)|*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx|MultiTerm XML (*.xml)|*.xml|TBX, UTX, TMX (*.tbx;*.utx;*.tmx)|*.tbx;*.utx;*.tmx|스프레드시트 (*.xlsx;*.xlsm;*.ods)|*.xlsx;*.xlsm;*.ods|텍스트 (*.csv;*.txt;*.tsv)|*.csv;*.txt;*.tsv|모든 파일 (*.*)|*.*</value>
   </data>
   <data name="Imp_MatchLabel" xml:space="preserve">
     <value>파일의 항목</value>
@@ -5751,5 +5751,38 @@
   </data>
   <data name="Kb_ExtractSaveAs" xml:space="preserve">
     <value>다른 이름으로 추출 저장</value>
+  </data>
+  <data name="Exp_FormatTbx3Basic" xml:space="preserve">
+    <value>TBX v3, TBX-Basic(*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx3Min" xml:space="preserve">
+    <value>TBX v3, TBX-Min(*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx3Core" xml:space="preserve">
+    <value>TBX v3, TBX-Core: 용어만(*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2Basic" xml:space="preserve">
+    <value>TBX v2, TBX-Basic(*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2" xml:space="preserve">
+    <value>TBX v2, 기본 템플릿(*.tbx)</value>
+  </data>
+  <data name="Exp_FormatTbx2002" xml:space="preserve">
+    <value>TBX 2002, LISA(*.tbx)</value>
+  </data>
+  <data name="Exp_FormatUtx" xml:space="preserve">
+    <value>UTX 1.11, 두 언어(*.utx)</value>
+  </data>
+  <data name="Exp_FormatTmx" xml:space="preserve">
+    <value>TMX 용어집(*.tmx)</value>
+  </data>
+  <data name="Exp_UtxLanguages" xml:space="preserve">
+    <value>UTX에는 두 언어가 들어갑니다. 원본 언어와 대상 언어를 선택하세요. 목록에서 앞에 있는 언어가 원본입니다.</value>
+  </data>
+  <data name="Exp_TmxLanguages" xml:space="preserve">
+    <value>각 항목은 선택한 언어별 첫 번째 용어가 담긴 단위가 됩니다.</value>
+  </data>
+  <data name="TbErr_ImportWrongFormat" xml:space="preserve">
+    <value>{0}은(는) {1} 파일이 아닙니다.</value>
   </data>
 </root>
