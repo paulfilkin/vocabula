@@ -512,15 +512,27 @@ while the workspace is on show, F6 moves through them, and F1 opens the `extract
 `ExtractionSession` (no WPF, so the tests drive it) holds the sources, languages, termbase, the last run's rows and
 the model with its cost; results last until the next run or until vocabula closes.
 
-- **Sources** (`ExtractSourcesPanel`), where sources come from in three folding sections (`Expander`s, #72), each
-  open or folded as left (`ExtractOptions.StudioOpen`, `CloudOpen`, `FilesOpen`; all open at first): Trados Studio
-  projects from `StudioProjects.Installed()` (projects that are there), with a search box and tick boxes; Trados Cloud
-  projects (`ExtractSourcesPanel.Cloud.cs`, 13.5); files and folders: Add files (the file dialog, every kind 9.14
-  reads) and Add folder (`OpenFolderDialog`, then `StudioProjects.Scan`).  Below them, always shown, the sources
-  chosen, each with its kind (Studio project, Studio package, SDLXLIFF, TMX, document, Trados Cloud project) and
-  languages and a remove button
-  (`ExtractionSource.Open`: a TMX's languages are both its source and target choices; a document has none).  The
-  source language comes from the sources, and for documents the termbase's languages too; the target defaults to a
+- **Sources** (`ExtractSourcesPanel`, #29): three numbered steps (`Expander`s with a number badge), each open or
+  folded as left (`ExtractOptions.SourcesOpen`, `LanguagesOpen`, `OptionsOpen`; Options folded at first), and folded
+  showing a one-line summary: the sources' names (or none yet); the languages and termbase ("en-GB → fr-FR ·
+  Extraction Test", or what is still to choose); "Statistics only" or "Statistics and AI model".  A step that needs
+  something opens itself when the panel is made and when the sources change: Sources with none, otherwise Languages
+  with no source language, or no termbase unless None was chosen here.  Below the steps, outside the scrolling, a
+  footer with the estimate, Run, the progress, the cost and a Trados Cloud download's progress when the Assistant
+  started it; each line is collapsed while empty.
+- **1 Sources**: the sources chosen, each with its kind (Studio project, Studio package, SDLXLIFF, TMX, document,
+  Trados Cloud project) and languages and a remove button
+  (`ExtractionSource.Open`: a TMX's languages are both its source and target choices; a document has none), and
+  **Add sources…**, which opens `ExtractSourcesWindow`: one tab each (`ToggleChip` radio buttons; the last kept in
+  `ExtractOptions.AddTab`) for Trados Studio projects from `StudioProjects.Installed()` (projects that are there,
+  read when the panel is made), with a search box and tick boxes; Trados Cloud projects (13.5); files and folders:
+  Add files (the file dialog, every kind 9.14 reads) and Add folder (`OpenFolderDialog`, then `StudioProjects.Scan`)
+  put them in a list on the tab, each with a remove button.  Ticks and the list stay while switching tabs; Add counts
+  what is chosen on all three ("Add 3"), adds the Studio projects and files (`AddPaths`, which skips sources already
+  there and reports those that can't be read), then downloads the Trados Cloud projects with Stop on the button and
+  the progress above it, and closes.  Stop keeps the window open with the projects not yet added still ticked;
+  closing it during a download stops the download first.
+- **2 Languages and termbase**: the source language comes from the sources, and for documents the termbase's languages too; the target defaults to a
   bilingual source's first, None (one language) once chosen.  The termbase is an open one or None; it starts as the
   Termbases workspace's chosen termbase (the first open one with All open termbases), unless None was chosen here
   (`ExtractWorkspace.CurrentTermbase`, set by the main window).  With None, a box under the list says a termbase is
@@ -531,12 +543,14 @@ the model with its cost; results last until the next run or until vocabula close
   source language.  Its indexes are matched by code, then by language (`IndexFor`).  The Trados Studio projects list
   leaves out the Trados Cloud projects Studio lists while signed in whose files aren't here (#9): an entry of
   `projects.xml` with a `LanguageCloudLocation` whose folder has no language folders (`StudioProjects.ReadList`); the
-  Trados Cloud projects section reads those through the API.  The sources are read before Run is offered, with or
-  without a model: when nothing is read in the source language, the estimate's line says so and Run stays
-  unavailable.  `RunAsync` also stops after reading when there are no segments, so nothing goes to the model.  Options (`ExtractOptions` in `settings.json` under `Extract`):
-  fewest occurrences, most words, the segments that count, the three model steps, segments the model reads (1,000)
-  and terms sent for translations and base forms (200); without a model ready (`AssistantSettings.HasKey` and a
-  model) the model options are off and a note leads to Settings › Assistant.  The estimate reads the sources in the
+  Add sources window's Trados Cloud tab reads those through the API.  The sources are read before Run is offered, with
+  or without a model: when nothing is read in the source language, the estimate's line says so and Run stays
+  unavailable.  `RunAsync` also stops after reading when there are no segments, so nothing goes to the model.
+- **3 Options** (`ExtractOptions` in `settings.json` under `Extract`), in two groups: Candidates (fewest occurrences,
+  most words, the segments that count) and AI model (the three model steps, segments the model reads (1,000) and
+  terms sent for translations and base forms (200)); without a model ready (`AssistantSettings.HasKey` and a model)
+  the model options are off and a note at the top of the group leads to Settings › Assistant.
+- **The footer**: the estimate reads the sources in the
   background and shows `EstimateRun` (candidates exactly; targets and base forms by `RoughEstimate` from the
   segments' average length).  Run becomes Stop; the progress names the stage and the requests done; the run's cost
   shows as replies come back.
@@ -787,6 +801,7 @@ Vocabula aims at WCAG 2.2 level AA, read for a desktop program as WCAG2ICT does 
 | `--search text`, `--source name`, `--all`, `--edit` | For check pictures: run a search in the Terms panel (in that source language, across all open termbases) and open the entry shown in the editor |
 | `--export-help <folder>` | Write the help pages as HTML there and exit (11) |
 | `--extract <file> [--extract-select <term>] [--source <code>]` | For check pictures and reports: the Extract workspace with that source run by statistics (the model steps left out) in that source language, and that candidate chosen (4.5); the picture waits for the run (`ScreenshotRunner.Hold`) |
+| `--extract-add studio\|cloud\|files` | For check pictures and reports: the Extract workspace's Add sources window on that tab (4.5, #29) |
 | `--input-model edit\|new` | For check pictures and reports: the Input model window on the chosen termbase with an example model (the first entry field required, the first language field, each term field, a picklist on its last value and read-only), or a new entry started from that model in the editor |
 | `--filter edit\|list` | For check pictures and reports: the Filter window on the chosen termbase with an example filter and its count, or the first filter chosen in the Terms panel |
 | `--import <file>`, `--export [xml\|excel\|csv\|txt]` | For check pictures and reports: the Import window on the chosen termbase with that file compared, or the Export window in that format (#81, #82) |
@@ -1899,11 +1914,13 @@ copy as the interface does.
   directions (those with files); its segments are a target language's files read by `BcmReader`, or for one language
   the first target language's files for their source text, as for a Studio project.  Adding a project again fetches it
   again: only changed files download.
-- **The Sources panel's section**: the account (shown when there is more than one; Settings › Trados Cloud without
-  any), a search over names, Refresh, the projects with tick boxes and a caption (status, languages, date; wrapping),
-  Add ticked projects, which becomes Stop while files download, the progress and what was downloaded and kept.  The
-  list is read the first time the section is open (and the workspace on show).  Screenshot mode shows invented
-  projects.
+- **The Add sources window's tab** (`ExtractSourcesWindow`, #29): the account (shown when there is more than one;
+  without any, Set up closes the window and opens Settings › Trados Cloud), a search over names, Refresh, the projects
+  with tick boxes and a caption (status, languages, date; wrapping).  The list is read the first time the tab is shown
+  and kept by the panel (`ExtractSourcesPanel.CloudProjectsAsync`) until Refresh, another account or a change in
+  Settings.  The window's Add downloads the ticked projects (`AddCloudProjectsAsync`) with Stop on its button and the
+  progress and what was downloaded and kept above it; when the Assistant adds projects, the same lines show at the
+  foot of the Sources panel.  Screenshot mode shows invented projects.
 - **The Assistant** (12.3): `add_extraction_sources` takes `cloud_projects` by name and `cloud_account`; they go
   through `IExtractHost.AddCloudProjectsAsync`, the panel's own fetch.  `get_extraction` gives each source's kind.
 - Tests (`CloudProjectTests`, and in `ExtractToolTests`) run listing, fetching (the newest bcm version, reuse, a new

@@ -3136,6 +3136,36 @@
   <data name="Ex_Sources" xml:space="preserve">
     <value>מקורות</value>
   </data>
+  <data name="Ex_AddSources" xml:space="preserve">
+    <value>הוספת מקורות…</value>
+  </data>
+  <data name="Ex_AddSourcesTitle" xml:space="preserve">
+    <value>הוספת מקורות</value>
+  </data>
+  <data name="Ex_StepLanguages" xml:space="preserve">
+    <value>שפות ומאגר מונחים</value>
+  </data>
+  <data name="Ex_NoSourcesYet" xml:space="preserve">
+    <value>אין עדיין מקורות. הוסיפו פרויקטים של Studio, פרויקטים של Trados Cloud או קבצים.</value>
+  </data>
+  <data name="Ex_NoTermbaseChosen" xml:space="preserve">
+    <value>ללא מאגר מונחים</value>
+  </data>
+  <data name="Ex_NoLanguageChosen" xml:space="preserve">
+    <value>ללא שפת מקור</value>
+  </data>
+  <data name="Ex_OptionsStatistics" xml:space="preserve">
+    <value>סטטיסטיקה בלבד</value>
+  </data>
+  <data name="Ex_OptionsWithModel" xml:space="preserve">
+    <value>סטטיסטיקה ומודל בינה מלאכותית</value>
+  </data>
+  <data name="Ex_AddCount" xml:space="preserve">
+    <value>הוספה ({0})</value>
+  </data>
+  <data name="Ex_NoFilesChosen" xml:space="preserve">
+    <value>עדיין לא נבחרו קבצים או תיקיות.</value>
+  </data>
   <data name="Ex_Candidates" xml:space="preserve">
     <value>מועמדים</value>
   </data>
@@ -3157,9 +3187,6 @@
   <data name="Ex_NoProjectsMatch" xml:space="preserve">
     <value>אין פרויקט תואם.</value>
   </data>
-  <data name="Ex_AddProjects" xml:space="preserve">
-    <value>הוספת הפרויקטים המסומנים</value>
-  </data>
   <data name="Ex_AddFiles" xml:space="preserve">
     <value>הוספת קבצים…</value>
   </data>
@@ -3174,12 +3201,6 @@
   </data>
   <data name="Ex_NoProjectsInFolder" xml:space="preserve">
     <value>לא נמצאו פרויקטים של Studio ב-{0}.</value>
-  </data>
-  <data name="Ex_ChosenSources" xml:space="preserve">
-    <value>המקורות שנבחרו</value>
-  </data>
-  <data name="Ex_NoSources" xml:space="preserve">
-    <value>הוסיפו פרויקטים של Studio, קבצים או תיקייה.</value>
   </data>
   <data name="Ex_Remove" xml:space="preserve">
     <value>הסרת {0}</value>

@@ -3136,6 +3136,36 @@
   <data name="Ex_Sources" xml:space="preserve">
     <value>来源</value>
   </data>
+  <data name="Ex_AddSources" xml:space="preserve">
+    <value>添加来源…</value>
+  </data>
+  <data name="Ex_AddSourcesTitle" xml:space="preserve">
+    <value>添加来源</value>
+  </data>
+  <data name="Ex_StepLanguages" xml:space="preserve">
+    <value>语言和术语库</value>
+  </data>
+  <data name="Ex_NoSourcesYet" xml:space="preserve">
+    <value>尚无来源。添加 Studio 项目、Trados Cloud 项目或文件。</value>
+  </data>
+  <data name="Ex_NoTermbaseChosen" xml:space="preserve">
+    <value>无术语库</value>
+  </data>
+  <data name="Ex_NoLanguageChosen" xml:space="preserve">
+    <value>无源语言</value>
+  </data>
+  <data name="Ex_OptionsStatistics" xml:space="preserve">
+    <value>仅统计</value>
+  </data>
+  <data name="Ex_OptionsWithModel" xml:space="preserve">
+    <value>统计和 AI 模型</value>
+  </data>
+  <data name="Ex_AddCount" xml:space="preserve">
+    <value>添加 {0} 项</value>
+  </data>
+  <data name="Ex_NoFilesChosen" xml:space="preserve">
+    <value>尚未选择文件或文件夹。</value>
+  </data>
   <data name="Ex_Candidates" xml:space="preserve">
     <value>候选</value>
   </data>
@@ -3157,9 +3187,6 @@
   <data name="Ex_NoProjectsMatch" xml:space="preserve">
     <value>没有匹配的项目。</value>
   </data>
-  <data name="Ex_AddProjects" xml:space="preserve">
-    <value>添加勾选的项目</value>
-  </data>
   <data name="Ex_AddFiles" xml:space="preserve">
     <value>添加文件…</value>
   </data>
@@ -3174,12 +3201,6 @@
   </data>
   <data name="Ex_NoProjectsInFolder" xml:space="preserve">
     <value>在 {0} 中未找到 Studio 项目。</value>
-  </data>
-  <data name="Ex_ChosenSources" xml:space="preserve">
-    <value>已选来源</value>
-  </data>
-  <data name="Ex_NoSources" xml:space="preserve">
-    <value>添加 Studio 项目、文件或文件夹。</value>
   </data>
   <data name="Ex_Remove" xml:space="preserve">
     <value>移除 {0}</value>

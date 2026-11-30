@@ -1,5 +1,12 @@
 # Vocabula changelog
 
+## 0.1.2 - unreleased
+
+- The Extract workspace's Sources panel is now three numbered steps: Sources, Languages and termbase, and Options.
+  Each folds to a one-line summary, and a step that needs something opens itself.  Run, the estimate, the progress
+  and the cost stay in view below them.  Add sources… opens a window with a tab each for Trados Studio projects,
+  Trados Cloud projects and files and folders, and one Add button for everything chosen (#29).
+
 ## 0.1.1 - 29 November 2026
 
 - The Extract workspace's Trados Studio projects list leaves out Trados Cloud projects whose files aren't on this

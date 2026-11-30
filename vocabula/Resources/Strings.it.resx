@@ -3136,6 +3136,36 @@ Non è possibile annullare.</value>
   <data name="Ex_Sources" xml:space="preserve">
     <value>Fonti</value>
   </data>
+  <data name="Ex_AddSources" xml:space="preserve">
+    <value>Aggiungi fonti…</value>
+  </data>
+  <data name="Ex_AddSourcesTitle" xml:space="preserve">
+    <value>Aggiungi fonti</value>
+  </data>
+  <data name="Ex_StepLanguages" xml:space="preserve">
+    <value>Lingue e termbase</value>
+  </data>
+  <data name="Ex_NoSourcesYet" xml:space="preserve">
+    <value>Ancora nessuna fonte. Aggiungi progetti Studio, progetti Trados Cloud o file.</value>
+  </data>
+  <data name="Ex_NoTermbaseChosen" xml:space="preserve">
+    <value>Nessuna termbase</value>
+  </data>
+  <data name="Ex_NoLanguageChosen" xml:space="preserve">
+    <value>Nessuna lingua di origine</value>
+  </data>
+  <data name="Ex_OptionsStatistics" xml:space="preserve">
+    <value>Solo statistica</value>
+  </data>
+  <data name="Ex_OptionsWithModel" xml:space="preserve">
+    <value>Statistica e modello di IA</value>
+  </data>
+  <data name="Ex_AddCount" xml:space="preserve">
+    <value>Aggiungi {0}</value>
+  </data>
+  <data name="Ex_NoFilesChosen" xml:space="preserve">
+    <value>Ancora nessun file o cartella scelti.</value>
+  </data>
   <data name="Ex_Candidates" xml:space="preserve">
     <value>Candidati</value>
   </data>
@@ -3157,9 +3187,6 @@ Non è possibile annullare.</value>
   <data name="Ex_NoProjectsMatch" xml:space="preserve">
     <value>Nessun progetto corrisponde.</value>
   </data>
-  <data name="Ex_AddProjects" xml:space="preserve">
-    <value>Aggiungi i progetti selezionati</value>
-  </data>
   <data name="Ex_AddFiles" xml:space="preserve">
     <value>Aggiungi file…</value>
   </data>
@@ -3174,12 +3201,6 @@ Non è possibile annullare.</value>
   </data>
   <data name="Ex_NoProjectsInFolder" xml:space="preserve">
     <value>Nessun progetto Studio trovato in {0}.</value>
-  </data>
-  <data name="Ex_ChosenSources" xml:space="preserve">
-    <value>Fonti scelte</value>
-  </data>
-  <data name="Ex_NoSources" xml:space="preserve">
-    <value>Aggiungi progetti Studio, file o una cartella.</value>
   </data>
   <data name="Ex_Remove" xml:space="preserve">
     <value>Rimuovi {0}</value>

@@ -24,10 +24,13 @@ public sealed class ExtractOptions
     /// <summary>How many of the best candidates a run sends for targets and base forms.</summary>
     public int ModelTerms { get; set; } = 200;
 
-    /// <summary>The Sources panel's sections open (#72): Trados Studio projects, Trados Cloud projects, files and folders.</summary>
-    public bool StudioOpen { get; set; } = true;
-    public bool CloudOpen { get; set; } = true;
-    public bool FilesOpen { get; set; } = true;
+    /// <summary>The Sources panel's steps open (#29): the sources, the languages and termbase, the options.</summary>
+    public bool SourcesOpen { get; set; } = true;
+    public bool LanguagesOpen { get; set; } = true;
+    public bool OptionsOpen { get; set; }
+
+    /// <summary>The Add sources window's tab shown last (#29): "studio", "cloud" or "files".</summary>
+    public string AddTab { get; set; } = "studio";
 
     /// <summary>Fields chosen last time for adding, by field name; empty for none.</summary>
     public string ContextField { get; set; } = "";

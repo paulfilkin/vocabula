@@ -3136,6 +3136,36 @@
   <data name="Ex_Sources" xml:space="preserve">
     <value>소스</value>
   </data>
+  <data name="Ex_AddSources" xml:space="preserve">
+    <value>소스 추가…</value>
+  </data>
+  <data name="Ex_AddSourcesTitle" xml:space="preserve">
+    <value>소스 추가</value>
+  </data>
+  <data name="Ex_StepLanguages" xml:space="preserve">
+    <value>언어 및 텀베이스</value>
+  </data>
+  <data name="Ex_NoSourcesYet" xml:space="preserve">
+    <value>아직 소스가 없습니다. Studio 프로젝트, Trados Cloud 프로젝트 또는 파일을 추가하십시오.</value>
+  </data>
+  <data name="Ex_NoTermbaseChosen" xml:space="preserve">
+    <value>텀베이스 없음</value>
+  </data>
+  <data name="Ex_NoLanguageChosen" xml:space="preserve">
+    <value>소스 언어 없음</value>
+  </data>
+  <data name="Ex_OptionsStatistics" xml:space="preserve">
+    <value>통계만 사용</value>
+  </data>
+  <data name="Ex_OptionsWithModel" xml:space="preserve">
+    <value>통계 및 AI 모델</value>
+  </data>
+  <data name="Ex_AddCount" xml:space="preserve">
+    <value>{0}개 추가</value>
+  </data>
+  <data name="Ex_NoFilesChosen" xml:space="preserve">
+    <value>아직 선택한 파일이나 폴더가 없습니다.</value>
+  </data>
   <data name="Ex_Candidates" xml:space="preserve">
     <value>후보</value>
   </data>
@@ -3157,9 +3187,6 @@
   <data name="Ex_NoProjectsMatch" xml:space="preserve">
     <value>일치하는 프로젝트가 없습니다.</value>
   </data>
-  <data name="Ex_AddProjects" xml:space="preserve">
-    <value>선택한 프로젝트 추가</value>
-  </data>
   <data name="Ex_AddFiles" xml:space="preserve">
     <value>파일 추가…</value>
   </data>
@@ -3174,12 +3201,6 @@
   </data>
   <data name="Ex_NoProjectsInFolder" xml:space="preserve">
     <value>{0}에서 Studio 프로젝트를 찾지 못했습니다.</value>
-  </data>
-  <data name="Ex_ChosenSources" xml:space="preserve">
-    <value>선택한 소스</value>
-  </data>
-  <data name="Ex_NoSources" xml:space="preserve">
-    <value>Studio 프로젝트, 파일 또는 폴더를 추가하십시오.</value>
   </data>
   <data name="Ex_Remove" xml:space="preserve">
     <value>{0} 제거</value>
