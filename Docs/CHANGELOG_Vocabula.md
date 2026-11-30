@@ -1,6 +1,6 @@
 # Vocabula changelog
 
-## 0.1.2 - unreleased
+## 0.1.2 - 30 November 2026
 
 - The Assistant can use the tools of other MCP servers, such as machine translation, dictionaries, Trados or Weava,
   beside vocabula's own.  Settings › MCP servers adds them: a command on this computer or a web address, with browser
