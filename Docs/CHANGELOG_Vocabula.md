@@ -7,6 +7,8 @@
   change shown term by term and field by field.  Only the ticked changes are written, entries only in the termbase
   are deleted only when ticked, and Undo takes the update back.  A spreadsheet changes only what its columns hold, so
   the rest of each entry stays as it is.  Entries are matched by entry number, then by a term (#15).
+- Windows opened from vocabula open centred over it, on its monitor, and stay above it.  New termbase started from the
+  Extract workspace used to open on another monitor, as did some windows opened from a workspace not on screen (#44).
 
 ## 0.1.2 - 30 November 2026
 

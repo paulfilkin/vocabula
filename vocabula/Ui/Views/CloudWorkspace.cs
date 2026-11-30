@@ -358,7 +358,7 @@ public sealed class CloudWorkspace : ContentControl
                 return Strings.Cl_ImportChecked;
             }))
             return;
-        var window = new CloudImportWindow(termbase, file, check) { Owner = Window.GetWindow(this) };
+        var window = new CloudImportWindow(termbase, file, check) { Owner = UiKit.OwnerOf(this) };
         if (window.ShowDialog() != true) return;
         var duplicates = window.Duplicates;
         await RunAsync(async (service, progress, cancel) =>
@@ -379,7 +379,7 @@ public sealed class CloudWorkspace : ContentControl
                 _openSettings();
             return;
         }
-        var window = new CloudUploadWindow(this, termbase) { Owner = Window.GetWindow(this) };
+        var window = new CloudUploadWindow(this, termbase) { Owner = UiKit.OwnerOf(this) };
         window.ShowDialog();
         if (window.Uploaded is { } made)
         {
@@ -409,7 +409,7 @@ public sealed class CloudWorkspace : ContentControl
                 return string.Format(Strings.Cl_XdtConverted, LanguageManager.Data(Path.GetFileName(dialog.FileName)));
             }) || structure is null)
             return;
-        var window = new CloudTemplateWindow(this, Path.GetFileNameWithoutExtension(dialog.FileName), structure) { Owner = Window.GetWindow(this) };
+        var window = new CloudTemplateWindow(this, Path.GetFileNameWithoutExtension(dialog.FileName), structure) { Owner = UiKit.OwnerOf(this) };
         if (window.ShowDialog() == true && window.Made is { } template)
         {
             AllTemplates = AllTemplates.Append(template).OrderBy(t => !t.IsSystem).ThenBy(t => t.Name, StringComparer.CurrentCultureIgnoreCase).ToList();

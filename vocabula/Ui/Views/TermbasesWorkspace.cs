@@ -22,7 +22,7 @@ public sealed class TermbasesWorkspace : ContentControl
     {
         Focusable = false;
         Selection = new TermbaseSelection(termbases, settings);
-        Actions = new TermbaseActions(termbases, status, () => Window.GetWindow(this));
+        Actions = new TermbaseActions(termbases, status, () => UiKit.OwnerOf(this));
         Terms = new TermsPanel(termbases, Selection, settings, status);
         // Upload to Trados Cloud (#17) goes through the Cloud workspace, which the main window gives.
         var tools = new TermbaseTools(EditDefinition, FindDuplicates, t => Actions.Compact(t), t => UploadToCloud?.Invoke(t), Import, Export, UpdateFromFile);
@@ -146,7 +146,7 @@ public sealed class TermbasesWorkspace : ContentControl
             id => { Bring(_termsPanel); Terms.ShowEntry(t, id); },
             (undo, text) => Terms.OfferUndo(t, undo, text),
             _settings.BrowseSource, _settings.BrowseTarget)
-        { Owner = Window.GetWindow(this) };
+        { Owner = UiKit.OwnerOf(this) };
 
     /// <summary>
     /// Import (#81): the Import window for a termbase, beside the main window; importing offers Undo in the status bar.
@@ -164,7 +164,7 @@ public sealed class TermbasesWorkspace : ContentControl
     }
 
     internal ImportWindow ImportWindowFor(OpenTermbase t, string? file = null) =>
-        new(t, _settings, (undo, text) => Terms.OfferUndo(t, undo, text), file) { Owner = Window.GetWindow(this) };
+        new(t, _settings, (undo, text) => Terms.OfferUndo(t, undo, text), file) { Owner = UiKit.OwnerOf(this) };
 
     /// <summary>
     /// Update from file (#15): the window that compares a changed file with a termbase and writes the changes accepted;
@@ -182,13 +182,13 @@ public sealed class TermbasesWorkspace : ContentControl
     }
 
     internal UpdateWindow UpdateWindowFor(OpenTermbase t, string? file = null) =>
-        new(t, _settings, (undo, text) => Terms.OfferUndo(t, undo, text), file) { Owner = Window.GetWindow(this) };
+        new(t, _settings, (undo, text) => Terms.OfferUndo(t, undo, text), file) { Owner = UiKit.OwnerOf(this) };
 
     /// <summary>Export (#81): the Export window for a termbase; a filter's Source and Target are the Terms panel's.</summary>
     public void Export(OpenTermbase t) => ExportWindowFor(t).Show();
 
     internal ExportWindow ExportWindowFor(OpenTermbase t) =>
-        new(t, _status, _settings.BrowseSource, _settings.BrowseTarget, _settings) { Owner = Window.GetWindow(this) };
+        new(t, _status, _settings.BrowseSource, _settings.BrowseTarget, _settings) { Owner = UiKit.OwnerOf(this) };
 
     /// <summary>A termbase row's "Show termbase details": the Termbase details panel on show and open.</summary>
     public void ShowDetails() => Bring(_detailsPanel);

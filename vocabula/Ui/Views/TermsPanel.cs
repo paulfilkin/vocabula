@@ -841,7 +841,7 @@ public sealed class TermsPanel : Grid
     private void EditFilter(TermbaseFilter? filter)
     {
         if (_editor is not null || Current is not { Termbase.ReadOnly: false } open) return;
-        var window = new FilterWindow(open, filter, Source?.Name, Target?.Name, (id, name) => FilterSaved(open, id, name)) { Owner = Window.GetWindow(this) };
+        var window = new FilterWindow(open, filter, Source?.Name, Target?.Name, (id, name) => FilterSaved(open, id, name)) { Owner = UiKit.OwnerOf(this) };
         window.ShowDialog();
     }
 
@@ -944,7 +944,7 @@ public sealed class TermsPanel : Grid
     private void EditInputModel(TermbaseInputModel? model)
     {
         if (_editor is not null || Current is not { Termbase.ReadOnly: false } open) return;
-        var window = new InputModelWindow(open, model, (id, name) => InputModelSaved(open, id, name)) { Owner = Window.GetWindow(this) };
+        var window = new InputModelWindow(open, model, (id, name) => InputModelSaved(open, id, name)) { Owner = UiKit.OwnerOf(this) };
         window.ShowDialog();
     }
 
@@ -1310,7 +1310,7 @@ public sealed class TermsPanel : Grid
         };
         if (start.Scope == "filter" && start.Filter is null) start = start with { Scope = "all" };
         if (start.Scope == "hits" && start.Search is null) start = start with { Scope = "all" };
-        var window = new BatchWindow(open, start, _settings.UserName, (result, change) => BatchDone(open, result, change)) { Owner = Window.GetWindow(this) };
+        var window = new BatchWindow(open, start, _settings.UserName, (result, change) => BatchDone(open, result, change)) { Owner = UiKit.OwnerOf(this) };
         window.ShowDialog();
     }
 

@@ -64,11 +64,28 @@ public sealed class HelpWindow : Window
         // Owned by the main window only: one owned by a dialog would close with it.  Opened from a dialog, it is a window
         // of its own, which the dialog does not disable.
         var main = Application.Current.MainWindow;
+        owner ??= main;
         _open = new HelpWindow { Owner = owner == main && main is { IsLoaded: true } ? main : null };
-        if (_open.Owner is null) _open.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        if (_open.Owner is null) CentreOn(_open, owner);
         _open.Closed += (s, _) => { if (ReferenceEquals(_open, s)) _open = null; };
         _open.Show();
         _open.Navigate(topic, record: false);
+    }
+
+    /// <summary>
+    /// A help window of its own, opened from a dialog, opens centred over that dialog, on its monitor (#44), rather than
+    /// in the middle of the primary screen.
+    /// </summary>
+    private static void CentreOn(Window help, Window? opener)
+    {
+        if (opener is not { IsLoaded: true })
+        {
+            help.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            return;
+        }
+        help.WindowStartupLocation = WindowStartupLocation.Manual;
+        help.Left = opener.Left + (opener.ActualWidth - help.Width) / 2;
+        help.Top = Math.Max(opener.Top, opener.Top + (opener.ActualHeight - help.Height) / 2);
     }
 
     /// <summary>F1 in a window: help on what <paramref name="topic"/> says is on screen there.</summary>

@@ -452,7 +452,7 @@ public sealed class ExtractCandidatesPanel : ContentControl
             Tell(Strings.Ex_NothingAccepted);
             return;
         }
-        var window = new ExtractAddWindow(open, Session) { Owner = Window.GetWindow(this) };
+        var window = new ExtractAddWindow(open, Session) { Owner = UiKit.OwnerOf(this) };
         if (window.ShowDialog() != true) return;
         _workspace.Settings.Save();
         var entries = Session.EntriesToAdd();
