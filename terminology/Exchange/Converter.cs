@@ -160,8 +160,7 @@ public static class Converter
             {
                 // A copy, so the input is never touched, nor left with SQLite's side files.
                 // Its write-ahead log too, when the termbase is open elsewhere and changes are still in it.
-                File.Copy(input, temp);
-                if (File.Exists(input + "-wal")) File.Copy(input + "-wal", temp + "-wal");
+                CopyTermbase(input, temp);
                 source = TtbTermbase.Open(temp);
             }
             else if (extension == ".sdltb")
@@ -209,9 +208,40 @@ public static class Converter
         }
         finally
         {
-            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
-            foreach (var f in new[] { temp, temp + "-wal", temp + "-shm" })
-                try { if (File.Exists(f)) File.Delete(f); } catch (IOException) { }
+            RemoveTemp(temp);
+        }
+    }
+
+    /// <summary>
+    /// Copies a termbase to work on, with its write-ahead log when it is open elsewhere and changes are still in it.  The
+    /// copy is made writable: a copy of a read-only file is read-only too, which SQLite can't write and Windows won't
+    /// delete (#76).
+    /// </summary>
+    private static void CopyTermbase(string input, string temp)
+    {
+        File.Copy(input, temp);
+        File.SetAttributes(temp, FileAttributes.Normal);
+        if (!File.Exists(input + "-wal")) return;
+        File.Copy(input + "-wal", temp + "-wal");
+        File.SetAttributes(temp + "-wal", FileAttributes.Normal);
+    }
+
+    /// <summary>
+    /// Removes a temporary termbase and its side files.  One that can't be removed is left to Windows' clean-up of the
+    /// temporary folder; it never stops a run (#76).
+    /// </summary>
+    private static void RemoveTemp(string path)
+    {
+        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+        foreach (var f in new[] { path, path + "-wal", path + "-shm" })
+        {
+            try
+            {
+                if (!File.Exists(f)) continue;
+                File.SetAttributes(f, FileAttributes.Normal);
+                File.Delete(f);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         }
     }
 
@@ -283,9 +313,7 @@ public static class Converter
             }
             finally
             {
-                Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
-                foreach (var f in new[] { temp, temp + "-wal", temp + "-shm" })
-                    try { if (File.Exists(f)) File.Delete(f); } catch (IOException) { }
+                RemoveTemp(temp);
             }
         }
         catch (Exception ex) when (ex is TermbaseException or IOException or UnauthorizedAccessException or InvalidOperationException)
@@ -304,8 +332,7 @@ public static class Converter
         {
             if (extension == ".ttb")
             {
-                File.Copy(input, temp);
-                if (File.Exists(input + "-wal")) File.Copy(input + "-wal", temp + "-wal");
+                CopyTermbase(input, temp);
             }
             else TtbTermbase.ImportSdltb(input, temp, null, cancel);
             using var tb = TtbTermbase.Open(temp, readOnly: true);
@@ -313,9 +340,7 @@ public static class Converter
         }
         finally
         {
-            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
-            foreach (var f in new[] { temp, temp + "-wal", temp + "-shm" })
-                try { if (File.Exists(f)) File.Delete(f); } catch (IOException) { }
+            RemoveTemp(temp);
         }
     }
 
@@ -398,9 +423,7 @@ public static class Converter
         }
         finally
         {
-            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
-            foreach (var f in new[] { temp, temp + "-wal", temp + "-shm" })
-                try { if (File.Exists(f)) File.Delete(f); } catch (IOException) { }
+            RemoveTemp(temp);
         }
     }
 
@@ -553,9 +576,7 @@ public static class Converter
                 }
                 finally
                 {
-                    Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
-                    foreach (var f in new[] { pairPath, pairPath + "-wal", pairPath + "-shm" })
-                        try { if (File.Exists(f)) File.Delete(f); } catch (IOException) { }
+                    RemoveTemp(pairPath);
                 }
             }
             outputs.Add(path);
@@ -628,8 +649,7 @@ public static class Converter
                 }
                 finally
                 {
-                    Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
-                    foreach (var f in new[] { part, part + "-wal", part + "-shm" }) if (File.Exists(f)) File.Delete(f);
+                    RemoveTemp(part);
                 }
                 return termbase.EntryCount;
             }
