@@ -13,6 +13,13 @@ public static class SecretStore
     private const string Prefix = "dpapi:";
     private const int UiForbidden = 0x1;
 
+    /// <summary>
+    /// A saved key as a settings field shows it (#51): the first 3 and last 4 characters ("sk-…X9aQ"), so the person
+    /// can tell which key it is; dots only for a value under 16 characters, which would give too much of it away.
+    /// </summary>
+    public static string Mask(string? plain) =>
+        string.IsNullOrEmpty(plain) ? "" : plain.Length < 16 ? "••••••••" : plain[..3] + "…" + plain[^4..];
+
     public static bool IsProtected(string? value) => value?.StartsWith(Prefix, StringComparison.Ordinal) == true;
 
     public static string Protect(string? plain)

@@ -834,7 +834,10 @@ Vocabula aims at WCAG 2.2 level AA, read for a desktop program as WCAG2ICT does 
   (`TradosCloud`, 13.1; secrets and tokens encrypted).  A damaged file is
   replaced with
   defaults.
-- Secrets: `Core/SecretStore.cs`, Windows DPAPI for the current user through crypt32, values prefixed `dpapi:`.
+- Secrets: `Core/SecretStore.cs`, Windows DPAPI for the current user through crypt32, values prefixed `dpapi:`.  A saved
+  API key or Trados Cloud secret is shown in its empty field masked (`SecretStore.Mask`: the first 3 and last 4
+  characters, dots for a value under 16), drawn over the box (`UiKit.SecretBox`) and given to screen readers as its help
+  text; the value is never put in the box, so typing replaces it (#51).
 - The Assistant's conversation: `%LocalAppData%\Vocabula\Assistant\conversation.json`, encrypted (12.4).
 - Log: `%LocalAppData%\Vocabula\Logs\vocabula-yyyyMMdd.log`, kept 14 days.  No secrets or termbase content.
   Unhandled exceptions are logged and shown as a message.

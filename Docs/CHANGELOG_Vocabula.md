@@ -2,6 +2,8 @@
 
 ## 0.1.3 - unreleased
 
+- A saved API key in Settings › Assistant, and a saved Trados Cloud client secret, show masked in their field, such as
+  `sk-…X9aQ`, so you can tell which key is saved (#51).
 - Update from file… compares a changed file with a termbase, typically a spreadsheet exported from it and edited, and
   lists the differences entry by entry: changed, new, only in the termbase, and matching more than one entry, each
   change shown term by term and field by field.  Only the ticked changes are written, entries only in the termbase

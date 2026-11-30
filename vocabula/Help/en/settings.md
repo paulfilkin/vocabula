@@ -52,7 +52,7 @@ The Trados Cloud accounts vocabula works in.  vocabula signs in as a Trados Clou
   - **Name**: your name for the account.  Left empty, Test the connection gives it the name Trados Cloud uses.
   - **Region**: where the account is kept.
   - **Account ID**: in Trados Cloud, **Manage Account › Account Information › Trados Account ID**.
-  - **Client ID** and **Client secret**: from the application's API Access tab.
+  - **Client ID** and **Client secret**: from the application's API Access tab.  Once saved, the secret field shows only its first three and last four characters; typing a new one replaces it.
 - **Test the connection** signs in and shows the service user's name and how many termbases and projects it can see.
 - **Make default** chooses the account used when nothing says which.  **Remove account** asks first; the account's secret and sign-in token are deleted from this computer when you click OK.
 

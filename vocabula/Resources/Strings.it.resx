@@ -2620,7 +2620,7 @@ Non è possibile annullare.</value>
     <value>Nessuna chiave ancora salvata.</value>
   </data>
   <data name="Asst_KeySaved" xml:space="preserve">
-    <value>È salvata una chiave per questo servizio.</value>
+    <value>Chiave salvata.</value>
   </data>
   <data name="Asst_LanguagePair" xml:space="preserve">
     <value>{0} → {1}</value>
@@ -3833,7 +3833,7 @@ Procedere?</value>
     <value>Segreto client</value>
   </data>
   <data name="Opt_CloudSecretSaved" xml:space="preserve">
-    <value>Per questo account è salvato un segreto.</value>
+    <value>Segreto salvato.</value>
   </data>
   <data name="Opt_CloudSecretNone" xml:space="preserve">
     <value>Per questo account non è salvato alcun segreto.</value>

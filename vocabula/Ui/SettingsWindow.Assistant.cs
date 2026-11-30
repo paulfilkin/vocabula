@@ -22,6 +22,7 @@ public sealed partial class SettingsWindow
     private readonly ComboBox _endpoint = new() { IsEditable = true, Width = 420, HorizontalAlignment = HorizontalAlignment.Left };
     private readonly ComboBox _model = new() { IsEditable = true, Width = 320, HorizontalAlignment = HorizontalAlignment.Left };
     private readonly PasswordBox _apiKey = new() { Width = 320, HorizontalAlignment = HorizontalAlignment.Left };
+    private readonly TextBlock _keyMask = new();
     private readonly TextBlock _keyState = new() { FontSize = 12, Margin = new Thickness(0, 4, 0, 0), TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _modelState = new() { FontSize = 12, Margin = new Thickness(0, 4, 0, 0), TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _testResult = new() { FontSize = 12, Margin = new Thickness(0, 6, 0, 0), TextWrapping = TextWrapping.Wrap };
@@ -126,7 +127,7 @@ public sealed partial class SettingsWindow
 
         _keyRow.Children.Add(Label(Strings.Asst_ApiKey, 12));
         var keyLine = new StackPanel { Orientation = Orientation.Horizontal };
-        keyLine.Children.Add(_apiKey);
+        keyLine.Children.Add(UiKit.SecretBox(_apiKey, _keyMask));
         var remove = UiKit.Button("GhostButton", Strings.Asst_RemoveKey, (_, _) => { _apiKey.Clear(); _apiKeys[SelectedProvider] = null; ShowKeyState(); });
         remove.Margin = new Thickness(8, 0, 0, 0);
         keyLine.Children.Add(remove);
@@ -289,8 +290,14 @@ public sealed partial class SettingsWindow
     private string KeyFor(ModelProvider provider) =>
         _apiKeys.TryGetValue(provider, out var typed) ? typed ?? "" : _settings.Assistant.GetApiKey(provider);
 
-    private void ShowKeyState() =>
-        _keyState.Text = KeyFor(SelectedProvider).Length > 0 ? Strings.Asst_KeySaved : Strings.Asst_KeyNone;
+    private void ShowKeyState()
+    {
+        var key = KeyFor(SelectedProvider);
+        _keyState.Text = key.Length > 0 ? Strings.Asst_KeySaved : Strings.Asst_KeyNone;
+        // The saved key, masked, in the empty box (#51); screen readers get it as the box's help text.
+        _keyMask.Text = SecretStore.Mask(key);
+        AutomationProperties.SetHelpText(_apiKey, _keyMask.Text);
+    }
 
     /// <summary>The service's own list of models, read with the key given here.</summary>
     private async Task ListModels()

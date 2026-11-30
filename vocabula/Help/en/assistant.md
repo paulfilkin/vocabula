@@ -52,7 +52,7 @@ Settings › Assistant chooses the AI model:
 |---|---|
 | Service | Anthropic, OpenAI, or an OpenAI-compatible service: Azure OpenAI, Google Gemini, Mistral, DeepSeek, Ollama or LM Studio on this computer, or any other. |
 | Address | For an OpenAI-compatible service: choose one from the list or type it.  For Azure OpenAI, put your resource's name in place of `your-resource`. |
-| API key | Encrypted for your Windows account and never shown again.  A service on this computer needs none. |
+| API key | Encrypted for your Windows account.  Once saved, the field shows only its first three and last four characters, such as `sk-…X9aQ`, so you can tell which key it is; typing a new key replaces it.  A service on this computer needs none. |
 | Model | Type a name, or **List the service's models**.  **Test** sends one short message with these settings. |
 | Context size, thinking, starting Ollama | For Ollama on this computer: how much of the conversation the model sees at once, whether it thinks before answering, and whether vocabula starts Ollama when needed.  An Ollama vocabula started stops when vocabula closes. |
 | Longest answer, steps per request | Limits on each reply and on how often the Assistant goes back to the model in one request. |

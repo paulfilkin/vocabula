@@ -2620,7 +2620,7 @@
     <value>עדיין לא נשמר מפתח.</value>
   </data>
   <data name="Asst_KeySaved" xml:space="preserve">
-    <value>נשמר מפתח עבור שירות זה.</value>
+    <value>המפתח נשמר.</value>
   </data>
   <data name="Asst_LanguagePair" xml:space="preserve">
     <value>{0} ← {1}</value>
@@ -3833,7 +3833,7 @@
     <value>סוד לקוח</value>
   </data>
   <data name="Opt_CloudSecretSaved" xml:space="preserve">
-    <value>נשמר סוד לחשבון הזה.</value>
+    <value>הסוד נשמר.</value>
   </data>
   <data name="Opt_CloudSecretNone" xml:space="preserve">
     <value>לא נשמר סוד לחשבון הזה.</value>
