@@ -82,9 +82,6 @@
   <data name="Tb_UnsavedShort" xml:space="preserve">
     <value>未保存</value>
   </data>
-  <data name="Tb_Converting" xml:space="preserve">
-    <value>正在转换 {0}… {1:P0}</value>
-  </data>
   <data name="Tb_KeepChanges" xml:space="preserve">
     <value>自 vocabula 打开 {0} 以来，另一个程序已更改该文件，而 vocabula 中的副本有未保存的更改。
 
@@ -168,6 +165,42 @@
   </data>
   <data name="Tb_Opening" xml:space="preserve">
     <value>正在打开 {0}…</value>
+  </data>
+  <data name="Tb_StageDownloading" xml:space="preserve">
+    <value>正在下载文件（仅联机）</value>
+  </data>
+  <data name="Tb_StageReading" xml:space="preserve">
+    <value>正在读取文件</value>
+  </data>
+  <data name="Tb_StageCopying" xml:space="preserve">
+    <value>正在复制表</value>
+  </data>
+  <data name="Tb_StageIndexing" xml:space="preserve">
+    <value>正在建立索引</value>
+  </data>
+  <data name="Tb_StageTerms" xml:space="preserve">
+    <value>正在建立术语</value>
+  </data>
+  <data name="Tb_StageOpening" xml:space="preserve">
+    <value>正在打开</value>
+  </data>
+  <data name="Tb_StageMegabytes" xml:space="preserve">
+    <value>{0}：{1:N1} MB/{2:N1} MB</value>
+  </data>
+  <data name="Tb_StageCount" xml:space="preserve">
+    <value>{0}：{1:N0}/{2:N0}</value>
+  </data>
+  <data name="Tb_OpeningStage" xml:space="preserve">
+    <value>正在打开 {0}：{1}</value>
+  </data>
+  <data name="Tb_OpenStopped" xml:space="preserve">
+    <value>已停止打开 {0}。</value>
+  </data>
+  <data name="Tb_CancelOpening" xml:space="preserve">
+    <value>停止打开 {0}</value>
+  </data>
+  <data name="Tb_SameName" xml:space="preserve">
+    <value>名为 {0} 的术语库已从 {1} 打开。是否也打开这一个？</value>
   </data>
   <data name="Tb_Opened" xml:space="preserve">
     <value>{0} 已打开</value>

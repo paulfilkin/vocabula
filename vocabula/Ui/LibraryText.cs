@@ -15,6 +15,27 @@ public static class LibraryText
 
     public static string Describe(TermbaseWarning warning) => Format("TbWarn_" + warning.Kind, warning.Values, warning.Kind.ToString());
 
+    /// <summary>
+    /// A stage of opening a termbase (#30) in words, with how far it has got: megabytes for reading or downloading,
+    /// rows or entries for copying and making the terms, nothing while it isn't counted.
+    /// </summary>
+    public static string Describe(OpenProgress p)
+    {
+        var stage = p.Stage switch
+        {
+            OpenStage.Downloading => Strings.Tb_StageDownloading,
+            OpenStage.Reading => Strings.Tb_StageReading,
+            OpenStage.Copying => Strings.Tb_StageCopying,
+            OpenStage.Indexing => Strings.Tb_StageIndexing,
+            OpenStage.Terms => Strings.Tb_StageTerms,
+            _ => Strings.Tb_StageOpening,
+        };
+        if (p.Total <= 0) return stage;
+        return p.Stage is OpenStage.Downloading or OpenStage.Reading
+            ? string.Format(CultureInfo.CurrentCulture, Strings.Tb_StageMegabytes, stage, p.Done / 1048576.0, p.Total / 1048576.0)
+            : string.Format(CultureInfo.CurrentCulture, Strings.Tb_StageCount, stage, p.Done, p.Total);
+    }
+
     private static string Format(string key, IReadOnlyList<string> values, string fallback)
     {
         var text = Strings.ResourceManager.GetString(key, Strings.Culture);

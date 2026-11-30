@@ -82,9 +82,6 @@
   <data name="Tb_UnsavedShort" xml:space="preserve">
     <value>Non salvata</value>
   </data>
-  <data name="Tb_Converting" xml:space="preserve">
-    <value>Conversione di {0}… {1:P0}</value>
-  </data>
   <data name="Tb_KeepChanges" xml:space="preserve">
     <value>{0} è stato modificato da un altro programma dopo l'apertura in vocabula, e la copia di vocabula contiene modifiche non salvate.
 
@@ -168,6 +165,42 @@ Salvare comunque?</value>
   </data>
   <data name="Tb_Opening" xml:space="preserve">
     <value>Apertura di {0}…</value>
+  </data>
+  <data name="Tb_StageDownloading" xml:space="preserve">
+    <value>Download del file (solo online)</value>
+  </data>
+  <data name="Tb_StageReading" xml:space="preserve">
+    <value>Lettura del file</value>
+  </data>
+  <data name="Tb_StageCopying" xml:space="preserve">
+    <value>Copia delle tabelle</value>
+  </data>
+  <data name="Tb_StageIndexing" xml:space="preserve">
+    <value>Creazione dell'indice</value>
+  </data>
+  <data name="Tb_StageTerms" xml:space="preserve">
+    <value>Creazione dei termini</value>
+  </data>
+  <data name="Tb_StageOpening" xml:space="preserve">
+    <value>Apertura</value>
+  </data>
+  <data name="Tb_StageMegabytes" xml:space="preserve">
+    <value>{0}: {1:N1} di {2:N1} MB</value>
+  </data>
+  <data name="Tb_StageCount" xml:space="preserve">
+    <value>{0}: {1:N0} di {2:N0}</value>
+  </data>
+  <data name="Tb_OpeningStage" xml:space="preserve">
+    <value>Apertura di {0}: {1}</value>
+  </data>
+  <data name="Tb_OpenStopped" xml:space="preserve">
+    <value>L'apertura di {0} è stata interrotta.</value>
+  </data>
+  <data name="Tb_CancelOpening" xml:space="preserve">
+    <value>Interrompi l'apertura di {0}</value>
+  </data>
+  <data name="Tb_SameName" xml:space="preserve">
+    <value>Una termbase chiamata {0} è già aperta da {1}. Aprire anche questa?</value>
   </data>
   <data name="Tb_Opened" xml:space="preserve">
     <value>{0} è aperta</value>

@@ -233,6 +233,80 @@ public sealed class SdltbTests(ITestOutputHelper output) : IDisposable
         Assert.False(File.Exists(Path.Combine(_folder, "Bad.ttb")));
     }
 
+    // ---- progress and Cancel while opening (#30) ----
+
+    /// <summary>Progress reported on the thread that reports it, so a test sees every report in order.</summary>
+    private sealed class Reports<T>(Action<T>? each = null) : IProgress<T>
+    {
+        public List<T> All { get; } = [];
+
+        public void Report(T value)
+        {
+            All.Add(value);
+            each?.Invoke(value);
+        }
+    }
+
+    /// <summary>A small .sdltb made from a termbase of vocabula's own.</summary>
+    private string SmallSdltb()
+    {
+        var sdltb = NewPath("Small.sdltb");
+        using var tb = TtbTermbase.Create(NewPath("Small.ttb"), Definition());
+        var e = Entry.New();
+        e.AddLanguage("English", "EN-GB").AddTerm("printer");
+        e.AddLanguage("German", "DE-DE").AddTerm("Drucker");
+        tb.AddEntry(e, "tester");
+        tb.ExportSdltb(sdltb, cancel: Cancel);
+        return sdltb;
+    }
+
+    [Fact]
+    public void Converting_reports_its_stages_in_order()
+    {
+        var reports = new Reports<OpenProgress>();
+        TtbTermbase.ImportSdltb(SmallSdltb(), NewPath("Back.ttb"), reports, Cancel);
+        var stages = reports.All.Select(r => r.Stage).Distinct().ToList();
+        Assert.Equal([OpenStage.Copying, OpenStage.Indexing, OpenStage.Terms], stages);
+        Assert.Equal(new OpenProgress(OpenStage.Terms, 0, 1), reports.All.Last());
+    }
+
+    [Fact]
+    public void Cancel_while_converting_leaves_no_working_copy()
+    {
+        var sdltb = SmallSdltb();
+        var back = NewPath("Back.ttb");
+        using var stop = CancellationTokenSource.CreateLinkedTokenSource(Cancel);
+        var reports = new Reports<OpenProgress>(r => { if (r.Stage == OpenStage.Indexing) stop.Cancel(); });
+        Assert.ThrowsAny<OperationCanceledException>(() => TtbTermbase.ImportSdltb(sdltb, back, reports, stop.Token));
+        SqliteConnection.ClearAllPools();
+        Assert.False(File.Exists(back));
+        Assert.DoesNotContain(reports.All, r => r.Stage == OpenStage.Terms);
+    }
+
+    [Fact]
+    public void The_fingerprint_counts_the_bytes_it_reads_and_can_be_stopped()
+    {
+        var file = NewPath("Large.bin");
+        var bytes = new byte[(3 << 20) + 12345];
+        new Random(30).NextBytes(bytes);
+        File.WriteAllBytes(file, bytes);
+
+        var reports = new Reports<OpenProgress>();
+        var print = FileFingerprint.Of(file, reports, Cancel);
+        Assert.Equal(Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(bytes)), print.Sha256);
+        Assert.All(reports.All, r => Assert.Equal(OpenStage.Reading, r.Stage));
+        Assert.Equal(new OpenProgress(OpenStage.Reading, 0, bytes.Length), reports.All[0]);
+        Assert.Equal(new OpenProgress(OpenStage.Reading, bytes.Length, bytes.Length), reports.All[^1]);
+        Assert.True(reports.All.Count >= 5);
+        Assert.True(print.Matches(file, cancel: Cancel));
+        Assert.False(FileFingerprint.IsOnlineOnly(file));
+
+        using var stop = CancellationTokenSource.CreateLinkedTokenSource(Cancel);
+        var stopping = new Reports<OpenProgress>(r => { if (r.Done > 0) stop.Cancel(); });
+        Assert.ThrowsAny<OperationCanceledException>(() => FileFingerprint.Of(file, stopping, stop.Token));
+        Assert.True(stopping.All[^1].Done < bytes.Length);
+    }
+
     [Fact]
     public void Every_entry_of_real_termbases_converts_both_ways_unchanged()
     {

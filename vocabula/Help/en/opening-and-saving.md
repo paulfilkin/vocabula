@@ -20,7 +20,9 @@ Other programs can have the same file open.  When another program changes an ent
 
 ## .sdltb termbases
 
-An `.sdltb` is MultiTerm's termbase format.  vocabula opens it without MultiTerm or Trados Studio installed: it converts the file into a **working copy** of its own and works on that.  The `.sdltb` itself is not changed until you save it.  A large termbase takes a while to convert; the status bar shows the progress.
+An `.sdltb` is MultiTerm's termbase format.  vocabula opens it without MultiTerm or Trados Studio installed: it converts the file into a **working copy** of its own and works on that.  The `.sdltb` itself is not changed until you save it.  A large termbase takes a while to convert.  While it opens, it has a row of its own in the Termbases panel with the stage it has reached and a bar: reading the file (or downloading it, when it is a OneDrive file kept online only), copying its tables, building the index, building the terms, and opening.  The status bar shows the same.  The **×** on the row stops it, and nothing is left behind.
+
+If you open a file with the same name as a termbase that is already open from another folder, vocabula asks first, so the same termbase isn't opened twice by mistake.  When two open termbases share a name, each row shows its folder.
 
 - Changes go into the working copy.  The Termbases panel shows "Not saved" in the warning colour while the copy has changes the file doesn't.
 - The working copy stays when vocabula closes, so the termbase opens again with its changes.

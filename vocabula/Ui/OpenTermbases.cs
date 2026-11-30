@@ -92,6 +92,59 @@ public sealed class OpenTermbase
 }
 
 /// <summary>
+/// A termbase being opened (#30): its file, where opening has got to, and Cancel.  The Termbases panel shows it as a
+/// row with a bar once opening has taken a moment.
+/// </summary>
+public sealed class OpeningTermbase(string path)
+{
+    private readonly CancellationTokenSource _cancel = new();
+
+    /// <summary>The file chosen.</summary>
+    public string Path { get; } = path;
+
+    /// <summary>The file's name without its extension, as the row shows it until the termbase's own name is known.</summary>
+    public string Name { get; } = System.IO.Path.GetFileNameWithoutExtension(path);
+
+    /// <summary>The stage and how far it has got.</summary>
+    public OpenProgress Progress { get; private set; } = new(OpenStage.Opening, 0, 0);
+
+    /// <summary>Opening has taken long enough for its row to be shown.</summary>
+    public bool Shown { get; private set; }
+
+    /// <summary>The progress moved, or the row is to be shown; raised on the interface thread.</summary>
+    public event Action? Changed;
+
+    public CancellationToken Token => _cancel.Token;
+
+    /// <summary>Stops opening; the half-made working copy is removed.</summary>
+    public void Cancel()
+    {
+        try
+        {
+            _cancel.Cancel();
+        }
+        catch (ObjectDisposedException)
+        {
+            // Opening had already ended.
+        }
+    }
+
+    internal void Report(OpenProgress progress)
+    {
+        Progress = progress;
+        Changed?.Invoke();
+    }
+
+    internal void Show()
+    {
+        Shown = true;
+        Changed?.Invoke();
+    }
+
+    internal void Done() => _cancel.Dispose();
+}
+
+/// <summary>
 /// The termbases open in Vocabula, and the recently opened ones.  Opening reads the file on a background thread.
 /// Which termbases were open is remembered, and they are opened again at start-up.  An .sdltb is converted into a
 /// working copy, kept until it is saved as .ttb or .sdltb or closed (TDD 3).
@@ -103,6 +156,15 @@ public sealed class OpenTermbases(AppSettings settings) : IDisposable
     private readonly WorkingCopies _working = new(temporary: settings.ReadOnly);
 
     public ObservableCollection<OpenTermbase> Items { get; } = [];
+
+    /// <summary>The termbases being opened, in the order they were chosen (#30).</summary>
+    public ObservableCollection<OpeningTermbase> Opening { get; } = [];
+
+    /// <summary>How long opening takes before its row is shown, so quick opens don't flicker.</summary>
+    private static readonly TimeSpan ShowOpeningAfter = TimeSpan.FromMilliseconds(300);
+
+    // The openings under way, by file, so a second Open of the same file waits for the first.
+    private readonly Dictionary<string, Task<OpenTermbase>> _openings = new(StringComparer.OrdinalIgnoreCase);
 
     public IReadOnlyList<string> Recent => settings.RecentTermbases;
 
@@ -126,11 +188,13 @@ public sealed class OpenTermbases(AppSettings settings) : IDisposable
     public static bool IsSdltb(string path) => path.EndsWith(".sdltb", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
-    /// Opens a termbase, or returns it if it is already open.  Throws <see cref="TermbaseException"/>.  For an .sdltb,
-    /// <paramref name="progress"/> follows the conversion; when its working copy has unsaved changes and the file has
-    /// changed since, <paramref name="keepChanges"/> decides which to keep (the working copy when not given).
+    /// Opens a termbase, or returns it if it is already open (or waits for the opening under way).  Throws
+    /// <see cref="TermbaseException"/>, or <see cref="OperationCanceledException"/> when its row's Cancel was chosen.
+    /// While it opens it is in <see cref="Opening"/>, and <paramref name="progress"/> follows each stage (#30); when an
+    /// .sdltb's working copy has unsaved changes and the file has changed since, <paramref name="keepChanges"/> decides
+    /// which to keep (the working copy when not given).
     /// </summary>
-    public async Task<OpenTermbase> OpenAsync(string path, IProgress<double>? progress = null, Func<bool>? keepChanges = null)
+    public async Task<OpenTermbase> OpenAsync(string path, IProgress<OpenProgress>? progress = null, Func<bool>? keepChanges = null)
     {
         // A cloud termbase open last time: its working copy, as it was.
         if (CloudCopies.ParseAddress(path) is { } address)
@@ -138,18 +202,68 @@ public sealed class OpenTermbases(AppSettings settings) : IDisposable
         var full = System.IO.Path.GetFullPath(path);
         var existing = Items.FirstOrDefault(t => string.Equals(t.Path, full, StringComparison.OrdinalIgnoreCase));
         if (existing is not null) return existing;
+        if (_openings.TryGetValue(full, out var under)) return await under;
 
-        var open = IsSdltb(full) ? await OpenSdltbAsync(full, progress, keepChanges) : await OpenTtbAsync(full);
-        Log.Info($"Opened termbase {System.IO.Path.GetFileName(full)}: {open.Summary.EntryCount} entries, {open.Summary.Languages.Count} languages.");
-        Add(open);
-        AddRecent(full);
-        Remember();
-        return open;
+        var task = OpenNewAsync(new OpeningTermbase(full), progress, keepChanges);
+        _openings[full] = task;
+        try
+        {
+            return await task;
+        }
+        finally
+        {
+            _openings.Remove(full);
+        }
     }
 
-    private static async Task<OpenTermbase> OpenTtbAsync(string full)
+    private async Task<OpenTermbase> OpenNewAsync(OpeningTermbase opening, IProgress<OpenProgress>? progress, Func<bool>? keepChanges)
     {
+        var full = opening.Path;
+        Opening.Add(opening);
+        // Each stage goes to the row and to the caller; made here, so reports arrive on the interface thread.
+        var report = new Progress<OpenProgress>(p =>
+        {
+            opening.Report(p);
+            progress?.Report(p);
+        });
+        _ = ShowLaterAsync(opening);
+        try
+        {
+            var open = IsSdltb(full) ? await OpenSdltbAsync(full, report, keepChanges, opening.Token) : await OpenTtbAsync(full, report, opening.Token);
+            Log.Info($"Opened termbase {System.IO.Path.GetFileName(full)}: {open.Summary.EntryCount} entries, {open.Summary.Languages.Count} languages.");
+            Add(open);
+            AddRecent(full);
+            Remember();
+            return open;
+        }
+        catch (OperationCanceledException)
+        {
+            Log.Info($"Opening {System.IO.Path.GetFileName(full)} was stopped.");
+            throw;
+        }
+        finally
+        {
+            Opening.Remove(opening);
+            opening.Done();
+        }
+    }
+
+    private async Task ShowLaterAsync(OpeningTermbase opening)
+    {
+        await Task.Delay(ShowOpeningAfter);
+        if (Opening.Contains(opening)) opening.Show();
+    }
+
+    private static async Task<OpenTermbase> OpenTtbAsync(string full, IProgress<OpenProgress> progress, CancellationToken cancel)
+    {
+        progress.Report(new OpenProgress(OpenStage.Opening, 0, 0));
+        cancel.ThrowIfCancellationRequested();
         var (tb, summary) = await Task.Run(() => OpenAndSummarise(full));
+        if (cancel.IsCancellationRequested)
+        {
+            tb.Dispose();
+            cancel.ThrowIfCancellationRequested();
+        }
         return new OpenTermbase(tb, summary);
     }
 
@@ -167,18 +281,19 @@ public sealed class OpenTermbases(AppSettings settings) : IDisposable
         }
     }
 
-    private async Task<OpenTermbase> OpenSdltbAsync(string full, IProgress<double>? progress, Func<bool>? keepChanges)
+    private async Task<OpenTermbase> OpenSdltbAsync(string full, IProgress<OpenProgress> progress, Func<bool>? keepChanges, CancellationToken cancel)
     {
         if (!File.Exists(full)) throw new TermbaseException(TermbaseError.NotFound, System.IO.Path.GetFileName(full));
         var found = _working.Find(full);
         if (found is { } copy)
         {
             // The working copy is used again when the file hasn't changed, or when it holds changes the person keeps.
-            var same = await Task.Run(() => copy.Source.Fingerprint?.Matches(full) == true);
+            var same = await Task.Run(() => copy.Source.Fingerprint?.Matches(full, progress, cancel) == true, cancel);
             if (same || (copy.Source.Changed && (keepChanges?.Invoke() ?? true)))
             {
                 try
                 {
+                    progress.Report(new OpenProgress(OpenStage.Opening, 0, 0));
                     var (tb, summary) = await Task.Run(() => OpenAndSummarise(copy.Ttb));
                     return new OpenTermbase(tb, summary, copy.Folder, copy.Source);
                 }
@@ -195,14 +310,15 @@ public sealed class OpenTermbases(AppSettings settings) : IDisposable
         {
             var (fingerprint, report) = await Task.Run(() =>
             {
-                var before = FileFingerprint.Of(full);
-                var r = TtbTermbase.ImportSdltb(full, ttbPath, progress);
+                var before = FileFingerprint.Of(full, progress, cancel);
+                var r = TtbTermbase.ImportSdltb(full, ttbPath, progress, cancel);
                 return (before, r);
-            });
+            }, cancel);
             if (report.UnreadableEntries > 0)
                 Log.Warn($"{System.IO.Path.GetFileName(full)}: {report.UnreadableEntries} of {report.Entries} entries could not be read; they are kept as they are, without terms.");
             var source = new SdltbSource { OriginalPath = full, Fingerprint = fingerprint };
             _working.Save(folder, source);
+            progress.Report(new OpenProgress(OpenStage.Opening, 0, 0));
             var (tb, summary) = await Task.Run(() => OpenAndSummarise(ttbPath));
             return new OpenTermbase(tb, summary, folder, source);
         }

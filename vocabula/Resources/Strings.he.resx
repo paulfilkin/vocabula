@@ -82,9 +82,6 @@
   <data name="Tb_UnsavedShort" xml:space="preserve">
     <value>לא נשמר</value>
   </data>
-  <data name="Tb_Converting" xml:space="preserve">
-    <value>המרת {0}… {1:P0}</value>
-  </data>
   <data name="Tb_KeepChanges" xml:space="preserve">
     <value>{0} שונה על ידי תוכנה אחרת מאז ש-vocabula פתחה אותו, ובעותק של vocabula יש שינויים שלא נשמרו.
 
@@ -168,6 +165,42 @@
   </data>
   <data name="Tb_Opening" xml:space="preserve">
     <value>פתיחת {0}…</value>
+  </data>
+  <data name="Tb_StageDownloading" xml:space="preserve">
+    <value>מוריד את הקובץ (מקוון בלבד)</value>
+  </data>
+  <data name="Tb_StageReading" xml:space="preserve">
+    <value>קורא את הקובץ</value>
+  </data>
+  <data name="Tb_StageCopying" xml:space="preserve">
+    <value>מעתיק את הטבלאות</value>
+  </data>
+  <data name="Tb_StageIndexing" xml:space="preserve">
+    <value>בונה את האינדקס</value>
+  </data>
+  <data name="Tb_StageTerms" xml:space="preserve">
+    <value>בונה את המונחים</value>
+  </data>
+  <data name="Tb_StageOpening" xml:space="preserve">
+    <value>פותח</value>
+  </data>
+  <data name="Tb_StageMegabytes" xml:space="preserve">
+    <value>{0}: {1:N1} מתוך {2:N1} MB</value>
+  </data>
+  <data name="Tb_StageCount" xml:space="preserve">
+    <value>{0}: {1:N0} מתוך {2:N0}</value>
+  </data>
+  <data name="Tb_OpeningStage" xml:space="preserve">
+    <value>פתיחת {0}: {1}</value>
+  </data>
+  <data name="Tb_OpenStopped" xml:space="preserve">
+    <value>פתיחת {0} נעצרה.</value>
+  </data>
+  <data name="Tb_CancelOpening" xml:space="preserve">
+    <value>עצירת הפתיחה של {0}</value>
+  </data>
+  <data name="Tb_SameName" xml:space="preserve">
+    <value>מאגר מונחים בשם {0} כבר פתוח מתוך {1}. לפתוח גם את זה?</value>
   </data>
   <data name="Tb_Opened" xml:space="preserve">
     <value>{0} נפתח</value>

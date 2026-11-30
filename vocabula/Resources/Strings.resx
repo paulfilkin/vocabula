@@ -86,9 +86,6 @@
   <data name="Tb_UnsavedShort" xml:space="preserve">
     <value>Not saved</value>
   </data>
-  <data name="Tb_Converting" xml:space="preserve">
-    <value>Converting {0}… {1:P0}</value>
-  </data>
   <data name="Tb_KeepChanges" xml:space="preserve">
     <value>{0} has been changed by another program since vocabula opened it, and vocabula's copy of it has changes that are not saved.
 
@@ -172,6 +169,42 @@ Save anyway?</value>
   </data>
   <data name="Tb_Opening" xml:space="preserve">
     <value>Opening {0}…</value>
+  </data>
+  <data name="Tb_StageDownloading" xml:space="preserve">
+    <value>Downloading the file (online only)</value>
+  </data>
+  <data name="Tb_StageReading" xml:space="preserve">
+    <value>Reading the file</value>
+  </data>
+  <data name="Tb_StageCopying" xml:space="preserve">
+    <value>Copying the tables</value>
+  </data>
+  <data name="Tb_StageIndexing" xml:space="preserve">
+    <value>Building the index</value>
+  </data>
+  <data name="Tb_StageTerms" xml:space="preserve">
+    <value>Building the terms</value>
+  </data>
+  <data name="Tb_StageOpening" xml:space="preserve">
+    <value>Opening</value>
+  </data>
+  <data name="Tb_StageMegabytes" xml:space="preserve">
+    <value>{0}: {1:N1} of {2:N1} MB</value>
+  </data>
+  <data name="Tb_StageCount" xml:space="preserve">
+    <value>{0}: {1:N0} of {2:N0}</value>
+  </data>
+  <data name="Tb_OpeningStage" xml:space="preserve">
+    <value>Opening {0}: {1}</value>
+  </data>
+  <data name="Tb_OpenStopped" xml:space="preserve">
+    <value>Opening {0} was stopped.</value>
+  </data>
+  <data name="Tb_CancelOpening" xml:space="preserve">
+    <value>Stop opening {0}</value>
+  </data>
+  <data name="Tb_SameName" xml:space="preserve">
+    <value>A termbase called {0} is already open from {1}. Open this one as well?</value>
   </data>
   <data name="Tb_Opened" xml:space="preserve">
     <value>{0} is open</value>

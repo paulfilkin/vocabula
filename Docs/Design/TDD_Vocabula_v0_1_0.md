@@ -47,6 +47,16 @@ into a working copy and written only on an explicit Save as .sdltb.
   changed too; at start-up the copy is kept without asking); otherwise it converts again.  Closing the termbase
   removes its copy, after asking if it has unsaved changes.  Copies stay when Vocabula exits, so `.sdltb` termbases
   reopen with their changes.  Screenshot mode puts copies in a temporary folder and removes it.
+- **Opening's progress** (#30): `OpenTermbases.OpenAsync` reports `OpenProgress` (a stage, done and total) and can be
+  stopped.  The stages: the file read for its fingerprint (`FileFingerprint.Of` and `Matches` read 1 MB at a time,
+  reporting bytes and stopping between chunks), called Downloading when `FileFingerprint.IsOnlineOnly` finds a
+  cloud-files placeholder (Windows' recall-on-open, recall-on-data-access or offline attributes, as OneDrive's
+  "online only" files have: the first read is the download); Copying the tables (Jet's rows, once it has counted
+  them); Building the index; Building the terms (entries); and Opening (the termbase opened and summarised, no count).
+  Cancel stops between stages and inside the counted ones (the Jet helper is killed), and the half-made working copy
+  is removed.  While a termbase opens it is in `OpenTermbases.Opening` (`OpeningTermbase`); a second Open of the same
+  file waits for the first.  The library words nothing: `LibraryText.Describe(OpenProgress)` does (megabytes for
+  reading, counts for copying and terms).
 - **Save as .ttb** (the first button; beside the `.sdltb` by default): the copy is checkpointed and copied there,
   and that `.ttb` takes the `.sdltb`'s place in the list.
 - **Save as .sdltb** (over the original by default): asks first if another program has changed the file since it
@@ -78,8 +88,12 @@ into a working copy and written only on an explicit Save as .sdltb.
   "All open termbases" first
   when more than one is open.  Enter or a double-click on a row goes on to its terms.  Below, the Recent list
   (double-click or Enter opens; right-click removes).  While an entry is being edited the list is locked.  Opening
-  reads the file on a background thread; an error shows its reason; an `.sdltb`'s conversion shows its progress in
-  the status bar (3).  Closing an `.sdltb` with unsaved changes asks first.  Open termbases are remembered and opened
+  reads the file on a background thread; an error shows its reason.  A termbase that takes more than 300 ms to open
+  gets a row under the open ones while it opens (#30): its name, the stage and how far it has got (3), a bar (moving
+  without a percentage while the stage isn't counted) and a button that stops it; the status bar follows the stages
+  too, and says when opening was stopped.  Opening a file whose name matches a termbase already open or being opened
+  from another folder asks first, naming that folder (not at start-up); two open termbases with the same name show
+  their folders in their rows.  Closing an `.sdltb` with unsaved changes asks first.  Open termbases are remembered and opened
   again at start-up (quietly: a missing file only shows in the status bar); the last ten are kept as recent.
 - **Counts after writes** (#27): an open termbase's summary (`OpenTermbase.Summarise`: name, entry count, term count
   per language, fields) is read when it opens and when its definition changes, and again after its entries are

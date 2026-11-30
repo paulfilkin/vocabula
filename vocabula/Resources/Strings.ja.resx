@@ -82,9 +82,6 @@
   <data name="Tb_UnsavedShort" xml:space="preserve">
     <value>未保存</value>
   </data>
-  <data name="Tb_Converting" xml:space="preserve">
-    <value>{0} を変換しています… {1:P0}</value>
-  </data>
   <data name="Tb_KeepChanges" xml:space="preserve">
     <value>{0} は vocabula で開いた後に別のプログラムによって変更されました。また、vocabula のコピーには保存されていない変更があります。
 
@@ -168,6 +165,42 @@
   </data>
   <data name="Tb_Opening" xml:space="preserve">
     <value>{0} を開いています…</value>
+  </data>
+  <data name="Tb_StageDownloading" xml:space="preserve">
+    <value>ファイルをダウンロードしています (オンラインのみ)</value>
+  </data>
+  <data name="Tb_StageReading" xml:space="preserve">
+    <value>ファイルを読み込んでいます</value>
+  </data>
+  <data name="Tb_StageCopying" xml:space="preserve">
+    <value>テーブルをコピーしています</value>
+  </data>
+  <data name="Tb_StageIndexing" xml:space="preserve">
+    <value>インデックスを作成しています</value>
+  </data>
+  <data name="Tb_StageTerms" xml:space="preserve">
+    <value>用語を作成しています</value>
+  </data>
+  <data name="Tb_StageOpening" xml:space="preserve">
+    <value>開いています</value>
+  </data>
+  <data name="Tb_StageMegabytes" xml:space="preserve">
+    <value>{0}: {2:N1} MB 中 {1:N1} MB</value>
+  </data>
+  <data name="Tb_StageCount" xml:space="preserve">
+    <value>{0}: {2:N0} 中 {1:N0}</value>
+  </data>
+  <data name="Tb_OpeningStage" xml:space="preserve">
+    <value>{0} を開いています: {1}</value>
+  </data>
+  <data name="Tb_OpenStopped" xml:space="preserve">
+    <value>{0} を開く処理を停止しました。</value>
+  </data>
+  <data name="Tb_CancelOpening" xml:space="preserve">
+    <value>{0} を開く処理を停止</value>
+  </data>
+  <data name="Tb_SameName" xml:space="preserve">
+    <value>{0} という名前の用語ベースが {1} から既に開かれています。これも開きますか?</value>
   </data>
   <data name="Tb_Opened" xml:space="preserve">
     <value>{0} を開きました</value>

@@ -82,9 +82,6 @@
   <data name="Tb_UnsavedShort" xml:space="preserve">
     <value>Не сохранена</value>
   </data>
-  <data name="Tb_Converting" xml:space="preserve">
-    <value>Преобразование {0}… {1:P0}</value>
-  </data>
   <data name="Tb_KeepChanges" xml:space="preserve">
     <value>Файл {0} был изменён другой программой после открытия в vocabula, а в копии vocabula есть несохранённые изменения.
 
@@ -168,6 +165,42 @@
   </data>
   <data name="Tb_Opening" xml:space="preserve">
     <value>Открытие {0}…</value>
+  </data>
+  <data name="Tb_StageDownloading" xml:space="preserve">
+    <value>Загрузка файла (только в сети)</value>
+  </data>
+  <data name="Tb_StageReading" xml:space="preserve">
+    <value>Чтение файла</value>
+  </data>
+  <data name="Tb_StageCopying" xml:space="preserve">
+    <value>Копирование таблиц</value>
+  </data>
+  <data name="Tb_StageIndexing" xml:space="preserve">
+    <value>Построение индекса</value>
+  </data>
+  <data name="Tb_StageTerms" xml:space="preserve">
+    <value>Построение терминов</value>
+  </data>
+  <data name="Tb_StageOpening" xml:space="preserve">
+    <value>Открытие</value>
+  </data>
+  <data name="Tb_StageMegabytes" xml:space="preserve">
+    <value>{0}: {1:N1} из {2:N1} МБ</value>
+  </data>
+  <data name="Tb_StageCount" xml:space="preserve">
+    <value>{0}: {1:N0} из {2:N0}</value>
+  </data>
+  <data name="Tb_OpeningStage" xml:space="preserve">
+    <value>Открытие {0}: {1}</value>
+  </data>
+  <data name="Tb_OpenStopped" xml:space="preserve">
+    <value>Открытие {0} остановлено.</value>
+  </data>
+  <data name="Tb_CancelOpening" xml:space="preserve">
+    <value>Остановить открытие {0}</value>
+  </data>
+  <data name="Tb_SameName" xml:space="preserve">
+    <value>Терминологическая база с именем {0} уже открыта из {1}. Открыть и эту?</value>
   </data>
   <data name="Tb_Opened" xml:space="preserve">
     <value>Открыто: {0}</value>
