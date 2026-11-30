@@ -6964,4 +6964,37 @@
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>تغيير «{0}» في مدخل واحد…</value>
   </data>
+  <data name="Cnv_FormatSettings" xml:space="preserve">
+    <value>إعدادات التنسيق</value>
+  </data>
+  <data name="Cnv_Pictures" xml:space="preserve">
+    <value>الصور في مجلد بجانب كل ملف</value>
+  </data>
+  <data name="Cnv_PicturesHint" xml:space="preserve">
+    <value>اسم المجلد media_ متبوعًا باسم الملف، ويحمل كل حقل صورة اسم ملفه. عند تحويل الملف مرة أخرى تعود الصور معه.</value>
+  </data>
+  <data name="Cnv_SheetTags" xml:space="preserve">
+    <value>وسوم Glossary Converter في عناوين الأعمدة</value>
+  </data>
+  <data name="Cnv_SheetSeparator" xml:space="preserve">
+    <value>بين المرادفات وبين قيم الحقل</value>
+  </data>
+  <data name="Cnv_FormatBare" xml:space="preserve">
+    <value>لا يحمل هذا التنسيق إلا المصطلحات: تُترك الحقول والصور، ويذكر السجل ما تُرك.</value>
+  </data>
+  <data name="Cnv_FormatTermbase" xml:space="preserve">
+    <value>تحتفظ قاعدة المصطلحات بصورها داخل الملف.</value>
+  </data>
+  <data name="Cnv_LogPictures" xml:space="preserve">
+    <value>{0}: {1} من الصور في المجلد {2}.</value>
+  </data>
+  <data name="Cnv_LogPicturesLeftOut" xml:space="preserve">
+    <value>{0}: تُركت {1} من الصور، إذ لا يحمل {2} صورًا.</value>
+  </data>
+  <data name="Cnv_LogPicturesNotWanted" xml:space="preserve">
+    <value>{0}: لم تُكتب {1} من الصور كما اخترت؛ تحتفظ حقول الصور بأسماء ملفاتها.</value>
+  </data>
+  <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
+    <value>{0}: لا مكان في {1} للحقول {2}؛ لذا تُركت.</value>
+  </data>
 </root>

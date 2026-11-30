@@ -6964,4 +6964,37 @@ Fortfahren?</value>
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>„{0}“ in 1 Eintrag ändern…</value>
   </data>
+  <data name="Cnv_FormatSettings" xml:space="preserve">
+    <value>Formateinstellungen</value>
+  </data>
+  <data name="Cnv_Pictures" xml:space="preserve">
+    <value>Bilder in einem Ordner neben jeder Datei</value>
+  </data>
+  <data name="Cnv_PicturesHint" xml:space="preserve">
+    <value>Der Ordner heißt media_ und der Name der Datei; jedes Bildfeld enthält den Namen seiner Datei. Beim Zurückkonvertieren kommen die Bilder mit.</value>
+  </data>
+  <data name="Cnv_SheetTags" xml:space="preserve">
+    <value>Glossary-Converter-Tags in den Spaltenüberschriften</value>
+  </data>
+  <data name="Cnv_SheetSeparator" xml:space="preserve">
+    <value>Zwischen Synonymen und zwischen den Werten eines Felds</value>
+  </data>
+  <data name="Cnv_FormatBare" xml:space="preserve">
+    <value>Dieses Format enthält nur Termini: Felder und Bilder werden weggelassen, und das Protokoll nennt sie.</value>
+  </data>
+  <data name="Cnv_FormatTermbase" xml:space="preserve">
+    <value>Eine Terminologiedatenbank speichert ihre Bilder in der Datei.</value>
+  </data>
+  <data name="Cnv_LogPictures" xml:space="preserve">
+    <value>{0}: {1} Bilder im Ordner {2}.</value>
+  </data>
+  <data name="Cnv_LogPicturesLeftOut" xml:space="preserve">
+    <value>{0}: {1} Bilder weggelassen, da {2} keine enthält.</value>
+  </data>
+  <data name="Cnv_LogPicturesNotWanted" xml:space="preserve">
+    <value>{0}: {1} Bilder wie gewählt nicht geschrieben; die Bildfelder behalten die Namen ihrer Dateien.</value>
+  </data>
+  <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
+    <value>{0}: {1} hat keinen Platz für die Felder {2}; sie werden weggelassen.</value>
+  </data>
 </root>

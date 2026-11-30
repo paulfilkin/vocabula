@@ -69,6 +69,31 @@ public sealed record ConvertOptions
 
     /// <summary>The entries kept (#57); null keeps them all.</summary>
     public ContentFilter? Filter { get; init; }
+
+    /// <summary>How spreadsheets (Excel, CSV, text) are written (#81).</summary>
+    public SheetOptions Sheet { get; init; } = new();
+
+    /// <summary>
+    /// Pictures in a folder beside a spreadsheet or TBX output, named in its cells or notes (#81).  MultiTerm XML always
+    /// has its folder, and a termbase holds its pictures itself.
+    /// </summary>
+    public bool Pictures { get; init; } = true;
+}
+
+/// <summary>
+/// How a conversion writes spreadsheets (#81): the entry's history in four columns, a row for each synonym, the field
+/// columns grouped (Excel), Glossary Converter's tags in the headings, and what goes between synonyms and repeated values.
+/// </summary>
+public sealed record SheetOptions(bool History = false, bool RowPerSynonym = false, bool GroupFields = false, bool Tags = true, string Separator = "|")
+{
+    internal SheetWriteOptions ToWrite() => new()
+    {
+        History = History,
+        RowPerSynonym = RowPerSynonym,
+        GroupFields = GroupFields,
+        Tags = Tags,
+        Separator = Separator.Length > 0 ? Separator : Spreadsheet.DefaultSeparator,
+    };
 }
 
 /// <summary>How merged files' entries come together (#57).</summary>
@@ -105,9 +130,13 @@ public sealed record MergeOptions
 /// out (no term, or not in both languages of a bilingual output), those that failed (refused by the termbase), and those
 /// written; or the error that stopped it.
 /// </summary>
-/// <remarks><c>Filtered</c> counts the entries the content filter left out, <c>Combined</c> those merged into others (#57).</remarks>
+/// <remarks>
+/// <c>Filtered</c> counts the entries the content filter left out, <c>Combined</c> those merged into others (#57).
+/// <c>Pictures</c> the pictures written beside an output, <c>PicturesLeftOut</c> those the format couldn't hold (or that
+/// weren't wanted), and <c>FieldsLeftOut</c> the fields the format has no place for (#81).
+/// </remarks>
 public sealed record ConvertedFile(string Input, IReadOnlyList<string> Outputs, IReadOnlyList<string> Skipped, int Read, int LeftOut, int Failed, int Written,
-    Exception? Error = null, int Filtered = 0, int Combined = 0);
+    Exception? Error = null, int Filtered = 0, int Combined = 0, int Pictures = 0, int PicturesLeftOut = 0, IReadOnlyList<string>? FieldsLeftOut = null);
 
 /// <summary>
 /// Converts glossary and termbase files between the formats vocabula reads and writes (#19, TDD 9.19): each input is
@@ -180,7 +209,11 @@ public static class Converter
                     filtered = kept.Count - passing.Count;
                     kept = passing;
                 }
-                source = TtbTermbase.Create(temp, DefinitionOf(kept, Path.GetFileNameWithoutExtension(input)));
+                // Pictures in the folder beside the file go into the fields that name them (#81).
+                var folder = Pictures.Folder(input);
+                var pictureFields = Pictures.FieldsWithFiles(kept, folder);
+                Pictures.Attach(kept, folder, pictureFields);
+                source = TtbTermbase.Create(temp, DefinitionOf(kept, Path.GetFileNameWithoutExtension(input), pictureFields));
                 failed = Add(source, kept, options.User, cancel);
             }
             using (source)
@@ -197,9 +230,10 @@ public static class Converter
                     }
                 }
                 progress?.Report(0.5);
-                var (outputs, skipped, written, missing) = Write(source, input, options, work, cancel);
+                var w = Write(source, input, options, work, cancel);
                 progress?.Report(1);
-                return new ConvertedFile(input, outputs, skipped, read, leftOut + missing, failed, written, null, filtered);
+                return new ConvertedFile(input, w.Outputs, w.Skipped, read, leftOut + w.Missing, failed, w.Written, null, filtered,
+                    Pictures: w.Pictures, PicturesLeftOut: w.PicturesLeftOut, FieldsLeftOut: w.FieldsLeftOut);
             }
         }
         catch (Exception ex) when (ex is TermbaseException or IOException or UnauthorizedAccessException or InvalidOperationException)
@@ -262,13 +296,15 @@ public static class Converter
         Directory.CreateDirectory(work);
         var files = new List<ConvertedFile>();
         var all = new List<Entry>();
+        // The inputs' pictures, kept apart until the combined entries go into the merged termbase (#81).
+        var pictures = new Pictures.Store();
         for (var i = 0; i < inputs.Count; i++)
         {
             cancel.ThrowIfCancellationRequested();
             var input = inputs[i];
             try
             {
-                var entries = LoadEntries(input, work, cancel);
+                var entries = LoadEntries(input, work, pictures, cancel);
                 var kept = entries.Where(HasTerm).ToList();
                 var left = entries.Count - kept.Count;
                 var filtered = 0;
@@ -291,7 +327,7 @@ public static class Converter
         var first = inputs.Count > 0 ? inputs[0] : "merged";
         var name = Path.GetFileNameWithoutExtension(first) + "_merged";
         int read = files.Sum(f => f.Read), leftOut = files.Sum(f => f.LeftOut), filteredAll = files.Sum(f => f.Filtered);
-        var combinedEntries = Combine(all, merge, DefinitionOf(all, name), out var combined);
+        var combinedEntries = Combine(all, merge, DefinitionOf(all, name, pictures.Fields), out var combined);
         try
         {
             if (merge.Master is { Length: > 0 } master)
@@ -303,13 +339,15 @@ public static class Converter
             var temp = Path.Combine(work, Guid.NewGuid().ToString("N") + ".ttb");
             try
             {
-                using var source = TtbTermbase.Create(temp, DefinitionOf(combinedEntries, name));
+                using var source = TtbTermbase.Create(temp, DefinitionOf(combinedEntries, name, pictures.Fields));
+                pictures.Attach(combinedEntries);
                 var failed = Add(source, combinedEntries, options.User, cancel);
                 // Named after the first file, with _merged, where the first file is.
                 var named = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(first)) ?? "", name + ".merged");
-                var (outputs, skipped, written, missing) = Write(source, named, options, work, cancel);
+                var w = Write(source, named, options, work, cancel);
                 progress?.Report(1);
-                return (new ConvertedFile(named, outputs, skipped, read, leftOut + missing, failed, written, null, filteredAll, combined), files);
+                return (new ConvertedFile(named, w.Outputs, w.Skipped, read, leftOut + w.Missing, failed, w.Written, null, filteredAll, combined,
+                    w.Pictures, w.PicturesLeftOut, w.FieldsLeftOut), files);
             }
             finally
             {
@@ -322,11 +360,19 @@ public static class Converter
         }
     }
 
-    /// <summary>A file's entries, a termbase's read from a copy (or, for .sdltb, through the Jet helper).</summary>
-    private static List<Entry> LoadEntries(string input, string work, CancellationToken cancel)
+    /// <summary>
+    /// A file's entries, a termbase's read from a copy (or, for .sdltb, through the Jet helper), their pictures kept in
+    /// <paramref name="pictures"/>: a termbase's stored ones, or a file's from the folder beside it (#81).
+    /// </summary>
+    private static List<Entry> LoadEntries(string input, string work, Pictures.Store pictures, CancellationToken cancel)
     {
         var extension = Path.GetExtension(input).ToLowerInvariant();
-        if (extension is not (".ttb" or ".sdltb")) return ReadEntries(input, cancel);
+        if (extension is not (".ttb" or ".sdltb"))
+        {
+            var read = ReadEntries(input, cancel);
+            pictures.KeepFrom(Pictures.Folder(input), read);
+            return read;
+        }
         var temp = Path.Combine(work, Guid.NewGuid().ToString("N") + ".ttb");
         try
         {
@@ -336,7 +382,9 @@ public static class Converter
             }
             else TtbTermbase.ImportSdltb(input, temp, null, cancel);
             using var tb = TtbTermbase.Open(temp, readOnly: true);
-            return tb.EntryIds().Select(id => tb.GetEntry(id)).OfType<Entry>().ToList();
+            var entries = tb.EntryIds().Select(id => tb.GetEntry(id)).OfType<Entry>().ToList();
+            pictures.KeepFrom(tb, entries);
+            return entries;
         }
         finally
         {
@@ -444,10 +492,13 @@ public static class Converter
 
     /// <summary>
     /// A definition for entries read from a file: their languages in the order met, and each field at the levels it
-    /// was met at (sub-fields under their field), all text that may occur more than once.
+    /// was met at (sub-fields under their field), all text that may occur more than once, except the fields named in
+    /// <paramref name="pictures"/>, which hold pictures (#81).
     /// </summary>
-    public static TermbaseDefinition DefinitionOf(IReadOnlyList<Entry> entries, string name)
+    public static TermbaseDefinition DefinitionOf(IReadOnlyList<Entry> entries, string name, IReadOnlySet<string>? pictures = null)
     {
+        FieldDefinition Make(string type) =>
+            new() { Name = type, Type = pictures?.Contains(type) == true ? FieldType.Multimedia : FieldType.Text };
         var definition = new TermbaseDefinition { Name = name };
         var entryFields = new List<(string, List<string>)>();
         var languageFields = new List<(string, List<string>)>();
@@ -460,9 +511,9 @@ public static class Converter
                 if (at < 0) { level.Add((field.Type, [])); at = level.Count - 1; }
                 foreach (var sub in field.SubFields.Select(s => s.Type))
                     if (!level[at].Subs.Contains(sub)) level[at].Subs.Add(sub);
-                if (definition.Field(field.Type) is null) definition.Fields.Add(new FieldDefinition { Name = field.Type });
+                if (definition.Field(field.Type) is null) definition.Fields.Add(Make(field.Type));
                 foreach (var sub in field.SubFields)
-                    if (definition.Field(sub.Type) is null) definition.Fields.Add(new FieldDefinition { Name = sub.Type });
+                    if (definition.Field(sub.Type) is null) definition.Fields.Add(Make(sub.Type));
             }
         }
         foreach (var entry in entries)
@@ -514,13 +565,27 @@ public static class Converter
     }
 
     /// <summary>The outputs for a termbase: one file, or for bilingual output one per pair of languages.</summary>
-    private static (List<string> Outputs, List<string> Skipped, int Written, int Missing) Write(TtbTermbase source, string input, ConvertOptions options, string work, CancellationToken cancel)
+    private static (List<string> Outputs, List<string> Skipped, int Written, int Missing, int Pictures, int PicturesLeftOut, IReadOnlyList<string>? FieldsLeftOut)
+        Write(TtbTermbase source, string input, ConvertOptions options, string work, CancellationToken cancel)
     {
         var outputs = new List<string>();
         var skipped = new List<string>();
         var written = 0;
         var missing = 0;
         var definition = source.Definition;
+        // Pictures (#81): named for the files beside a glossary output; a termbase output stores them itself.
+        var termbaseOut = options.Format is ConvertFormat.Ttb or ConvertFormat.Sdltb;
+        var namesPictures = options.Format is ConvertFormat.Excel or ConvertFormat.Csv or ConvertFormat.Txt or ConvertFormat.Tbx3Basic
+            or ConvertFormat.Tbx3Min or ConvertFormat.Tbx2Basic or ConvertFormat.Tbx2 or ConvertFormat.Tbx2002;
+        var pictureCount = termbaseOut ? 0 : global::Vocabula.Terminology.Exchange.Pictures.Name(source, cancel);
+        var picturesWritten = 0;
+        void PicturesBeside(TtbTermbase from, string path)
+        {
+            if (pictureCount == 0) return;
+            if (options.Format == ConvertFormat.MultiTermXml) picturesWritten = pictureCount;
+            else if (namesPictures && options.Pictures)
+                picturesWritten = global::Vocabula.Terminology.Exchange.Pictures.Write(from, global::Vocabula.Terminology.Exchange.Pictures.Folder(path), cancel);
+        }
         var bilingual = options.Bilingual || options.Format == ConvertFormat.Utx;
         var pairs = new List<(IndexDefinition? Source, IndexDefinition? Target)>();
         if (bilingual)
@@ -547,6 +612,7 @@ public static class Converter
             if (from is null)
             {
                 written += WriteOne(source, path, options, cancel);
+                PicturesBeside(source, path);
             }
             else
             {
@@ -569,10 +635,11 @@ public static class Converter
                             if (language.IndexName != from.Name && language.IndexName != to.Name) language.Remove();
                             else foreach (var other in language.Terms.Skip(1).ToList()) other.Remove();
                         }
-                        entries.Add(entry);
+                        entries.Add(global::Vocabula.Terminology.Exchange.Pictures.Carry(source, entry));
                     }
                     Add(pair, entries, options.User, cancel);
                     written += WriteOne(pair, path, options, cancel, from.Name, to!.Name);
+                    PicturesBeside(pair, path);
                 }
                 finally
                 {
@@ -581,8 +648,13 @@ public static class Converter
             }
             outputs.Add(path);
         }
+        // What the format can't hold: UTX and TMX have no fields, TBX-Core keeps only terms (#81).
+        var noFields = options.Format is ConvertFormat.Utx or ConvertFormat.Tmx or ConvertFormat.Tbx3Core;
+        var picturesLeftOut = pictureCount > 0 && (noFields || (namesPictures && !options.Pictures)) ? pictureCount : 0;
+        IReadOnlyList<string>? fieldsLeftOut = noFields && definition.Fields.Count > 0 ? definition.Fields.Select(f => f.Name).ToList() : null;
         // Each pair counted its own left-out entries; the file's are those of its first pair.
-        return (outputs, skipped, pairs.Count > 0 ? written / pairs.Count : written, pairs.Count > 0 ? missing / pairs.Count : missing);
+        return (outputs, skipped, pairs.Count > 0 ? written / pairs.Count : written, pairs.Count > 0 ? missing / pairs.Count : missing,
+            outputs.Count > 0 ? picturesWritten : 0, outputs.Count > 0 ? picturesLeftOut : 0, outputs.Count > 0 ? fieldsLeftOut : null);
     }
 
     private static IndexDefinition? Named(string? text, TermbaseDefinition definition) =>
@@ -641,7 +713,8 @@ public static class Converter
                 {
                     using (var copy = TtbTermbase.Create(part, definition))
                     {
-                        Add(copy, termbase.EntryIds().Select(id => termbase.GetEntry(id)).OfType<Entry>().ToList(), options.User, cancel);
+                        // With their pictures, which the new termbase stores itself (#81).
+                        Add(copy, termbase.EntryIds().Select(id => termbase.GetEntry(id)).OfType<Entry>().Select(e => Pictures.Carry(termbase, e)).ToList(), options.User, cancel);
                         if (options.Format == ConvertFormat.Sdltb) copy.ExportSdltb(path, null, cancel);
                     }
                     Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
@@ -660,7 +733,7 @@ public static class Converter
                 return entries;
             }
             case ConvertFormat.Excel or ConvertFormat.Csv or ConvertFormat.Txt:
-                return Spreadsheet.Write(termbase, path, new SheetWriteOptions(), null, null, cancel);
+                return Spreadsheet.Write(termbase, path, options.Sheet.ToWrite(), null, null, cancel);
             case ConvertFormat.Utx:
                 return Utx.Write(termbase, path, source ?? termbase.Definition.Languages[0].Name, target ?? termbase.Definition.Languages[1].Name, null, null, cancel);
             case ConvertFormat.Tmx:

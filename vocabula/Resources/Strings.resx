@@ -6991,4 +6991,37 @@ Go ahead?</value>
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>Change “{0}” in 1 entry…</value>
   </data>
+  <data name="Cnv_FormatSettings" xml:space="preserve">
+    <value>Format settings</value>
+  </data>
+  <data name="Cnv_Pictures" xml:space="preserve">
+    <value>Pictures in a folder beside each file</value>
+  </data>
+  <data name="Cnv_PicturesHint" xml:space="preserve">
+    <value>The folder is named media_ and the file's name; each picture field holds its file's name. Converting the file back brings the pictures with it.</value>
+  </data>
+  <data name="Cnv_SheetTags" xml:space="preserve">
+    <value>Glossary Converter's tags in the column headings</value>
+  </data>
+  <data name="Cnv_SheetSeparator" xml:space="preserve">
+    <value>Between synonyms, and between a field's values</value>
+  </data>
+  <data name="Cnv_FormatBare" xml:space="preserve">
+    <value>This format holds terms only: fields and pictures are left out, and the log says which.</value>
+  </data>
+  <data name="Cnv_FormatTermbase" xml:space="preserve">
+    <value>A termbase keeps its pictures inside the file.</value>
+  </data>
+  <data name="Cnv_LogPictures" xml:space="preserve">
+    <value>{0}: {1} pictures in the folder {2}.</value>
+  </data>
+  <data name="Cnv_LogPicturesLeftOut" xml:space="preserve">
+    <value>{0}: {1} pictures left out, as {2} holds none.</value>
+  </data>
+  <data name="Cnv_LogPicturesNotWanted" xml:space="preserve">
+    <value>{0}: {1} pictures not written, as chosen; the picture fields keep their files' names.</value>
+  </data>
+  <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
+    <value>{0}: {1} has no place for the fields {2}; they are left out.</value>
+  </data>
 </root>

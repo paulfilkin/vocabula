@@ -54,6 +54,12 @@ public sealed class SheetWriteOptions
 
     /// <summary>Excel only: the field columns grouped, so they can be folded away.</summary>
     public bool GroupFields { get; set; }
+
+    /// <summary>
+    /// Glossary Converter's tags in the headings (<c>Note&gt;&gt;T&lt;&lt;</c>), which say exactly what each column holds;
+    /// without them a heading is the language's or field's name alone, and reading guesses (#81).
+    /// </summary>
+    public bool Tags { get; set; } = true;
 }
 
 /// <summary>
@@ -324,20 +330,29 @@ public static class Spreadsheet
 
     // ---- writing ----
 
-    /// <summary>The columns a termbase writes as: entry number, history, entry fields, then for each language its terms, its fields and its terms' fields.</summary>
-    public static List<(string Header, SheetColumn Column)> Layout(TermbaseDefinition definition, SheetWriteOptions options)
+    /// <summary>
+    /// The columns a termbase writes as: entry number, history, entry fields, then for each language its terms, its fields
+    /// and its terms' fields.  At each level the fields go in the order the entries hold them (<paramref name="order"/>,
+    /// from <see cref="FieldOrder"/>), so a round trip keeps it; fields the entries don't hold follow, as the definition
+    /// places them (#81).
+    /// </summary>
+    public static List<(string Header, SheetColumn Column)> Layout(TermbaseDefinition definition, SheetWriteOptions options,
+        IReadOnlyDictionary<string, int>? order = null)
     {
+        IEnumerable<StructureNode> Ordered(IEnumerable<StructureNode> nodes, string level) =>
+            order is null ? nodes : nodes.OrderBy(n => order.TryGetValue(level + "	" + n.Name, out var rank) ? rank : int.MaxValue);
+        string Tagged(string name, char tag) => options.Tags ? $"{name}>>{tag}<<" : name;
         var columns = new List<(string, SheetColumn)> { (EntryNumberHeader, new SheetColumn(ColumnKind.EntryNumber)) };
         if (options.History)
             columns.AddRange(HistoryHeaders.Select(h => (h.Header, new SheetColumn(h.Kind))));
         void Fields(StructureNode? level, ColumnKind kind, char tag, string? language)
         {
             if (level is null) return;
-            foreach (var node in EntryValidator.FieldsAt(level))
+            foreach (var node in Ordered(EntryValidator.FieldsAt(level), kind.ToString()))
             {
-                columns.Add(($"{node.Name}>>{tag}<<", new SheetColumn(kind, language, node.Name)));
+                columns.Add((Tagged(node.Name, tag), new SheetColumn(kind, language, node.Name)));
                 foreach (var sub in EntryValidator.FieldsAt(node))
-                    columns.Add(($"{sub.Name}>>S<<", new SheetColumn(ColumnKind.SubField, language, sub.Name)));
+                    columns.Add((Tagged(sub.Name, 'S'), new SheetColumn(ColumnKind.SubField, language, sub.Name)));
             }
         }
         Fields(definition.Structure, ColumnKind.EntryField, 'E', null);
@@ -347,11 +362,34 @@ public static class Spreadsheet
         foreach (var language in languages)
         {
             // The terms first: a language's fields and its terms' fields belong to the terms column before them.
-            columns.Add(($"{language.Name}>>I<<", new SheetColumn(ColumnKind.Term, language.Name)));
+            columns.Add((Tagged(language.Name, 'I'), new SheetColumn(ColumnKind.Term, language.Name)));
             Fields(definition.IndexLevel, ColumnKind.LanguageField, 'L', language.Name);
             Fields(definition.TermLevel, ColumnKind.TermField, 'T', language.Name);
         }
         return columns;
+    }
+
+    /// <summary>
+    /// The order entries hold their fields in, at the entry, language and term levels (keyed by the column kind and the
+    /// field's name), each field ranked where it is first met (#81).
+    /// </summary>
+    public static Dictionary<string, int> FieldOrder(IEnumerable<Entry> entries)
+    {
+        var order = new Dictionary<string, int>(StringComparer.Ordinal);
+        void Meet(ColumnKind kind, IEnumerable<Field> fields)
+        {
+            foreach (var field in fields) order.TryAdd(kind + "	" + field.Type, order.Count);
+        }
+        foreach (var entry in entries)
+        {
+            Meet(ColumnKind.EntryField, entry.Fields);
+            foreach (var language in entry.Languages)
+            {
+                Meet(ColumnKind.LanguageField, language.Fields);
+                foreach (var term in language.Terms) Meet(ColumnKind.TermField, term.Fields);
+            }
+        }
+        return order;
     }
 
     /// <summary>
@@ -362,8 +400,8 @@ public static class Spreadsheet
     public static int Write(TtbTermbase termbase, string path, SheetWriteOptions options, IReadOnlyList<int>? ids = null,
         IProgress<double>? progress = null, CancellationToken cancel = default)
     {
-        var layout = Layout(termbase.Definition, options);
         var list = ids ?? termbase.EntryIds();
+        var layout = Layout(termbase.Definition, options, FieldOrder(list.Take(1000).Select(termbase.GetEntry).OfType<Entry>()));
         var full = Path.GetFullPath(path);
         var temp = full + ".part";
         var written = 0;

@@ -2,6 +2,12 @@
 
 ## 0.1.4 - unreleased
 
+- Convert has format settings.  Pictures go in a folder beside a spreadsheet or TBX file, named in their fields, and
+  come back into picture fields when the file is converted into a termbase, so a round trip keeps them; converting a
+  termbase to a termbase, and merging, keep pictures too.  For spreadsheets: Glossary Converter's tags in the
+  headings, history columns, a row per synonym, grouped field columns and the separator, kept with presets.  The log
+  says what a format leaves out: pictures, and the fields UTX, TMX and TBX-Core have no place for.  Spreadsheets,
+  from Convert and Export, put the field columns in the order the entries hold them, so a round trip keeps it (#81).
 - Converting a read-only termbase stopped with "Access to the path … is denied": Convert's copy of it was read-only
   too.  The copy is now writable, and removing temporary files never stops a conversion (#76).
 - Ready for AI translation: Change these entries… for terms without a status opened a batch change that changed

@@ -107,7 +107,7 @@ public static class MultiTermXml
                             && termbase.GetFile((int)fileId) is { } file
                             && group.Element("descrip") is { } descrip)
                         {
-                            var fileName = SafeFileName(descrip.Value, file.Extension);
+                            var fileName = Pictures.SafeFileName(descrip.Value, file.Extension);
                             if (fileName != descrip.Value) descrip.Value = fileName;
                             Directory.CreateDirectory(media);
                             File.WriteAllBytes(Path.Combine(media, fileName), file.Data);
@@ -135,12 +135,4 @@ public static class MultiTermXml
         return (entries, files);
     }
 
-    /// <summary>A multimedia field's value as a file name: no folders or characters Windows refuses, the extension added when missing.</summary>
-    private static string SafeFileName(string value, string extension)
-    {
-        var name = string.Concat(Path.GetFileName(value.Trim()).Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c));
-        if (name.Length == 0) name = "file";
-        if (Path.GetExtension(name).Length == 0 && extension.Length > 0) name += "." + extension.TrimStart('.');
-        return name;
-    }
 }

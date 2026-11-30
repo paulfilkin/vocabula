@@ -6964,4 +6964,37 @@ No se puede deshacer.</value>
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>Cambiar «{0}» en 1 entrada…</value>
   </data>
+  <data name="Cnv_FormatSettings" xml:space="preserve">
+    <value>Ajustes del formato</value>
+  </data>
+  <data name="Cnv_Pictures" xml:space="preserve">
+    <value>Imágenes en una carpeta junto a cada archivo</value>
+  </data>
+  <data name="Cnv_PicturesHint" xml:space="preserve">
+    <value>La carpeta se llama media_ y el nombre del archivo; cada campo de imagen contiene el nombre de su archivo. Al convertir el archivo de vuelta, las imágenes vuelven con él.</value>
+  </data>
+  <data name="Cnv_SheetTags" xml:space="preserve">
+    <value>Etiquetas de Glossary Converter en los encabezados de columna</value>
+  </data>
+  <data name="Cnv_SheetSeparator" xml:space="preserve">
+    <value>Entre sinónimos y entre los valores de un campo</value>
+  </data>
+  <data name="Cnv_FormatBare" xml:space="preserve">
+    <value>Este formato solo contiene términos: los campos y las imágenes se omiten, y el registro dice cuáles.</value>
+  </data>
+  <data name="Cnv_FormatTermbase" xml:space="preserve">
+    <value>Una base de datos terminológica guarda sus imágenes dentro del archivo.</value>
+  </data>
+  <data name="Cnv_LogPictures" xml:space="preserve">
+    <value>{0}: {1} imágenes en la carpeta {2}.</value>
+  </data>
+  <data name="Cnv_LogPicturesLeftOut" xml:space="preserve">
+    <value>{0}: {1} imágenes omitidas, ya que {2} no las admite.</value>
+  </data>
+  <data name="Cnv_LogPicturesNotWanted" xml:space="preserve">
+    <value>{0}: {1} imágenes no escritas, según lo elegido; los campos de imagen conservan el nombre de sus archivos.</value>
+  </data>
+  <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
+    <value>{0}: {1} no tiene lugar para los campos {2}; se omiten.</value>
+  </data>
 </root>
