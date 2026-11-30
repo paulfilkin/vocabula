@@ -58,6 +58,8 @@ public partial class MainWindow : Window, Updates.IUpdateHost
                 Navigate("Termbases");
                 TermbasesWorkspace.Selection.Select(open);
             });
+        // The translation check (#63) uses the Assistant's MCP servers, connected when first needed.
+        TermbasesWorkspace.McpHub = () => Assistant.Hub;
         TermbasesWorkspace.UploadToCloud = async t =>
         {
             Navigate("Cloud");
@@ -516,6 +518,10 @@ public partial class MainWindow : Window, Updates.IUpdateHost
 
     internal Ui.DuplicatesWindow? DuplicatesWindowForCheck() =>
         TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.DuplicatesWindowFor(t) : null;
+
+    /// <summary>--translation-check: the Translation check window on the chosen termbase, for check pictures (#63).</summary>
+    internal Ui.TranslationCheckWindow? TranslationCheckWindowForCheck() =>
+        TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.TranslationCheckWindowFor(t) : null;
 
     /// <summary>--readiness: the Readiness window on the chosen termbase, for check pictures (#62).</summary>
     internal Ui.ReadinessWindow? ReadinessWindowForCheck() =>

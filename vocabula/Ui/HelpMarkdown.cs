@@ -155,6 +155,7 @@ public static class HelpTopics
     public const string Batch = "batch-changes";
     public const string Duplicates = "duplicates-and-compacting";
     public const string Readiness = "ready-for-ai";
+    public const string TranslationCheck = "translation-check";
     public const string Filters = "filters";
     public const string InputModels = "input-models";
     public const string Assistant = "assistant";

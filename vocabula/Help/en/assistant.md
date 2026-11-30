@@ -75,6 +75,8 @@ The Assistant can also use the tools of other MCP servers: machine translation, 
 
 Servers that are on connect when the Assistant is first used, and again after you press OK in Settings.  The line under the model's name says how many are connected and how many tools they give.  A server's tools work like vocabula's own: those that ask first show a card, and **Always allow** remembers the answer for that tool.  The AI service may take only so many tools at once (OpenAI takes 128): the Assistant then sends vocabula's own and the ones that best fit your request, and finds others when it needs them.
 
+A translation tool of one of these servers can also check that the service applies a termbase's terms: see [Translation check](translation-check.md).
+
 What a server's tools return comes from that service.  The Assistant treats it as data, and sends it to the AI model with the rest of the conversation.
 
 ## Other programs

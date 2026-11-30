@@ -6178,4 +6178,142 @@
   <data name="Asst_ReadinessHeading" xml:space="preserve">
     <value>{0:N0} ממצאים על המוכנות לתרגום בבינה מלאכותית</value>
   </data>
+  <data name="Tc_Menu" xml:space="preserve">
+    <value>בדיקת תרגום…</value>
+  </data>
+  <data name="Tc_MenuTip" xml:space="preserve">
+    <value>שולח טקסט בדיקה קצר לשירות תרגום ובודק אם השתמש במונחים של מאגר המונחים הזה</value>
+  </data>
+  <data name="Tc_Title" xml:space="preserve">
+    <value>בדיקת תרגום: {0}</value>
+  </data>
+  <data name="Tc_Heading" xml:space="preserve">
+    <value>בדיקת תרגום</value>
+  </data>
+  <data name="Tc_Caption" xml:space="preserve">
+    <value>טקסט קצר שנבנה מערכי מאגר המונחים הזה עובר דרך כלי תרגום של אחד משרתי ה-MCP שלכם. לאחר מכן התרגום נבדק למונחים המועדפים, גם בצורות אחרות, ולמונחים אסורים.</value>
+  </data>
+  <data name="Tc_Tool" xml:space="preserve">
+    <value>כלי תרגום</value>
+  </data>
+  <data name="Tc_TextParam" xml:space="preserve">
+    <value>הטקסט נשלח ב</value>
+  </data>
+  <data name="Tc_SourceParam" xml:space="preserve">
+    <value>שפת המקור נשלחת ב</value>
+  </data>
+  <data name="Tc_TargetParam" xml:space="preserve">
+    <value>שפת היעד נשלחת ב</value>
+  </data>
+  <data name="Tc_Codes" xml:space="preserve">
+    <value>קודי שפה</value>
+  </data>
+  <data name="Tc_CodesFull" xml:space="preserve">
+    <value>עם האזור (de-DE)</value>
+  </data>
+  <data name="Tc_CodesLanguage" xml:space="preserve">
+    <value>שפה בלבד (de)</value>
+  </data>
+  <data name="Tc_Source" xml:space="preserve">
+    <value>שפת המקור</value>
+  </data>
+  <data name="Tc_Targets" xml:space="preserve">
+    <value>שפות היעד</value>
+  </data>
+  <data name="Tc_Count" xml:space="preserve">
+    <value>ערכים לשימוש</value>
+  </data>
+  <data name="Tc_CountAll" xml:space="preserve">
+    <value>הכול</value>
+  </data>
+  <data name="Tc_Among" xml:space="preserve">
+    <value>מתוך</value>
+  </data>
+  <data name="Tc_Prepare" xml:space="preserve">
+    <value>הכנה</value>
+  </data>
+  <data name="Tc_NoTools" xml:space="preserve">
+    <value>לאף שרת MCP מחובר אין כלי שמקבל טקסט. הגדירו שירות תרגום בהגדרות › שרתי MCP.</value>
+  </data>
+  <data name="Tc_Connecting" xml:space="preserve">
+    <value>מתחבר לשרתי ה-MCP שלכם…</value>
+  </data>
+  <data name="Tc_ParamNone" xml:space="preserve">
+    <value>(ללא)</value>
+  </data>
+  <data name="Tc_StartTitle" xml:space="preserve">
+    <value>בחרו כלי ושפות</value>
+  </data>
+  <data name="Tc_StartText" xml:space="preserve">
+    <value>"הכנה" מציגה מה יישלח לפני שנשלח דבר.</value>
+  </data>
+  <data name="Tc_NoTargetTitle" xml:space="preserve">
+    <value>אין שפת יעד</value>
+  </data>
+  <data name="Tc_NoTargetText" xml:space="preserve">
+    <value>סמנו לפחות שפת יעד אחת.</value>
+  </data>
+  <data name="Tc_FailedTitle" xml:space="preserve">
+    <value>לא ניתן היה להכין את הבדיקה</value>
+  </data>
+  <data name="Tc_PreviewHeading" xml:space="preserve">
+    <value>מה יישלח</value>
+  </data>
+  <data name="Tc_NoItemsTitle" xml:space="preserve">
+    <value>אין ערכים לבדיקה</value>
+  </data>
+  <data name="Tc_NoItemsText" xml:space="preserve">
+    <value>לאף ערך אין מונח בשפת המקור ומונח מועדף בשפת יעד.</value>
+  </data>
+  <data name="Tc_PreviewLine" xml:space="preserve">
+    <value>{0} מונחים, ב-{1} קריאות ו-{2} תווים, אל {3} › {4}.</value>
+  </data>
+  <data name="Tc_CreditsNote" xml:space="preserve">
+    <value>השירות עשוי לחייב את הקריאות האלה במכסות או בקרדיטים שלו.</value>
+  </data>
+  <data name="Tc_Send" xml:space="preserve">
+    <value>שליחה</value>
+  </data>
+  <data name="Tc_FirstCall" xml:space="preserve">
+    <value>הקריאה עבור {0}:</value>
+  </data>
+  <data name="Tc_Cancel" xml:space="preserve">
+    <value>ביטול</value>
+  </data>
+  <data name="Tc_Sending" xml:space="preserve">
+    <value>שולח…</value>
+  </data>
+  <data name="Tc_SendingLanguage" xml:space="preserve">
+    <value>מתרגם: {0} ({1} מתוך {2})…</value>
+  </data>
+  <data name="Tc_CallFailed" xml:space="preserve">
+    <value>{0}: הקריאה נכשלה. {1}</value>
+  </data>
+  <data name="Tc_Cancelled" xml:space="preserve">
+    <value>בוטל. מוצגות התוצאות עד כה.</value>
+  </data>
+  <data name="Tc_OutcomeUsed" xml:space="preserve">
+    <value>בשימוש</value>
+  </data>
+  <data name="Tc_OutcomeUsedInflected" xml:space="preserve">
+    <value>בשימוש בצורה אחרת</value>
+  </data>
+  <data name="Tc_OutcomeAdmittedUsed" xml:space="preserve">
+    <value>נעשה שימוש במונח מותר</value>
+  </data>
+  <data name="Tc_OutcomeNotUsed" xml:space="preserve">
+    <value>לא בשימוש</value>
+  </data>
+  <data name="Tc_ResultsHeading" xml:space="preserve">
+    <value>תוצאות</value>
+  </data>
+  <data name="Tc_Summary" xml:space="preserve">
+    <value>נבדקו {0} מונחים: {1} בשימוש, {2} עם מונח מותר, {3} לא בשימוש, {4} עם מונח אסור.</value>
+  </data>
+  <data name="Tc_LinesLost" xml:space="preserve">
+    <value>התרגום איבד את מספרי השורות, ולכן כל מונח חופש בתרגום כולו.</value>
+  </data>
+  <data name="Tc_ForbiddenUsed" xml:space="preserve">
+    <value>נעשה שימוש במונח אסור: {0}</value>
+  </data>
 </root>

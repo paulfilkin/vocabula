@@ -6178,4 +6178,142 @@
   <data name="Asst_ReadinessHeading" xml:space="preserve">
     <value>关于 AI 翻译准备的 {0:N0} 项发现</value>
   </data>
+  <data name="Tc_Menu" xml:space="preserve">
+    <value>翻译检查…</value>
+  </data>
+  <data name="Tc_MenuTip" xml:space="preserve">
+    <value>将一段简短的测试文本发送给翻译服务，并检查是否使用了此术语库的术语</value>
+  </data>
+  <data name="Tc_Title" xml:space="preserve">
+    <value>翻译检查：{0}</value>
+  </data>
+  <data name="Tc_Heading" xml:space="preserve">
+    <value>翻译检查</value>
+  </data>
+  <data name="Tc_Caption" xml:space="preserve">
+    <value>用此术语库条目生成的一段简短文本，将通过您某个 MCP 服务器的翻译工具进行翻译。然后检查译文中的首选术语（包括其他形式）和禁用术语。</value>
+  </data>
+  <data name="Tc_Tool" xml:space="preserve">
+    <value>翻译工具</value>
+  </data>
+  <data name="Tc_TextParam" xml:space="preserve">
+    <value>文本参数</value>
+  </data>
+  <data name="Tc_SourceParam" xml:space="preserve">
+    <value>源语言参数</value>
+  </data>
+  <data name="Tc_TargetParam" xml:space="preserve">
+    <value>目标语言参数</value>
+  </data>
+  <data name="Tc_Codes" xml:space="preserve">
+    <value>语言代码</value>
+  </data>
+  <data name="Tc_CodesFull" xml:space="preserve">
+    <value>带地区 (de-DE)</value>
+  </data>
+  <data name="Tc_CodesLanguage" xml:space="preserve">
+    <value>仅语言 (de)</value>
+  </data>
+  <data name="Tc_Source" xml:space="preserve">
+    <value>源语言</value>
+  </data>
+  <data name="Tc_Targets" xml:space="preserve">
+    <value>目标语言</value>
+  </data>
+  <data name="Tc_Count" xml:space="preserve">
+    <value>使用的条目数</value>
+  </data>
+  <data name="Tc_CountAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Tc_Among" xml:space="preserve">
+    <value>来自</value>
+  </data>
+  <data name="Tc_Prepare" xml:space="preserve">
+    <value>准备</value>
+  </data>
+  <data name="Tc_NoTools" xml:space="preserve">
+    <value>已连接的 MCP 服务器中没有接受文本的工具。请在“设置 › MCP 服务器”中设置翻译服务。</value>
+  </data>
+  <data name="Tc_Connecting" xml:space="preserve">
+    <value>正在连接您的 MCP 服务器…</value>
+  </data>
+  <data name="Tc_ParamNone" xml:space="preserve">
+    <value>（无）</value>
+  </data>
+  <data name="Tc_StartTitle" xml:space="preserve">
+    <value>选择工具和语言</value>
+  </data>
+  <data name="Tc_StartText" xml:space="preserve">
+    <value>“准备”会在发送前显示将要发送的内容。</value>
+  </data>
+  <data name="Tc_NoTargetTitle" xml:space="preserve">
+    <value>没有目标语言</value>
+  </data>
+  <data name="Tc_NoTargetText" xml:space="preserve">
+    <value>请至少勾选一种目标语言。</value>
+  </data>
+  <data name="Tc_FailedTitle" xml:space="preserve">
+    <value>无法准备检查</value>
+  </data>
+  <data name="Tc_PreviewHeading" xml:space="preserve">
+    <value>将发送的内容</value>
+  </data>
+  <data name="Tc_NoItemsTitle" xml:space="preserve">
+    <value>没有可测试的条目</value>
+  </data>
+  <data name="Tc_NoItemsText" xml:space="preserve">
+    <value>没有条目同时具有源语言术语和目标语言的首选术语。</value>
+  </data>
+  <data name="Tc_PreviewLine" xml:space="preserve">
+    <value>{0} 个术语，分 {1} 次调用、共 {2} 个字符，发送到 {3} › {4}。</value>
+  </data>
+  <data name="Tc_CreditsNote" xml:space="preserve">
+    <value>服务可能会将这些调用计入其限额或额度。</value>
+  </data>
+  <data name="Tc_Send" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="Tc_FirstCall" xml:space="preserve">
+    <value>{0} 的调用：</value>
+  </data>
+  <data name="Tc_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Tc_Sending" xml:space="preserve">
+    <value>正在发送…</value>
+  </data>
+  <data name="Tc_SendingLanguage" xml:space="preserve">
+    <value>正在翻译为 {0}（第 {1} 个，共 {2} 个）…</value>
+  </data>
+  <data name="Tc_CallFailed" xml:space="preserve">
+    <value>{0}：调用失败。{1}</value>
+  </data>
+  <data name="Tc_Cancelled" xml:space="preserve">
+    <value>已取消。显示目前的结果。</value>
+  </data>
+  <data name="Tc_OutcomeUsed" xml:space="preserve">
+    <value>已使用</value>
+  </data>
+  <data name="Tc_OutcomeUsedInflected" xml:space="preserve">
+    <value>以其他形式使用</value>
+  </data>
+  <data name="Tc_OutcomeAdmittedUsed" xml:space="preserve">
+    <value>使用了允许的术语</value>
+  </data>
+  <data name="Tc_OutcomeNotUsed" xml:space="preserve">
+    <value>未使用</value>
+  </data>
+  <data name="Tc_ResultsHeading" xml:space="preserve">
+    <value>结果</value>
+  </data>
+  <data name="Tc_Summary" xml:space="preserve">
+    <value>已检查 {0} 个术语：已使用 {1}，使用允许术语 {2}，未使用 {3}，含禁用术语 {4}。</value>
+  </data>
+  <data name="Tc_LinesLost" xml:space="preserve">
+    <value>译文丢失了行号，因此在整个译文中查找每个术语。</value>
+  </data>
+  <data name="Tc_ForbiddenUsed" xml:space="preserve">
+    <value>使用了禁用术语：{0}</value>
+  </data>
 </root>
