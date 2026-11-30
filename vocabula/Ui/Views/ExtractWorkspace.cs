@@ -45,6 +45,8 @@ public sealed class ExtractWorkspace : ContentControl
             ("Extract.Run", () => Sources.RunOrStop()),
             ("Extract.Accept", () => Candidates.SetState(ReviewState.Accepted)),
             ("Extract.Reject", () => Candidates.SetState(ReviewState.Rejected)),
+            ("Extract.RejectStop", () => Candidates.RejectAsStopWords()),
+            ("Extract.RunModel", () => Sources.RunModel()),
             ("Extract.Edit", () => Candidates.Edit()),
             ("Extract.Merge", () => Candidates.Merge()),
             ("Extract.Filter", () => { Bring(_candidatesPanel); Candidates.FocusFilter(); }),
@@ -87,6 +89,27 @@ public sealed class ExtractWorkspace : ContentControl
     public event Action<string?>? StageChanged;
 
     public void SetStatus(string text) => _status(text);
+
+    /// <summary>--extract-stop-words: the Stop words window on the source language, for check pictures (#47).</summary>
+    internal Window StopWordsWindowForCheck() => new ExtractStopWordsWindow(Session, Session.SourceCulture) { Owner = UiKit.OwnerOf(this) };
+
+    /// <summary>
+    /// Stop words… (#47): the source language's list to review; OK keeps it in settings and takes out of the list the
+    /// candidates not yet reviewed that now start or end with a stop word.
+    /// </summary>
+    public void EditStopWords()
+    {
+        if (Session.SourceLanguage is null || IsBusy) return;
+        var culture = Session.SourceCulture;
+        var window = new ExtractStopWordsWindow(Session, culture) { Owner = UiKit.OwnerOf(this) };
+        if (window.ShowDialog() != true) return;
+        Session.SetStopWords(culture, window.Words);
+        Settings.Save();
+        var gone = Session.RemoveStopWordRows();
+        Refresh();
+        Sources.ShowStopWords();
+        if (gone > 0) SetStatus(string.Format(System.Globalization.CultureInfo.CurrentCulture, Strings.Ex_StopWordsDone, gone));
+    }
 
     private void Bring(FoldPanel panel)
     {

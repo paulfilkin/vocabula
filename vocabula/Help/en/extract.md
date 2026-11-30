@@ -46,9 +46,19 @@ Before a run, the panel shows what the AI model's steps will send: requests and 
 
 Under **Run**, the progress card lists the steps of the run, or of **Ask the AI model** and **Draft definitions**: reading the sources, finding candidates by statistics, pairing them with translations, and each AI model step that is on.  Each step is marked as waiting, under way, done, stopped or skipped, and the AI model's steps count their requests ("12 of 40"), with a bar under the step under way.  Below the steps are the time taken and, when the AI model is used, its tokens and cost: "about €0.03 of about €0.05" against the estimate.  The cost is worked out from the prices you set in [Settings › Assistant](assistant.md#settings), not from the service's bill.  Without a price for the model the card says so, and **Set prices** opens Settings.  The card stays after the run until the next one.  While you are in another workspace, the status bar shows the step under way.
 
+**Run the AI model**, beside **Run** once there are candidates, runs the AI model steps that are on in Options on the list as it stands, keeping your review.  The sources aren't read again.  It suits a list made by statistics alone and cleaned of [stop words](#stop-words) first: the AI model's candidates join the list, and translations and base forms are found for the best candidates you haven't rejected.  Its tooltip gives the estimate.
+
+### Stop words
+
+A candidate never starts or ends with a stop word: a grammar word such as "the", "of" or, in Welsh, "yn" and "ar gyfer".  vocabula has lists for Danish, Dutch, English, Finnish, French, German, Italian, Norwegian, Portuguese, Russian, Spanish, Swedish and Welsh.  For another language it uses the short words found in many of the sources' segments.
+
+Under **Options**, the **Stop words** line gives the source language's count and how many are yours, and **Stop words…** opens the list.  Each word is marked built-in (or found in the sources), yours, or taken out.  **Take out** takes a built-in word out of the list, or removes one of yours; **Put back** puts a taken-out word back; **Restore the built-in list** undoes all your changes.  Type words under **Add words**, several at once, and select **Add**.  **OK** keeps the list for the language, for every extraction and for the Assistant's, and takes out of the list the candidates not yet reviewed that start or end with a stop word.
+
+To build a list as you go: run with the AI model steps off, which is quick and costs nothing; choose the grammar words in the list and select **Reject as stop words**; then **Run the AI model** on what is left.
+
 ## How candidates are found
 
-- **Statistics:** sequences of one to five words that don't cross punctuation and don't start or end with a common word such as "the" or "of", grouped with their other forms ("ink cartridge", "ink cartridges"), and ranked by a score that favours longer sequences that occur often on their own.
+- **Statistics:** sequences of one to five words that don't cross punctuation and don't start or end with a [stop word](#stop-words) such as "the" or "of", grouped with their other forms ("ink cartridge", "ink cartridges"), and ranked by a score that favours longer sequences that occur often on their own.
 - **The AI model** reads the segments and lists the terms in them.  Every term it gives must be in the segment it was given for, or it is left out; vocabula counts the occurrences, never the model.
 - **Translations:** in a bilingual source, the words that occur in the same segments as a term are scored, and up to three are suggested.  The AI model then gives the exact translation in up to five segments for each term, and each one must be in that segment's translation.  The translation used most is preferred; the others are variants, and the term is marked as translated more than one way.
 - **Base forms:** the AI model gives the dictionary form (singular, for example), which must be one of the forms in the text.
@@ -60,11 +70,13 @@ The list shows each candidate's review state, term, translation, occurrences, th
 | Command | What it does |
 |---|---|
 | Accept (Alt+A), Reject (Alt+R) | Marks the chosen candidates, and moves on to the next.  Again takes the mark away. |
+| Reject as stop words (Alt+Shift+R) | Rejects the chosen candidates and makes their words [stop words](#stop-words).  Candidates not yet reviewed that start or end with one of them leave the list. |
 | Edit (F2) | The term and translation become boxes in the row.  Enter keeps the change, Esc leaves it. |
 | Merge (Ctrl+M) | Makes the chosen candidates one: the first, with the others' terms as its synonyms. |
 | Ask the AI model | Finds translations and base forms for the chosen candidates. |
 | Draft definitions | Drafts a definition for each chosen candidate. |
 | Add accepted to termbase | Adds the accepted candidates as new entries. |
+| Stop words… | Opens the source language's [stop words](#stop-words). |
 
 The AI model commands show their estimate and ask before they send anything.
 

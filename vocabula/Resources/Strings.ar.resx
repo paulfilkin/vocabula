@@ -5602,4 +5602,94 @@
   <data name="Upf_Done" xml:space="preserve">
     <value>تم تحديث {0} من الملف: {1} مدخلات متغيرة، {2} مضافة، {3} محذوفة.</value>
   </data>
+  <data name="Ex_StopWords" xml:space="preserve">
+    <value>كلمات التوقف</value>
+  </data>
+  <data name="Ex_StopWordsEdit" xml:space="preserve">
+    <value>كلمات التوقف…</value>
+  </data>
+  <data name="Ex_StopWordsTip" xml:space="preserve">
+    <value>مراجعة كلمات التوقف في اللغة المصدر: لا يبدأ أي مرشح بإحداها ولا ينتهي بها</value>
+  </data>
+  <data name="Ex_StopWordsNone" xml:space="preserve">
+    <value>اختر لغة المصدر أولاً.</value>
+  </data>
+  <data name="Ex_StopWordsSummary" xml:space="preserve">
+    <value>{0}: {1:N0} كلمة، منها {2:N0} من إضافتك</value>
+  </data>
+  <data name="Ex_StopWordsDone" xml:space="preserve">
+    <value>أُخرج {0:N0} مرشحًا من القائمة.</value>
+  </data>
+  <data name="Ex_RejectStop" xml:space="preserve">
+    <value>رفض ككلمات توقف</value>
+  </data>
+  <data name="Ex_RejectStopTip" xml:space="preserve">
+    <value>رفض المرشحات المختارة وجعل كلماتها كلمات توقف؛ وتخرج من القائمة المرشحات التي لم تُراجع بعد وتبدأ بها أو تنتهي بها</value>
+  </data>
+  <data name="Ex_RejectStopDone" xml:space="preserve">
+    <value>أُضيفت كلمات التوقف: {0}.  أُخرج {1:N0} مرشحًا من القائمة.</value>
+  </data>
+  <data name="Ex_RunModel" xml:space="preserve">
+    <value>تشغيل نموذج الذكاء الاصطناعي</value>
+  </data>
+  <data name="Ex_RunModelTip" xml:space="preserve">
+    <value>تشغيل خطوات نموذج الذكاء الاصطناعي المختارة في الخيارات على المرشحات كما هي، مع الإبقاء على مراجعتك</value>
+  </data>
+  <data name="Kb_ExtractRejectStop" xml:space="preserve">
+    <value>رفض ككلمات توقف</value>
+  </data>
+  <data name="Kb_ExtractRunModel" xml:space="preserve">
+    <value>تشغيل نموذج الذكاء الاصطناعي على المرشحات</value>
+  </data>
+  <data name="Esw_Title" xml:space="preserve">
+    <value>كلمات التوقف: {0}</value>
+  </data>
+  <data name="Esw_Intro" xml:space="preserve">
+    <value>لا يبدأ المرشح بكلمة توقف ولا ينتهي بها أبدًا. أضف الكلمات النحوية في مصادرك، مثل أدوات التعريف وحروف الجر، وأخرج ما يكون منها مصطلحات هنا.</value>
+  </data>
+  <data name="Esw_NoList" xml:space="preserve">
+    <value>لا توجد قائمة مضمّنة للغة {0}: تُستخدم الكلمات القصيرة الموجودة في مقاطع كثيرة من المصادر، مع وسم "موجودة في المصادر".</value>
+  </data>
+  <data name="Esw_Find" xml:space="preserve">
+    <value>البحث عن كلمة</value>
+  </data>
+  <data name="Esw_Words" xml:space="preserve">
+    <value>كلمات التوقف</value>
+  </data>
+  <data name="Esw_Remove" xml:space="preserve">
+    <value>إخراج</value>
+  </data>
+  <data name="Esw_PutBack" xml:space="preserve">
+    <value>إعادة</value>
+  </data>
+  <data name="Esw_Restore" xml:space="preserve">
+    <value>استعادة القائمة المضمّنة</value>
+  </data>
+  <data name="Esw_RestoreAsk" xml:space="preserve">
+    <value>هل تريد إخراج كلماتك وإعادة الكلمات المضمّنة التي أخرجتها؟</value>
+  </data>
+  <data name="Esw_AddLabel" xml:space="preserve">
+    <value>إضافة كلمات</value>
+  </data>
+  <data name="Esw_AddHint" xml:space="preserve">
+    <value>عدة كلمات معًا، مفصولة بمسافات أو فواصل.</value>
+  </data>
+  <data name="Esw_Add" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="Esw_KindBuiltIn" xml:space="preserve">
+    <value>مضمّنة</value>
+  </data>
+  <data name="Esw_KindFound" xml:space="preserve">
+    <value>موجودة في المصادر</value>
+  </data>
+  <data name="Esw_KindYours" xml:space="preserve">
+    <value>من إضافتك</value>
+  </data>
+  <data name="Esw_KindTakenOut" xml:space="preserve">
+    <value>مُخرجة</value>
+  </data>
+  <data name="Esw_Count" xml:space="preserve">
+    <value>{0:N0} كلمة توقف: {1:N0} من إضافتك، و{2:N0} مُخرجة.</value>
+  </data>
 </root>

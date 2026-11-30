@@ -5602,4 +5602,94 @@
   <data name="Upf_Done" xml:space="preserve">
     <value>{0} обновлена из файла: изменено записей: {1}, добавлено: {2}, удалено: {3}.</value>
   </data>
+  <data name="Ex_StopWords" xml:space="preserve">
+    <value>Стоп-слова</value>
+  </data>
+  <data name="Ex_StopWordsEdit" xml:space="preserve">
+    <value>Стоп-слова…</value>
+  </data>
+  <data name="Ex_StopWordsTip" xml:space="preserve">
+    <value>Просмотреть стоп-слова исходного языка: кандидат не начинается и не заканчивается стоп-словом</value>
+  </data>
+  <data name="Ex_StopWordsNone" xml:space="preserve">
+    <value>Сначала выберите исходный язык.</value>
+  </data>
+  <data name="Ex_StopWordsSummary" xml:space="preserve">
+    <value>{0}: слов {1:N0}, из них ваших {2:N0}</value>
+  </data>
+  <data name="Ex_StopWordsDone" xml:space="preserve">
+    <value>Из списка убрано кандидатов: {0:N0}.</value>
+  </data>
+  <data name="Ex_RejectStop" xml:space="preserve">
+    <value>Отклонить как стоп-слова</value>
+  </data>
+  <data name="Ex_RejectStopTip" xml:space="preserve">
+    <value>Отклонить выбранных кандидатов и сделать их слова стоп-словами; ещё не просмотренные кандидаты, которые начинаются или заканчиваются ими, уходят из списка</value>
+  </data>
+  <data name="Ex_RejectStopDone" xml:space="preserve">
+    <value>Добавлены стоп-слова: {0}.  Из списка убрано кандидатов: {1:N0}.</value>
+  </data>
+  <data name="Ex_RunModel" xml:space="preserve">
+    <value>Запустить модель ИИ</value>
+  </data>
+  <data name="Ex_RunModelTip" xml:space="preserve">
+    <value>Выполнить выбранные в параметрах шаги модели ИИ для кандидатов в нынешнем виде, сохранив вашу проверку</value>
+  </data>
+  <data name="Kb_ExtractRejectStop" xml:space="preserve">
+    <value>Отклонить как стоп-слова</value>
+  </data>
+  <data name="Kb_ExtractRunModel" xml:space="preserve">
+    <value>Запустить модель ИИ для кандидатов</value>
+  </data>
+  <data name="Esw_Title" xml:space="preserve">
+    <value>Стоп-слова: {0}</value>
+  </data>
+  <data name="Esw_Intro" xml:space="preserve">
+    <value>Кандидат никогда не начинается и не заканчивается стоп-словом. Добавьте служебные слова ваших источников, например артикли и предлоги, и уберите те, что здесь являются терминами.</value>
+  </data>
+  <data name="Esw_NoList" xml:space="preserve">
+    <value>Встроенного списка для языка «{0}» нет: используются короткие слова, встречающиеся во многих сегментах источников, с пометкой «найдено в источниках».</value>
+  </data>
+  <data name="Esw_Find" xml:space="preserve">
+    <value>Найти слово</value>
+  </data>
+  <data name="Esw_Words" xml:space="preserve">
+    <value>Стоп-слова</value>
+  </data>
+  <data name="Esw_Remove" xml:space="preserve">
+    <value>Убрать</value>
+  </data>
+  <data name="Esw_PutBack" xml:space="preserve">
+    <value>Вернуть</value>
+  </data>
+  <data name="Esw_Restore" xml:space="preserve">
+    <value>Восстановить встроенный список</value>
+  </data>
+  <data name="Esw_RestoreAsk" xml:space="preserve">
+    <value>Убрать ваши слова и вернуть убранные встроенные слова?</value>
+  </data>
+  <data name="Esw_AddLabel" xml:space="preserve">
+    <value>Добавить слова</value>
+  </data>
+  <data name="Esw_AddHint" xml:space="preserve">
+    <value>Можно несколько сразу, через пробел или запятую.</value>
+  </data>
+  <data name="Esw_Add" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="Esw_KindBuiltIn" xml:space="preserve">
+    <value>встроенное</value>
+  </data>
+  <data name="Esw_KindFound" xml:space="preserve">
+    <value>найдено в источниках</value>
+  </data>
+  <data name="Esw_KindYours" xml:space="preserve">
+    <value>ваше</value>
+  </data>
+  <data name="Esw_KindTakenOut" xml:space="preserve">
+    <value>убрано</value>
+  </data>
+  <data name="Esw_Count" xml:space="preserve">
+    <value>Стоп-слов: {0:N0}; ваших {1:N0}, убрано {2:N0}.</value>
+  </data>
 </root>

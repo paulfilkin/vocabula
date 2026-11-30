@@ -37,6 +37,19 @@ public sealed class ExtractOptions
     public string DefinitionField { get; set; } = "";
     public string StatusField { get; set; } = "";
     public string StatusValue { get; set; } = "";
+
+    /// <summary>
+    /// The person's stop words (#47), by two-letter language code in lower case: words added to the language's list and
+    /// words taken out of it.  A language with no list of its own changes the frequent short words of its sources.
+    /// </summary>
+    public Dictionary<string, StopWordChanges> StopWords { get; set; } = [];
+}
+
+/// <summary>A language's stop words as the person changed them (#47), in lower case.</summary>
+public sealed class StopWordChanges
+{
+    public List<string> Added { get; set; } = [];
+    public List<string> Removed { get; set; } = [];
 }
 
 /// <summary>A source added to the Extract workspace: a file or a Studio project, with the languages it has.</summary>
@@ -338,7 +351,12 @@ public sealed class ExtractionSession(AssistantSettings assistant, ExtractOption
         if (segments.Count == 0) return;
 
         progress?.Report((RunStage.Candidates, 0, 0));
-        var candidateOptions = new CandidateOptions { MinFrequency = Math.Max(1, Options.MinFrequency), MaxWords = Math.Clamp(Options.MaxWords, 1, 6) };
+        var candidateOptions = new CandidateOptions
+        {
+            MinFrequency = Math.Max(1, Options.MinFrequency),
+            MaxWords = Math.Clamp(Options.MaxWords, 1, 6),
+            StopWords = StopWordsFor(source),
+        };
         var candidates = await Task.Run(() => CandidateExtractor.Extract(segments, source, candidateOptions, cancel), cancel);
 
         Model = ModelReady && (Options.ModelCandidates || Options.ModelTargets || Options.ModelBaseForms) ? NewModel() : null;
@@ -394,6 +412,164 @@ public sealed class ExtractionSession(AssistantSettings assistant, ExtractOption
     private void CompareTargets(List<CandidatePairing> pairings, CultureInfo target)
     {
         if (IndexFor(TargetLanguage) is { } index) TermPairing.CompareWithTermbase(pairings, Termbase!.TermList(index.Id));
+    }
+
+    // ---- Stop words (#47) ----
+
+    private static string LanguageKey(CultureInfo culture) => culture.TwoLetterISOLanguageName.ToLowerInvariant();
+
+    /// <summary>
+    /// The list a language's changes are made to: its own list, or without one the short words found in many of the
+    /// segments read (none before a run).
+    /// </summary>
+    public IReadOnlySet<string> StopWordBaseline(CultureInfo culture) =>
+        Terminology.Extraction.StopWords.HasList(culture)
+            ? Terminology.Extraction.StopWords.For(culture)
+            : Terminology.Extraction.StopWords.Frequent(_segments.Select(s => s.Source).ToList(), culture);
+
+    /// <summary>The person's changes to a language's list, or none.</summary>
+    public StopWordChanges StopWordChangesFor(CultureInfo culture) =>
+        Options.StopWords.TryGetValue(LanguageKey(culture), out var changes) ? changes : new StopWordChanges();
+
+    /// <summary>The stop words a run uses for a language: the baseline with the person's changes.</summary>
+    public IReadOnlySet<string> StopWordsFor(CultureInfo culture)
+    {
+        var changes = StopWordChangesFor(culture);
+        return Terminology.Extraction.StopWords.Apply(StopWordBaseline(culture), changes.Added, changes.Removed, culture);
+    }
+
+    /// <summary>
+    /// Keeps a language's stop words as the person left them: what is not in the baseline as added, what the baseline
+    /// has and they took out as removed.  No changes leaves no entry.
+    /// </summary>
+    public void SetStopWords(CultureInfo culture, IEnumerable<string> words)
+    {
+        var baseline = StopWordBaseline(culture);
+        var wanted = words.Select(w => Terminology.Extraction.StopWords.Normalise(w, culture)).Where(w => w.Length > 0).ToHashSet(StringComparer.Ordinal);
+        var changes = new StopWordChanges
+        {
+            Added = [.. wanted.Where(w => !baseline.Contains(w)).Order(StringComparer.Create(culture, false))],
+            Removed = [.. baseline.Where(w => !wanted.Contains(w)).Order(StringComparer.Create(culture, false))],
+        };
+        if (changes.Added.Count == 0 && changes.Removed.Count == 0) Options.StopWords.Remove(LanguageKey(culture));
+        else Options.StopWords[LanguageKey(culture)] = changes;
+    }
+
+    /// <summary>
+    /// Reject as stop words: the words of the rows become stop words of the source language, the rows are rejected,
+    /// and the candidates not yet reviewed that now start or end with a stop word leave the list.  Returns how many left.
+    /// </summary>
+    public int RejectAsStopWords(IReadOnlyList<CandidateRow> rows)
+    {
+        var culture = SourceCulture;
+        var words = rows.SelectMany(r => Terminology.Extraction.StopWords.WordsOf(r.Candidate.Text, culture)).ToList();
+        if (words.Count == 0) return 0;
+        SetStopWords(culture, StopWordsFor(culture).Concat(words));
+        foreach (var row in rows) row.State = ReviewState.Rejected;
+        return RemoveStopWordRows();
+    }
+
+    /// <summary>
+    /// Takes out of the list the candidates not yet reviewed that start or end with one of the source language's stop
+    /// words as they now stand, as a run with them would; reviewed ones stay.  Returns how many left.
+    /// </summary>
+    public int RemoveStopWordRows()
+    {
+        var culture = SourceCulture;
+        var stop = StopWordsFor(culture);
+        return Rows.RemoveAll(r => r.State == ReviewState.None && Terminology.Extraction.StopWords.StartsOrEnds(r.Candidate.Text, stop, culture));
+    }
+
+    // ---- The AI model on the current list (#47) ----
+
+    /// <summary>Whether the AI model steps can run on the list as it stands: a run was made, a model is ready and a step is on.</summary>
+    public bool CanRunModel => ModelReady && Rows.Count > 0 && _segments.Count > 0 && PlannedModelRun().Count > 0;
+
+    /// <summary>
+    /// The steps the AI model takes on the current list: its candidates (then pairing them, with a target language),
+    /// and targets and base forms for the best rows not rejected; those switched on in Options.
+    /// </summary>
+    public IReadOnlyList<RunStage> PlannedModelRun()
+    {
+        var plan = new List<RunStage>();
+        var sent = Options.ModelTerms > 0;
+        if (Options.ModelCandidates)
+        {
+            plan.Add(RunStage.ModelCandidates);
+            if (TargetLanguage is not null) plan.Add(RunStage.Pairing);
+        }
+        if (sent && TargetLanguage is not null && Options.ModelTargets) plan.Add(RunStage.ModelTargets);
+        if (sent && Options.ModelBaseForms) plan.Add(RunStage.ModelBaseForms);
+        return plan;
+    }
+
+    /// <summary>The rows the AI model is asked about: the best <see cref="ExtractOptions.ModelTerms"/> not rejected or added.</summary>
+    private List<CandidateRow> ModelRows() =>
+        Rows.Where(r => r.State is not (ReviewState.Rejected or ReviewState.Added)).Take(Math.Max(0, Options.ModelTerms)).ToList();
+
+    /// <summary>The estimate for the AI model steps on the current list.</summary>
+    public List<StepEstimate> EstimateModelRun()
+    {
+        if (!ModelReady || Rows.Count == 0) return [];
+        var model = NewModel();
+        var estimates = new List<StepEstimate>();
+        if (Options.ModelCandidates) estimates.Add(model.EstimateCandidates(_segments, SourceCulture));
+        var rows = ModelRows();
+        if (rows.Count == 0 || Options.ModelTerms <= 0) return estimates;
+        var pairings = rows.Select(r => r.Pairing).OfType<CandidatePairing>().ToList();
+        if (TargetCulture is { } target && Options.ModelTargets && pairings.Count > 0)
+            estimates.Add(model.EstimateTargets(pairings, _segments, SourceCulture, target));
+        if (Options.ModelBaseForms)
+            estimates.Add(model.EstimateBaseForms(rows.Select(r => r.Candidate).ToList(), pairings.Count > 0 ? pairings : null, SourceCulture, TargetCulture));
+        return estimates;
+    }
+
+    /// <summary>
+    /// The AI model steps on the list as it stands, for a list made by statistics alone and cleaned of stop words: the
+    /// sources aren't read again and the review is kept.  The model's candidates join the list (new ones are paired);
+    /// then targets and base forms for the best rows not rejected.  Stop or the spending limit ends it with what there is.
+    /// </summary>
+    public async Task RunModelAsync(IProgress<(RunStage Stage, int Done, int Total)>? progress, CancellationToken cancel)
+    {
+        Plan = PlannedModelRun();
+        Reports.Clear();
+        var source = SourceCulture;
+        var target = TargetCulture;
+        var segments = _segments;
+        Model = NewModel();
+        var stopped = false;
+        if (Options.ModelCandidates)
+        {
+            var byCandidate = Rows.ToDictionary(r => r.Candidate);
+            var candidates = Rows.Select(r => r.Candidate).ToList();
+            stopped = Ended(await Model.FindCandidatesAsync(candidates, segments, source, Stage(progress, RunStage.ModelCandidates), cancel));
+            var fresh = candidates.Where(c => !byCandidate.ContainsKey(c)).ToList();
+            if (fresh.Count > 0)
+            {
+                MarkKnown(fresh, source);
+                List<CandidatePairing>? pairings = null;
+                if (target is not null)
+                {
+                    progress?.Report((RunStage.Pairing, 0, 0));
+                    var pairingOptions = new PairingOptions { Segments = Options.Segments, MaxWords = Math.Clamp(Options.MaxWords, 1, 6) };
+                    pairings = await Task.Run(() => TermPairing.Pair(segments, fresh, target, pairingOptions, CancellationToken.None));
+                    CompareTargets(pairings, target);
+                }
+                var next = Rows.Max(r => r.Number) + 1;
+                for (var i = 0; i < fresh.Count; i++) byCandidate[fresh[i]] = new CandidateRow(fresh[i], pairings?[i]) { Number = next++ };
+            }
+            // The list in the new ranking.
+            Rows.Clear();
+            Rows.AddRange(candidates.Where(byCandidate.ContainsKey).Select(c => byCandidate[c]));
+        }
+
+        var rows = ModelRows();
+        var sent = rows.Select(r => r.Pairing).OfType<CandidatePairing>().ToList();
+        if (!stopped && target is not null && Options.ModelTargets && sent.Count > 0)
+            stopped = Ended(await Model.FindTargetsAsync(sent, segments, source, target, Stage(progress, RunStage.ModelTargets), cancel));
+        if (!stopped && Options.ModelBaseForms && rows.Count > 0)
+            Ended(await Model.FindBaseFormsAsync(rows.Select(r => r.Candidate).ToList(), sent.Count > 0 ? sent : null, source, target, Stage(progress, RunStage.ModelBaseForms), cancel));
+        if (target is not null && sent.Count > 0) CompareTargets(sent, target);
     }
 
     // ---- Asking the model about chosen rows ----

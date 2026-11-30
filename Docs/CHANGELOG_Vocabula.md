@@ -4,6 +4,12 @@
 
 - A saved API key in Settings › Assistant, and a saved Trados Cloud client secret, show masked in their field, such as
   `sk-…X9aQ`, so you can tell which key is saved (#51).
+- Term extraction leaves grammar words out of Welsh candidates with a stop word list of its own, and out of a
+  language with no list by the short words found in many segments.  Stop words can be reviewed, added and taken out
+  for each language in the Extract workspace, a candidate can be rejected with its words made stop words, and the
+  list is cleaned at once.  Run the AI model runs the AI model steps on the list as it stands, keeping the review, so
+  a quick run by statistics can be cleaned before anything is sent.  The notes column shows its whole text on
+  hovering (#47).
 - Update from file… compares a changed file with a termbase, typically a spreadsheet exported from it and edited, and
   lists the differences entry by entry: changed, new, only in the termbase, and matching more than one entry, each
   change shown term by term and field by field.  Only the ticked changes are written, entries only in the termbase

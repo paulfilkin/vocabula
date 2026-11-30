@@ -139,6 +139,9 @@ public partial class MainWindow : Window, Updates.IUpdateHost
         await ExtractWorkspace.RunForCheck(path, select, source);
     }
 
+    /// <summary>--extract-stop-words: the Stop words window of the Extract workspace's source language, for check pictures (#47).</summary>
+    internal Window StopWordsWindowForCheck() => ExtractWorkspace.StopWordsWindowForCheck();
+
     /// <summary>--extract-add: the Extract workspace with its Add sources window on a tab, for check pictures (#29).</summary>
     internal Window ExtractAddWindowForCheck(string tab)
     {

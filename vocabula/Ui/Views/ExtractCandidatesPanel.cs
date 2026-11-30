@@ -132,11 +132,17 @@ public sealed class ExtractCandidatesPanel : ContentControl
         }
         Command(Strings.Ex_Accept, "Check", "Extract.Accept", Strings.Ex_AcceptTip, () => SetState(ReviewState.Accepted));
         Command(Strings.Ex_Reject, "Close", "Extract.Reject", Strings.Ex_RejectTip, () => SetState(ReviewState.Rejected));
+        Command(Strings.Ex_RejectStop, "Close", "Extract.RejectStop", Strings.Ex_RejectStopTip, RejectAsStopWords);
         Command(Strings.Ex_Edit, "Edit", "Extract.Edit", Strings.Ex_EditTip, Edit);
         Command(Strings.Ex_Merge, "Link", "Extract.Merge", Strings.Ex_MergeTip, Merge);
         Command(Strings.Ex_AskModel, "Assistant", "Extract.AskModel", Strings.Ex_AskModelTip, async () => await AskModel(definitions: false));
         Command(Strings.Ex_Definitions, "Assistant", "Extract.Definitions", Strings.Ex_DefinitionsTip, async () => await AskModel(definitions: true));
         Command(Strings.Ex_AddAccepted, "Plus", "Extract.Add", Strings.Ex_AddAcceptedTip, AddAccepted);
+        var stopWords = UiKit.Button("GhostButton", Strings.Ex_StopWordsEdit, (_, _) => workspace.EditStopWords(), icon: "Options");
+        stopWords.Margin = new Thickness(0, 0, 4, 4);
+        stopWords.ToolTip = Strings.Ex_StopWordsTip;
+        _commands.Add(stopWords);
+        toolbar.Children.Add(stopWords);
         DockPanel.SetDock(toolbar, Dock.Top);
         root.Children.Add(toolbar);
 
@@ -243,7 +249,7 @@ public sealed class ExtractCandidatesPanel : ContentControl
                 <TextBlock Grid.Column="4" Text="{Binding Documents}" Foreground="{DynamicResource Muted}" />
                 <TextBlock Grid.Column="5" Text="{Binding Score}" Foreground="{DynamicResource Muted}" />
                 <TextBlock Grid.Column="6" Text="{Binding FoundBy}" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis" />
-                <TextBlock Grid.Column="7" Text="{Binding Notes}" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis" FontSize="12" />
+                <TextBlock Grid.Column="7" Text="{Binding Notes}" ToolTip="{Binding Notes}" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis" FontSize="12" />
             </Grid>
         </DataTemplate>
         """;
@@ -338,6 +344,24 @@ public sealed class ExtractCandidatesPanel : ContentControl
             (_list.ItemContainerGenerator.ContainerFromIndex(at + 1) as ListBoxItem)?.Focus();
         }
         RefreshCount();
+    }
+
+    /// <summary>
+    /// Reject as stop words (#47): the chosen candidates are rejected and their words become stop words of the source
+    /// language; the candidates not yet reviewed that start or end with one leave the list.
+    /// </summary>
+    public void RejectAsStopWords()
+    {
+        if (_workspace.IsBusy) return;
+        var rows = Chosen().Select(v => v.Row).Where(r => r.State != ReviewState.Added).ToList();
+        if (rows.Count == 0) return;
+        var words = rows.SelectMany(r => Terminology.Extraction.StopWords.WordsOf(r.Candidate.Text, Session.SourceCulture)).Distinct().ToList();
+        var gone = Session.RejectAsStopWords(rows);
+        _workspace.Settings.Save();
+        _workspace.Refresh();
+        _workspace.Sources.ShowStopWords();
+        _workspace.SetStatus(string.Format(CultureInfo.CurrentCulture, Strings.Ex_RejectStopDone,
+            LanguageManager.Data(string.Join(", ", words)), gone));
     }
 
     private void RefreshCount() =>
