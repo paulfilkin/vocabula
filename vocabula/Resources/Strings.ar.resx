@@ -3136,6 +3136,36 @@
   <data name="Ex_Sources" xml:space="preserve">
     <value>المصادر</value>
   </data>
+  <data name="Ex_AddSources" xml:space="preserve">
+    <value>إضافة مصادر…</value>
+  </data>
+  <data name="Ex_AddSourcesTitle" xml:space="preserve">
+    <value>إضافة مصادر</value>
+  </data>
+  <data name="Ex_StepLanguages" xml:space="preserve">
+    <value>اللغات وقاعدة المصطلحات</value>
+  </data>
+  <data name="Ex_NoSourcesYet" xml:space="preserve">
+    <value>لا مصادر بعد. أضف مشروعات Studio أو مشروعات Trados Cloud أو ملفات.</value>
+  </data>
+  <data name="Ex_NoTermbaseChosen" xml:space="preserve">
+    <value>لا قاعدة مصطلحات</value>
+  </data>
+  <data name="Ex_NoLanguageChosen" xml:space="preserve">
+    <value>لا لغة مصدر</value>
+  </data>
+  <data name="Ex_OptionsStatistics" xml:space="preserve">
+    <value>إحصاءات فقط</value>
+  </data>
+  <data name="Ex_OptionsWithModel" xml:space="preserve">
+    <value>إحصاءات ونموذج ذكاء اصطناعي</value>
+  </data>
+  <data name="Ex_AddCount" xml:space="preserve">
+    <value>إضافة {0}</value>
+  </data>
+  <data name="Ex_NoFilesChosen" xml:space="preserve">
+    <value>لم تُختر ملفات أو مجلدات بعد.</value>
+  </data>
   <data name="Ex_Candidates" xml:space="preserve">
     <value>المرشحات</value>
   </data>
@@ -3157,9 +3187,6 @@
   <data name="Ex_NoProjectsMatch" xml:space="preserve">
     <value>لا يطابق أي مشروع.</value>
   </data>
-  <data name="Ex_AddProjects" xml:space="preserve">
-    <value>إضافة المشروعات المحددة</value>
-  </data>
   <data name="Ex_AddFiles" xml:space="preserve">
     <value>إضافة ملفات…</value>
   </data>
@@ -3174,12 +3201,6 @@
   </data>
   <data name="Ex_NoProjectsInFolder" xml:space="preserve">
     <value>لم يُعثر على مشروعات Studio في {0}.</value>
-  </data>
-  <data name="Ex_ChosenSources" xml:space="preserve">
-    <value>المصادر المختارة</value>
-  </data>
-  <data name="Ex_NoSources" xml:space="preserve">
-    <value>أضف مشروعات Studio أو ملفات أو مجلداً.</value>
   </data>
   <data name="Ex_Remove" xml:space="preserve">
     <value>إزالة {0}</value>

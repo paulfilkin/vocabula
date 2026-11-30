@@ -11,10 +11,11 @@ using Vocabula.Terminology.Languages;
 namespace Vocabula.Ui.Views;
 
 /// <summary>
-/// The Extract workspace's Sources panel (#16): three folding sections for where sources come from (Trados Studio
-/// projects from each Studio version's projects list, Trados Cloud projects (#72), files and folders), each remembered
-/// open or folded; then the sources chosen, each with its kind, the languages and the termbase, the run options, the
-/// estimate, Run and the progress with the cost so far.
+/// The Extract workspace's Sources panel (#16, #29): three numbered steps, each folding to a one-line summary and
+/// remembered open or folded: 1 the sources chosen, each with its kind and languages, and Add sources… (the
+/// <see cref="ExtractSourcesWindow"/>, with Trados Studio projects, Trados Cloud projects (#72) and files); 2 the
+/// languages and the termbase; 3 the run options, in two groups (candidates and the AI model).  Below them, never
+/// scrolled away, the estimate, Run and the progress with the cost so far.
 /// </summary>
 public sealed partial class ExtractSourcesPanel : ContentControl
 {
@@ -23,13 +24,13 @@ public sealed partial class ExtractSourcesPanel : ContentControl
 
     /// <summary>Opens Settings on a page ("Assistant", "TradosCloud").</summary>
     private readonly Action<string> _openSettings;
-    private Expander? _studioExpander, _cloudExpander, _filesExpander;
+    private readonly Expander _sourcesStep, _languagesStep, _optionsStep;
+    private readonly TextBlock _sourcesSummary = Summary(), _languagesSummary = Summary(), _optionsSummary = Summary();
     private ExtractionSession Session => _workspace.Session;
     private ExtractOptions Options => _workspace.Session.Options;
 
-    private readonly TextBox _projectSearch = new();
-    private readonly ListBox _projects = new() { MaxHeight = 220, MinHeight = 60 };
     private readonly StackPanel _sources = new();
+    private readonly Button _addSources;
     private readonly ComboBox _source = new();
     private readonly ComboBox _target = new();
     private readonly ComboBox _termbase = new();
@@ -47,7 +48,7 @@ public sealed partial class ExtractSourcesPanel : ContentControl
     private readonly TextBox _modelTerms = new() { Width = 80, HorizontalAlignment = HorizontalAlignment.Left };
     private readonly StackPanel _modelOptions = new();
     private readonly Border _noModel;
-    private readonly TextBlock _estimate = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 12, 0, 0) };
+    private readonly TextBlock _estimate = new() { TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _progress = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0) };
     private readonly TextBlock _cost = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) };
     private readonly Button _run;
@@ -65,57 +66,27 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         Focusable = false;
         var page = new StackPanel { Margin = new Thickness(14, 10, 14, 14) };
 
-        // Where sources come from, one folding section each (#72), open or folded as left.
-        var studio = new StackPanel { Margin = new Thickness(0, 4, 0, 0) };
-        studio.Children.Add(Note(Strings.Ex_StudioProjectsHint));
-        _projectSearch.Margin = new Thickness(0, 6, 0, 4);
-        AutomationProperties.SetName(_projectSearch, Strings.Ex_SearchProjects);
-        _projectSearch.ToolTip = Strings.Ex_SearchProjects;
-        _projectSearch.TextChanged += (_, _) => FillProjects();
-        studio.Children.Add(_projectSearch);
-        AutomationProperties.SetName(_projects, Strings.Ex_StudioProjects);
-        studio.Children.Add(_projects);
-        var addProjects = UiKit.Button("SecondaryButton", Strings.Ex_AddProjects, (_, _) => AddTickedProjects(), icon: "Plus");
-        addProjects.HorizontalAlignment = HorizontalAlignment.Left;
-        addProjects.Margin = new Thickness(0, 6, 0, 0);
-        studio.Children.Add(addProjects);
-        _studioExpander = Section(Strings.Ex_StudioProjects, studio, Options.StudioOpen, open => Options.StudioOpen = open, 0);
-        page.Children.Add(_studioExpander);
+        // 1 Sources: those chosen, and Add sources… for more.
+        var sources = new StackPanel { Margin = new Thickness(0, 6, 0, 0) };
+        sources.Children.Add(_sources);
+        _addSources = UiKit.Button("SecondaryButton", Strings.Ex_AddSources, (_, _) => ShowAddWindow(), icon: "Plus");
+        _addSources.HorizontalAlignment = HorizontalAlignment.Left;
+        _addSources.Margin = new Thickness(0, 6, 0, 0);
+        sources.Children.Add(_addSources);
+        _sourcesStep = Step(1, Strings.Ex_Sources, sources, _sourcesSummary, Options.SourcesOpen, open => Options.SourcesOpen = open, 0);
+        page.Children.Add(_sourcesStep);
 
-        _cloudExpander = Section(Strings.Ex_CloudProjects, CloudSection(), Options.CloudOpen, open =>
-        {
-            Options.CloudOpen = open;
-            if (open && !_cloudLoaded) _ = LoadCloudProjects();
-        }, 10);
-        page.Children.Add(_cloudExpander);
-
-        var filesPage = new StackPanel { Margin = new Thickness(0, 4, 0, 0) };
-        filesPage.Children.Add(Note(Strings.Ex_FilesHint));
-        var add = new WrapPanel { Margin = new Thickness(0, 8, 0, 0) };
-        var files = UiKit.Button("SecondaryButton", Strings.Ex_AddFiles, (_, _) => AddFiles(), icon: "Plus");
-        files.Margin = new Thickness(0, 0, 8, 6);
-        var folder = UiKit.Button("SecondaryButton", Strings.Ex_AddFolder, (_, _) => AddFolder(), icon: "Open");
-        folder.Margin = new Thickness(0, 0, 8, 6);
-        add.Children.Add(files);
-        add.Children.Add(folder);
-        filesPage.Children.Add(add);
-        _filesExpander = Section(Strings.Ex_FilesAndFolders, filesPage, Options.FilesOpen, open => Options.FilesOpen = open, 10);
-        page.Children.Add(_filesExpander);
-
-        // The sources chosen.
-        page.Children.Add(Heading(Strings.Ex_ChosenSources, 16));
-        page.Children.Add(_sources);
-
-        // Languages and termbase.
-        page.Children.Add(Heading(Strings.Ex_SourceLanguage, 14));
+        // 2 Languages and termbase.
+        var languages = new StackPanel { Margin = new Thickness(0, 2, 0, 0) };
+        languages.Children.Add(Heading(Strings.Ex_SourceLanguage, 4));
         AutomationProperties.SetName(_source, Strings.Ex_SourceLanguage);
         _source.SelectionChanged += (_, _) => { if (!_quiet) LanguagesChanged(); };
-        page.Children.Add(_source);
-        page.Children.Add(Heading(Strings.Ex_TargetLanguage, 10));
+        languages.Children.Add(_source);
+        languages.Children.Add(Heading(Strings.Ex_TargetLanguage, 10));
         AutomationProperties.SetName(_target, Strings.Ex_TargetLanguage);
         _target.SelectionChanged += (_, _) => { if (!_quiet) LanguagesChanged(); };
-        page.Children.Add(_target);
-        page.Children.Add(Heading(Strings.Ex_Termbase, 10));
+        languages.Children.Add(_target);
+        languages.Children.Add(Heading(Strings.Ex_Termbase, 10));
         AutomationProperties.SetName(_termbase, Strings.Ex_Termbase);
         _termbase.SelectionChanged += (_, _) =>
         {
@@ -123,8 +94,8 @@ public sealed partial class ExtractSourcesPanel : ContentControl
             _noneChosen = ChosenTermbase is null;
             TermbaseChanged();
         };
-        page.Children.Add(_termbase);
-        page.Children.Add(Note(Strings.Ex_TermbaseHint));
+        languages.Children.Add(_termbase);
+        languages.Children.Add(Note(Strings.Ex_TermbaseHint));
         var prompt = new StackPanel();
         prompt.Children.Add(new TextBlock { Text = Strings.Ex_NoTermbasePrompt, TextWrapping = TextWrapping.Wrap }.Themed(TextBlock.ForegroundProperty, "Ink"));
         var openOne = UiKit.Button("SecondaryButton", Strings.Ex_OpenTermbase, async (_, _) => await OpenOne(), icon: "Open");
@@ -135,11 +106,14 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         _noTermbase.Child = prompt;
         _noTermbase.SetResourceReference(Border.BackgroundProperty, "BrandSoft");
         AutomationProperties.SetName(_noTermbase, Strings.Ex_NoTermbasePrompt);
-        page.Children.Add(_noTermbase);
+        languages.Children.Add(_noTermbase);
+        _languagesStep = Step(2, Strings.Ex_StepLanguages, languages, _languagesSummary, Options.LanguagesOpen, open => Options.LanguagesOpen = open, 12);
+        page.Children.Add(_languagesStep);
 
-        // Options, folded until opened.
-        var options = new StackPanel { Margin = new Thickness(0, 4, 0, 0) };
-        options.Children.Add(Heading(Strings.Ex_MinFrequency, 4));
+        // 3 Options: what makes a candidate, then what the AI model does.
+        var options = new StackPanel { Margin = new Thickness(0, 2, 0, 0) };
+        options.Children.Add(Group(Strings.Ex_Candidates, 4));
+        options.Children.Add(Heading(Strings.Ex_MinFrequency, 6));
         options.Children.Add(_minFrequency);
         options.Children.Add(Heading(Strings.Ex_MaxWords, 8));
         options.Children.Add(_maxWords);
@@ -148,7 +122,19 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         _segments.Items.Add(new ComboBoxItem { Content = Strings.Ex_SegmentsApproved, Tag = PairingSegments.ApprovedOnly });
         AutomationProperties.SetName(_segments, Strings.Ex_SegmentsCount);
         options.Children.Add(_segments);
-        options.Children.Add(Heading(Strings.Ex_Model, 12));
+        options.Children.Add(Group(Strings.Ex_Model, 16));
+        var noModelText = new TextBlock { Text = Strings.Ex_NoModel, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center }.Themed(TextBlock.ForegroundProperty, "Ink");
+        var setUp = UiKit.Button("GhostButton", Strings.Opt_Title, (_, _) => _openSettings("Assistant"));
+        DockPanel.SetDock(setUp, Dock.Right);
+        _noModel = new Border
+        {
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(8),
+            Padding = new Thickness(10, 6, 6, 6),
+            Margin = new Thickness(0, 6, 0, 2),
+            Child = new DockPanel { Children = { setUp, noModelText } },
+        }.Themed(Border.BackgroundProperty, "WarningSoft").Themed(Border.BorderBrushProperty, "Warning");
+        options.Children.Add(_noModel);
         foreach (var box in new[] { _modelCandidates, _modelTargets, _modelBaseForms })
         {
             box.Margin = new Thickness(0, 4, 0, 0);
@@ -160,69 +146,119 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         _modelOptions.Children.Add(Heading(Strings.Ex_ModelTerms, 8));
         _modelOptions.Children.Add(_modelTerms);
         options.Children.Add(_modelOptions);
-        var noModelText = new TextBlock { Text = Strings.Ex_NoModel, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center }.Themed(TextBlock.ForegroundProperty, "Ink");
-        var setUp = UiKit.Button("GhostButton", Strings.Opt_Title, (_, _) => _openSettings("Assistant"));
-        DockPanel.SetDock(setUp, Dock.Right);
-        _noModel = new Border
-        {
-            BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(8),
-            Padding = new Thickness(10, 6, 6, 6),
-            Margin = new Thickness(0, 8, 0, 0),
-            Child = new DockPanel { Children = { setUp, noModelText } },
-        }.Themed(Border.BackgroundProperty, "WarningSoft").Themed(Border.BorderBrushProperty, "Warning");
-        options.Children.Add(_noModel);
         foreach (var (box, name) in new[] { (_minFrequency, Strings.Ex_MinFrequency), (_maxWords, Strings.Ex_MaxWords), (_modelSegments, Strings.Ex_ModelSegments), (_modelTerms, Strings.Ex_ModelTerms) })
         {
             AutomationProperties.SetName(box, name);
             box.LostKeyboardFocus += (_, _) => OptionsChanged();
         }
         _segments.SelectionChanged += (_, _) => { if (!_quiet) OptionsChanged(); };
-        page.Children.Add(new Expander { Header = Strings.Ex_Options, Content = options, Margin = new Thickness(0, 14, 0, 0) });
+        _optionsStep = Step(3, Strings.Ex_Options, options, _optionsSummary, Options.OptionsOpen, open => Options.OptionsOpen = open, 12);
+        page.Children.Add(_optionsStep);
 
-        // The estimate, Run and the progress.
-        page.Children.Add(_estimate.Themed(TextBlock.ForegroundProperty, "Muted"));
+        // The estimate, Run and the progress, below the steps and never scrolled away.
+        var footer = new StackPanel { Margin = new Thickness(14, 10, 14, 12) };
+        footer.Children.Add(_estimate.Themed(TextBlock.ForegroundProperty, "Muted"));
         _run = UiKit.Button("PrimaryButton", Strings.Ex_Run, (_, _) => RunOrStop(), icon: "Extract");
         _run.HorizontalAlignment = HorizontalAlignment.Left;
         _run.Margin = new Thickness(0, 10, 0, 0);
         Shortcuts.Show(_run, "Extract.Run", Strings.Ex_RunTip);
-        page.Children.Add(_run);
-        page.Children.Add(_progress.Themed(TextBlock.ForegroundProperty, "Ink"));
-        page.Children.Add(_cost.Themed(TextBlock.ForegroundProperty, "Muted"));
+        footer.Children.Add(_run);
+        AutomationProperties.SetLiveSetting(_progress, AutomationLiveSetting.Polite);
+        footer.Children.Add(_progress.Themed(TextBlock.ForegroundProperty, "Ink"));
+        footer.Children.Add(_cost.Themed(TextBlock.ForegroundProperty, "Muted"));
+        AutomationProperties.SetLiveSetting(_fetchState, AutomationLiveSetting.Polite);
+        footer.Children.Add(_fetchState.Themed(TextBlock.ForegroundProperty, "Muted"));
+        // An empty line takes no room, so the footer is only as tall as what it says.
+        foreach (var line in new[] { _estimate, _progress, _cost, _fetchState }) HideWhenEmpty(line);
+        var foot = new Border { BorderThickness = new Thickness(0, 1, 0, 0), Child = footer }.Themed(Border.BorderBrushProperty, "Border");
+        DockPanel.SetDock(foot, Dock.Bottom);
 
-        Content = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = page, Focusable = false };
+        var scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = page, Focusable = false };
+        Content = new DockPanel { LastChildFill = true, Children = { foot, scroll } };
 
         ShowOptions();
         LoadProjects();
         FillSources();
         _termbases.Items.CollectionChanged += (_, _) => FillTermbases();
         FillTermbases();
+        OpenWhatNeedsDoing();
         workspace.BusyChanged += ShowBusy;
         IsVisibleChanged += (_, _) =>
         {
             if (!IsVisible) return;
             ShowModelState();
             UpdateEstimate();
-            if (_cloudExpander?.IsExpanded == true && !_cloudLoaded) _ = LoadCloudProjects();
         };
     }
 
-    /// <summary>A folding section with its heading; its state is kept in the run options.</summary>
-    private Expander Section(string title, FrameworkElement body, bool open, Action<bool> keep, double above)
+    /// <summary>
+    /// A numbered step: its number, title and, while folded, the summary of what it holds.  Open or folded is kept in the
+    /// run options.
+    /// </summary>
+    private Expander Step(int number, string title, FrameworkElement body, TextBlock summary, bool open, Action<bool> keep, double above)
     {
-        var heading = new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }.Themed(TextBlock.ForegroundProperty, "Ink");
+        var badge = new Border
+        {
+            Width = 22,
+            Height = 22,
+            CornerRadius = new CornerRadius(11),
+            VerticalAlignment = VerticalAlignment.Top,
+            Margin = new Thickness(0, 0, 8, 0),
+            Child = new TextBlock
+            {
+                Text = number.ToString(CultureInfo.CurrentCulture),
+                FontSize = 12,
+                FontWeight = FontWeights.SemiBold,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+            }.Themed(TextBlock.ForegroundProperty, "Brand"),
+        }.Themed(Border.BackgroundProperty, "BrandSoft");
+        var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+        words.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }.Themed(TextBlock.ForegroundProperty, "Ink"));
+        words.Children.Add(summary);
+        var heading = new DockPanel();
+        DockPanel.SetDock(badge, Dock.Left);
+        heading.Children.Add(badge);
+        heading.Children.Add(words);
         var expander = new Expander { Header = heading, Content = body, IsExpanded = open, Margin = new Thickness(0, above, 0, 0) };
         AutomationProperties.SetName(expander, title);
-        expander.Expanded += (_, _) => { keep(true); _workspace.Settings.Save(); };
-        expander.Collapsed += (_, _) => { keep(false); _workspace.Settings.Save(); };
+        summary.Visibility = open ? Visibility.Collapsed : Visibility.Visible;
+        expander.Expanded += (_, _) => { summary.Visibility = Visibility.Collapsed; keep(true); _workspace.Settings.Save(); };
+        expander.Collapsed += (_, _) => { summary.Visibility = Visibility.Visible; keep(false); _workspace.Settings.Save(); };
         return expander;
     }
+
+    /// <summary>The line is collapsed while its text is empty, and shown again when it has some.</summary>
+    private static void HideWhenEmpty(TextBlock line)
+    {
+        void Show() => line.Visibility = string.IsNullOrEmpty(line.Text) ? Visibility.Collapsed : Visibility.Visible;
+        System.ComponentModel.DependencyPropertyDescriptor.FromProperty(TextBlock.TextProperty, typeof(TextBlock)).AddValueChanged(line, (_, _) => Show());
+        Show();
+    }
+
+    private static TextBlock Summary() =>
+        new TextBlock { FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 1, 0, 0) }.Themed(TextBlock.ForegroundProperty, "Muted");
 
     private static TextBlock Heading(string text, double above) =>
         new TextBlock { Text = text, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, above, 0, 4), TextWrapping = TextWrapping.Wrap }.Themed(TextBlock.ForegroundProperty, "Ink");
 
+    /// <summary>A group's heading inside a step: the section label style, as the other panels' groups.</summary>
+    private static TextBlock Group(string text, double above)
+    {
+        var t = new TextBlock { Text = text, Style = UiKit.Res<Style>("SectionLabel"), Margin = new Thickness(0, above, 0, 0), TextWrapping = TextWrapping.Wrap };
+        AutomationProperties.SetHeadingLevel(t, AutomationHeadingLevel.Level3);
+        return t;
+    }
+
     private static TextBlock Note(string text) =>
         new TextBlock { Text = text, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) }.Themed(TextBlock.ForegroundProperty, "Muted");
+
+    /// <summary>Opens a step that needs something: Sources with none chosen, Languages with no source language or termbase.</summary>
+    private void OpenWhatNeedsDoing()
+    {
+        if (Session.Sources.Count == 0) _sourcesStep.IsExpanded = true;
+        else if (Session.SourceLanguage is null || (Session.Termbase is null && !_noneChosen)) _languagesStep.IsExpanded = true;
+    }
 
     /// <summary>The panel drawn again from the session: sources, termbase, languages, options and the estimate.</summary>
     public void FromSession()
@@ -233,10 +269,8 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         UpdateEstimate();
     }
 
-    /// <summary>The Studio projects on this computer, as listed in the panel.</summary>
+    /// <summary>The Studio projects on this computer, as offered in the Add sources window.</summary>
     public IReadOnlyList<StudioProjectInfo> StudioProjectList => _allProjects;
-
-    // ---- Studio projects ----
 
     private void LoadProjects()
     {
@@ -248,55 +282,31 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         {
             _allProjects = [];
         }
-        FillProjects();
     }
 
-    private void FillProjects()
+    // ---- Sources ----
+
+    /// <summary>Add sources…: the window with Studio projects, Trados Cloud projects and files; what it adds is listed here.</summary>
+    private void ShowAddWindow()
     {
-        _projects.Items.Clear();
-        var filter = _projectSearch.Text.Trim();
-        foreach (var p in _allProjects.Where(p => filter.Length == 0 || p.Name.Contains(filter, StringComparison.CurrentCultureIgnoreCase)))
-        {
-            var name = new TextBlock { Text = p.Name, TextTrimming = TextTrimming.CharacterEllipsis }.InDirection(LanguageManager.DirectionOfText(p.Name, LanguageManager.Direction));
-            var box = new CheckBox { Content = name, Tag = p.Path, ToolTip = p.Path };
-            AutomationProperties.SetName(box, p.Name);
-            _projects.Items.Add(new ListBoxItem { Content = box, Padding = new Thickness(4, 2, 4, 2) });
-        }
-        if (_projects.Items.Count == 0)
-            _projects.Items.Add(new ListBoxItem { Content = UiKit.Text(_allProjects.Count == 0 ? Strings.Ex_NoStudio : Strings.Ex_NoProjectsMatch, "Caption"), IsEnabled = false });
+        if (_workspace.IsBusy) return;
+        var window = new ExtractSourcesWindow(this, _workspace, _openSettings) { Owner = Window.GetWindow(this) };
+        window.ShowDialog();
     }
 
-    private void AddTickedProjects()
+    /// <summary>The Add sources window for check pictures, on a tab ("studio", "cloud", "files"); shown, not as a dialog.</summary>
+    internal ExtractSourcesWindow AddWindowForCheck(string tab)
     {
-        var ticked = _projects.Items.OfType<ListBoxItem>().Select(i => i.Content).OfType<CheckBox>().Where(b => b.IsChecked == true).Select(b => (string)b.Tag).ToList();
-        AddPaths(ticked);
-        foreach (var box in _projects.Items.OfType<ListBoxItem>().Select(i => i.Content).OfType<CheckBox>()) box.IsChecked = false;
+        var window = new ExtractSourcesWindow(this, _workspace, _openSettings) { Owner = Window.GetWindow(this) };
+        window.ShowTab(tab);
+        return window;
     }
 
-    // ---- Files and folders ----
-
-    private void AddFiles()
-    {
-        var dialog = new Microsoft.Win32.OpenFileDialog { Title = Strings.Ex_AddFiles, Filter = Strings.Ex_FileFilter, Multiselect = true, CheckFileExists = true };
-        if (dialog.ShowDialog(Window.GetWindow(this)) == true) AddPaths(dialog.FileNames);
-    }
-
-    private void AddFolder()
-    {
-        var dialog = new Microsoft.Win32.OpenFolderDialog { Title = Strings.Ex_FolderTitle };
-        if (dialog.ShowDialog(Window.GetWindow(this)) != true) return;
-        var found = StudioProjects.Scan(dialog.FolderName).ToList();
-        if (found.Count == 0)
-        {
-            MessageDialog.Show(Window.GetWindow(this), string.Format(Strings.Ex_NoProjectsInFolder, LanguageManager.Data(dialog.FolderName)), Strings.Ws_Extract,
-                MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
-            return;
-        }
-        AddPaths(found);
-    }
-
-    /// <summary>Adds files or projects not added already; one that can't be read is said, and the others still go in.</summary>
-    public void AddPaths(IEnumerable<string> paths)
+    /// <summary>
+    /// Adds files or projects not added already; one that can't be read is said (in a message over <paramref name="owner"/>,
+    /// or the main window), and the others still go in.
+    /// </summary>
+    public void AddPaths(IEnumerable<string> paths, Window? owner = null)
     {
         if (_workspace.IsBusy) return;
         var problems = new List<string>();
@@ -318,7 +328,7 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         }
         SourcesChanged();
         if (problems.Count > 0)
-            MessageDialog.Show(Window.GetWindow(this), string.Join("\n\n", problems), Strings.Ws_Extract, MessageBoxButton.OK, MessageBoxImage.Warning, MessageBoxResult.OK);
+            MessageDialog.Show(owner ?? Window.GetWindow(this), string.Join("\n\n", problems), Strings.Ws_Extract, MessageBoxButton.OK, MessageBoxImage.Warning, MessageBoxResult.OK);
     }
 
     private void SourcesChanged()
@@ -326,14 +336,18 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         Session.Forget();
         FillSources();
         FillLanguages();
+        OpenWhatNeedsDoing();
     }
 
     private void FillSources()
     {
         _sources.Children.Clear();
+        _sourcesSummary.Text = Session.Sources.Count == 0
+            ? Strings.Ex_NoSourcesYet
+            : string.Join(", ", Session.Sources.Select(s => LanguageManager.Data(s.Name)));
         if (Session.Sources.Count == 0)
         {
-            _sources.Children.Add(Note(Strings.Ex_NoSources));
+            _sources.Children.Add(Note(Strings.Ex_NoSourcesYet));
             return;
         }
         foreach (var source in Session.Sources.ToList())
@@ -394,7 +408,21 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         Fill(_target, targets, Session.TargetLanguage ?? (_singleChosen ? null : targets.FirstOrDefault()), Strings.Ex_NoTarget);
         Session.TargetLanguage = (_target.SelectedItem as ComboBoxItem)?.Tag as string;
         _quiet = false;
+        ShowLanguagesSummary();
         UpdateEstimate();
+    }
+
+    /// <summary>"en-GB → fr-FR · Extraction Test", or what is still to choose.</summary>
+    private void ShowLanguagesSummary()
+    {
+        var termbase = Session.Termbase is not null && ChosenTermbase is { } open ? LanguageManager.Data(open.Summary.Name) : Strings.Ex_NoTermbaseChosen;
+        if (Session.SourceLanguage is not { } source)
+        {
+            _languagesSummary.Text = $"{Strings.Ex_NoLanguageChosen} · {termbase}";
+            return;
+        }
+        var languages = Session.TargetLanguage is { } target ? $"{source} → {target}" : source;
+        _languagesSummary.Text = $"{LanguageManager.Data(languages)} · {termbase}";
     }
 
     private static void Fill(ComboBox box, IReadOnlyList<string> codes, string? chosen, string? none)
@@ -512,6 +540,8 @@ public sealed partial class ExtractSourcesPanel : ContentControl
     {
         _modelOptions.IsEnabled = Session.ModelReady;
         _noModel.Visibility = Session.ModelReady ? Visibility.Collapsed : Visibility.Visible;
+        var model = Session.ModelReady && (Options.ModelCandidates || Options.ModelTargets || Options.ModelBaseForms);
+        _optionsSummary.Text = model ? Strings.Ex_OptionsWithModel : Strings.Ex_OptionsStatistics;
     }
 
     // ---- The estimate and the run ----
@@ -580,7 +610,7 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         var busy = _workspace.IsBusy;
         _run.Content = busy ? UiKit.IconText("Stop", Strings.Ex_Stop) : UiKit.IconText("Extract", Strings.Ex_Run);
         AutomationProperties.SetName(_run, busy ? Strings.Ex_Stop : Strings.Ex_Run);
-        foreach (var box in new Control[] { _source, _target, _termbase, _projects, _cloudProjects }) box.IsEnabled = !busy;
+        foreach (var box in new Control[] { _source, _target, _termbase, _addSources }) box.IsEnabled = !busy;
         if (Session.Model is { } model)
         {
             model.SpentChanged -= ShowCost;

@@ -3136,6 +3136,36 @@
   <data name="Ex_Sources" xml:space="preserve">
     <value>Источники</value>
   </data>
+  <data name="Ex_AddSources" xml:space="preserve">
+    <value>Добавить источники…</value>
+  </data>
+  <data name="Ex_AddSourcesTitle" xml:space="preserve">
+    <value>Добавить источники</value>
+  </data>
+  <data name="Ex_StepLanguages" xml:space="preserve">
+    <value>Языки и терминологическая база</value>
+  </data>
+  <data name="Ex_NoSourcesYet" xml:space="preserve">
+    <value>Источников пока нет. Добавьте проекты Studio, проекты Trados Cloud или файлы.</value>
+  </data>
+  <data name="Ex_NoTermbaseChosen" xml:space="preserve">
+    <value>Нет терминологической базы</value>
+  </data>
+  <data name="Ex_NoLanguageChosen" xml:space="preserve">
+    <value>Нет исходного языка</value>
+  </data>
+  <data name="Ex_OptionsStatistics" xml:space="preserve">
+    <value>Только статистика</value>
+  </data>
+  <data name="Ex_OptionsWithModel" xml:space="preserve">
+    <value>Статистика и модель ИИ</value>
+  </data>
+  <data name="Ex_AddCount" xml:space="preserve">
+    <value>Добавить: {0}</value>
+  </data>
+  <data name="Ex_NoFilesChosen" xml:space="preserve">
+    <value>Файлы и папки пока не выбраны.</value>
+  </data>
   <data name="Ex_Candidates" xml:space="preserve">
     <value>Кандидаты</value>
   </data>
@@ -3157,9 +3187,6 @@
   <data name="Ex_NoProjectsMatch" xml:space="preserve">
     <value>Нет подходящих проектов.</value>
   </data>
-  <data name="Ex_AddProjects" xml:space="preserve">
-    <value>Добавить отмеченные проекты</value>
-  </data>
   <data name="Ex_AddFiles" xml:space="preserve">
     <value>Добавить файлы…</value>
   </data>
@@ -3174,12 +3201,6 @@
   </data>
   <data name="Ex_NoProjectsInFolder" xml:space="preserve">
     <value>В {0} не найдено проектов Studio.</value>
-  </data>
-  <data name="Ex_ChosenSources" xml:space="preserve">
-    <value>Выбранные источники</value>
-  </data>
-  <data name="Ex_NoSources" xml:space="preserve">
-    <value>Добавьте проекты Studio, файлы или папку.</value>
   </data>
   <data name="Ex_Remove" xml:space="preserve">
     <value>Убрать {0}</value>

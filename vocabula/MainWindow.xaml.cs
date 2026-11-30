@@ -134,6 +134,13 @@ public partial class MainWindow : Window, Updates.IUpdateHost
         await ExtractWorkspace.RunForCheck(path, select, source);
     }
 
+    /// <summary>--extract-add: the Extract workspace with its Add sources window on a tab, for check pictures (#29).</summary>
+    internal Window ExtractAddWindowForCheck(string tab)
+    {
+        Navigate("Extract");
+        return ExtractWorkspace.Sources.AddWindowForCheck(tab);
+    }
+
     /// <summary>Shows a message on the left of the status bar.</summary>
     public void SetStatus(string text) => StatusLeft.Text = text;
 

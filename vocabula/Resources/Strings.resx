@@ -3163,6 +3163,36 @@ This can't be undone.</value>
   <data name="Ex_Sources" xml:space="preserve">
     <value>Sources</value>
   </data>
+  <data name="Ex_AddSources" xml:space="preserve">
+    <value>Add sources…</value>
+  </data>
+  <data name="Ex_AddSourcesTitle" xml:space="preserve">
+    <value>Add sources</value>
+  </data>
+  <data name="Ex_StepLanguages" xml:space="preserve">
+    <value>Languages and termbase</value>
+  </data>
+  <data name="Ex_NoSourcesYet" xml:space="preserve">
+    <value>No sources yet. Add Studio projects, Trados Cloud projects or files.</value>
+  </data>
+  <data name="Ex_NoTermbaseChosen" xml:space="preserve">
+    <value>No termbase</value>
+  </data>
+  <data name="Ex_NoLanguageChosen" xml:space="preserve">
+    <value>No source language</value>
+  </data>
+  <data name="Ex_OptionsStatistics" xml:space="preserve">
+    <value>Statistics only</value>
+  </data>
+  <data name="Ex_OptionsWithModel" xml:space="preserve">
+    <value>Statistics and AI model</value>
+  </data>
+  <data name="Ex_AddCount" xml:space="preserve">
+    <value>Add {0}</value>
+  </data>
+  <data name="Ex_NoFilesChosen" xml:space="preserve">
+    <value>No files or folders chosen yet.</value>
+  </data>
   <data name="Ex_Candidates" xml:space="preserve">
     <value>Candidates</value>
   </data>
@@ -3184,9 +3214,6 @@ This can't be undone.</value>
   <data name="Ex_NoProjectsMatch" xml:space="preserve">
     <value>No project matches.</value>
   </data>
-  <data name="Ex_AddProjects" xml:space="preserve">
-    <value>Add ticked projects</value>
-  </data>
   <data name="Ex_AddFiles" xml:space="preserve">
     <value>Add files…</value>
   </data>
@@ -3201,12 +3228,6 @@ This can't be undone.</value>
   </data>
   <data name="Ex_NoProjectsInFolder" xml:space="preserve">
     <value>No Studio projects were found in {0}.</value>
-  </data>
-  <data name="Ex_ChosenSources" xml:space="preserve">
-    <value>Chosen sources</value>
-  </data>
-  <data name="Ex_NoSources" xml:space="preserve">
-    <value>Add Studio projects, files or a folder.</value>
   </data>
   <data name="Ex_Remove" xml:space="preserve">
     <value>Remove {0}</value>

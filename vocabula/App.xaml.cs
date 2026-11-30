@@ -100,7 +100,7 @@ public partial class App : Application
             {
                 window.HideVersion();
                 // With --definition, the picture or report is of the definition window instead.
-                if (args.Definition is null && args.Batch is null && args.Duplicates is null && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
+                if (args.Definition is null && args.Batch is null && args.Duplicates is null && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
             }
             window.Show();
             var opening = window.OpenAtStartAsync(args.Files, showTermbases: args.Workspace is null, edit: args.Edit, search: args.Search, all: args.All, source: args.Source);
@@ -111,6 +111,7 @@ public partial class App : Application
             if (args.InputModel is { } model) _ = ShowInputModelAsync(window, opening, model, args, output);
             if (args.Extract is { } extract) ScreenshotRunner.Hold(ShowExtractAsync(window, opening, extract, args.ExtractSelect, args.Source));
             if (args.Import is not null || args.Export) _ = ShowExchangeAsync(window, opening, args, output);
+            if (args.ExtractAdd is { } tab) _ = ShowExtractAddAsync(window, opening, tab, args, output);
             if (Instance is { } instance)
             {
                 instance.Problem = Log.Warn;
@@ -129,6 +130,15 @@ public partial class App : Application
     {
         await opening;
         await main.ExtractForCheck(path, select, source);
+    }
+
+    /// <summary>--extract-add: the Extract workspace's Add sources window on a tab, for check pictures (#29).</summary>
+    private static async Task ShowExtractAddAsync(Vocabula.MainWindow main, Task opening, string tab, CommandLine args, string? output)
+    {
+        await opening;
+        var window = main.ExtractAddWindowForCheck(tab);
+        if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
+        window.Show();
     }
 
     /// <summary>--definition: the definition window, once the termbases named are open, for check pictures (#50).</summary>
@@ -301,6 +311,9 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
     /// <summary>--extract-select term: that candidate chosen, with --extract.</summary>
     public string? ExtractSelect { get; init; }
 
+    /// <summary><c>--extract-add studio|cloud|files</c>: the Extract workspace's Add sources window on that tab, for check pictures (#29).</summary>
+    public string? ExtractAdd { get; init; }
+
     public static CommandLine Parse(string[] a)
     {
         var files = new List<string>();
@@ -316,7 +329,7 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
         EntryViewKind? entryView = null;
         EntryFieldsPlace? entryFields = null;
         string? exportHelp = null, definition = null, batch = null, duplicates = null, filter = null, inputModel = null;
-        string? extract = null, extractSelect = null, import = null;
+        string? extract = null, extractSelect = null, extractAdd = null, import = null;
         var export = false;
         string? exportFormat = null;
         for (var i = 0; i < a.Length; i++)
@@ -346,6 +359,7 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                     if (next is "xml" or "excel" or "csv" or "txt") exportFormat = a[++i];
                     break;
                 case "--extract-select" when next is not null: extractSelect = a[++i]; break;
+                case "--extract-add" when next is "studio" or "cloud" or "files": extractAdd = a[++i]; break;
                 case "--source" when next is not null: source = a[++i]; break;
                 case "--language" when next is not null: language = a[++i]; break;
                 case "--zoom" when next is not null && double.TryParse(next.TrimEnd('%'), NumberStyles.Float, CultureInfo.InvariantCulture, out var z) && z is >= 50 and <= 300:
@@ -368,6 +382,6 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                     break;
             }
         }
-        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, Import = import, Export = export, ExportFormat = exportFormat };
+        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, ExtractAdd = extractAdd, Import = import, Export = export, ExportFormat = exportFormat };
     }
 }

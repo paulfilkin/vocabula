@@ -6,19 +6,29 @@ The workspace has three panels, which fold, widen and close like those of the [T
 
 ## Sources
 
-Sources come from three sections, each of which folds away and stays as you leave it:
+The Sources panel takes you through three numbered steps.  Each one folds away with a click on its heading and then shows a one-line summary of what it holds: the sources, the languages and termbase, and whether the AI model is used.  A step that still needs something opens by itself.  **Run**, the estimate, the progress and the cost stay in view below the steps.
 
-- **Trados Studio projects** lists the projects in each Trados Studio version's projects list on this computer.  Tick projects, or find them with the search box, and choose **Add ticked projects**.
-- **Trados Cloud projects** lists the projects in a Trados Cloud account set up in [Settings › Trados Cloud](settings.md#trados-cloud), newest first, with their status, languages and date; archived projects too.  Tick projects and choose **Add ticked projects**: vocabula downloads each file's newest version and reads it directly.  The files are kept on this computer, so adding the project again downloads only files that have changed since.  **Stop** ends a download.  Choose the account at the top when there is more than one; the circular arrow reads the list again.
-- **Files and folders**: **Add files** takes Studio projects (`.sdlproj`), project and return packages (`.sdlppx`, `.sdlrpx`, read without unpacking them), SDLXLIFF and TMX files, and documents: `.txt`, `.docx`, `.xlsx`, `.pptx`, HTML and XML.  **Add folder** finds the Studio projects in a folder and the folders under it.
+### 1 Sources
 
-**Chosen sources** lists what you added, each with its kind (Studio project, Studio package, SDLXLIFF, TMX, document or Trados Cloud project) and languages.  A TMX file can hold more than two languages; any of them can be the source or the target.  A document has no language of its own: choose it under **Source language**.
+The sources you added, each with its kind (Studio project, Studio package, SDLXLIFF, TMX, document or Trados Cloud project) and languages, and a button to remove it.  **Add sources…** opens a window with a tab for each place sources come from:
 
-Choose the **Source language**, and a **Target language** to find translations, or **None** for terms in one language.  The **Termbase** starts as the one chosen in the Termbases workspace: terms already in it are marked, and accepted terms are added to it.  A document doesn't say what language it is in, so its source language comes from the termbase.  With no termbase chosen, the panel says so and offers **Open termbase…** and **New termbase…**; a new termbase starts with the languages of your projects and memories.
+- **Trados Studio projects** lists the projects in each Trados Studio version's projects list on this computer.  Tick projects, or find them with the search box.
+- **Trados Cloud projects** lists the projects in a Trados Cloud account set up in [Settings › Trados Cloud](settings.md#trados-cloud), newest first, with their status, languages and date; archived projects too.  Tick projects to add: vocabula downloads each file's newest version and reads it directly.  The files are kept on this computer, so adding the project again downloads only files that have changed since.  Choose the account at the top when there is more than one; the circular arrow reads the list again.
+- **Files and folders**: **Add files…** takes Studio projects (`.sdlproj`), project and return packages (`.sdlppx`, `.sdlrpx`, read without unpacking them), SDLXLIFF and TMX files, and documents: `.txt`, `.docx`, `.xlsx`, `.pptx`, HTML and XML.  **Add folder…** finds the Studio projects in a folder and the folders under it.  What you choose is listed on the tab until you add it.
 
-The Trados Studio projects list leaves out the Trados Cloud projects Studio shows while you are signed in, when their files aren't on this computer; add those from **Trados Cloud projects** instead.  The sources are read before you run: if nothing can be read in the source language, the line above **Run** says so and **Run** stays unavailable, so nothing is sent to an AI model.
+What you tick or choose stays while you move between the tabs.  **Add** says how many sources you have chosen on all three tabs and adds them all.  While Trados Cloud projects download it becomes **Stop**, and the progress shows above it.  A TMX file can hold more than two languages; any of them can be the source or the target.
 
-### Options
+The Trados Studio projects list leaves out the Trados Cloud projects Studio shows while you are signed in, when their files aren't on this computer; add those from **Trados Cloud projects** instead.
+
+### 2 Languages and termbase
+
+Choose the **Source language**, and a **Target language** to find translations, or **None** for terms in one language.  A document has no language of its own, so its source language comes from the termbase.  The **Termbase** starts as the one chosen in the Termbases workspace: terms already in it are marked, and accepted terms are added to it.  With no termbase chosen, the step says so and offers **Open termbase…** and **New termbase…**; a new termbase starts with the languages of your projects and memories.
+
+The sources are read before you run: if nothing can be read in the source language, the line above **Run** says so and **Run** stays unavailable, so nothing is sent to an AI model.
+
+### 3 Options
+
+The options are in two groups: **Candidates**, for what counts as a candidate, and **AI model**, for what the AI model does.
 
 | Option | What it does |
 |---|---|
@@ -28,7 +38,7 @@ The Trados Studio projects list leaves out the Trados Cloud projects Studio show
 | Segments the AI model reads | At most this many segments (1,000) are sent for candidates, each text once, spread evenly through the sources. |
 | Terms sent for translations and base forms | The best candidates up to this number (200) are sent for translations and base forms.  Others can be sent from the Candidates panel. |
 
-Without an AI model, the run uses statistics only: the list is longer and noisier, rare terms often get no translation, and terms keep the form that occurs most often.  The note in Options leads to Settings › Assistant.
+Without an AI model, the run uses statistics only: the list is longer and noisier, rare terms often get no translation, and terms keep the form that occurs most often.  The note at the top of the AI model group leads to Settings › Assistant.
 
 ### The estimate and Run
 
