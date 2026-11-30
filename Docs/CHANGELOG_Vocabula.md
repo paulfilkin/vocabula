@@ -1,6 +1,6 @@
 # Vocabula changelog
 
-## 0.1.3 - unreleased
+## 0.1.3 - 30 November 2026
 
 - Change history: vocabula records every entry it adds, changes or deletes in a .ttb termbase, with who, when and
   what changed, inside the file.  Changes in the Terms panel shows an entry's changes, and Change history… in Termbase
