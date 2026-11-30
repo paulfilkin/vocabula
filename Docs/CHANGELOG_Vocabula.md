@@ -9,6 +9,9 @@
   the rest of each entry stays as it is.  Entries are matched by entry number, then by a term (#15).
 - Windows opened from vocabula open centred over it, on its monitor, and stay above it.  New termbase started from the
   Extract workspace used to open on another monitor, as did some windows opened from a workspace not on screen (#44).
+- Matches marked in text stand out: the term in its segments in the Extract workspace's Context panel, search hits in
+  the Terms panel and a duplicate's shared term are now on the logo's orange, in the light and dark themes, and in the
+  system's highlight colours in high contrast, where they used not to show at all (#46).
 
 ## 0.1.2 - 30 November 2026
 
