@@ -289,14 +289,14 @@ public sealed partial class ExtractSourcesPanel : ContentControl
     private void ShowAddWindow()
     {
         if (_workspace.IsBusy) return;
-        var window = new ExtractSourcesWindow(this, _workspace, _openSettings) { Owner = Window.GetWindow(this) };
+        var window = new ExtractSourcesWindow(this, _workspace, _openSettings) { Owner = UiKit.OwnerOf(this) };
         window.ShowDialog();
     }
 
     /// <summary>The Add sources window for check pictures, on a tab ("studio", "cloud", "files"); shown, not as a dialog.</summary>
     internal ExtractSourcesWindow AddWindowForCheck(string tab)
     {
-        var window = new ExtractSourcesWindow(this, _workspace, _openSettings) { Owner = Window.GetWindow(this) };
+        var window = new ExtractSourcesWindow(this, _workspace, _openSettings) { Owner = UiKit.OwnerOf(this) };
         window.ShowTab(tab);
         return window;
     }

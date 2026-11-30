@@ -8,6 +8,14 @@ namespace Vocabula.Ui;
 /// they follow a theme change.</summary>
 public static class UiKit
 {
+    /// <summary>
+    /// The window to own one opened from <paramref name="element"/> (#44): the window it is in, or vocabula's main window
+    /// when it isn't in one (a workspace not on screen, such as Termbases while Extract is shown).  An owned window opens
+    /// centred over its owner, on its monitor, and stays above it; one without an owner opens where Windows puts it.
+    /// </summary>
+    public static Window? OwnerOf(DependencyObject element) =>
+        Window.GetWindow(element) ?? (Application.Current?.MainWindow is { IsLoaded: true } main ? main : null);
+
     public static T Res<T>(string key) => (T)Application.Current.FindResource(key);
 
     /// <summary>Makes <paramref name="property"/> follow the theme's brush <paramref name="key"/>.</summary>
