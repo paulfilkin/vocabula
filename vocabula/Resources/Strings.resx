@@ -5629,4 +5629,94 @@ Go ahead?</value>
   <data name="Upf_Done" xml:space="preserve">
     <value>Updated {0} from the file: {1} entries changed, {2} added, {3} deleted.</value>
   </data>
+  <data name="Ex_StopWords" xml:space="preserve">
+    <value>Stop words</value>
+  </data>
+  <data name="Ex_StopWordsEdit" xml:space="preserve">
+    <value>Stop words…</value>
+  </data>
+  <data name="Ex_StopWordsTip" xml:space="preserve">
+    <value>Review the source language's stop words: a candidate never starts or ends with one</value>
+  </data>
+  <data name="Ex_StopWordsNone" xml:space="preserve">
+    <value>Choose a source language first.</value>
+  </data>
+  <data name="Ex_StopWordsSummary" xml:space="preserve">
+    <value>{0}: {1:N0} words, {2:N0} of them yours</value>
+  </data>
+  <data name="Ex_StopWordsDone" xml:space="preserve">
+    <value>{0:N0} candidates taken out of the list.</value>
+  </data>
+  <data name="Ex_RejectStop" xml:space="preserve">
+    <value>Reject as stop words</value>
+  </data>
+  <data name="Ex_RejectStopTip" xml:space="preserve">
+    <value>Reject the chosen candidates and make their words stop words; candidates not yet reviewed that start or end with them leave the list</value>
+  </data>
+  <data name="Ex_RejectStopDone" xml:space="preserve">
+    <value>Stop words added: {0}.  {1:N0} candidates taken out of the list.</value>
+  </data>
+  <data name="Ex_RunModel" xml:space="preserve">
+    <value>Run the AI model</value>
+  </data>
+  <data name="Ex_RunModelTip" xml:space="preserve">
+    <value>Run the AI model steps chosen in Options on the candidates as they are, keeping your review</value>
+  </data>
+  <data name="Kb_ExtractRejectStop" xml:space="preserve">
+    <value>Reject as stop words</value>
+  </data>
+  <data name="Kb_ExtractRunModel" xml:space="preserve">
+    <value>Run the AI model on the candidates</value>
+  </data>
+  <data name="Esw_Title" xml:space="preserve">
+    <value>Stop words: {0}</value>
+  </data>
+  <data name="Esw_Intro" xml:space="preserve">
+    <value>A candidate never starts or ends with a stop word. Add the grammar words of your sources, such as articles and prepositions, and take out any that are terms here.</value>
+  </data>
+  <data name="Esw_NoList" xml:space="preserve">
+    <value>There is no built-in list for {0}: the short words found in many segments of the sources are used, marked "found in the sources".</value>
+  </data>
+  <data name="Esw_Find" xml:space="preserve">
+    <value>Find a word</value>
+  </data>
+  <data name="Esw_Words" xml:space="preserve">
+    <value>Stop words</value>
+  </data>
+  <data name="Esw_Remove" xml:space="preserve">
+    <value>Take out</value>
+  </data>
+  <data name="Esw_PutBack" xml:space="preserve">
+    <value>Put back</value>
+  </data>
+  <data name="Esw_Restore" xml:space="preserve">
+    <value>Restore the built-in list</value>
+  </data>
+  <data name="Esw_RestoreAsk" xml:space="preserve">
+    <value>Take out your own words and put back the built-in words you took out?</value>
+  </data>
+  <data name="Esw_AddLabel" xml:space="preserve">
+    <value>Add words</value>
+  </data>
+  <data name="Esw_AddHint" xml:space="preserve">
+    <value>Several at once, separated by spaces or commas.</value>
+  </data>
+  <data name="Esw_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Esw_KindBuiltIn" xml:space="preserve">
+    <value>built-in</value>
+  </data>
+  <data name="Esw_KindFound" xml:space="preserve">
+    <value>found in the sources</value>
+  </data>
+  <data name="Esw_KindYours" xml:space="preserve">
+    <value>yours</value>
+  </data>
+  <data name="Esw_KindTakenOut" xml:space="preserve">
+    <value>taken out</value>
+  </data>
+  <data name="Esw_Count" xml:space="preserve">
+    <value>{0:N0} stop words: {1:N0} yours, {2:N0} taken out.</value>
+  </data>
 </root>

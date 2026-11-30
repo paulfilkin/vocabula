@@ -5602,4 +5602,94 @@
   <data name="Upf_Done" xml:space="preserve">
     <value>ファイルから {0} を更新しました: 変更 {1} 件、追加 {2} 件、削除 {3} 件。</value>
   </data>
+  <data name="Ex_StopWords" xml:space="preserve">
+    <value>ストップワード</value>
+  </data>
+  <data name="Ex_StopWordsEdit" xml:space="preserve">
+    <value>ストップワード…</value>
+  </data>
+  <data name="Ex_StopWordsTip" xml:space="preserve">
+    <value>ソース言語のストップワードを確認します。候補はストップワードで始まったり終わったりしません</value>
+  </data>
+  <data name="Ex_StopWordsNone" xml:space="preserve">
+    <value>先にソース言語を選択してください。</value>
+  </data>
+  <data name="Ex_StopWordsSummary" xml:space="preserve">
+    <value>{0}: {1:N0} 語 (うち {2:N0} 語はユーザー追加)</value>
+  </data>
+  <data name="Ex_StopWordsDone" xml:space="preserve">
+    <value>{0:N0} 件の候補を一覧から除きました。</value>
+  </data>
+  <data name="Ex_RejectStop" xml:space="preserve">
+    <value>ストップワードとして却下</value>
+  </data>
+  <data name="Ex_RejectStopTip" xml:space="preserve">
+    <value>選択した候補を却下し、その単語をストップワードにします。それで始まるか終わる未確認の候補は一覧から除かれます</value>
+  </data>
+  <data name="Ex_RejectStopDone" xml:space="preserve">
+    <value>ストップワードを追加しました: {0}。{1:N0} 件の候補を一覧から除きました。</value>
+  </data>
+  <data name="Ex_RunModel" xml:space="preserve">
+    <value>AI モデルを実行</value>
+  </data>
+  <data name="Ex_RunModelTip" xml:space="preserve">
+    <value>オプションで選んだ AI モデルの手順を現在の候補に対して実行します。確認内容は保持されます</value>
+  </data>
+  <data name="Kb_ExtractRejectStop" xml:space="preserve">
+    <value>ストップワードとして却下</value>
+  </data>
+  <data name="Kb_ExtractRunModel" xml:space="preserve">
+    <value>候補に対して AI モデルを実行</value>
+  </data>
+  <data name="Esw_Title" xml:space="preserve">
+    <value>ストップワード: {0}</value>
+  </data>
+  <data name="Esw_Intro" xml:space="preserve">
+    <value>候補はストップワードで始まったり終わったりしません。冠詞や前置詞など、ソースの機能語を追加し、ここで用語となる語は除いてください。</value>
+  </data>
+  <data name="Esw_NoList" xml:space="preserve">
+    <value>{0} には組み込みの一覧がありません。ソースの多くのセグメントに現れる短い語が「ソースで検出」として使われます。</value>
+  </data>
+  <data name="Esw_Find" xml:space="preserve">
+    <value>語を検索</value>
+  </data>
+  <data name="Esw_Words" xml:space="preserve">
+    <value>ストップワード</value>
+  </data>
+  <data name="Esw_Remove" xml:space="preserve">
+    <value>除外</value>
+  </data>
+  <data name="Esw_PutBack" xml:space="preserve">
+    <value>戻す</value>
+  </data>
+  <data name="Esw_Restore" xml:space="preserve">
+    <value>組み込みの一覧に戻す</value>
+  </data>
+  <data name="Esw_RestoreAsk" xml:space="preserve">
+    <value>追加した語を除き、除外した組み込みの語を戻しますか?</value>
+  </data>
+  <data name="Esw_AddLabel" xml:space="preserve">
+    <value>語を追加</value>
+  </data>
+  <data name="Esw_AddHint" xml:space="preserve">
+    <value>複数を一度に追加できます。スペースまたはコンマで区切ってください。</value>
+  </data>
+  <data name="Esw_Add" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Esw_KindBuiltIn" xml:space="preserve">
+    <value>組み込み</value>
+  </data>
+  <data name="Esw_KindFound" xml:space="preserve">
+    <value>ソースで検出</value>
+  </data>
+  <data name="Esw_KindYours" xml:space="preserve">
+    <value>ユーザー追加</value>
+  </data>
+  <data name="Esw_KindTakenOut" xml:space="preserve">
+    <value>除外済み</value>
+  </data>
+  <data name="Esw_Count" xml:space="preserve">
+    <value>ストップワード {0:N0} 語: ユーザー追加 {1:N0} 語、除外 {2:N0} 語。</value>
+  </data>
 </root>

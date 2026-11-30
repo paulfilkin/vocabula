@@ -5602,4 +5602,94 @@ Fortfahren?</value>
   <data name="Upf_Done" xml:space="preserve">
     <value>{0} aus der Datei aktualisiert: {1} Einträge geändert, {2} hinzugefügt, {3} gelöscht.</value>
   </data>
+  <data name="Ex_StopWords" xml:space="preserve">
+    <value>Stoppwörter</value>
+  </data>
+  <data name="Ex_StopWordsEdit" xml:space="preserve">
+    <value>Stoppwörter…</value>
+  </data>
+  <data name="Ex_StopWordsTip" xml:space="preserve">
+    <value>Die Stoppwörter der Ausgangssprache prüfen: Kein Kandidat beginnt oder endet mit einem</value>
+  </data>
+  <data name="Ex_StopWordsNone" xml:space="preserve">
+    <value>Wählen Sie zuerst eine Ausgangssprache.</value>
+  </data>
+  <data name="Ex_StopWordsSummary" xml:space="preserve">
+    <value>{0}: {1:N0} Wörter, davon {2:N0} eigene</value>
+  </data>
+  <data name="Ex_StopWordsDone" xml:space="preserve">
+    <value>{0:N0} Kandidaten aus der Liste genommen.</value>
+  </data>
+  <data name="Ex_RejectStop" xml:space="preserve">
+    <value>Als Stoppwörter ablehnen</value>
+  </data>
+  <data name="Ex_RejectStopTip" xml:space="preserve">
+    <value>Die gewählten Kandidaten ablehnen und ihre Wörter zu Stoppwörtern machen; noch nicht geprüfte Kandidaten, die mit ihnen beginnen oder enden, verlassen die Liste</value>
+  </data>
+  <data name="Ex_RejectStopDone" xml:space="preserve">
+    <value>Stoppwörter hinzugefügt: {0}.  {1:N0} Kandidaten aus der Liste genommen.</value>
+  </data>
+  <data name="Ex_RunModel" xml:space="preserve">
+    <value>KI-Modell ausführen</value>
+  </data>
+  <data name="Ex_RunModelTip" xml:space="preserve">
+    <value>Die in den Optionen gewählten Schritte des KI-Modells auf die Kandidaten in ihrem jetzigen Stand anwenden; Ihre Prüfung bleibt erhalten</value>
+  </data>
+  <data name="Kb_ExtractRejectStop" xml:space="preserve">
+    <value>Als Stoppwörter ablehnen</value>
+  </data>
+  <data name="Kb_ExtractRunModel" xml:space="preserve">
+    <value>KI-Modell auf die Kandidaten anwenden</value>
+  </data>
+  <data name="Esw_Title" xml:space="preserve">
+    <value>Stoppwörter: {0}</value>
+  </data>
+  <data name="Esw_Intro" xml:space="preserve">
+    <value>Ein Kandidat beginnt oder endet nie mit einem Stoppwort. Fügen Sie die Funktionswörter Ihrer Quellen hinzu, etwa Artikel und Präpositionen, und nehmen Sie solche heraus, die hier Termini sind.</value>
+  </data>
+  <data name="Esw_NoList" xml:space="preserve">
+    <value>Für {0} gibt es keine eingebaute Liste: Verwendet werden die kurzen Wörter, die in vielen Segmenten der Quellen vorkommen, markiert mit „in den Quellen gefunden“.</value>
+  </data>
+  <data name="Esw_Find" xml:space="preserve">
+    <value>Wort suchen</value>
+  </data>
+  <data name="Esw_Words" xml:space="preserve">
+    <value>Stoppwörter</value>
+  </data>
+  <data name="Esw_Remove" xml:space="preserve">
+    <value>Herausnehmen</value>
+  </data>
+  <data name="Esw_PutBack" xml:space="preserve">
+    <value>Zurücknehmen</value>
+  </data>
+  <data name="Esw_Restore" xml:space="preserve">
+    <value>Eingebaute Liste wiederherstellen</value>
+  </data>
+  <data name="Esw_RestoreAsk" xml:space="preserve">
+    <value>Ihre eigenen Wörter herausnehmen und die herausgenommenen eingebauten Wörter zurücknehmen?</value>
+  </data>
+  <data name="Esw_AddLabel" xml:space="preserve">
+    <value>Wörter hinzufügen</value>
+  </data>
+  <data name="Esw_AddHint" xml:space="preserve">
+    <value>Mehrere auf einmal, durch Leerzeichen oder Kommas getrennt.</value>
+  </data>
+  <data name="Esw_Add" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="Esw_KindBuiltIn" xml:space="preserve">
+    <value>eingebaut</value>
+  </data>
+  <data name="Esw_KindFound" xml:space="preserve">
+    <value>in den Quellen gefunden</value>
+  </data>
+  <data name="Esw_KindYours" xml:space="preserve">
+    <value>eigenes</value>
+  </data>
+  <data name="Esw_KindTakenOut" xml:space="preserve">
+    <value>herausgenommen</value>
+  </data>
+  <data name="Esw_Count" xml:space="preserve">
+    <value>{0:N0} Stoppwörter: {1:N0} eigene, {2:N0} herausgenommen.</value>
+  </data>
 </root>

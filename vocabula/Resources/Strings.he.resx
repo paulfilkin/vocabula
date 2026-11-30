@@ -5602,4 +5602,94 @@
   <data name="Upf_Done" xml:space="preserve">
     <value>{0} עודכן מהקובץ: {1} רשומות השתנו, {2} נוספו, {3} נמחקו.</value>
   </data>
+  <data name="Ex_StopWords" xml:space="preserve">
+    <value>מילות עצירה</value>
+  </data>
+  <data name="Ex_StopWordsEdit" xml:space="preserve">
+    <value>מילות עצירה…</value>
+  </data>
+  <data name="Ex_StopWordsTip" xml:space="preserve">
+    <value>סקירת מילות העצירה של שפת המקור: מועמד לעולם אינו מתחיל או מסתיים באחת מהן</value>
+  </data>
+  <data name="Ex_StopWordsNone" xml:space="preserve">
+    <value>בחרו קודם שפת מקור.</value>
+  </data>
+  <data name="Ex_StopWordsSummary" xml:space="preserve">
+    <value>{0}: {1:N0} מילים, מתוכן {2:N0} שלך</value>
+  </data>
+  <data name="Ex_StopWordsDone" xml:space="preserve">
+    <value>{0:N0} מועמדים הוצאו מהרשימה.</value>
+  </data>
+  <data name="Ex_RejectStop" xml:space="preserve">
+    <value>דחייה כמילות עצירה</value>
+  </data>
+  <data name="Ex_RejectStopTip" xml:space="preserve">
+    <value>דחיית המועמדים שנבחרו והפיכת המילים שלהם למילות עצירה; מועמדים שטרם נסקרו ומתחילים או מסתיימים בהן יוצאים מהרשימה</value>
+  </data>
+  <data name="Ex_RejectStopDone" xml:space="preserve">
+    <value>נוספו מילות עצירה: {0}.  {1:N0} מועמדים הוצאו מהרשימה.</value>
+  </data>
+  <data name="Ex_RunModel" xml:space="preserve">
+    <value>הרצת מודל הבינה המלאכותית</value>
+  </data>
+  <data name="Ex_RunModelTip" xml:space="preserve">
+    <value>הרצת שלבי מודל הבינה המלאכותית שנבחרו באפשרויות על המועמדים כפי שהם, תוך שמירת הסקירה שלך</value>
+  </data>
+  <data name="Kb_ExtractRejectStop" xml:space="preserve">
+    <value>דחייה כמילות עצירה</value>
+  </data>
+  <data name="Kb_ExtractRunModel" xml:space="preserve">
+    <value>הרצת מודל הבינה המלאכותית על המועמדים</value>
+  </data>
+  <data name="Esw_Title" xml:space="preserve">
+    <value>מילות עצירה: {0}</value>
+  </data>
+  <data name="Esw_Intro" xml:space="preserve">
+    <value>מועמד לעולם אינו מתחיל או מסתיים במילת עצירה. הוסיפו את מילות הדקדוק של המקורות, כמו תוויות יידוע ומילות יחס, והוציאו את אלה שהן מונחים כאן.</value>
+  </data>
+  <data name="Esw_NoList" xml:space="preserve">
+    <value>אין רשימה מובנית עבור {0}: משמשות המילים הקצרות שנמצאות במקטעים רבים של המקורות, מסומנות "נמצא במקורות".</value>
+  </data>
+  <data name="Esw_Find" xml:space="preserve">
+    <value>חיפוש מילה</value>
+  </data>
+  <data name="Esw_Words" xml:space="preserve">
+    <value>מילות עצירה</value>
+  </data>
+  <data name="Esw_Remove" xml:space="preserve">
+    <value>הוצאה</value>
+  </data>
+  <data name="Esw_PutBack" xml:space="preserve">
+    <value>החזרה</value>
+  </data>
+  <data name="Esw_Restore" xml:space="preserve">
+    <value>שחזור הרשימה המובנית</value>
+  </data>
+  <data name="Esw_RestoreAsk" xml:space="preserve">
+    <value>להוציא את המילים שהוספת ולהחזיר את המילים המובנות שהוצאת?</value>
+  </data>
+  <data name="Esw_AddLabel" xml:space="preserve">
+    <value>הוספת מילים</value>
+  </data>
+  <data name="Esw_AddHint" xml:space="preserve">
+    <value>כמה בבת אחת, מופרדות ברווחים או בפסיקים.</value>
+  </data>
+  <data name="Esw_Add" xml:space="preserve">
+    <value>הוספה</value>
+  </data>
+  <data name="Esw_KindBuiltIn" xml:space="preserve">
+    <value>מובנית</value>
+  </data>
+  <data name="Esw_KindFound" xml:space="preserve">
+    <value>נמצא במקורות</value>
+  </data>
+  <data name="Esw_KindYours" xml:space="preserve">
+    <value>שלך</value>
+  </data>
+  <data name="Esw_KindTakenOut" xml:space="preserve">
+    <value>הוצאה</value>
+  </data>
+  <data name="Esw_Count" xml:space="preserve">
+    <value>{0:N0} מילות עצירה: {1:N0} שלך, {2:N0} הוצאו.</value>
+  </data>
 </root>

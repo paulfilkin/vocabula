@@ -49,6 +49,9 @@ public sealed partial class ExtractSourcesPanel : ContentControl
     private readonly StackPanel _modelOptions = new();
     private readonly Border _noModel;
     private readonly TextBlock _estimate = new() { TextWrapping = TextWrapping.Wrap };
+    // Stop words (#47): the source language's list in a line, and the AI model run on the current list.
+    private readonly TextBlock _stopWords = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+    private readonly Button _runModel;
     private readonly ExtractProgressCard _card;
     private readonly Button _run;
     private List<StudioProjectInfo> _allProjects = [];
@@ -116,6 +119,10 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         options.Children.Add(_minFrequency);
         options.Children.Add(Heading(Strings.Ex_MaxWords, 8));
         options.Children.Add(_maxWords);
+        options.Children.Add(Heading(Strings.Ex_StopWords, 8));
+        var editStop = UiKit.Button("GhostButton", Strings.Ex_StopWordsEdit, (_, _) => _workspace.EditStopWords());
+        DockPanel.SetDock(editStop, Dock.Right);
+        options.Children.Add(new DockPanel { Children = { editStop, _stopWords.Themed(TextBlock.ForegroundProperty, "Muted") } });
         options.Children.Add(Heading(Strings.Ex_SegmentsCount, 8));
         _segments.Items.Add(new ComboBoxItem { Content = Strings.Ex_SegmentsTranslated, Tag = PairingSegments.TranslatedOrLocked });
         _segments.Items.Add(new ComboBoxItem { Content = Strings.Ex_SegmentsApproved, Tag = PairingSegments.ApprovedOnly });
@@ -161,7 +168,11 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         _run.HorizontalAlignment = HorizontalAlignment.Left;
         _run.Margin = new Thickness(0, 10, 0, 0);
         Shortcuts.Show(_run, "Extract.Run", Strings.Ex_RunTip);
-        footer.Children.Add(_run);
+        // The AI model steps on the list as it stands, after a run by statistics (#47).
+        _runModel = UiKit.Button("SecondaryButton", Strings.Ex_RunModel, (_, _) => RunModel(), icon: "Assistant");
+        _runModel.Margin = new Thickness(8, 10, 0, 0);
+        Shortcuts.Show(_runModel, "Extract.RunModel", Strings.Ex_RunModelTip);
+        footer.Children.Add(new WrapPanel { Children = { _run, _runModel } });
         // The progress card: the steps of the operation under way or done last, the time, the tokens and the cost (#28).
         _card = new ExtractProgressCard(workspace, openSettings);
         footer.Children.Add(_card);
@@ -514,6 +525,21 @@ public sealed partial class ExtractSourcesPanel : ContentControl
         _modelTerms.Text = Options.ModelTerms.ToString(CultureInfo.CurrentCulture);
         _quiet = false;
         ShowModelState();
+        ShowStopWords();
+    }
+
+    /// <summary>The source language's stop words in a line: how many, and how many are the person's (#47).</summary>
+    public void ShowStopWords()
+    {
+        if (Session.SourceLanguage is null)
+        {
+            _stopWords.Text = Strings.Ex_StopWordsNone;
+            return;
+        }
+        var culture = Session.SourceCulture;
+        var changes = Session.StopWordChangesFor(culture);
+        _stopWords.Text = string.Format(CultureInfo.CurrentCulture, Strings.Ex_StopWordsSummary,
+            LanguageManager.Data(culture.DisplayName), Session.StopWordsFor(culture).Count, changes.Added.Count);
     }
 
     private static int Number(TextBox box, int fallback, int min, int max) =>
@@ -568,6 +594,8 @@ public sealed partial class ExtractSourcesPanel : ContentControl
             }
             _run.IsEnabled = true;
             _estimate.Text = Session.ModelReady ? _workspace.EstimateText(Session.EstimateRun()) : Strings.Ex_EstimateNone;
+            ShowStopWords();
+            ShowRunModel();
         }
         catch (SourceException ex)
         {
@@ -604,12 +632,36 @@ public sealed partial class ExtractSourcesPanel : ContentControl
                 : string.Format(CultureInfo.CurrentCulture, Strings.Ex_Done, Session.Rows.Count, Session.Segments.Count));
     }
 
+    /// <summary>Run the AI model is offered after a run, with a model set up and a model step on (#47).</summary>
+    private void ShowRunModel()
+    {
+        _runModel.Visibility = Session.CanRunModel ? Visibility.Visible : Visibility.Collapsed;
+        _runModel.IsEnabled = !_workspace.IsBusy;
+        _runModel.ToolTip = Session.CanRunModel
+            ? Strings.Ex_RunModelTip + "\n" + _workspace.EstimateText(Session.EstimateModelRun())
+            : Strings.Ex_RunModelTip;
+    }
+
+    /// <summary>
+    /// Run the AI model (#47): the AI model steps switched on in Options on the candidates as they stand, keeping the
+    /// review, without reading the sources again.
+    /// </summary>
+    public async void RunModel()
+    {
+        if (_workspace.IsBusy || !Session.CanRunModel) return;
+        OptionsChanged();
+        var done = await _workspace.Busy(Session.EstimateModelRun(), (progress, cancel) => Session.RunModelAsync(progress, cancel));
+        _workspace.Refresh();
+        if (done) _workspace.SetStatus(string.Format(CultureInfo.CurrentCulture, Strings.Ex_Done, Session.Rows.Count, Session.Segments.Count));
+    }
+
     private void ShowBusy()
     {
         var busy = _workspace.IsBusy;
         _run.Content = busy ? UiKit.IconText("Stop", Strings.Ex_Stop) : UiKit.IconText("Extract", Strings.Ex_Run);
         AutomationProperties.SetName(_run, busy ? Strings.Ex_Stop : Strings.Ex_Run);
         foreach (var box in new Control[] { _source, _target, _termbase, _addSources }) box.IsEnabled = !busy;
+        ShowRunModel();
         if (!busy) UpdateEstimate();
     }
 

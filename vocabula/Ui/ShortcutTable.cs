@@ -128,6 +128,8 @@ public static class ShortcutTable
         new("Extract.Run", "Kb_ExtractRun", ShortcutScope.Extract, S(Key.F5)),
         new("Extract.Accept", "Kb_ExtractAccept", ShortcutScope.Extract, S(Key.A, Alt)),
         new("Extract.Reject", "Kb_ExtractReject", ShortcutScope.Extract, S(Key.R, Alt)),
+        new("Extract.RejectStop", "Kb_ExtractRejectStop", ShortcutScope.Extract, S(Key.R, Alt | Shift)),
+        new("Extract.RunModel", "Kb_ExtractRunModel", ShortcutScope.Extract, null),
         new("Extract.Edit", "Kb_ExtractEdit", ShortcutScope.Extract, S(Key.F2)),
         new("Extract.Merge", "Kb_ExtractMerge", ShortcutScope.Extract, S(Key.M, Ctrl)),
         new("Extract.Filter", "Kb_ExtractFilter", ShortcutScope.Extract, S(Key.F, Ctrl)),

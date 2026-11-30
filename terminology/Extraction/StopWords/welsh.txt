@@ -1,0 +1,191 @@
+ | A Welsh stop word list, vocabula's own (#47).  Comments begin with a vertical bar; each word is at the start of a
+ | line.  Grammar words only: articles, prepositions and their mutated and joined forms, pronouns and possessives, the
+ | forms of bod, particles, conjunctions and quantifiers.  Mutated forms are listed where they are common.
+
+y              | the
+yr
+i'r            | to the
+o'r            | of the
+a'r            | and the
+â'r            | with the
+gyda'r
+efo'r
+ar             | on
+am             | about, for
+at             | to, towards
+gan            | by, with
+dan            | under
+o dan
+tan            | until, under
+dros           | over
+tros
+drwy           | through
+trwy
+heb            | without
+hyd            | until, along
+wrth           | by, at
+mewn           | in (a)
+yn             | in; the particle before nouns and verbs
+i              | to; I
+o              | of, from
+â              | with
+ag
+gyda           | with
+efo
+rhwng          | between
+tua            | about, towards
+er             | although, since
+ers            | since
+cyn            | before
+gyfer          | ar gyfer: for
+cyfer
+ôl             | ar ôl: after
+fewn           | o fewn: within
+blaen          | o flaen: in front of
+flaen
+achos          | because
+oherwydd
+oblegid
+fel            | like, so that
+megis
+nes            | until
+erbyn          | by (a time)
+ynghylch       | about
+ynglŷn         | ynglŷn â: regarding
+a              | and; who, which
+ac
+neu            | or
+ond            | but
+os             | if
+pe             | if (not real)
+pan            | when
+tra            | while
+mai            | that
+taw
+na             | than; that not
+nad
+nag
+fod            | that (is)
+bod
+ei             | his, her, its
+eu             | their
+ein            | our
+eich           | your
+fy             | my
+dy             | your (one person)
+i'w            | to his, to their
+fi             | I, me
+mi
+ti             | you
+fe             | he; the particle before verbs
+e
+ef
+o
+hi             | she
+ni             | we; not
+chi            | you
+nhw            | they
+hwy
+hwn            | this
+hon
+hyn
+hynny          | that, those
+hwnnw
+honno
+yma            | here, this
+yna            | there, that
+acw
+dyma           | here is
+dyna           | there is
+mae            | is, are
+oes            | is there
+does
+yw             | is
+ydy
+ydw
+ydyn
+ydym
+ydych
+ydynt
+ydi
+oedd           | was, were
+roedd
+doedd
+oeddent
+roedden
+bydd          | will be
+fydd
+byddai
+fyddai
+byddant
+fyddant
+sydd           | who is, which is
+sy
+bu             | was (once)
+buodd
+fu
+yw'r
+mae'r
+gall           | can
+all
+gallai
+allai
+gellir
+dylai          | should
+dylid
+cael           | get, be (passive)
+gael
+wedi           | has, have (done)
+ddim           | not
+dim
+nid
+heb
+does
+mwy            | more
+mwyaf          | most
+llai           | less
+iawn           | very
+hefyd          | also
+eisoes         | already
+yn unig
+unig
+pob            | every
+bob
+pawb           | everyone
+popeth         | everything
+unrhyw         | any
+holl           | all
+rhai           | some
+rhywbeth       | something
+llawer         | many, much
+sawl           | several
+eraill         | others
+arall          | other
+un             | one
+dau
+dwy
+ddau
+ddwy
+sut            | how
+beth           | what
+pa             | which
+pam            | why
+ble            | where
+pryd           | when
+pwy            | who
+lle            | where, place
+felly          | so, therefore
+eto            | again, yet
+yno            | there
+yr un
+ynddo          | in it
+iddo           | to him, to it
+iddi
+iddynt
+iddyn
+arno           | on it
+arni
+ohono          | of it
+ohoni
+ganddo         | by him, has
+ganddi

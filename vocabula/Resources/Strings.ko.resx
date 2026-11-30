@@ -5602,4 +5602,94 @@
   <data name="Upf_Done" xml:space="preserve">
     <value>파일에서 {0}을(를) 업데이트했습니다. 변경 {1}, 추가 {2}, 삭제 {3}.</value>
   </data>
+  <data name="Ex_StopWords" xml:space="preserve">
+    <value>불용어</value>
+  </data>
+  <data name="Ex_StopWordsEdit" xml:space="preserve">
+    <value>불용어…</value>
+  </data>
+  <data name="Ex_StopWordsTip" xml:space="preserve">
+    <value>원본 언어의 불용어를 검토합니다. 후보는 불용어로 시작하거나 끝나지 않습니다</value>
+  </data>
+  <data name="Ex_StopWordsNone" xml:space="preserve">
+    <value>먼저 원본 언어를 선택하세요.</value>
+  </data>
+  <data name="Ex_StopWordsSummary" xml:space="preserve">
+    <value>{0}: {1:N0}개 단어(사용자 추가 {2:N0}개)</value>
+  </data>
+  <data name="Ex_StopWordsDone" xml:space="preserve">
+    <value>후보 {0:N0}개를 목록에서 제외했습니다.</value>
+  </data>
+  <data name="Ex_RejectStop" xml:space="preserve">
+    <value>불용어로 거부</value>
+  </data>
+  <data name="Ex_RejectStopTip" xml:space="preserve">
+    <value>선택한 후보를 거부하고 그 단어를 불용어로 만듭니다. 그 단어로 시작하거나 끝나는 아직 검토하지 않은 후보는 목록에서 빠집니다</value>
+  </data>
+  <data name="Ex_RejectStopDone" xml:space="preserve">
+    <value>추가한 불용어: {0}. 후보 {1:N0}개를 목록에서 제외했습니다.</value>
+  </data>
+  <data name="Ex_RunModel" xml:space="preserve">
+    <value>AI 모델 실행</value>
+  </data>
+  <data name="Ex_RunModelTip" xml:space="preserve">
+    <value>옵션에서 선택한 AI 모델 단계를 현재 후보에 실행합니다. 검토 내용은 유지됩니다</value>
+  </data>
+  <data name="Kb_ExtractRejectStop" xml:space="preserve">
+    <value>불용어로 거부</value>
+  </data>
+  <data name="Kb_ExtractRunModel" xml:space="preserve">
+    <value>후보에 AI 모델 실행</value>
+  </data>
+  <data name="Esw_Title" xml:space="preserve">
+    <value>불용어: {0}</value>
+  </data>
+  <data name="Esw_Intro" xml:space="preserve">
+    <value>후보는 불용어로 시작하거나 끝나지 않습니다. 관사, 전치사 등 원본의 기능어를 추가하고, 여기서 용어인 단어는 빼세요.</value>
+  </data>
+  <data name="Esw_NoList" xml:space="preserve">
+    <value>{0}에는 기본 제공 목록이 없습니다. 원본의 여러 세그먼트에 나오는 짧은 단어가 '원본에서 찾음'으로 표시되어 사용됩니다.</value>
+  </data>
+  <data name="Esw_Find" xml:space="preserve">
+    <value>단어 찾기</value>
+  </data>
+  <data name="Esw_Words" xml:space="preserve">
+    <value>불용어</value>
+  </data>
+  <data name="Esw_Remove" xml:space="preserve">
+    <value>빼기</value>
+  </data>
+  <data name="Esw_PutBack" xml:space="preserve">
+    <value>되돌리기</value>
+  </data>
+  <data name="Esw_Restore" xml:space="preserve">
+    <value>기본 제공 목록 복원</value>
+  </data>
+  <data name="Esw_RestoreAsk" xml:space="preserve">
+    <value>직접 추가한 단어를 빼고, 뺐던 기본 제공 단어를 되돌릴까요?</value>
+  </data>
+  <data name="Esw_AddLabel" xml:space="preserve">
+    <value>단어 추가</value>
+  </data>
+  <data name="Esw_AddHint" xml:space="preserve">
+    <value>여러 개를 한 번에 추가할 수 있으며, 공백이나 쉼표로 구분합니다.</value>
+  </data>
+  <data name="Esw_Add" xml:space="preserve">
+    <value>추가</value>
+  </data>
+  <data name="Esw_KindBuiltIn" xml:space="preserve">
+    <value>기본 제공</value>
+  </data>
+  <data name="Esw_KindFound" xml:space="preserve">
+    <value>원본에서 찾음</value>
+  </data>
+  <data name="Esw_KindYours" xml:space="preserve">
+    <value>사용자 추가</value>
+  </data>
+  <data name="Esw_KindTakenOut" xml:space="preserve">
+    <value>뺌</value>
+  </data>
+  <data name="Esw_Count" xml:space="preserve">
+    <value>불용어 {0:N0}개: 사용자 추가 {1:N0}개, 뺀 단어 {2:N0}개.</value>
+  </data>
 </root>

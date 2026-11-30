@@ -100,6 +100,13 @@ public sealed record CandidateOptions
 
     /// <summary>The fewest occurrences a candidate needs.</summary>
     public int MinFrequency { get; init; } = 2;
+
+    /// <summary>
+    /// The stop words a candidate neither starts nor ends with, in lower case (#47): the person's list for the language
+    /// (<see cref="Extraction.StopWords.Apply"/>).  Null for the language's own list, or the frequent short words of
+    /// the segments for a language without one (<see cref="Extraction.StopWords.Frequent"/>).
+    /// </summary>
+    public IReadOnlySet<string>? StopWords { get; init; }
 }
 
 /// <summary>
@@ -117,8 +124,9 @@ public static class CandidateExtractor
         CandidateOptions? options = null, CancellationToken cancel = default)
     {
         options ??= new CandidateOptions();
-        var counter = GramCounter.Count(segments.Select(s => s.Source).ToList(), culture, options.MaxWords,
-            options.MinFrequency, perSegment: false, cancel);
+        var texts = segments.Select(s => s.Source).ToList();
+        var stop = options.StopWords ?? (StopWords.HasList(culture) ? StopWords.For(culture) : StopWords.Frequent(texts, culture));
+        var counter = GramCounter.Count(texts, culture, options.MaxWords, options.MinFrequency, perSegment: false, cancel, stop);
         var minLength = counter.MinLength;
         var vocabulary = counter.Vocabulary;
 
@@ -315,7 +323,7 @@ internal sealed class GramCounter
 
     private readonly List<Chunk> _chunks = [];
 
-    private GramCounter(CultureInfo culture) => Vocabulary = new Vocabulary(culture);
+    private GramCounter(CultureInfo culture, IReadOnlySet<string>? stop) => Vocabulary = new Vocabulary(culture, stop);
 
     public Vocabulary Vocabulary { get; }
     public int MinLength { get; private set; }
@@ -325,9 +333,9 @@ internal sealed class GramCounter
     public Dictionary<NGram, int> Candidates { get; } = [];
 
     public static GramCounter Count(IReadOnlyList<string> texts, CultureInfo culture, int maxWords, int minFrequency,
-        bool perSegment, CancellationToken cancel)
+        bool perSegment, CancellationToken cancel, IReadOnlySet<string>? stop = null)
     {
-        var counter = new GramCounter(culture);
+        var counter = new GramCounter(culture, stop);
         var chinese = culture.TwoLetterISOLanguageName == "zh";
         counter.MaxLength = chinese ? ChineseMax : Math.Clamp(maxWords, 1, NGram.Capacity);
         counter.MinLength = chinese ? 2 : 1;
@@ -412,9 +420,10 @@ internal sealed class GramCounter
 
 /// <summary>
 /// Token ids by their key: a word folded (case, by the language's rules; accents kept) and stemmed by the
-/// language's stemmer, so forms of a word share an id.  Remembers which ids a candidate may start or end with.
+/// language's stemmer, so forms of a word share an id.  Remembers which ids a candidate may start or end with: not
+/// those of the stop words given, or without them the language's own list.
 /// </summary>
-internal sealed class Vocabulary(CultureInfo culture)
+internal sealed class Vocabulary(CultureInfo culture, IReadOnlySet<string>? stop = null)
 {
     private readonly Dictionary<string, int> _bySurface = new(StringComparer.Ordinal);
     private readonly Dictionary<string, int> _byKey = new(StringComparer.Ordinal);
@@ -422,7 +431,7 @@ internal sealed class Vocabulary(CultureInfo culture)
     private readonly List<bool> _canEnd = [];
     private readonly List<bool> _short = [];
     private readonly Stemmer? _stemmer = Stemmers.For(culture);
-    private readonly IReadOnlySet<string> _stop = StopWords.For(culture);
+    private readonly IReadOnlySet<string> _stop = stop ?? StopWords.For(culture);
     private readonly bool _spaced = culture.TwoLetterISOLanguageName is not ("zh" or "ja");
 
     public int Id(string surface, TokenKind kind)

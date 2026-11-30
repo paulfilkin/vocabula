@@ -100,7 +100,7 @@ public partial class App : Application
             {
                 window.HideVersion();
                 // With --definition, the picture or report is of the definition window instead.
-                if (args.Definition is null && args.Batch is null && args.Duplicates is null && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null && args.Update is null) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
+                if (args.Definition is null && args.Batch is null && args.Duplicates is null && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null && args.Update is null && !args.ExtractStopWords) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
             }
             window.Show();
             var opening = window.OpenAtStartAsync(args.Files, showTermbases: args.Workspace is null, edit: args.Edit, search: args.Search, all: args.All, source: args.Source);
@@ -109,7 +109,8 @@ public partial class App : Application
             if (args.Duplicates is { } duplicates) _ = ShowDuplicatesAsync(window, opening, duplicates, args, output);
             if (args.Filter is { } filter) _ = ShowFilterAsync(window, opening, filter, args, output);
             if (args.InputModel is { } model) _ = ShowInputModelAsync(window, opening, model, args, output);
-            if (args.Extract is { } extract) ScreenshotRunner.Hold(ShowExtractAsync(window, opening, extract, args.ExtractSelect, args.Source));
+            if (args.Extract is { } extract && args.ExtractStopWords) _ = ShowExtractStopWordsAsync(window, opening, extract, args, output);
+            else if (args.Extract is { } extracting) ScreenshotRunner.Hold(ShowExtractAsync(window, opening, extracting, args.ExtractSelect, args.Source));
             if (args.Import is not null || args.Export) _ = ShowExchangeAsync(window, opening, args, output);
             if (args.Update is { } update) _ = ShowUpdateAsync(window, opening, update, args, output);
             if (args.ExtractAdd is { } tab) _ = ShowExtractAddAsync(window, opening, tab, args, output);
@@ -131,6 +132,16 @@ public partial class App : Application
     {
         await opening;
         await main.ExtractForCheck(path, select, source);
+    }
+
+    /// <summary>--extract with --extract-stop-words: the source run, then the Stop words window on its language, for check pictures (#47).</summary>
+    private static async Task ShowExtractStopWordsAsync(Vocabula.MainWindow main, Task opening, string path, CommandLine args, string? output)
+    {
+        await opening;
+        await main.ExtractForCheck(path, args.ExtractSelect, args.Source);
+        var window = main.StopWordsWindowForCheck();
+        if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
+        window.Show();
     }
 
     /// <summary>--extract-add: the Extract workspace's Add sources window on a tab, for check pictures (#29).</summary>
@@ -328,6 +339,9 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
     /// <summary><c>--extract-add studio|cloud|files</c>: the Extract workspace's Add sources window on that tab, for check pictures (#29).</summary>
     public string? ExtractAdd { get; init; }
 
+    /// <summary><c>--extract-stop-words</c>, with <c>--extract</c>: the Stop words window after the run, for check pictures (#47).</summary>
+    public bool ExtractStopWords { get; init; }
+
     public static CommandLine Parse(string[] a)
     {
         var files = new List<string>();
@@ -344,6 +358,7 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
         EntryFieldsPlace? entryFields = null;
         string? exportHelp = null, definition = null, batch = null, duplicates = null, filter = null, inputModel = null;
         string? extract = null, extractSelect = null, extractAdd = null, import = null, update = null;
+        var extractStopWords = false;
         var export = false;
         string? exportFormat = null;
         for (var i = 0; i < a.Length; i++)
@@ -375,6 +390,7 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                     break;
                 case "--extract-select" when next is not null: extractSelect = a[++i]; break;
                 case "--extract-add" when next is "studio" or "cloud" or "files": extractAdd = a[++i]; break;
+                case "--extract-stop-words": extractStopWords = true; break;
                 case "--source" when next is not null: source = a[++i]; break;
                 case "--language" when next is not null: language = a[++i]; break;
                 case "--zoom" when next is not null && double.TryParse(next.TrimEnd('%'), NumberStyles.Float, CultureInfo.InvariantCulture, out var z) && z is >= 50 and <= 300:
@@ -397,6 +413,6 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                     break;
             }
         }
-        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, ExtractAdd = extractAdd, Import = import, Update = update, Export = export, ExportFormat = exportFormat };
+        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, ExtractAdd = extractAdd, ExtractStopWords = extractStopWords, Import = import, Update = update, Export = export, ExportFormat = exportFormat };
     }
 }

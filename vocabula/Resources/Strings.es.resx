@@ -5602,4 +5602,94 @@ No se puede deshacer.</value>
   <data name="Upf_Done" xml:space="preserve">
     <value>{0} actualizada desde el archivo: {1} entradas modificadas, {2} añadidas, {3} eliminadas.</value>
   </data>
+  <data name="Ex_StopWords" xml:space="preserve">
+    <value>Palabras vacías</value>
+  </data>
+  <data name="Ex_StopWordsEdit" xml:space="preserve">
+    <value>Palabras vacías…</value>
+  </data>
+  <data name="Ex_StopWordsTip" xml:space="preserve">
+    <value>Revisar las palabras vacías del idioma de origen: ningún candidato empieza ni termina con una</value>
+  </data>
+  <data name="Ex_StopWordsNone" xml:space="preserve">
+    <value>Elija primero un idioma de origen.</value>
+  </data>
+  <data name="Ex_StopWordsSummary" xml:space="preserve">
+    <value>{0}: {1:N0} palabras, {2:N0} de ellas suyas</value>
+  </data>
+  <data name="Ex_StopWordsDone" xml:space="preserve">
+    <value>Se quitaron {0:N0} candidatos de la lista.</value>
+  </data>
+  <data name="Ex_RejectStop" xml:space="preserve">
+    <value>Rechazar como palabras vacías</value>
+  </data>
+  <data name="Ex_RejectStopTip" xml:space="preserve">
+    <value>Rechazar los candidatos elegidos y convertir sus palabras en palabras vacías; los candidatos aún sin revisar que empiecen o terminen con ellas salen de la lista</value>
+  </data>
+  <data name="Ex_RejectStopDone" xml:space="preserve">
+    <value>Palabras vacías añadidas: {0}.  Se quitaron {1:N0} candidatos de la lista.</value>
+  </data>
+  <data name="Ex_RunModel" xml:space="preserve">
+    <value>Ejecutar el modelo de IA</value>
+  </data>
+  <data name="Ex_RunModelTip" xml:space="preserve">
+    <value>Ejecutar los pasos del modelo de IA elegidos en Opciones sobre los candidatos tal como están, conservando su revisión</value>
+  </data>
+  <data name="Kb_ExtractRejectStop" xml:space="preserve">
+    <value>Rechazar como palabras vacías</value>
+  </data>
+  <data name="Kb_ExtractRunModel" xml:space="preserve">
+    <value>Ejecutar el modelo de IA sobre los candidatos</value>
+  </data>
+  <data name="Esw_Title" xml:space="preserve">
+    <value>Palabras vacías: {0}</value>
+  </data>
+  <data name="Esw_Intro" xml:space="preserve">
+    <value>Un candidato nunca empieza ni termina con una palabra vacía. Añada las palabras gramaticales de sus fuentes, como artículos y preposiciones, y quite las que aquí sean términos.</value>
+  </data>
+  <data name="Esw_NoList" xml:space="preserve">
+    <value>No hay una lista integrada para {0}: se usan las palabras cortas presentes en muchos segmentos de las fuentes, marcadas como «encontrada en las fuentes».</value>
+  </data>
+  <data name="Esw_Find" xml:space="preserve">
+    <value>Buscar una palabra</value>
+  </data>
+  <data name="Esw_Words" xml:space="preserve">
+    <value>Palabras vacías</value>
+  </data>
+  <data name="Esw_Remove" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="Esw_PutBack" xml:space="preserve">
+    <value>Volver a poner</value>
+  </data>
+  <data name="Esw_Restore" xml:space="preserve">
+    <value>Restaurar la lista integrada</value>
+  </data>
+  <data name="Esw_RestoreAsk" xml:space="preserve">
+    <value>¿Quitar sus propias palabras y volver a poner las palabras integradas que quitó?</value>
+  </data>
+  <data name="Esw_AddLabel" xml:space="preserve">
+    <value>Añadir palabras</value>
+  </data>
+  <data name="Esw_AddHint" xml:space="preserve">
+    <value>Varias a la vez, separadas por espacios o comas.</value>
+  </data>
+  <data name="Esw_Add" xml:space="preserve">
+    <value>Añadir</value>
+  </data>
+  <data name="Esw_KindBuiltIn" xml:space="preserve">
+    <value>integrada</value>
+  </data>
+  <data name="Esw_KindFound" xml:space="preserve">
+    <value>encontrada en las fuentes</value>
+  </data>
+  <data name="Esw_KindYours" xml:space="preserve">
+    <value>suya</value>
+  </data>
+  <data name="Esw_KindTakenOut" xml:space="preserve">
+    <value>quitada</value>
+  </data>
+  <data name="Esw_Count" xml:space="preserve">
+    <value>{0:N0} palabras vacías: {1:N0} suyas, {2:N0} quitadas.</value>
+  </data>
 </root>

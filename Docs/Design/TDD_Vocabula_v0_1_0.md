@@ -582,9 +582,17 @@ the model with its cost; results last until the next run or until vocabula close
   or without a model: when nothing is read in the source language, the estimate's line says so and Run stays
   unavailable.  `RunAsync` also stops after reading when there are no segments, so nothing goes to the model.
 - **3 Options** (`ExtractOptions` in `settings.json` under `Extract`), in two groups: Candidates (fewest occurrences,
-  most words, the segments that count) and AI model (the three model steps, segments the model reads (1,000) and
+  most words, stop words, the segments that count) and AI model (the three model steps, segments the model reads (1,000) and
   terms sent for translations and base forms (200)); without a model ready (`AssistantSettings.HasKey` and a model)
-  the model options are off and a note at the top of the group leads to Settings › Assistant.
+  the model options are off and a note at the top of the group leads to Settings › Assistant.  Stop words (#47) is a
+  line with the source language's count and how many are the person's, and Stop words…, which opens
+  `ExtractStopWordsWindow`: the list with Find, each word marked built-in (or found in the sources, for a language
+  with no list), yours or taken out (struck through); Take out (a built-in word is marked, one of yours goes), Put
+  back, Restore the built-in list (asks), and Add (several at once).  OK keeps the words
+  (`ExtractionSession.SetStopWords`: what isn't in the baseline as added, what the baseline has and was taken out as
+  removed, in `ExtractOptions.StopWords` by two-letter code) and takes out of the list the candidates not yet reviewed
+  that start or end with a stop word now (`RemoveStopWordRows`).  `--extract-stop-words` with `--extract` shows the
+  window for check pictures.
 - **The footer**: the estimate reads the sources in the
   background and shows `EstimateRun` (candidates exactly; targets and base forms by `RoughEstimate` from the
   segments' average length).  Run becomes Stop.  Below it, the progress card (`ExtractProgressCard`, #28), shown
@@ -605,7 +613,14 @@ the model with its cost; results last until the next run or until vocabula close
   known terms marked from the termbase's source index; pairing; the model's targets and base forms for the best
   `ModelTerms`; translations compared with the termbase's target index.  Stop during reading or statistics ends the
   run with nothing; Stop or the spending limit during a model step ends the model's part, and the rest goes on.  A
-  run whose estimate is over the limit asks first (`ExtractWorkspace.Busy`).
+  run whose estimate is over the limit asks first (`ExtractWorkspace.Busy`).  The statistics use the person's stop
+  words for the source language (`StopWordsFor`).
+- **Run the AI model** (#47), beside Run after a run, with a model ready and a model step on (`CanRunModel`): the AI
+  model steps switched on, on the list as it stands (`RunModelAsync`), for a list made by statistics alone and cleaned
+  of stop words.  The sources aren't read again and the review is kept: the model's candidates join the list (new ones
+  marked known, paired, and numbered after the others), the list takes the new ranking, then targets and base forms
+  for the best `ModelTerms` rows not rejected or added (`EstimateModelRun` for its estimate, in its tooltip and before
+  it starts).
 - **Candidates** (`ExtractCandidatesPanel`): a `PlainList` with a template of eight columns (review, term,
   translation, occurrences, documents, score, found by, notes; no translation column in a single-language run) and
   headings that sort; a filter, a view (all, not reviewed, accepted, rejected) and Terms in the termbase (known terms
@@ -613,7 +628,9 @@ the model with its cost; results last until the next run or until vocabula close
   on; Edit puts boxes in the row (Enter keeps, Esc leaves; a term or target the same as found is not kept as an edit);
   Merge keeps the first in the list's order with the others as synonyms (`ExtractionSession.Merge`); Ask the AI model
   and Draft definitions show the estimate and ask, then run `AskAboutAsync` or `DraftDefinitionsAsync` and report
-  each step in the status bar.
+  each step in the status bar.  Reject as stop words (Alt+Shift+R, #47) rejects the chosen rows, makes their words
+  stop words of the source language (`RejectAsStopWords`) and takes out the rows not yet reviewed that start or end
+  with one; Stop words… opens the same window as Options.  The notes column shows its whole text as a tooltip.
 - **Context** (`ExtractContextPanel`): the term, base form note, merged synonyms, forms with counts, the translations
   (logDice, segments taken, method; the preferred in bold) with Use, unmatched segments, the termbase's entry and its
   translations (in the danger colour when different), the draft definition and where it came from, and at most 60
@@ -1388,8 +1405,13 @@ Candidates by statistics (`Extraction/Candidates.cs`, `Tokens.cs`, `StopWords.cs
   split where the script changes: kanji and katakana runs are words, hiragana runs joiners (inside a candidate,
   never at its ends); `・` separates.  Chinese has no script changes inside its text, so each Han character is a
   token and candidates are 2 to 6 characters (the person's choice, 29 November 2026).
-- `StopWords`: Snowball's lists (snowballstem.org, BSD licence) for the twelve languages with a stemmer, in
-  `Extraction/StopWords/` as embedded resources, words before a `|` comment.
+- `StopWords`: Snowball's lists (snowballstem.org, BSD licence) for the twelve languages with a stemmer, and
+  vocabula's own Welsh list (#47: articles, prepositions with their mutated and joined forms, pronouns, possessives,
+  the forms of bod, particles, conjunctions, quantifiers), in `Extraction/StopWords/` as embedded resources, words
+  before a `|` comment.  A language with no list uses `Frequent`: words of at most 4 letters found in at least 5% of
+  the segments, from 40 segments up.  `Apply(baseline, added, removed)` gives the person's list (lower case by the
+  language's rules, NFKC); `CandidateOptions.StopWords` passes it to the run, which otherwise takes the language's
+  list or `Frequent`.  `StartsOrEnds` and `WordsOf` serve cleaning the list without a run.
 - `CandidateExtractor.Extract(segments, culture, options)`: each token gets an id by its key (lower case by the
   language's rules, NFKC, stemmed by the Snowball stemmer, folded with accents kept by `TermKey`), so forms share
   ids.  Sequences of 1 to `MaxWords` (5) ids are counted a length at a time, each only where its prefix and suffix
@@ -1406,7 +1428,8 @@ Candidates by statistics (`Extraction/Candidates.cs`, `Tokens.cs`, `StopWords.cs
   Without a general-language comparison, common words (use, select; essere, deve) rank high; judging termhood is
   the model's step.
 - Tests (`CandidateTests`): sequences and stop words, C-value, grouping by stem, documents, Japanese, Chinese, known
-  terms, each language's list.
+  terms, each language's list.  (`StopWordTests`, #47): the Welsh list, `Frequent`, own words added and taken out, a
+  run with the list given, the changes kept and Reject as stop words, the AI model run on the list as it stands.
 
 Pairing by statistics (`Extraction/Pairing.cs`):
 

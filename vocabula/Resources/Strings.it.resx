@@ -5602,4 +5602,94 @@ Procedere?</value>
   <data name="Upf_Done" xml:space="preserve">
     <value>{0} aggiornata dal file: {1} voci modificate, {2} aggiunte, {3} eliminate.</value>
   </data>
+  <data name="Ex_StopWords" xml:space="preserve">
+    <value>Parole vuote</value>
+  </data>
+  <data name="Ex_StopWordsEdit" xml:space="preserve">
+    <value>Parole vuote…</value>
+  </data>
+  <data name="Ex_StopWordsTip" xml:space="preserve">
+    <value>Rivedi le parole vuote della lingua di origine: nessun candidato inizia o finisce con una di esse</value>
+  </data>
+  <data name="Ex_StopWordsNone" xml:space="preserve">
+    <value>Scegli prima una lingua di origine.</value>
+  </data>
+  <data name="Ex_StopWordsSummary" xml:space="preserve">
+    <value>{0}: {1:N0} parole, di cui {2:N0} tue</value>
+  </data>
+  <data name="Ex_StopWordsDone" xml:space="preserve">
+    <value>{0:N0} candidati tolti dall'elenco.</value>
+  </data>
+  <data name="Ex_RejectStop" xml:space="preserve">
+    <value>Rifiuta come parole vuote</value>
+  </data>
+  <data name="Ex_RejectStopTip" xml:space="preserve">
+    <value>Rifiuta i candidati scelti e rendi le loro parole parole vuote; i candidati non ancora rivisti che iniziano o finiscono con esse escono dall'elenco</value>
+  </data>
+  <data name="Ex_RejectStopDone" xml:space="preserve">
+    <value>Parole vuote aggiunte: {0}.  {1:N0} candidati tolti dall'elenco.</value>
+  </data>
+  <data name="Ex_RunModel" xml:space="preserve">
+    <value>Esegui il modello di IA</value>
+  </data>
+  <data name="Ex_RunModelTip" xml:space="preserve">
+    <value>Esegui i passaggi del modello di IA scelti in Opzioni sui candidati così come sono, mantenendo la revisione</value>
+  </data>
+  <data name="Kb_ExtractRejectStop" xml:space="preserve">
+    <value>Rifiuta come parole vuote</value>
+  </data>
+  <data name="Kb_ExtractRunModel" xml:space="preserve">
+    <value>Esegui il modello di IA sui candidati</value>
+  </data>
+  <data name="Esw_Title" xml:space="preserve">
+    <value>Parole vuote: {0}</value>
+  </data>
+  <data name="Esw_Intro" xml:space="preserve">
+    <value>Un candidato non inizia né finisce mai con una parola vuota. Aggiungi le parole grammaticali delle fonti, come articoli e preposizioni, e togli quelle che qui sono termini.</value>
+  </data>
+  <data name="Esw_NoList" xml:space="preserve">
+    <value>Non esiste un elenco integrato per {0}: si usano le parole brevi presenti in molti segmenti delle fonti, contrassegnate come «trovata nelle fonti».</value>
+  </data>
+  <data name="Esw_Find" xml:space="preserve">
+    <value>Cerca una parola</value>
+  </data>
+  <data name="Esw_Words" xml:space="preserve">
+    <value>Parole vuote</value>
+  </data>
+  <data name="Esw_Remove" xml:space="preserve">
+    <value>Togli</value>
+  </data>
+  <data name="Esw_PutBack" xml:space="preserve">
+    <value>Rimetti</value>
+  </data>
+  <data name="Esw_Restore" xml:space="preserve">
+    <value>Ripristina l'elenco integrato</value>
+  </data>
+  <data name="Esw_RestoreAsk" xml:space="preserve">
+    <value>Togliere le tue parole e rimettere le parole integrate che hai tolto?</value>
+  </data>
+  <data name="Esw_AddLabel" xml:space="preserve">
+    <value>Aggiungi parole</value>
+  </data>
+  <data name="Esw_AddHint" xml:space="preserve">
+    <value>Più parole insieme, separate da spazi o virgole.</value>
+  </data>
+  <data name="Esw_Add" xml:space="preserve">
+    <value>Aggiungi</value>
+  </data>
+  <data name="Esw_KindBuiltIn" xml:space="preserve">
+    <value>integrata</value>
+  </data>
+  <data name="Esw_KindFound" xml:space="preserve">
+    <value>trovata nelle fonti</value>
+  </data>
+  <data name="Esw_KindYours" xml:space="preserve">
+    <value>tua</value>
+  </data>
+  <data name="Esw_KindTakenOut" xml:space="preserve">
+    <value>tolta</value>
+  </data>
+  <data name="Esw_Count" xml:space="preserve">
+    <value>{0:N0} parole vuote: {1:N0} tue, {2:N0} tolte.</value>
+  </data>
 </root>

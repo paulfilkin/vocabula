@@ -5602,4 +5602,94 @@ Continuer ?</value>
   <data name="Upf_Done" xml:space="preserve">
     <value>{0} mise à jour depuis le fichier : {1} fiches modifiées, {2} ajoutées, {3} supprimées.</value>
   </data>
+  <data name="Ex_StopWords" xml:space="preserve">
+    <value>Mots vides</value>
+  </data>
+  <data name="Ex_StopWordsEdit" xml:space="preserve">
+    <value>Mots vides…</value>
+  </data>
+  <data name="Ex_StopWordsTip" xml:space="preserve">
+    <value>Vérifier les mots vides de la langue source : aucun candidat ne commence ni ne finit par l'un d'eux</value>
+  </data>
+  <data name="Ex_StopWordsNone" xml:space="preserve">
+    <value>Choisissez d'abord une langue source.</value>
+  </data>
+  <data name="Ex_StopWordsSummary" xml:space="preserve">
+    <value>{0} : {1:N0} mots, dont {2:N0} à vous</value>
+  </data>
+  <data name="Ex_StopWordsDone" xml:space="preserve">
+    <value>{0:N0} candidats retirés de la liste.</value>
+  </data>
+  <data name="Ex_RejectStop" xml:space="preserve">
+    <value>Rejeter comme mots vides</value>
+  </data>
+  <data name="Ex_RejectStopTip" xml:space="preserve">
+    <value>Rejeter les candidats choisis et faire de leurs mots des mots vides ; les candidats pas encore vérifiés qui commencent ou finissent par eux quittent la liste</value>
+  </data>
+  <data name="Ex_RejectStopDone" xml:space="preserve">
+    <value>Mots vides ajoutés : {0}.  {1:N0} candidats retirés de la liste.</value>
+  </data>
+  <data name="Ex_RunModel" xml:space="preserve">
+    <value>Lancer le modèle d'IA</value>
+  </data>
+  <data name="Ex_RunModelTip" xml:space="preserve">
+    <value>Lancer les étapes du modèle d'IA choisies dans Options sur les candidats tels qu'ils sont, en gardant votre vérification</value>
+  </data>
+  <data name="Kb_ExtractRejectStop" xml:space="preserve">
+    <value>Rejeter comme mots vides</value>
+  </data>
+  <data name="Kb_ExtractRunModel" xml:space="preserve">
+    <value>Lancer le modèle d'IA sur les candidats</value>
+  </data>
+  <data name="Esw_Title" xml:space="preserve">
+    <value>Mots vides : {0}</value>
+  </data>
+  <data name="Esw_Intro" xml:space="preserve">
+    <value>Un candidat ne commence ni ne finit jamais par un mot vide. Ajoutez les mots grammaticaux de vos sources, comme les articles et les prépositions, et retirez ceux qui sont ici des termes.</value>
+  </data>
+  <data name="Esw_NoList" xml:space="preserve">
+    <value>Il n'y a pas de liste intégrée pour {0} : les mots courts présents dans de nombreux segments des sources sont utilisés, marqués « trouvé dans les sources ».</value>
+  </data>
+  <data name="Esw_Find" xml:space="preserve">
+    <value>Rechercher un mot</value>
+  </data>
+  <data name="Esw_Words" xml:space="preserve">
+    <value>Mots vides</value>
+  </data>
+  <data name="Esw_Remove" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="Esw_PutBack" xml:space="preserve">
+    <value>Remettre</value>
+  </data>
+  <data name="Esw_Restore" xml:space="preserve">
+    <value>Rétablir la liste intégrée</value>
+  </data>
+  <data name="Esw_RestoreAsk" xml:space="preserve">
+    <value>Retirer vos propres mots et remettre les mots intégrés que vous avez retirés ?</value>
+  </data>
+  <data name="Esw_AddLabel" xml:space="preserve">
+    <value>Ajouter des mots</value>
+  </data>
+  <data name="Esw_AddHint" xml:space="preserve">
+    <value>Plusieurs à la fois, séparés par des espaces ou des virgules.</value>
+  </data>
+  <data name="Esw_Add" xml:space="preserve">
+    <value>Ajouter</value>
+  </data>
+  <data name="Esw_KindBuiltIn" xml:space="preserve">
+    <value>intégré</value>
+  </data>
+  <data name="Esw_KindFound" xml:space="preserve">
+    <value>trouvé dans les sources</value>
+  </data>
+  <data name="Esw_KindYours" xml:space="preserve">
+    <value>à vous</value>
+  </data>
+  <data name="Esw_KindTakenOut" xml:space="preserve">
+    <value>retiré</value>
+  </data>
+  <data name="Esw_Count" xml:space="preserve">
+    <value>{0:N0} mots vides : {1:N0} à vous, {2:N0} retirés.</value>
+  </data>
 </root>
