@@ -753,6 +753,11 @@ library's `Converter` (9.19), one file at a time on a background thread.
   the choices under the name typed, replacing one of that name; Delete removes it); Convert to (the fourteen
   `ConvertFormat`s, .ttb and .sdltb first, labelled as in the Export window); Save the files beside each file or in a
   folder (typed or Choose…, `OpenFolderDialog`); When a file is already there (number, the default; replace; skip);
+  Format settings (#81) under Convert to: Pictures in a folder beside each file (spreadsheets and TBX), and for
+  spreadsheets Glossary Converter's tags, history columns, a row per synonym, grouped field columns (Excel only) and
+  the separator (the Export window's own strings where they are the same); a muted note for MultiTerm XML (pictures in
+  its folder), termbases (pictures inside) and UTX, TMX and TBX-Core (terms only); kept in `ConvertChoices` and
+  presets.
   Bilingual output with source and target (code or name; UTX ticks and locks it); Termbase properties (name,
   description, copyright) for .ttb, .sdltb and MultiTerm XML; Merge the files into one (#57) with how (keep every
   entry, combine by a term in a language, by an entry field's value), the language or field, regional varieties as one,
@@ -762,8 +767,9 @@ library's `Converter` (9.19), one file at a time on a background thread.
   Below, outside the scrolling: Convert (F5; Stop while it runs), a bar, and a polite live line with the file under
   way and then the totals, also in the status bar.  Shortcuts are in the `Convert` scope, which overlaps only Window.
 - **Log**: a read-only text box: a line to start (date, files, format), a line per file (entries read, left out, failed
-  and written, and the outputs; or its error, worded by `LibraryText`; or the outputs skipped), Stopped, and the
-  totals.  Saved as `vocabula convert yyyy-MM-dd HHmmss.log` (UTF-8 with a byte order mark) in the output folder or
+  and written, and the outputs; or its error, worded by `LibraryText`; or the outputs skipped), the pictures written
+  and their folder, pictures left out (by the format, or not wanted), fields the format has no place for (#81),
+  Stopped, and the totals.  Saved as `vocabula convert yyyy-MM-dd HHmmss.log` (UTF-8 with a byte order mark) in the output folder or
   beside the first file.
 - `--convert <file>` (again for more files) converts them with the choices as they are, for check pictures;
   `--convert-merge <language>` merges them by a term in it (regional varieties as one) and `--convert-filter <text>`
@@ -1732,7 +1738,10 @@ which `TermbaseImport.Compare(termbase, concepts, path, options)` takes like a f
 - **`Spreadsheet.Write(termbase, path, options, ids)`** (`SheetWriteOptions`: languages in order, separator, a row per
   synonym, history, grouping): columns are `entry number`, the history columns, the entry fields (`Name>>E<<`, their
   sub-fields `>>S<<`), and for each language its terms (`Name>>I<<`), its fields (`>>L<<`) and its terms' fields
-  (`>>T<<`), from the definition's structure.  A row per entry: synonyms and repeated values joined with the
+  (`>>T<<`), from the definition's structure; at each level the fields go in the order the entries hold them
+  (`FieldOrder`, from the first 1,000 entries, each field ranked where first met; #81), so a round trip keeps an entry's
+  order even where it differs from the definition's, and fields no entry holds follow.  Tags can be left out
+  (`SheetWriteOptions.Tags`, #81).  A row per entry: synonyms and repeated values joined with the
   separator; a term field gives each term's first value in turn (all of one term's values when it is alone).  With a
   row per synonym, each row holds one term and its values, entry and language fields on the first.  Line breaks in
   values become spaces; multimedia fields give their file names.  Excel: inline strings, a frozen bold header on a
@@ -1844,6 +1853,24 @@ every format it writes by the same readers and writers as import and export:
   file is `ConvertNoLanguage`.  UTX is always bilingual.
 - `ConvertedFile`: the outputs, those skipped, the entries read, left out, failed and written, or the error (a
   `TermbaseException`, I/O); stopping throws.  `FilesIn(folder)` lists a folder's readable files.
+- **Format settings and pictures** (#81, `Exchange/Pictures.cs`): `ConvertOptions.Sheet` (`SheetOptions`: history
+  columns, a row per synonym, grouped field columns, Glossary Converter's tags, `SheetWriteOptions.Tags`, and the
+  separator) and `ConvertOptions.Pictures`.  A picture's folder is `media_<name>` beside its file
+  (`MultiTermXml.MediaFolder`).  Writing: before a glossary output, `Pictures.Name` gives each stored picture of the
+  working copy a safe, unique file name (`photo (2).png` for a second file of one name) as its field's value,
+  rewriting the entries as they are (`TtbTermbase.RewriteAsIs`: no history, nothing in the change history); after a
+  spreadsheet or TBX output (not TBX-Core) `Pictures.Write` puts the files in its folder, as `MultiTermXml.Write`
+  always does.  A termbase output, and each bilingual pair's termbase, carries the pictures across (`Pictures.Carry`:
+  each stored file attached to its field, so the new termbase stores it).  Reading: a file's `media_` folder makes a
+  field whose every value names a file in it a picture field (`FieldsWithFiles`, `DefinitionOf`'s pictures) and its
+  files are attached (`Pictures.Attach`).  Merging keeps each input's pictures in a `Pictures.Store` under names unique
+  among them, attached to the combined entries as they go into the merged termbase.  Not carried: pictures into a
+  master termbase.  `ConvertedFile.Pictures`, `PicturesLeftOut` (UTX, TMX and TBX-Core, or pictures not wanted) and
+  `FieldsLeftOut` (the fields UTX, TMX and TBX-Core have no place for).
+- Tests (`ConvertPicturesTests`): pictures beside Excel, CSV, TBX v3 Basic, TBX v2 and MultiTerm XML outputs and back
+  into a termbase; termbase to termbase; two pictures of one name, the input untouched; pictures not wanted and UTX's
+  left-out pictures and fields; a merge of two files with a picture of one name each; spreadsheet settings and
+  untagged headings read back.
 - Tests (`ConverterTests`): a spreadsheet to a termbase with its languages, fields and properties; each written format
   converted back to the same terms; bilingual output per pair and for one pair, and a missing language; existing files
   numbered and skipped, and `.output`; a folder with a bad file and a subfolder; a termbase converted without being

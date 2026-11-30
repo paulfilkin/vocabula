@@ -6964,4 +6964,37 @@ Continuer ?</value>
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>Modifier « {0} » dans 1 fiche…</value>
   </data>
+  <data name="Cnv_FormatSettings" xml:space="preserve">
+    <value>Paramètres du format</value>
+  </data>
+  <data name="Cnv_Pictures" xml:space="preserve">
+    <value>Images dans un dossier à côté de chaque fichier</value>
+  </data>
+  <data name="Cnv_PicturesHint" xml:space="preserve">
+    <value>Le dossier s'appelle media_ suivi du nom du fichier ; chaque champ image contient le nom de son fichier. Reconvertir le fichier ramène les images.</value>
+  </data>
+  <data name="Cnv_SheetTags" xml:space="preserve">
+    <value>Balises de Glossary Converter dans les en-têtes de colonnes</value>
+  </data>
+  <data name="Cnv_SheetSeparator" xml:space="preserve">
+    <value>Entre les synonymes et entre les valeurs d'un champ</value>
+  </data>
+  <data name="Cnv_FormatBare" xml:space="preserve">
+    <value>Ce format ne contient que les termes : les champs et les images sont omis, et le journal indique lesquels.</value>
+  </data>
+  <data name="Cnv_FormatTermbase" xml:space="preserve">
+    <value>Une base terminologique conserve ses images dans le fichier.</value>
+  </data>
+  <data name="Cnv_LogPictures" xml:space="preserve">
+    <value>{0} : {1} images dans le dossier {2}.</value>
+  </data>
+  <data name="Cnv_LogPicturesLeftOut" xml:space="preserve">
+    <value>{0} : {1} images omises, car {2} n'en contient pas.</value>
+  </data>
+  <data name="Cnv_LogPicturesNotWanted" xml:space="preserve">
+    <value>{0} : {1} images non écrites, comme choisi ; les champs image gardent le nom de leurs fichiers.</value>
+  </data>
+  <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
+    <value>{0} : {1} n'a pas de place pour les champs {2} ; ils sont omis.</value>
+  </data>
 </root>

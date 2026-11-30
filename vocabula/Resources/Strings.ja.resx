@@ -6964,4 +6964,37 @@
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>1 件のエントリの「{0}」を変更…</value>
   </data>
+  <data name="Cnv_FormatSettings" xml:space="preserve">
+    <value>形式の設定</value>
+  </data>
+  <data name="Cnv_Pictures" xml:space="preserve">
+    <value>画像を各ファイルの横のフォルダーに出力</value>
+  </data>
+  <data name="Cnv_PicturesHint" xml:space="preserve">
+    <value>フォルダー名は media_ とファイル名です。各画像フィールドにはそのファイル名が入ります。ファイルを元に戻す変換をすると、画像も戻ります。</value>
+  </data>
+  <data name="Cnv_SheetTags" xml:space="preserve">
+    <value>列見出しに Glossary Converter のタグを付ける</value>
+  </data>
+  <data name="Cnv_SheetSeparator" xml:space="preserve">
+    <value>同義語の間、およびフィールド値の間の区切り</value>
+  </data>
+  <data name="Cnv_FormatBare" xml:space="preserve">
+    <value>この形式は用語のみを保持します。フィールドと画像は省かれ、どれが省かれたかはログに記録されます。</value>
+  </data>
+  <data name="Cnv_FormatTermbase" xml:space="preserve">
+    <value>用語ベースは画像をファイル内に保持します。</value>
+  </data>
+  <data name="Cnv_LogPictures" xml:space="preserve">
+    <value>{0}: フォルダー {2} に {1} 個の画像。</value>
+  </data>
+  <data name="Cnv_LogPicturesLeftOut" xml:space="preserve">
+    <value>{0}: {2} は画像を保持できないため、{1} 個の画像を省きました。</value>
+  </data>
+  <data name="Cnv_LogPicturesNotWanted" xml:space="preserve">
+    <value>{0}: 選択に従い {1} 個の画像は書き出していません。画像フィールドにはファイル名が残ります。</value>
+  </data>
+  <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
+    <value>{0}: {1} にはフィールド {2} を入れる場所がないため、省きました。</value>
+  </data>
 </root>

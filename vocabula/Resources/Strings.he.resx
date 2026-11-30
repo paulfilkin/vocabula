@@ -6964,4 +6964,37 @@
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>שינוי „{0}” בערך אחד…</value>
   </data>
+  <data name="Cnv_FormatSettings" xml:space="preserve">
+    <value>הגדרות התבנית</value>
+  </data>
+  <data name="Cnv_Pictures" xml:space="preserve">
+    <value>תמונות בתיקייה לצד כל קובץ</value>
+  </data>
+  <data name="Cnv_PicturesHint" xml:space="preserve">
+    <value>שם התיקייה הוא media_ ואחריו שם הקובץ; כל שדה תמונה מכיל את שם הקובץ שלו. המרה חזרה של הקובץ מחזירה איתו את התמונות.</value>
+  </data>
+  <data name="Cnv_SheetTags" xml:space="preserve">
+    <value>תגי Glossary Converter בכותרות העמודות</value>
+  </data>
+  <data name="Cnv_SheetSeparator" xml:space="preserve">
+    <value>בין מילים נרדפות ובין ערכי שדה</value>
+  </data>
+  <data name="Cnv_FormatBare" xml:space="preserve">
+    <value>תבנית זו מכילה מונחים בלבד: שדות ותמונות מושמטים, והיומן מציין אילו.</value>
+  </data>
+  <data name="Cnv_FormatTermbase" xml:space="preserve">
+    <value>מאגר מונחים שומר את התמונות שלו בתוך הקובץ.</value>
+  </data>
+  <data name="Cnv_LogPictures" xml:space="preserve">
+    <value>{0}: {1} תמונות בתיקייה {2}.</value>
+  </data>
+  <data name="Cnv_LogPicturesLeftOut" xml:space="preserve">
+    <value>{0}: {1} תמונות הושמטו, כי {2} אינו מכיל תמונות.</value>
+  </data>
+  <data name="Cnv_LogPicturesNotWanted" xml:space="preserve">
+    <value>{0}: {1} תמונות לא נכתבו, כפי שנבחר; שדות התמונה שומרים את שמות הקבצים.</value>
+  </data>
+  <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
+    <value>{0}: אין ב-{1} מקום לשדות {2}; הם הושמטו.</value>
+  </data>
 </root>

@@ -30,6 +30,14 @@ public sealed class ConvertChoices
     /// <summary>The content filter (#57), empty for none.</summary>
     public string Filter { get; set; } = "";
 
+    /// <summary>Format settings (#81): pictures beside a spreadsheet or TBX output, and how spreadsheets are written.</summary>
+    public bool Pictures { get; set; } = true;
+    public bool SheetTags { get; set; } = true;
+    public bool SheetHistory { get; set; }
+    public bool SheetRowPerSynonym { get; set; }
+    public bool SheetGroupFields { get; set; }
+    public string SheetSeparator { get; set; } = "|";
+
     public ConvertChoices Copy() => (ConvertChoices)MemberwiseClone();
 }
 

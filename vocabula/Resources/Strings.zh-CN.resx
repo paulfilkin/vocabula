@@ -6964,4 +6964,37 @@
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>更改 1 个条目中的“{0}”…</value>
   </data>
+  <data name="Cnv_FormatSettings" xml:space="preserve">
+    <value>格式设置</value>
+  </data>
+  <data name="Cnv_Pictures" xml:space="preserve">
+    <value>图片放在每个文件旁边的文件夹中</value>
+  </data>
+  <data name="Cnv_PicturesHint" xml:space="preserve">
+    <value>文件夹名为 media_ 加文件名；每个图片字段保存其文件的名称。将文件转换回来时，图片会一并带回。</value>
+  </data>
+  <data name="Cnv_SheetTags" xml:space="preserve">
+    <value>在列标题中使用 Glossary Converter 标记</value>
+  </data>
+  <data name="Cnv_SheetSeparator" xml:space="preserve">
+    <value>同义词之间以及字段值之间的分隔符</value>
+  </data>
+  <data name="Cnv_FormatBare" xml:space="preserve">
+    <value>此格式只包含术语：字段和图片会被省略，日志会列出省略了哪些。</value>
+  </data>
+  <data name="Cnv_FormatTermbase" xml:space="preserve">
+    <value>术语库将图片保存在文件内部。</value>
+  </data>
+  <data name="Cnv_LogPictures" xml:space="preserve">
+    <value>{0}：文件夹 {2} 中有 {1} 张图片。</value>
+  </data>
+  <data name="Cnv_LogPicturesLeftOut" xml:space="preserve">
+    <value>{0}：{2} 不包含图片，因此省略了 {1} 张图片。</value>
+  </data>
+  <data name="Cnv_LogPicturesNotWanted" xml:space="preserve">
+    <value>{0}：按所选未写出 {1} 张图片；图片字段保留其文件名。</value>
+  </data>
+  <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
+    <value>{0}：{1} 无法容纳字段 {2}，因此已省略。</value>
+  </data>
 </root>

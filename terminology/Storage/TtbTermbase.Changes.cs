@@ -70,6 +70,28 @@ public sealed partial class TtbTermbase
         return undo;
     }
 
+    /// <summary>
+    /// Rewrites entries exactly as given, with no history stamped and nothing recorded in the change history: for a
+    /// working copy only Vocabula reads, such as Convert's, whose pictures get file names (#81).
+    /// </summary>
+    internal void RewriteAsIs(IEnumerable<Entry> entries)
+    {
+        EnsureWritable();
+        lock (_gate)
+        {
+            try
+            {
+                using var tx = _connection.BeginTransaction();
+                foreach (var entry in entries) WriteEntry(entry, insert: false, record: false);
+                tx.Commit();
+            }
+            finally
+            {
+                TermsChanged();
+            }
+        }
+    }
+
     /// <summary>Adds one entry inside a transaction, as <see cref="AddEntries"/> does, and notes it for Undo; returns its number.</summary>
     private int AddInside(Entry entry, string user, DateTime now, BatchUndo undo)
     {

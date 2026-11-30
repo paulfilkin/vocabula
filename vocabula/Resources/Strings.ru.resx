@@ -6964,4 +6964,37 @@
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>Изменить «{0}» в 1 записи…</value>
   </data>
+  <data name="Cnv_FormatSettings" xml:space="preserve">
+    <value>Параметры формата</value>
+  </data>
+  <data name="Cnv_Pictures" xml:space="preserve">
+    <value>Изображения в папке рядом с каждым файлом</value>
+  </data>
+  <data name="Cnv_PicturesHint" xml:space="preserve">
+    <value>Папка называется media_ с именем файла; каждое поле изображения содержит имя своего файла. При обратном преобразовании изображения возвращаются вместе с файлом.</value>
+  </data>
+  <data name="Cnv_SheetTags" xml:space="preserve">
+    <value>Теги Glossary Converter в заголовках столбцов</value>
+  </data>
+  <data name="Cnv_SheetSeparator" xml:space="preserve">
+    <value>Между синонимами и между значениями поля</value>
+  </data>
+  <data name="Cnv_FormatBare" xml:space="preserve">
+    <value>Этот формат содержит только термины: поля и изображения опускаются, и журнал указывает какие.</value>
+  </data>
+  <data name="Cnv_FormatTermbase" xml:space="preserve">
+    <value>Терминологическая база хранит свои изображения внутри файла.</value>
+  </data>
+  <data name="Cnv_LogPictures" xml:space="preserve">
+    <value>{0}: изображений в папке {2}: {1}.</value>
+  </data>
+  <data name="Cnv_LogPicturesLeftOut" xml:space="preserve">
+    <value>{0}: изображений опущено: {1}, так как {2} их не содержит.</value>
+  </data>
+  <data name="Cnv_LogPicturesNotWanted" xml:space="preserve">
+    <value>{0}: изображений не записано по выбору: {1}; поля изображений сохраняют имена файлов.</value>
+  </data>
+  <data name="Cnv_LogFieldsLeftOut" xml:space="preserve">
+    <value>{0}: в {1} нет места для полей {2}; они опущены.</value>
+  </data>
 </root>

@@ -14,12 +14,29 @@ A spreadsheet's columns are recognised as when [importing](import-export.md#spre
 
 - **Preset**: choose one to use its choices.  To keep the choices below for another time, type a name and choose **Save**; **Delete** removes the preset named.
 - **Convert to**: the format, as in the Export window, with termbases first.  For TBX, see [TBX, UTX and TMX](import-export.md#tbx-utx-and-tmx).
+- **Format settings**: what the chosen format can take (see [Format settings and pictures](#format-settings-and-pictures)).
 - **Save the files**: beside each file, or in one folder.  Each file is named after its input, with the format's extension; when that would be the input itself, `.output` is added (`glossary.output.csv`).
 - **When a file is already there**: give the new file a number (`glossary (2).tbx`), replace it, or leave it and skip.
 - **Bilingual output**: two languages in each file.  Each entry keeps the first term of each, and entries without both are left out.  Give the **source language** and **target language** by code or name (`en-GB`, `English`); without a source, each file's first language is used, and without a target there is a file for each other language.  Files are named after their languages: `glossary_en-GB_de-DE.tbx`.  UTX is always bilingual.
 - **Termbase properties**: the name, description and copyright of a `.ttb`, `.sdltb` or the definition (`.xdt`) beside MultiTerm XML.  Empty keeps each file's own.
 
 **Convert** (F5) converts the files one after another; while it runs it becomes **Stop**.  The choices are kept for next time.
+
+### Format settings and pictures
+
+**Pictures in a folder beside each file** (for spreadsheets and TBX): the pictures of picture fields go in a folder named `media_` and the output's name, beside it, and each picture field holds its file's name, in the cell or, in TBX, in a note.  Two different pictures with the same name get names of their own (`photo (2).png`).  MultiTerm XML always has this folder, as Trados Studio and MultiTerm expect, and a termbase keeps its pictures inside the file.  Untick it to write the names only; the log counts the pictures not written.
+
+Converting goes the other way too: when a spreadsheet, TBX or MultiTerm XML file has its `media_` folder beside it, a field whose values are all files in that folder becomes a picture field, and the pictures go into the termbase.  Merged files keep their own pictures.
+
+For spreadsheets (Excel, CSV and text):
+
+- **Glossary Converter's tags in the column headings**, such as `Note>>T<<`, say exactly what each column holds, so the file reads back as it was written.  Without them a heading is the language's or field's name alone, and reading recognises the columns as it does any spreadsheet.
+- **History columns**: who made each entry and when, and who changed it last and when.
+- **Each synonym on a row of its own**, with the entry's number, instead of all in one cell.
+- **Group the field columns** (Excel), so they can be folded away.
+- **Between synonyms, and between a field's values**: `|` to begin with.
+
+UTX, TMX and TBX-Core hold terms only: their fields and pictures are left out, and the log names the fields and counts the pictures.
 
 ### Merging files into one
 

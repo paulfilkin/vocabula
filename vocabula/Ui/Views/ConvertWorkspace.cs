@@ -32,6 +32,18 @@ public sealed class ConvertWorkspace : ContentControl
     private readonly TextBox _folder = new();
     private readonly ComboBox _existing = new();
     private readonly CheckBox _bilingual = new() { Content = Strings.Cnv_Bilingual, Margin = new Thickness(0, 10, 0, 0) };
+
+    // Format settings (#81): what the chosen format can take.
+    private readonly StackPanel _formatSettings = new();
+    private readonly CheckBox _pictures = new() { Content = Strings.Cnv_Pictures, Margin = new Thickness(0, 2, 0, 2) };
+    private readonly TextBlock _picturesNote = new() { FontSize = 12, Margin = new Thickness(22, 0, 0, 4), TextWrapping = TextWrapping.Wrap };
+    private readonly StackPanel _sheet = new();
+    private readonly CheckBox _sheetTags = new() { Content = Strings.Cnv_SheetTags, Margin = new Thickness(0, 2, 0, 2) };
+    private readonly CheckBox _sheetHistory = new() { Content = Strings.Exp_HistoryColumns, Margin = new Thickness(0, 2, 0, 2) };
+    private readonly CheckBox _sheetRows = new() { Content = Strings.Exp_RowPerSynonym, Margin = new Thickness(0, 2, 0, 2) };
+    private readonly CheckBox _sheetGroup = new() { Content = Strings.Exp_Group, Margin = new Thickness(0, 2, 0, 2) };
+    private readonly TextBox _sheetSeparator = new() { Width = 80, MaxLength = 5, HorizontalAlignment = HorizontalAlignment.Left };
+    private readonly TextBlock _formatNote = new() { FontSize = 12, Margin = new Thickness(0, 4, 0, 0), TextWrapping = TextWrapping.Wrap };
     private readonly TextBox _source = new(), _target = new();
     private readonly StackPanel _languages = new() { Margin = new Thickness(22, 4, 0, 0) };
     private readonly StackPanel _properties = new();
@@ -108,6 +120,7 @@ public sealed class ConvertWorkspace : ContentControl
         AutomationProperties.SetName(_format, Strings.Cnv_Format);
         _format.SelectionChanged += (_, _) => { if (!_quiet) Changed(); };
         page.Children.Add(_format);
+        page.Children.Add(FormatSettings());
 
         page.Children.Add(Heading(Strings.Cnv_Where, 12));
         page.Children.Add(_beside);
@@ -243,6 +256,31 @@ public sealed class ConvertWorkspace : ContentControl
     public FoldLayout Layout { get; }
     public bool IsBusy => _cancel is not null;
 
+    /// <summary>
+    /// Format settings (#81) under the format: pictures beside the file, for spreadsheets and TBX; for spreadsheets the
+    /// headings' tags, history columns, a row per synonym, grouped field columns (Excel) and the separator; and what a
+    /// format can't hold.  Shown for the formats they apply to (<see cref="ShowParts"/>), kept with presets.
+    /// </summary>
+    private FrameworkElement FormatSettings()
+    {
+        _formatSettings.Children.Add(Heading(Strings.Cnv_FormatSettings, 10));
+        _formatSettings.Children.Add(_pictures);
+        _picturesNote.Text = Strings.Cnv_PicturesHint;
+        _picturesNote.Themed(TextBlock.ForegroundProperty, "Muted");
+        _formatSettings.Children.Add(_picturesNote);
+        foreach (var box in new[] { _sheetTags, _sheetHistory, _sheetRows, _sheetGroup }) _sheet.Children.Add(box);
+        _sheet.Children.Add(Heading(Strings.Cnv_SheetSeparator, 6));
+        _sheetSeparator.LeftToRight();
+        AutomationProperties.SetName(_sheetSeparator, Strings.Cnv_SheetSeparator);
+        _sheet.Children.Add(_sheetSeparator);
+        _formatSettings.Children.Add(_sheet);
+        _formatNote.Themed(TextBlock.ForegroundProperty, "Muted");
+        _formatSettings.Children.Add(_formatNote);
+        foreach (var box in new[] { _pictures, _sheetTags, _sheetHistory, _sheetRows, _sheetGroup }) box.Click += (_, _) => Changed();
+        _sheetSeparator.LostKeyboardFocus += (_, _) => Changed();
+        return _formatSettings;
+    }
+
     private static TextBlock Heading(string text, double above) =>
         new TextBlock { Text = text, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, above, 0, 4), TextWrapping = TextWrapping.Wrap }.Themed(TextBlock.ForegroundProperty, "Ink");
 
@@ -327,6 +365,12 @@ public sealed class ConvertWorkspace : ContentControl
         SubLanguages = _subLanguages.IsChecked == true,
         Master = _master.Text.Trim(),
         Filter = _filter.Text.Trim(),
+        Pictures = _pictures.IsChecked == true,
+        SheetTags = _sheetTags.IsChecked == true,
+        SheetHistory = _sheetHistory.IsChecked == true,
+        SheetRowPerSynonym = _sheetRows.IsChecked == true,
+        SheetGroupFields = _sheetGroup.IsChecked == true,
+        SheetSeparator = _sheetSeparator.Text.Length > 0 ? _sheetSeparator.Text : "|",
     };
 
     private MergeMode MergeModeChosen => (_mergeMode.SelectedItem as ComboBoxItem)?.Tag as MergeMode? ?? MergeMode.Append;
@@ -354,6 +398,12 @@ public sealed class ConvertWorkspace : ContentControl
         _subLanguages.IsChecked = c.SubLanguages;
         _master.Text = c.Master;
         _filter.Text = c.Filter;
+        _pictures.IsChecked = c.Pictures;
+        _sheetTags.IsChecked = c.SheetTags;
+        _sheetHistory.IsChecked = c.SheetHistory;
+        _sheetRows.IsChecked = c.SheetRowPerSynonym;
+        _sheetGroup.IsChecked = c.SheetGroupFields;
+        _sheetSeparator.Text = c.SheetSeparator;
         _quiet = false;
         ShowParts();
         ShowFilter();
@@ -389,6 +439,18 @@ public sealed class ConvertWorkspace : ContentControl
         _mergeBy.Visibility = MergeModeChosen == MergeMode.Append ? Visibility.Collapsed : Visibility.Visible;
         _subLanguages.IsEnabled = _merge.IsChecked == true;
         _folder.IsEnabled = _inFolder.IsChecked == true;
+        // Format settings (#81).
+        var sheet = Format is ConvertFormat.Excel or ConvertFormat.Csv or ConvertFormat.Txt;
+        var names = sheet || Format is ConvertFormat.Tbx3Basic or ConvertFormat.Tbx3Min or ConvertFormat.Tbx2Basic or ConvertFormat.Tbx2 or ConvertFormat.Tbx2002;
+        var bare = Format is ConvertFormat.Utx or ConvertFormat.Tmx or ConvertFormat.Tbx3Core;
+        _pictures.Visibility = _picturesNote.Visibility = names ? Visibility.Visible : Visibility.Collapsed;
+        _sheet.Visibility = sheet ? Visibility.Visible : Visibility.Collapsed;
+        _sheetGroup.IsEnabled = Format == ConvertFormat.Excel;
+        _formatNote.Text = bare ? Strings.Cnv_FormatBare
+            : Format == ConvertFormat.MultiTermXml ? Strings.Exp_Media
+            : Format is ConvertFormat.Ttb or ConvertFormat.Sdltb ? Strings.Cnv_FormatTermbase
+            : "";
+        _formatNote.Visibility = _formatNote.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void LoadPresets()
@@ -500,6 +562,8 @@ public sealed class ConvertWorkspace : ContentControl
             Description = choices.Description,
             Copyright = choices.Copyright,
             User = _settings.UserName,
+            Pictures = choices.Pictures,
+            Sheet = new SheetOptions(choices.SheetHistory, choices.SheetRowPerSynonym, choices.SheetGroupFields, choices.SheetTags, choices.SheetSeparator),
         };
         var formatLabel = (_format.SelectedItem as ComboBoxItem)?.Content as string ?? Format.ToString();
         var log = new StringBuilder();
@@ -508,6 +572,17 @@ public sealed class ConvertWorkspace : ContentControl
             log.AppendLine(text);
             _log.Text = log.ToString();
             _log.ScrollToEnd();
+        }
+        // What a format left out, and the pictures written beside an output (#81).
+        void Notes(string name, ConvertedFile f)
+        {
+            if (f.Pictures > 0 && f.Outputs.Count > 0)
+                Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogPictures, name, f.Pictures, Path.GetFileName(Pictures.Folder(f.Outputs[0]))));
+            if (f.PicturesLeftOut > 0)
+                Line(string.Format(CultureInfo.CurrentCulture, choices.Pictures || Format is ConvertFormat.Utx or ConvertFormat.Tmx or ConvertFormat.Tbx3Core ? Strings.Cnv_LogPicturesLeftOut : Strings.Cnv_LogPicturesNotWanted,
+                    name, f.PicturesLeftOut, formatLabel));
+            if (f.FieldsLeftOut is { Count: > 0 } fields)
+                Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogFieldsLeftOut, name, formatLabel, string.Join(", ", fields)));
         }
         Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogStart, DateTime.Now.ToString("g", CultureInfo.CurrentCulture), files.Count, formatLabel));
         _cancel = new CancellationTokenSource();
@@ -551,6 +626,7 @@ public sealed class ConvertWorkspace : ContentControl
                     if (total.Outputs.Count > 0)
                         Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogMerged, total.Combined, total.Failed, total.Written,
                             string.Join(", ", total.Outputs.Select(Path.GetFileName))));
+                    Notes(Path.GetFileName(total.Input), total);
                 }
             }
             else for (var i = 0; i < files.Count; i++)
@@ -575,6 +651,7 @@ public sealed class ConvertWorkspace : ContentControl
                 Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogFile, name, result.Read, result.LeftOut, result.Failed, result.Written,
                     string.Join(", ", result.Outputs.Select(Path.GetFileName))));
                 if (result.Filtered > 0) Line(string.Format(CultureInfo.CurrentCulture, Strings.Cnv_LogFiltered, name, result.Filtered));
+                Notes(name, result);
             }
         }
         catch (OperationCanceledException)
