@@ -36,6 +36,9 @@ public sealed partial class TtbTermbase : IDisposable
     public string FilePath { get; }
     public bool ReadOnly { get; }
 
+    /// <summary>True when the termbase was asked to open for writing but its file can't be written, so it is read-only.</summary>
+    public bool WriteProtected { get; private init; }
+
     /// <summary>The termbase definition, read when the termbase was opened.</summary>
     public TermbaseDefinition Definition { get; private set; } = new();
 
@@ -148,20 +151,26 @@ public sealed partial class TtbTermbase : IDisposable
         Execute(c, "INSERT INTO mtBlobs (ObjectId, ConceptId, Blob, Name) VALUES ($i, $i, $b, $n)", ("$i", id), ("$b", value), ("$n", name));
     }
 
-    /// <summary>Opens a .ttb termbase, checking it has what termbases need.</summary>
+    /// <summary>
+    /// Opens a .ttb termbase, checking it has what termbases need.  A file that can't be written (read-only attribute,
+    /// permissions, read-only media) is opened read-only even when <paramref name="readOnly"/> is false.
+    /// </summary>
     public static TtbTermbase Open(string path, bool readOnly = false)
     {
         if (!File.Exists(path)) throw new TermbaseException(TermbaseError.NotFound, Path.GetFileName(path));
         SqliteConnection connection;
+        var writeProtected = false;
         try
         {
             connection = Connect(path, readOnly ? SqliteOpenMode.ReadOnly : SqliteOpenMode.ReadWrite);
+            // SQLite opens a write-protected file read-only without saying so; ask it which it did.
+            writeProtected = !readOnly && SQLitePCL.raw.sqlite3_db_readonly(connection.Handle, "main") == 1;
         }
         catch (SqliteException ex)
         {
             throw new TermbaseException(TermbaseError.NotATermbase, [Path.GetFileName(path), ex.Message], ex);
         }
-        var tb = new TtbTermbase(path, connection, readOnly);
+        var tb = new TtbTermbase(path, connection, readOnly || writeProtected) { WriteProtected = writeProtected };
         try
         {
             tb.Load();

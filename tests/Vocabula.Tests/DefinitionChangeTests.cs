@@ -195,4 +195,33 @@ public sealed class DefinitionChangeTests : IDisposable
         Assert.Equal(all.Count, all.Select(x => x.Code).Distinct(StringComparer.OrdinalIgnoreCase).Count());
         Assert.All(all, x => Assert.Equal(x.Culture.Name, MultiTermLocales.ToCulture(x.Code)!.Name));
     }
+
+    [Fact]
+    public void A_write_protected_file_opens_read_only_and_is_not_changed()
+    {
+        string path;
+        using (var tb = WithEntry()) path = tb.FilePath;
+        var before = File.ReadAllBytes(path);
+        File.SetAttributes(path, File.GetAttributes(path) | FileAttributes.ReadOnly);
+        try
+        {
+            using var tb = TtbTermbase.Open(path);
+            Assert.True(tb.ReadOnly);
+            Assert.True(tb.WriteProtected);
+            var def = tb.Definition.Clone();
+            def.Fields.Add(new FieldDefinition { Name = "Usage" });
+            Assert.Throws<InvalidOperationException>(() => tb.UpdateDefinition(def));
+        }
+        finally
+        {
+            SqliteConnection.ClearAllPools();
+            File.SetAttributes(path, File.GetAttributes(path) & ~FileAttributes.ReadOnly);
+        }
+        Assert.Equal(before, File.ReadAllBytes(path));
+
+        // Asked for read-only, a writable file is read-only but not write-protected.
+        using var asked = TtbTermbase.Open(path, readOnly: true);
+        Assert.True(asked.ReadOnly);
+        Assert.False(asked.WriteProtected);
+    }
 }

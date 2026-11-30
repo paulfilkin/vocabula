@@ -302,6 +302,7 @@ public sealed class OpenTermbases(AppSettings settings) : IDisposable
     private static (TtbTermbase, TermbaseSummary) OpenAndSummarise(string ttb)
     {
         var tb = TtbTermbase.Open(ttb);
+        if (tb.WriteProtected) Log.Info($"Opened {System.IO.Path.GetFileName(ttb)} read-only: the file can't be written.");
         try
         {
             return (tb, OpenTermbase.Summarise(tb));
