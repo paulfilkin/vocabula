@@ -5500,4 +5500,106 @@
   <data name="McpHelp_StillNeeded" xml:space="preserve">
     <value>まだ必要な情報: {0}。</value>
   </data>
+  <data name="Upf_Menu" xml:space="preserve">
+    <value>ファイルから更新…</value>
+  </data>
+  <data name="Upf_Title" xml:space="preserve">
+    <value>{0} をファイルから更新</value>
+  </data>
+  <data name="Upf_Heading" xml:space="preserve">
+    <value>変更されたファイルからエントリを更新</value>
+  </data>
+  <data name="Upf_Intro" xml:space="preserve">
+    <value>用語ベースと並行して管理しているファイル (エクスポートして編集したスプレッドシートなど) 用です。比較するのはファイルにある内容だけです (スプレッドシートの場合はその列)。適用する変更にチェックを付けて、[更新] を選択します。</value>
+  </data>
+  <data name="Upf_MatchLabel" xml:space="preserve">
+    <value>エントリの照合</value>
+  </data>
+  <data name="Upf_MatchBy" xml:space="preserve">
+    <value>エントリ番号、次に次の言語の用語で照合:</value>
+  </data>
+  <data name="Upf_TermLanguage" xml:space="preserve">
+    <value>番号のないエントリを照合する用語の言語</value>
+  </data>
+  <data name="Upf_Summary" xml:space="preserve">
+    <value>ファイル内のエントリ {0} 件: 変更 {1}、新規 {2}、用語ベースのみ {3}、同じ {4}。</value>
+  </data>
+  <data name="Upf_Changes" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="Upf_Detail" xml:space="preserve">
+    <value>変更される内容</value>
+  </data>
+  <data name="Upf_GroupChanged" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="Upf_GroupNew" xml:space="preserve">
+    <value>新規</value>
+  </data>
+  <data name="Upf_GroupOnly" xml:space="preserve">
+    <value>用語ベースのみ</value>
+  </data>
+  <data name="Upf_GroupAmbiguous" xml:space="preserve">
+    <value>複数のエントリに一致</value>
+  </data>
+  <data name="Upf_GroupCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Upf_All" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="Upf_None" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Upf_AllOf" xml:space="preserve">
+    <value>すべてチェック: {0}</value>
+  </data>
+  <data name="Upf_NoneOf" xml:space="preserve">
+    <value>すべてチェックを外す: {0}</value>
+  </data>
+  <data name="Upf_EntryLabel" xml:space="preserve">
+    <value>{0} (エントリ {1})</value>
+  </data>
+  <data name="Upf_NewLabel" xml:space="preserve">
+    <value>{0} (新規)</value>
+  </data>
+  <data name="Upf_DeleteLabel" xml:space="preserve">
+    <value>{0} を削除</value>
+  </data>
+  <data name="Upf_OnlyNote" xml:space="preserve">
+    <value>ファイルにありません。チェックを付けると用語ベースから削除されます。</value>
+  </data>
+  <data name="Upf_AmbiguousNote" xml:space="preserve">
+    <value>用語が複数のエントリ ({0}) にあるため、どれを更新するかが不明です。除外されます。ファイルでエントリ番号を付けてください。</value>
+  </data>
+  <data name="Upf_DiffChanged" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="Upf_DiffFieldAdded" xml:space="preserve">
+    <value>{0}: {1} (追加)</value>
+  </data>
+  <data name="Upf_DiffFieldRemoved" xml:space="preserve">
+    <value>{0}: {1} (削除)</value>
+  </data>
+  <data name="Upf_DiffTermAdded" xml:space="preserve">
+    <value>{0}: 用語 {1} を追加</value>
+  </data>
+  <data name="Upf_DiffTermRemoved" xml:space="preserve">
+    <value>{0}: 用語 {1} を削除</value>
+  </data>
+  <data name="Upf_Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Upf_UpdateCount" xml:space="preserve">
+    <value>{0} 件を更新</value>
+  </data>
+  <data name="Upf_DeleteAsk" xml:space="preserve">
+    <value>[用語ベースのみ] でチェックした {0} 件のエントリが削除されます。ステータス バーの [元に戻す] で戻せます。続行しますか?</value>
+  </data>
+  <data name="Upf_Updating" xml:space="preserve">
+    <value>更新しています…</value>
+  </data>
+  <data name="Upf_Done" xml:space="preserve">
+    <value>ファイルから {0} を更新しました: 変更 {1} 件、追加 {2} 件、削除 {3} 件。</value>
+  </data>
 </root>

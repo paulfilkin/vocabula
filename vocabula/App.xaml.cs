@@ -100,7 +100,7 @@ public partial class App : Application
             {
                 window.HideVersion();
                 // With --definition, the picture or report is of the definition window instead.
-                if (args.Definition is null && args.Batch is null && args.Duplicates is null && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
+                if (args.Definition is null && args.Batch is null && args.Duplicates is null && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null && args.Update is null) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
             }
             window.Show();
             var opening = window.OpenAtStartAsync(args.Files, showTermbases: args.Workspace is null, edit: args.Edit, search: args.Search, all: args.All, source: args.Source);
@@ -111,6 +111,7 @@ public partial class App : Application
             if (args.InputModel is { } model) _ = ShowInputModelAsync(window, opening, model, args, output);
             if (args.Extract is { } extract) ScreenshotRunner.Hold(ShowExtractAsync(window, opening, extract, args.ExtractSelect, args.Source));
             if (args.Import is not null || args.Export) _ = ShowExchangeAsync(window, opening, args, output);
+            if (args.Update is { } update) _ = ShowUpdateAsync(window, opening, update, args, output);
             if (args.ExtractAdd is { } tab) _ = ShowExtractAddAsync(window, opening, tab, args, output);
             if (Instance is { } instance)
             {
@@ -173,6 +174,16 @@ public partial class App : Application
     }
 
     /// <summary>--import file or --export: the Import window with that file compared, or the Export window, on the chosen termbase (#81).</summary>
+    /// <summary>--update file: the Update from file window on the chosen termbase with that file compared, for check pictures (#15).</summary>
+    private static async Task ShowUpdateAsync(Vocabula.MainWindow main, Task opening, string file, CommandLine args, string? output)
+    {
+        await opening;
+        if (main.UpdateWindowForCheck(file) is not { } window) return;
+        await window.Compare();
+        if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
+        window.Show();
+    }
+
     private static async Task ShowExchangeAsync(Vocabula.MainWindow main, Task opening, CommandLine args, string? output)
     {
         await opening;
@@ -300,6 +311,9 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
     /// <summary>--import file: the Import window with that file compared, for check pictures (#81).</summary>
     public string? Import { get; init; }
 
+    /// <summary><c>--update file</c>: the Update from file window with that file compared (#15).</summary>
+    public string? Update { get; init; }
+
     /// <summary>--export [xml|excel|csv|txt]: the Export window in that format, for check pictures (#81, #82).</summary>
     public bool Export { get; init; }
 
@@ -329,7 +343,7 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
         EntryViewKind? entryView = null;
         EntryFieldsPlace? entryFields = null;
         string? exportHelp = null, definition = null, batch = null, duplicates = null, filter = null, inputModel = null;
-        string? extract = null, extractSelect = null, extractAdd = null, import = null;
+        string? extract = null, extractSelect = null, extractAdd = null, import = null, update = null;
         var export = false;
         string? exportFormat = null;
         for (var i = 0; i < a.Length; i++)
@@ -354,6 +368,7 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                 case "--search" when next is not null: search = a[++i]; break;
                 case "--extract" when next is not null: extract = a[++i]; break;
                 case "--import" when next is not null: import = a[++i]; break;
+                case "--update" when next is not null: update = a[++i]; break;
                 case "--export":
                     export = true;
                     if (next is "xml" or "excel" or "csv" or "txt") exportFormat = a[++i];
@@ -382,6 +397,6 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                     break;
             }
         }
-        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, ExtractAdd = extractAdd, Import = import, Export = export, ExportFormat = exportFormat };
+        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, ExtractAdd = extractAdd, Import = import, Update = update, Export = export, ExportFormat = exportFormat };
     }
 }

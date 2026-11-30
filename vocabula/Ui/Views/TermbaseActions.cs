@@ -401,4 +401,4 @@ public sealed class TermbaseActions(OpenTermbases termbases, Action<string> stat
 
 /// <summary>What a termbase's row menu and the details panel offer besides opening and closing: its definition, its duplicates and compacting (#50, #52).</summary>
 public sealed record TermbaseTools(Action<OpenTermbase> EditDefinition, Action<OpenTermbase> FindDuplicates, Action<OpenTermbase> Compact, Action<OpenTermbase> UploadToCloud,
-    Action<OpenTermbase> Import, Action<OpenTermbase> Export);
+    Action<OpenTermbase> Import, Action<OpenTermbase> Export, Action<OpenTermbase> UpdateFromFile);

@@ -1,5 +1,13 @@
 # Vocabula changelog
 
+## 0.1.3 - unreleased
+
+- Update from file… compares a changed file with a termbase, typically a spreadsheet exported from it and edited, and
+  lists the differences entry by entry: changed, new, only in the termbase, and matching more than one entry, each
+  change shown term by term and field by field.  Only the ticked changes are written, entries only in the termbase
+  are deleted only when ticked, and Undo takes the update back.  A spreadsheet changes only what its columns hold, so
+  the rest of each entry stays as it is.  Entries are matched by entry number, then by a term (#15).
+
 ## 0.1.2 - 30 November 2026
 
 - The Assistant can use the tools of other MCP servers, such as machine translation, dictionaries, Trados or Weava,

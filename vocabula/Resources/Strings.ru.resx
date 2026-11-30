@@ -5500,4 +5500,106 @@
   <data name="McpHelp_StillNeeded" xml:space="preserve">
     <value>Ещё нужно: {0}.</value>
   </data>
+  <data name="Upf_Menu" xml:space="preserve">
+    <value>Обновить из файла…</value>
+  </data>
+  <data name="Upf_Title" xml:space="preserve">
+    <value>Обновить {0} из файла</value>
+  </data>
+  <data name="Upf_Heading" xml:space="preserve">
+    <value>Обновить записи из изменённого файла</value>
+  </data>
+  <data name="Upf_Intro" xml:space="preserve">
+    <value>Для файла, который ведётся рядом с терминологической базой, например экспортированной из неё и отредактированной таблицы. Сравнивается только то, что есть в файле: у таблицы это её столбцы. Отметьте нужные изменения и выберите «Обновить».</value>
+  </data>
+  <data name="Upf_MatchLabel" xml:space="preserve">
+    <value>Сопоставление записей</value>
+  </data>
+  <data name="Upf_MatchBy" xml:space="preserve">
+    <value>По номеру записи, затем по термину на языке</value>
+  </data>
+  <data name="Upf_TermLanguage" xml:space="preserve">
+    <value>Язык терминов для сопоставления записей без номера</value>
+  </data>
+  <data name="Upf_Summary" xml:space="preserve">
+    <value>Записей в файле: {0}; изменённых: {1}, новых: {2}, только в терминологической базе: {3}, без изменений: {4}.</value>
+  </data>
+  <data name="Upf_Changes" xml:space="preserve">
+    <value>Изменения</value>
+  </data>
+  <data name="Upf_Detail" xml:space="preserve">
+    <value>Что изменится</value>
+  </data>
+  <data name="Upf_GroupChanged" xml:space="preserve">
+    <value>Изменённые</value>
+  </data>
+  <data name="Upf_GroupNew" xml:space="preserve">
+    <value>Новые</value>
+  </data>
+  <data name="Upf_GroupOnly" xml:space="preserve">
+    <value>Только в терминологической базе</value>
+  </data>
+  <data name="Upf_GroupAmbiguous" xml:space="preserve">
+    <value>Соответствуют нескольким записям</value>
+  </data>
+  <data name="Upf_GroupCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Upf_All" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="Upf_None" xml:space="preserve">
+    <value>Ни одной</value>
+  </data>
+  <data name="Upf_AllOf" xml:space="preserve">
+    <value>Отметить все: {0}</value>
+  </data>
+  <data name="Upf_NoneOf" xml:space="preserve">
+    <value>Снять все: {0}</value>
+  </data>
+  <data name="Upf_EntryLabel" xml:space="preserve">
+    <value>{0} (запись {1})</value>
+  </data>
+  <data name="Upf_NewLabel" xml:space="preserve">
+    <value>{0} (новая)</value>
+  </data>
+  <data name="Upf_DeleteLabel" xml:space="preserve">
+    <value>Удалить {0}</value>
+  </data>
+  <data name="Upf_OnlyNote" xml:space="preserve">
+    <value>Нет в файле. Если отмечена, запись удаляется из терминологической базы.</value>
+  </data>
+  <data name="Upf_AmbiguousNote" xml:space="preserve">
+    <value>Её термины есть в нескольких записях ({0}), поэтому неясно, какую она обновляет. Она пропускается; укажите для неё номер записи в файле.</value>
+  </data>
+  <data name="Upf_DiffChanged" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="Upf_DiffFieldAdded" xml:space="preserve">
+    <value>{0}: {1} (добавлено)</value>
+  </data>
+  <data name="Upf_DiffFieldRemoved" xml:space="preserve">
+    <value>{0}: {1} (удалено)</value>
+  </data>
+  <data name="Upf_DiffTermAdded" xml:space="preserve">
+    <value>{0}: добавлен термин {1}</value>
+  </data>
+  <data name="Upf_DiffTermRemoved" xml:space="preserve">
+    <value>{0}: удалён термин {1}</value>
+  </data>
+  <data name="Upf_Update" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="Upf_UpdateCount" xml:space="preserve">
+    <value>Обновить: {0}</value>
+  </data>
+  <data name="Upf_DeleteAsk" xml:space="preserve">
+    <value>Будут удалены отмеченные в группе «Только в терминологической базе» записи: {0}. Их можно вернуть командой «Отменить» в строке состояния. Продолжить?</value>
+  </data>
+  <data name="Upf_Updating" xml:space="preserve">
+    <value>Обновление…</value>
+  </data>
+  <data name="Upf_Done" xml:space="preserve">
+    <value>{0} обновлена из файла: изменено записей: {1}, добавлено: {2}, удалено: {3}.</value>
+  </data>
 </root>

@@ -26,7 +26,8 @@ public sealed class ImportWindow : Window
     private readonly Action<BatchUndo, string> _offerUndo;
     private TtbTermbase Tb => _open.Termbase;
 
-    private readonly TextBox _file = new() { MinWidth = 300, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) };
+    // The file, and a spreadsheet's columns (shared with the Update from file window, #15).
+    private readonly ExchangeFile _source;
     private readonly RadioButton _asNew = new() { Content = Strings.Imp_MatchNone, GroupName = "match", IsChecked = true, Margin = new Thickness(0, 2, 0, 2) };
     private readonly RadioButton _byNumber = new() { Content = Strings.Imp_MatchNumber, GroupName = "match", Margin = new Thickness(0, 2, 0, 2) };
     private readonly RadioButton _byTerm = new() { Content = Strings.Imp_MatchTerm, GroupName = "match", VerticalAlignment = VerticalAlignment.Center };
@@ -37,13 +38,6 @@ public sealed class ImportWindow : Window
     private readonly RadioButton _add = new() { Content = Strings.Imp_Add, GroupName = "unmatched", IsChecked = true, Margin = new Thickness(0, 2, 0, 2) };
     private readonly RadioButton _skip = new() { Content = Strings.Imp_Skip, GroupName = "unmatched", Margin = new Thickness(0, 2, 0, 2) };
     private readonly StackPanel _matchedChoices = new(), _unmatchedChoices = new();
-    // A spreadsheet's columns (#82): each header, an example and where it goes.
-    private readonly StackPanel _columnsSection = new() { Visibility = Visibility.Collapsed };
-    private readonly Grid _columns = new();
-    private readonly TextBox _separator = new() { Width = 48, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
-    private SheetTable? _table;
-    private string? _tablePath;
-    private List<SheetColumn> _mapping = [];
     private readonly TextBlock _summary = new() { TextWrapping = TextWrapping.Wrap, FontWeight = FontWeights.SemiBold };
     private readonly StackPanel _notes = new();
     private readonly ProgressBar _progress = new() { Height = 4, Minimum = 0, Maximum = 1, Margin = new Thickness(0, 8, 0, 0), Visibility = Visibility.Hidden };
@@ -72,37 +66,7 @@ public sealed class ImportWindow : Window
         ThemeManager.ApplyTitleBar(this);
         LanguageManager.Prepare(this);
 
-        AutomationProperties.SetName(_file, Strings.Imp_File);
-        _file.LeftToRight();
-        var choose = UiKit.Button("SecondaryButton", Strings.Imp_Choose, (_, _) => Choose(), icon: "Open");
-        var fileRow = new DockPanel();
-        DockPanel.SetDock(choose, Dock.Right);
-        fileRow.Children.Add(choose);
-        fileRow.Children.Add(_file);
-
-        // The columns of a spreadsheet, and the separator inside its cells.
-        var columnsScroll = new ScrollViewer { Content = _columns, MaxHeight = 240, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
-        var columnsBox = new Border { BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6), Padding = new Thickness(8, 4, 8, 4), Child = columnsScroll };
-        columnsBox.SetResourceReference(Border.BorderBrushProperty, "Border");
-        var columnsNote = new TextBlock { Text = Strings.Imp_ColumnsNote, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6) };
-        columnsNote.SetResourceReference(TextBlock.ForegroundProperty, "Muted");
-        _separator.Text = settings.SheetSeparator;
-        AutomationProperties.SetName(_separator, Strings.Imp_Separator);
-        _separator.LeftToRight();
-        var separatorRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 0) };
-        separatorRow.Children.Add(new TextBlock { Text = Strings.Imp_Separator, VerticalAlignment = VerticalAlignment.Center });
-        separatorRow.Children.Add(_separator);
-        _columnsSection.Children.Add(Label(Strings.Imp_Columns));
-        _columnsSection.Children.Add(columnsNote);
-        _columnsSection.Children.Add(columnsBox);
-        _columnsSection.Children.Add(separatorRow);
-        _separator.LostFocus += async (_, _) =>
-        {
-            if (_separator.Text == _settings.SheetSeparator) return;
-            _settings.SheetSeparator = _separator.Text;
-            _settings.Save();
-            await Compare();
-        };
+        _source = new ExchangeFile(Tb, settings, this) { Changed = reread => Compare(reread) };
 
         foreach (var index in Tb.Indexes) _termLanguage.Items.Add(new ComboBoxItem { Content = LanguageManager.Data(index.Name), Tag = index.Name });
         _termLanguage.SelectedIndex = _termLanguage.Items.Count > 0 ? 0 : -1;
@@ -139,8 +103,8 @@ public sealed class ImportWindow : Window
             Children =
             {
                 heading,
-                Label(Strings.Imp_File), fileRow,
-                _columnsSection,
+                Label(Strings.Imp_File), _source.FileRow,
+                _source.ColumnsSection,
                 Label(Strings.Imp_MatchLabel), match,
                 Label(Strings.Imp_MatchedLabel), _matchedChoices,
                 Label(Strings.Imp_UnmatchedLabel), _unmatchedChoices,
@@ -158,146 +122,22 @@ public sealed class ImportWindow : Window
         foreach (var radio in new[] { _asNew, _byNumber, _byTerm }) radio.Checked += async (_, _) => await Compare();
         _termLanguage.SelectionChanged += async (_, _) => { if (_byTerm.IsChecked == true) await Compare(); };
         foreach (var radio in new[] { _merge, _overwrite, _leave, _add, _skip }) radio.Checked += (_, _) => ShowSummary();
-        _file.LostFocus += async (_, _) => { if (_file.Text.Trim() != _comparison?.File) await Compare(); };
         Closing += (_, e) =>
         {
             // Closing while importing stops it first; nothing is written.
             if (_running) { _work?.Cancel(); e.Cancel = true; }
             else _work?.Cancel();
         };
-        _file.Text = file ?? "";
+        _source.Box.Text = file ?? "";
         Loaded += async (_, _) =>
         {
-            if (_file.Text.Length > 0) await Compare();
+            if (_source.Path.Length > 0) await Compare();
             else ShowSummary();
-            _file.Focus();
+            _source.Box.Focus();
         };
     }
 
     private static TextBlock Label(string text) => new() { Text = text, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 12, 0, 4) };
-
-    // ---- a spreadsheet's columns (#82) ----
-
-    /// <summary>The key a mapping is kept under: the headers, lower case, in order.</summary>
-    private static string MappingKey(IEnumerable<string> headers) => string.Join("\u001f", headers.Select(h => h.Trim().ToLowerInvariant()));
-
-    private static string Encode(SheetColumn c) => $"{c.Kind}|{c.Language}|{c.Field}";
-
-    private static SheetColumn? Decode(string text)
-    {
-        var parts = text.Split('|');
-        return parts.Length == 3 && Enum.TryParse<ColumnKind>(parts[0], out var kind)
-            ? new SheetColumn(kind, parts[1].Length == 0 ? null : parts[1], parts[2].Length == 0 ? null : parts[2])
-            : null;
-    }
-
-    /// <summary>The mapping kept for files with these headers, or the one guessed from them.</summary>
-    private List<SheetColumn> MappingFor(SheetTable table)
-    {
-        if (_settings.SheetMappings.TryGetValue(MappingKey(table.Headers), out var kept) && kept.Count == table.Headers.Count
-            && kept.Select(Decode).ToList() is var decoded && decoded.All(c => c is not null))
-            return decoded.Select(c => c!).ToList();
-        return Spreadsheet.Guess(table.Headers, Tb.Definition);
-    }
-
-    /// <summary>Where a column can go in this termbase: left out, the entry number, history, terms in each language, and each field where the definition places it.</summary>
-    private List<(SheetColumn Column, string Label)> Targets()
-    {
-        var def = Tb.Definition;
-        var list = new List<(SheetColumn, string)>
-        {
-            (new SheetColumn(ColumnKind.Ignore), Strings.Imp_ColLeaveOut),
-            (new SheetColumn(ColumnKind.EntryNumber), Strings.Imp_ColEntryNumber),
-        };
-        foreach (var l in def.Languages) list.Add((new SheetColumn(ColumnKind.Term, l.Name), string.Format(Strings.Imp_ColTerms, LanguageManager.Data(l.Name))));
-        foreach (var n in Terminology.Definition.EntryValidator.FieldsAt(def.Structure))
-            list.Add((new SheetColumn(ColumnKind.EntryField, null, n.Name), string.Format(Strings.Imp_ColEntryField, LanguageManager.Data(n.Name))));
-        foreach (var l in def.Languages)
-        {
-            if (def.IndexLevel is { } index)
-                foreach (var n in Terminology.Definition.EntryValidator.FieldsAt(index))
-                    list.Add((new SheetColumn(ColumnKind.LanguageField, l.Name, n.Name), string.Format(Strings.Imp_ColLanguageField, LanguageManager.Data(n.Name), LanguageManager.Data(l.Name))));
-            if (def.TermLevel is { } term)
-                foreach (var n in Terminology.Definition.EntryValidator.FieldsAt(term))
-                    list.Add((new SheetColumn(ColumnKind.TermField, l.Name, n.Name), string.Format(Strings.Imp_ColTermField, LanguageManager.Data(n.Name), LanguageManager.Data(l.Name))));
-        }
-        foreach (var name in def.Structure.Descendants().Where(n => n.Level == Terminology.Definition.StructureLevel.Field).SelectMany(n => Terminology.Definition.EntryValidator.FieldsAt(n)).Select(n => n.Name).Distinct())
-            list.Add((new SheetColumn(ColumnKind.SubField, null, name), string.Format(Strings.Imp_ColSubField, LanguageManager.Data(name))));
-        list.Add((new SheetColumn(ColumnKind.CreatedBy), Strings.Imp_ColCreatedBy));
-        list.Add((new SheetColumn(ColumnKind.CreatedOn), Strings.Imp_ColCreatedOn));
-        list.Add((new SheetColumn(ColumnKind.ChangedBy), Strings.Imp_ColChangedBy));
-        list.Add((new SheetColumn(ColumnKind.ChangedOn), Strings.Imp_ColChangedOn));
-        return list;
-    }
-
-    /// <summary>A row for each column: its header, an example from its first values, and where it goes.</summary>
-    private void ShowColumns()
-    {
-        _columns.Children.Clear();
-        _columns.RowDefinitions.Clear();
-        _columns.ColumnDefinitions.Clear();
-        if (_table is not { } table) { _columnsSection.Visibility = Visibility.Collapsed; return; }
-        _columnsSection.Visibility = Visibility.Visible;
-        _columns.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 100 });
-        _columns.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 100 });
-        _columns.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.4, GridUnitType.Star), MinWidth = 180 });
-        void Cell(UIElement element, int row, int column)
-        {
-            Grid.SetRow(element, row);
-            Grid.SetColumn(element, column);
-            _columns.Children.Add(element);
-        }
-        _columns.RowDefinitions.Add(new RowDefinition());
-        foreach (var (text, column) in new[] { (Strings.Imp_ColHeader, 0), (Strings.Imp_ColExample, 1), (Strings.Imp_ColTarget, 2) })
-        {
-            var head = new TextBlock { Text = text, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 4, 8, 4) };
-            head.SetResourceReference(TextBlock.ForegroundProperty, "Muted");
-            Cell(head, 0, column);
-        }
-        var targets = Targets();
-        for (var i = 0; i < table.Headers.Count; i++)
-        {
-            _columns.RowDefinitions.Add(new RowDefinition());
-            var header = table.Headers[i];
-            Cell(new TextBlock { Text = header.Length == 0 ? "–" : header, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 2, 8, 2), ToolTip = header }, i + 1, 0);
-            var index = i;
-            var example = string.Join(" · ", table.Rows.Select(r => r[index].Trim()).Where(v => v.Length > 0).Take(3));
-            var sample = new TextBlock { Text = example, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 2, 8, 2), ToolTip = example.Length == 0 ? null : example };
-            sample.SetResourceReference(TextBlock.ForegroundProperty, "Muted");
-            Cell(sample, i + 1, 1);
-            var box = new ComboBox { Margin = new Thickness(0, 2, 0, 2), MinWidth = 180 };
-            AutomationProperties.SetName(box, string.Format(Strings.Imp_ColTargetOf, header));
-            var current = _mapping[i];
-            foreach (var (column, label) in targets) box.Items.Add(new ComboBoxItem { Content = label, Tag = column });
-            var chosen = box.Items.Cast<ComboBoxItem>().FirstOrDefault(item => Equals(item.Tag, current));
-            if (chosen is null)
-            {
-                // A language or field this termbase doesn't have: shown as it is, and left out when compared.
-                chosen = new ComboBoxItem { Content = string.Format(Strings.Imp_ColMissing, LanguageManager.Data(current.Field ?? current.Language ?? header)), Tag = current };
-                box.Items.Insert(1, chosen);
-            }
-            box.SelectedItem = chosen;
-            box.SelectionChanged += async (_, _) =>
-            {
-                if (box.SelectedItem is not ComboBoxItem { Tag: SheetColumn picked }) return;
-                _mapping[index] = picked;
-                _settings.SheetMappings[MappingKey(table.Headers)] = _mapping.Select(Encode).ToList();
-                _settings.Save();
-                await Compare(rereadTable: false);
-            };
-            Cell(box, i + 1, 2);
-        }
-    }
-
-    private void Choose()
-    {
-        var dialog = new OpenFileDialog { Title = Strings.Imp_ChooseTitle, Filter = Strings.Imp_FileFilter, CheckFileExists = true };
-        if (_file.Text.Trim() is { Length: > 0 } current && Path.GetDirectoryName(current) is { Length: > 0 } folder && Directory.Exists(folder))
-            dialog.InitialDirectory = folder;
-        if (dialog.ShowDialog(this) != true) return;
-        _file.Text = dialog.FileName;
-        _ = Compare();
-    }
 
     private ImportOptions Options() =>
         _byNumber.IsChecked == true ? new ImportOptions(ImportMatch.EntryNumber)
@@ -310,7 +150,8 @@ public sealed class ImportWindow : Window
         if (_running) return;
         _work?.Cancel();
         _comparison = null;
-        var path = _file.Text.Trim();
+        var path = _source.Path;
+        _source.Compared = path;
         if (path.Length == 0 || !File.Exists(path))
         {
             ShowSummary(path.Length == 0 ? null : string.Format(Strings.Imp_NoFile, LanguageManager.Data(Path.GetFileName(path))));
@@ -318,24 +159,15 @@ public sealed class ImportWindow : Window
         }
         var cancel = _work = new CancellationTokenSource();
         var options = Options();
-        var table = ExchangeFormats.Of(path) is { } format && ExchangeFormats.IsTable(format);
-        if (!table) { _table = null; _tablePath = null; ShowColumns(); }
         _summary.Text = Strings.Imp_Reading;
         _notes.Children.Clear();
         _import.IsEnabled = false;
         var read = new Progress<int>(n => { if (!cancel.IsCancellationRequested) _summary.Text = string.Format(CultureInfo.CurrentCulture, Strings.Imp_ReadingCount, n.ToString("N0", CultureInfo.CurrentCulture)); });
         try
         {
-            if (table && (rereadTable || _table is null || _tablePath != path))
-            {
-                _table = await Task.Run(() => SheetTable.Read(path, cancel.Token), cancel.Token);
-                _tablePath = path;
-                _mapping = MappingFor(_table);
-                ShowColumns();
-            }
-            var sheet = table ? _table : null;
-            var mapping = _mapping.ToList();
-            var separator = _settings.SheetSeparator;
+            var sheet = await _source.TableAsync(rereadTable, cancel.Token);
+            var mapping = _source.Mapping.ToList();
+            var separator = _source.Separator;
             var comparison = await Task.Run(() => sheet is not null
                 ? TermbaseImport.Compare(Tb, Spreadsheet.ToConcepts(sheet, mapping, Tb.Definition, separator, cancel.Token), path, options, read, cancel.Token)
                 : TermbaseImport.Compare(Tb, path, options, read, cancel.Token), cancel.Token);
@@ -452,7 +284,7 @@ public sealed class ImportWindow : Window
         _progress.Value = 0;
         _progress.Visibility = running ? Visibility.Visible : Visibility.Hidden;
         _close.Content = running ? Strings.Imp_Stop : Strings.Batch_Close;
-        foreach (var c in new UIElement[] { _file, _columnsSection, _asNew, _byNumber, _byTerm, _termLanguage, _matchedChoices, _unmatchedChoices }) c.IsEnabled = !running;
+        foreach (var c in new UIElement[] { _source.Box, _source.ColumnsSection, _asNew, _byNumber, _byTerm, _termLanguage, _matchedChoices, _unmatchedChoices }) c.IsEnabled = !running;
         _import.IsEnabled = false;
         if (running) _summary.Text = Strings.Imp_Importing;
     }

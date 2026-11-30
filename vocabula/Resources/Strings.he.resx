@@ -5500,4 +5500,106 @@
   <data name="McpHelp_StillNeeded" xml:space="preserve">
     <value>עדיין נדרש: {0}.</value>
   </data>
+  <data name="Upf_Menu" xml:space="preserve">
+    <value>עדכון מקובץ…</value>
+  </data>
+  <data name="Upf_Title" xml:space="preserve">
+    <value>עדכון {0} מקובץ</value>
+  </data>
+  <data name="Upf_Heading" xml:space="preserve">
+    <value>עדכון רשומות מקובץ שהשתנה</value>
+  </data>
+  <data name="Upf_Intro" xml:space="preserve">
+    <value>לקובץ שמתוחזק לצד מאגר המונחים, כמו גיליון אלקטרוני שיוצא ממנו ונערך. מושווה רק מה שיש בקובץ: בגיליון אלקטרוני, העמודות שלו. סמנו את השינויים שיש לבצע ובחרו עדכון.</value>
+  </data>
+  <data name="Upf_MatchLabel" xml:space="preserve">
+    <value>התאמת רשומות</value>
+  </data>
+  <data name="Upf_MatchBy" xml:space="preserve">
+    <value>לפי מספר רשומה, ואחר כך לפי מונח ב</value>
+  </data>
+  <data name="Upf_TermLanguage" xml:space="preserve">
+    <value>שפת המונחים שמתאימים רשומות ללא מספר</value>
+  </data>
+  <data name="Upf_Summary" xml:space="preserve">
+    <value>{0} רשומות בקובץ: {1} השתנו, {2} חדשות, {3} רק במאגר המונחים, {4} זהות.</value>
+  </data>
+  <data name="Upf_Changes" xml:space="preserve">
+    <value>שינויים</value>
+  </data>
+  <data name="Upf_Detail" xml:space="preserve">
+    <value>מה ישתנה</value>
+  </data>
+  <data name="Upf_GroupChanged" xml:space="preserve">
+    <value>השתנו</value>
+  </data>
+  <data name="Upf_GroupNew" xml:space="preserve">
+    <value>חדשות</value>
+  </data>
+  <data name="Upf_GroupOnly" xml:space="preserve">
+    <value>רק במאגר המונחים</value>
+  </data>
+  <data name="Upf_GroupAmbiguous" xml:space="preserve">
+    <value>תואמות יותר מרשומה אחת</value>
+  </data>
+  <data name="Upf_GroupCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Upf_All" xml:space="preserve">
+    <value>הכול</value>
+  </data>
+  <data name="Upf_None" xml:space="preserve">
+    <value>אף אחת</value>
+  </data>
+  <data name="Upf_AllOf" xml:space="preserve">
+    <value>סימון הכול: {0}</value>
+  </data>
+  <data name="Upf_NoneOf" xml:space="preserve">
+    <value>ביטול סימון הכול: {0}</value>
+  </data>
+  <data name="Upf_EntryLabel" xml:space="preserve">
+    <value>{0} (רשומה {1})</value>
+  </data>
+  <data name="Upf_NewLabel" xml:space="preserve">
+    <value>{0} (חדשה)</value>
+  </data>
+  <data name="Upf_DeleteLabel" xml:space="preserve">
+    <value>מחיקת {0}</value>
+  </data>
+  <data name="Upf_OnlyNote" xml:space="preserve">
+    <value>לא נמצאת בקובץ. אם מסומנת, היא נמחקת ממאגר המונחים.</value>
+  </data>
+  <data name="Upf_AmbiguousNote" xml:space="preserve">
+    <value>המונחים שלה נמצאים ביותר מרשומה אחת ({0}), ולכן לא ברור איזו היא מעדכנת. היא מושמטת; תנו לה מספר רשומה בקובץ.</value>
+  </data>
+  <data name="Upf_DiffChanged" xml:space="preserve">
+    <value>{0}: {1} ← {2}</value>
+  </data>
+  <data name="Upf_DiffFieldAdded" xml:space="preserve">
+    <value>{0}: {1} (נוסף)</value>
+  </data>
+  <data name="Upf_DiffFieldRemoved" xml:space="preserve">
+    <value>{0}: {1} (הוסר)</value>
+  </data>
+  <data name="Upf_DiffTermAdded" xml:space="preserve">
+    <value>{0}: נוסף המונח {1}</value>
+  </data>
+  <data name="Upf_DiffTermRemoved" xml:space="preserve">
+    <value>{0}: הוסר המונח {1}</value>
+  </data>
+  <data name="Upf_Update" xml:space="preserve">
+    <value>עדכון</value>
+  </data>
+  <data name="Upf_UpdateCount" xml:space="preserve">
+    <value>עדכון ({0})</value>
+  </data>
+  <data name="Upf_DeleteAsk" xml:space="preserve">
+    <value>{0} רשומות שסומנו תחת רק במאגר המונחים יימחקו. ביטול בשורת המצב מחזיר אותן. להמשיך?</value>
+  </data>
+  <data name="Upf_Updating" xml:space="preserve">
+    <value>מעדכן…</value>
+  </data>
+  <data name="Upf_Done" xml:space="preserve">
+    <value>{0} עודכן מהקובץ: {1} רשומות השתנו, {2} נוספו, {3} נמחקו.</value>
+  </data>
 </root>

@@ -45,11 +45,32 @@ Several synonyms, or several values of a field, can share a cell, separated by t
 
 Dates become the termbase's dates, and yes, true, 1 or x in a yes/no field ticks it.
 
-To keep a spreadsheet in step with a termbase, export it with its entry numbers, edit it, and import it with **Match entries with the same entry number**.
+To keep a spreadsheet in step with a termbase, export it with its entry numbers, edit it, and bring the changes back with [Update from file](#updating-from-a-changed-file).
 
 ### Multimedia files
 
 A MultiTerm XML file names each multimedia file in its field.  The files themselves are in a folder beside it called `media_` followed by the file's name, such as `media_Glossary` for `Glossary.xml`.  vocabula takes them from there.  If a file isn't there, the field keeps its name only, and the summary says how many are missing.
+
+## Updating from a changed file
+
+For a file kept beside a termbase, such as a spreadsheet exported from it and edited elsewhere.  vocabula lists what is different, entry by entry, and changes only what you accept.
+
+Select **Update from file…** in Termbase details, or right-click a termbase in the Termbases panel.
+
+1. Choose the **file**.  For a spreadsheet, check where its columns go, as when [importing](#spreadsheets).
+2. Entries are matched **by entry number, then by a term in** a language you choose.  A row with no entry number, such as one added in the spreadsheet, is matched on its terms in that language.
+3. Check the changes, then select **Update**.
+
+Only what the file holds is compared.  For a spreadsheet, that is the columns it has: if it has English and German terms and nothing else, an entry's other languages and its fields stay as they are, and a German term that was there keeps its own fields.  A MultiTerm XML file holds whole entries, so a changed entry takes the file's.
+
+The summary gives the number of entries in the file and how many are changed, new, only in the termbase and the same.  Below it, the changes are listed in groups, each with **All** and **None**:
+
+- **Changed**: entries the file changes.  Select one to see what would change: terms and values removed are shown in red, those added in the accent colour.
+- **New**: entries in the file the termbase doesn't have.
+- **Only in the termbase**: entries not in the file.  These are not ticked to start with; ticked, they are deleted, and vocabula asks before deleting.
+- **Matching more than one entry**: entries whose terms are in more than one entry.  They are left out; give them an entry number in the file.
+
+Only the ticked entries are changed.  The update is written in one go, so stopping it leaves the termbase as it was.  If an entry has been changed in the meantime, nothing is written and the file is compared again.  Afterwards the status bar offers **Undo**, which takes the whole update back, deleted entries included.
 
 ## Exporting
 

@@ -5500,4 +5500,106 @@
   <data name="McpHelp_StillNeeded" xml:space="preserve">
     <value>아직 필요한 정보: {0}.</value>
   </data>
+  <data name="Upf_Menu" xml:space="preserve">
+    <value>파일에서 업데이트…</value>
+  </data>
+  <data name="Upf_Title" xml:space="preserve">
+    <value>파일에서 {0} 업데이트</value>
+  </data>
+  <data name="Upf_Heading" xml:space="preserve">
+    <value>변경된 파일에서 항목 업데이트</value>
+  </data>
+  <data name="Upf_Intro" xml:space="preserve">
+    <value>텀베이스와 함께 관리하는 파일(텀베이스에서 내보내 편집한 스프레드시트 등)용입니다. 파일에 있는 내용만 비교합니다(스프레드시트는 해당 열). 적용할 변경 내용을 선택한 다음 업데이트를 선택하십시오.</value>
+  </data>
+  <data name="Upf_MatchLabel" xml:space="preserve">
+    <value>항목 일치</value>
+  </data>
+  <data name="Upf_MatchBy" xml:space="preserve">
+    <value>항목 번호로, 그다음 다음 언어의 용어로:</value>
+  </data>
+  <data name="Upf_TermLanguage" xml:space="preserve">
+    <value>번호가 없는 항목을 일치시키는 용어의 언어</value>
+  </data>
+  <data name="Upf_Summary" xml:space="preserve">
+    <value>파일의 항목 {0}개: 변경 {1}, 새 항목 {2}, 텀베이스에만 있음 {3}, 동일 {4}.</value>
+  </data>
+  <data name="Upf_Changes" xml:space="preserve">
+    <value>변경 내용</value>
+  </data>
+  <data name="Upf_Detail" xml:space="preserve">
+    <value>변경될 내용</value>
+  </data>
+  <data name="Upf_GroupChanged" xml:space="preserve">
+    <value>변경됨</value>
+  </data>
+  <data name="Upf_GroupNew" xml:space="preserve">
+    <value>새 항목</value>
+  </data>
+  <data name="Upf_GroupOnly" xml:space="preserve">
+    <value>텀베이스에만 있음</value>
+  </data>
+  <data name="Upf_GroupAmbiguous" xml:space="preserve">
+    <value>둘 이상의 항목과 일치</value>
+  </data>
+  <data name="Upf_GroupCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Upf_All" xml:space="preserve">
+    <value>모두</value>
+  </data>
+  <data name="Upf_None" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="Upf_AllOf" xml:space="preserve">
+    <value>모두 선택: {0}</value>
+  </data>
+  <data name="Upf_NoneOf" xml:space="preserve">
+    <value>모두 선택 해제: {0}</value>
+  </data>
+  <data name="Upf_EntryLabel" xml:space="preserve">
+    <value>{0}(항목 {1})</value>
+  </data>
+  <data name="Upf_NewLabel" xml:space="preserve">
+    <value>{0}(새 항목)</value>
+  </data>
+  <data name="Upf_DeleteLabel" xml:space="preserve">
+    <value>{0} 삭제</value>
+  </data>
+  <data name="Upf_OnlyNote" xml:space="preserve">
+    <value>파일에 없습니다. 선택하면 텀베이스에서 삭제됩니다.</value>
+  </data>
+  <data name="Upf_AmbiguousNote" xml:space="preserve">
+    <value>용어가 둘 이상의 항목({0})에 있어 어느 항목을 업데이트하는지 분명하지 않습니다. 제외되며, 파일에서 항목 번호를 지정하십시오.</value>
+  </data>
+  <data name="Upf_DiffChanged" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="Upf_DiffFieldAdded" xml:space="preserve">
+    <value>{0}: {1}(추가됨)</value>
+  </data>
+  <data name="Upf_DiffFieldRemoved" xml:space="preserve">
+    <value>{0}: {1}(제거됨)</value>
+  </data>
+  <data name="Upf_DiffTermAdded" xml:space="preserve">
+    <value>{0}: 용어 {1} 추가됨</value>
+  </data>
+  <data name="Upf_DiffTermRemoved" xml:space="preserve">
+    <value>{0}: 용어 {1} 제거됨</value>
+  </data>
+  <data name="Upf_Update" xml:space="preserve">
+    <value>업데이트</value>
+  </data>
+  <data name="Upf_UpdateCount" xml:space="preserve">
+    <value>{0}개 업데이트</value>
+  </data>
+  <data name="Upf_DeleteAsk" xml:space="preserve">
+    <value>텀베이스에만 있음에서 선택한 항목 {0}개가 삭제됩니다. 상태 표시줄의 실행 취소로 되돌릴 수 있습니다. 계속하시겠습니까?</value>
+  </data>
+  <data name="Upf_Updating" xml:space="preserve">
+    <value>업데이트 중…</value>
+  </data>
+  <data name="Upf_Done" xml:space="preserve">
+    <value>파일에서 {0}을(를) 업데이트했습니다. 변경 {1}, 추가 {2}, 삭제 {3}.</value>
+  </data>
 </root>

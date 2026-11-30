@@ -5500,4 +5500,106 @@ No se puede deshacer.</value>
   <data name="McpHelp_StillNeeded" xml:space="preserve">
     <value>Aún falta: {0}.</value>
   </data>
+  <data name="Upf_Menu" xml:space="preserve">
+    <value>Actualizar desde archivo…</value>
+  </data>
+  <data name="Upf_Title" xml:space="preserve">
+    <value>Actualizar {0} desde un archivo</value>
+  </data>
+  <data name="Upf_Heading" xml:space="preserve">
+    <value>Actualizar entradas desde un archivo modificado</value>
+  </data>
+  <data name="Upf_Intro" xml:space="preserve">
+    <value>Para un archivo que se mantiene junto a la base de datos terminológica, como una hoja de cálculo exportada de ella y editada. Solo se compara lo que contiene el archivo: en una hoja de cálculo, sus columnas. Marque los cambios que desea aplicar y elija Actualizar.</value>
+  </data>
+  <data name="Upf_MatchLabel" xml:space="preserve">
+    <value>Hacer coincidir entradas</value>
+  </data>
+  <data name="Upf_MatchBy" xml:space="preserve">
+    <value>Por número de entrada y luego por un término en</value>
+  </data>
+  <data name="Upf_TermLanguage" xml:space="preserve">
+    <value>Idioma de los términos con los que se emparejan las entradas sin número</value>
+  </data>
+  <data name="Upf_Summary" xml:space="preserve">
+    <value>{0} entradas en el archivo: {1} modificadas, {2} nuevas, {3} solo en la base de datos terminológica, {4} iguales.</value>
+  </data>
+  <data name="Upf_Changes" xml:space="preserve">
+    <value>Cambios</value>
+  </data>
+  <data name="Upf_Detail" xml:space="preserve">
+    <value>Lo que cambiaría</value>
+  </data>
+  <data name="Upf_GroupChanged" xml:space="preserve">
+    <value>Modificadas</value>
+  </data>
+  <data name="Upf_GroupNew" xml:space="preserve">
+    <value>Nuevas</value>
+  </data>
+  <data name="Upf_GroupOnly" xml:space="preserve">
+    <value>Solo en la base de datos terminológica</value>
+  </data>
+  <data name="Upf_GroupAmbiguous" xml:space="preserve">
+    <value>Coinciden con más de una entrada</value>
+  </data>
+  <data name="Upf_GroupCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Upf_All" xml:space="preserve">
+    <value>Todas</value>
+  </data>
+  <data name="Upf_None" xml:space="preserve">
+    <value>Ninguna</value>
+  </data>
+  <data name="Upf_AllOf" xml:space="preserve">
+    <value>Marcar todas: {0}</value>
+  </data>
+  <data name="Upf_NoneOf" xml:space="preserve">
+    <value>Desmarcar todas: {0}</value>
+  </data>
+  <data name="Upf_EntryLabel" xml:space="preserve">
+    <value>{0} (entrada {1})</value>
+  </data>
+  <data name="Upf_NewLabel" xml:space="preserve">
+    <value>{0} (nueva)</value>
+  </data>
+  <data name="Upf_DeleteLabel" xml:space="preserve">
+    <value>Eliminar {0}</value>
+  </data>
+  <data name="Upf_OnlyNote" xml:space="preserve">
+    <value>No está en el archivo. Si se marca, se elimina de la base de datos terminológica.</value>
+  </data>
+  <data name="Upf_AmbiguousNote" xml:space="preserve">
+    <value>Sus términos están en más de una entrada ({0}), así que no está claro cuál actualiza. Se omite; asígnele un número de entrada en el archivo.</value>
+  </data>
+  <data name="Upf_DiffChanged" xml:space="preserve">
+    <value>{0}: {1} → {2}</value>
+  </data>
+  <data name="Upf_DiffFieldAdded" xml:space="preserve">
+    <value>{0}: {1} (añadido)</value>
+  </data>
+  <data name="Upf_DiffFieldRemoved" xml:space="preserve">
+    <value>{0}: {1} (quitado)</value>
+  </data>
+  <data name="Upf_DiffTermAdded" xml:space="preserve">
+    <value>{0}: término {1} añadido</value>
+  </data>
+  <data name="Upf_DiffTermRemoved" xml:space="preserve">
+    <value>{0}: término {1} quitado</value>
+  </data>
+  <data name="Upf_Update" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="Upf_UpdateCount" xml:space="preserve">
+    <value>Actualizar {0}</value>
+  </data>
+  <data name="Upf_DeleteAsk" xml:space="preserve">
+    <value>Se eliminarán {0} entradas marcadas en Solo en la base de datos terminológica. Deshacer en la barra de estado las recupera. ¿Continuar?</value>
+  </data>
+  <data name="Upf_Updating" xml:space="preserve">
+    <value>Actualizando…</value>
+  </data>
+  <data name="Upf_Done" xml:space="preserve">
+    <value>{0} actualizada desde el archivo: {1} entradas modificadas, {2} añadidas, {3} eliminadas.</value>
+  </data>
 </root>
