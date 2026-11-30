@@ -5785,4 +5785,154 @@ No se puede deshacer.</value>
   <data name="TbErr_ImportWrongFormat" xml:space="preserve">
     <value>{0} no es un archivo {1}.</value>
   </data>
+  <data name="Cnv_Files" xml:space="preserve">
+    <value>Archivos</value>
+  </data>
+  <data name="Cnv_Output" xml:space="preserve">
+    <value>Salida</value>
+  </data>
+  <data name="Cnv_Log" xml:space="preserve">
+    <value>Registro</value>
+  </data>
+  <data name="Cnv_AddFiles" xml:space="preserve">
+    <value>Añadir archivos…</value>
+  </data>
+  <data name="Cnv_AddFolder" xml:space="preserve">
+    <value>Añadir carpeta…</value>
+  </data>
+  <data name="Cnv_Remove" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="Cnv_Clear" xml:space="preserve">
+    <value>Vaciar la lista</value>
+  </data>
+  <data name="Cnv_DropHint" xml:space="preserve">
+    <value>Suelte aquí glosarios, bases terminológicas o carpetas, o añádalos con los botones de arriba.</value>
+  </data>
+  <data name="Cnv_FileCount" xml:space="preserve">
+    <value>{0:N0} archivos</value>
+  </data>
+  <data name="Cnv_FileFilter" xml:space="preserve">
+    <value>Glosarios y bases terminológicas (*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx)|*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx|Todos los archivos (*.*)|*.*</value>
+  </data>
+  <data name="Cnv_Preset" xml:space="preserve">
+    <value>Ajuste predefinido</value>
+  </data>
+  <data name="Cnv_PresetHint" xml:space="preserve">
+    <value>Elija uno para usar sus opciones, o escriba un nombre y elija Guardar para conservar las opciones de abajo.</value>
+  </data>
+  <data name="Cnv_SavePreset" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Cnv_DeletePreset" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="Cnv_PresetSaved" xml:space="preserve">
+    <value>Ajuste predefinido {0} guardado.</value>
+  </data>
+  <data name="Cnv_Format" xml:space="preserve">
+    <value>Convertir a</value>
+  </data>
+  <data name="Cnv_FormatTtb" xml:space="preserve">
+    <value>Base terminológica (*.ttb)</value>
+  </data>
+  <data name="Cnv_FormatSdltb" xml:space="preserve">
+    <value>Base terminológica de MultiTerm (*.sdltb)</value>
+  </data>
+  <data name="Cnv_Where" xml:space="preserve">
+    <value>Guardar los archivos</value>
+  </data>
+  <data name="Cnv_Beside" xml:space="preserve">
+    <value>Junto a cada archivo</value>
+  </data>
+  <data name="Cnv_InFolder" xml:space="preserve">
+    <value>En esta carpeta</value>
+  </data>
+  <data name="Cnv_ChooseFolder" xml:space="preserve">
+    <value>Elegir una carpeta para los archivos convertidos</value>
+  </data>
+  <data name="Cnv_Existing" xml:space="preserve">
+    <value>Cuando ya existe un archivo</value>
+  </data>
+  <data name="Cnv_Number" xml:space="preserve">
+    <value>Dar un número al archivo nuevo</value>
+  </data>
+  <data name="Cnv_Replace" xml:space="preserve">
+    <value>Reemplazarlo</value>
+  </data>
+  <data name="Cnv_Skip" xml:space="preserve">
+    <value>Dejarlo y omitir</value>
+  </data>
+  <data name="Cnv_Bilingual" xml:space="preserve">
+    <value>Salida bilingüe: dos idiomas en cada archivo</value>
+  </data>
+  <data name="Cnv_Source" xml:space="preserve">
+    <value>Idioma de origen</value>
+  </data>
+  <data name="Cnv_Target" xml:space="preserve">
+    <value>Idioma de destino</value>
+  </data>
+  <data name="Cnv_LanguageHint" xml:space="preserve">
+    <value>Un código o un nombre, como en-GB o inglés. Sin idioma de origen se usa el primero de cada archivo; sin idioma de destino se crea un archivo por cada otro idioma.</value>
+  </data>
+  <data name="Cnv_Properties" xml:space="preserve">
+    <value>Propiedades de la base terminológica</value>
+  </data>
+  <data name="Cnv_PropertiesHint" xml:space="preserve">
+    <value>Para una base terminológica o un archivo de definición. Vacío conserva los de cada archivo.</value>
+  </data>
+  <data name="Cnv_Name" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Cnv_Description" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="Cnv_Copyright" xml:space="preserve">
+    <value>Copyright</value>
+  </data>
+  <data name="Cnv_Convert" xml:space="preserve">
+    <value>Convertir</value>
+  </data>
+  <data name="Cnv_Converting" xml:space="preserve">
+    <value>Convirtiendo {0} ({1:N0} de {2:N0})…</value>
+  </data>
+  <data name="Cnv_NoFiles" xml:space="preserve">
+    <value>Añada primero archivos para convertir.</value>
+  </data>
+  <data name="Cnv_LogStart" xml:space="preserve">
+    <value>{0}: convirtiendo {1:N0} archivos a {2}.</value>
+  </data>
+  <data name="Cnv_LogFile" xml:space="preserve">
+    <value>{0}: {1:N0} entradas leídas, {2:N0} omitidas, {3:N0} fallidas, {4:N0} escritas en {5}.</value>
+  </data>
+  <data name="Cnv_LogSkipped" xml:space="preserve">
+    <value>{0}: {1} ya existe y se dejó como estaba.</value>
+  </data>
+  <data name="Cnv_LogError" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Cnv_LogStopped" xml:space="preserve">
+    <value>Detenido.</value>
+  </data>
+  <data name="Cnv_LogEnd" xml:space="preserve">
+    <value>Terminado: {0:N0} archivos convertidos, {1:N0} con errores. El registro se guardó como {2}.</value>
+  </data>
+  <data name="Cnv_Done" xml:space="preserve">
+    <value>{0:N0} archivos convertidos, {1:N0} con errores.</value>
+  </data>
+  <data name="Kb_ScopeConvert" xml:space="preserve">
+    <value>Área Convertir</value>
+  </data>
+  <data name="Kb_ConvertRun" xml:space="preserve">
+    <value>Convertir o detener</value>
+  </data>
+  <data name="Kb_ConvertAdd" xml:space="preserve">
+    <value>Añadir archivos para convertir</value>
+  </data>
+  <data name="TbErr_ImportNoLanguageColumns" xml:space="preserve">
+    <value>{0} no tiene ninguna columna de términos en un idioma.</value>
+  </data>
+  <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
+    <value>{0} no tiene el idioma {1}.</value>
+  </data>
 </root>

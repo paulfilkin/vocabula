@@ -5785,4 +5785,154 @@
   <data name="TbErr_ImportWrongFormat" xml:space="preserve">
     <value>{0}은(는) {1} 파일이 아닙니다.</value>
   </data>
+  <data name="Cnv_Files" xml:space="preserve">
+    <value>파일</value>
+  </data>
+  <data name="Cnv_Output" xml:space="preserve">
+    <value>출력</value>
+  </data>
+  <data name="Cnv_Log" xml:space="preserve">
+    <value>로그</value>
+  </data>
+  <data name="Cnv_AddFiles" xml:space="preserve">
+    <value>파일 추가…</value>
+  </data>
+  <data name="Cnv_AddFolder" xml:space="preserve">
+    <value>폴더 추가…</value>
+  </data>
+  <data name="Cnv_Remove" xml:space="preserve">
+    <value>제거</value>
+  </data>
+  <data name="Cnv_Clear" xml:space="preserve">
+    <value>목록 비우기</value>
+  </data>
+  <data name="Cnv_DropHint" xml:space="preserve">
+    <value>용어집, 용어베이스 또는 폴더를 여기에 놓거나 위의 단추로 추가하세요.</value>
+  </data>
+  <data name="Cnv_FileCount" xml:space="preserve">
+    <value>파일 {0:N0}개</value>
+  </data>
+  <data name="Cnv_FileFilter" xml:space="preserve">
+    <value>용어집 및 용어베이스(*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx)|*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx|모든 파일(*.*)|*.*</value>
+  </data>
+  <data name="Cnv_Preset" xml:space="preserve">
+    <value>사전 설정</value>
+  </data>
+  <data name="Cnv_PresetHint" xml:space="preserve">
+    <value>하나를 선택하면 그 설정을 사용합니다. 이름을 입력하고 저장을 선택하면 아래 설정을 보관합니다.</value>
+  </data>
+  <data name="Cnv_SavePreset" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="Cnv_DeletePreset" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="Cnv_PresetSaved" xml:space="preserve">
+    <value>사전 설정 {0}을(를) 저장했습니다.</value>
+  </data>
+  <data name="Cnv_Format" xml:space="preserve">
+    <value>변환 형식</value>
+  </data>
+  <data name="Cnv_FormatTtb" xml:space="preserve">
+    <value>용어베이스(*.ttb)</value>
+  </data>
+  <data name="Cnv_FormatSdltb" xml:space="preserve">
+    <value>MultiTerm 용어베이스(*.sdltb)</value>
+  </data>
+  <data name="Cnv_Where" xml:space="preserve">
+    <value>파일 저장 위치</value>
+  </data>
+  <data name="Cnv_Beside" xml:space="preserve">
+    <value>각 파일 옆</value>
+  </data>
+  <data name="Cnv_InFolder" xml:space="preserve">
+    <value>이 폴더</value>
+  </data>
+  <data name="Cnv_ChooseFolder" xml:space="preserve">
+    <value>변환된 파일을 저장할 폴더 선택</value>
+  </data>
+  <data name="Cnv_Existing" xml:space="preserve">
+    <value>파일이 이미 있을 때</value>
+  </data>
+  <data name="Cnv_Number" xml:space="preserve">
+    <value>새 파일에 번호 붙이기</value>
+  </data>
+  <data name="Cnv_Replace" xml:space="preserve">
+    <value>바꾸기</value>
+  </data>
+  <data name="Cnv_Skip" xml:space="preserve">
+    <value>그대로 두고 건너뛰기</value>
+  </data>
+  <data name="Cnv_Bilingual" xml:space="preserve">
+    <value>이중 언어 출력: 파일마다 두 언어</value>
+  </data>
+  <data name="Cnv_Source" xml:space="preserve">
+    <value>원본 언어</value>
+  </data>
+  <data name="Cnv_Target" xml:space="preserve">
+    <value>대상 언어</value>
+  </data>
+  <data name="Cnv_LanguageHint" xml:space="preserve">
+    <value>en-GB나 English 같은 코드 또는 이름. 원본이 비어 있으면 각 파일의 첫 언어, 대상이 비어 있으면 다른 언어마다 파일을 만듭니다.</value>
+  </data>
+  <data name="Cnv_Properties" xml:space="preserve">
+    <value>용어베이스 속성</value>
+  </data>
+  <data name="Cnv_PropertiesHint" xml:space="preserve">
+    <value>용어베이스나 정의 파일에 쓰입니다. 비워 두면 각 파일의 값을 유지합니다.</value>
+  </data>
+  <data name="Cnv_Name" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="Cnv_Description" xml:space="preserve">
+    <value>설명</value>
+  </data>
+  <data name="Cnv_Copyright" xml:space="preserve">
+    <value>저작권</value>
+  </data>
+  <data name="Cnv_Convert" xml:space="preserve">
+    <value>변환</value>
+  </data>
+  <data name="Cnv_Converting" xml:space="preserve">
+    <value>{0} 변환 중({1:N0}/{2:N0})…</value>
+  </data>
+  <data name="Cnv_NoFiles" xml:space="preserve">
+    <value>먼저 변환할 파일을 추가하세요.</value>
+  </data>
+  <data name="Cnv_LogStart" xml:space="preserve">
+    <value>{0}: 파일 {1:N0}개를 {2}(으)로 변환합니다.</value>
+  </data>
+  <data name="Cnv_LogFile" xml:space="preserve">
+    <value>{0}: 항목 {1:N0}개 읽음, {2:N0}개 제외, {3:N0}개 실패, {5}에 {4:N0}개 씀.</value>
+  </data>
+  <data name="Cnv_LogSkipped" xml:space="preserve">
+    <value>{0}: {1}이(가) 이미 있어 그대로 두었습니다.</value>
+  </data>
+  <data name="Cnv_LogError" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Cnv_LogStopped" xml:space="preserve">
+    <value>중지했습니다.</value>
+  </data>
+  <data name="Cnv_LogEnd" xml:space="preserve">
+    <value>완료: 파일 {0:N0}개 변환, 오류 {1:N0}개. 로그를 {2}(으)로 저장했습니다.</value>
+  </data>
+  <data name="Cnv_Done" xml:space="preserve">
+    <value>파일 {0:N0}개 변환, 오류 {1:N0}개.</value>
+  </data>
+  <data name="Kb_ScopeConvert" xml:space="preserve">
+    <value>변환 작업 공간</value>
+  </data>
+  <data name="Kb_ConvertRun" xml:space="preserve">
+    <value>변환 또는 중지</value>
+  </data>
+  <data name="Kb_ConvertAdd" xml:space="preserve">
+    <value>변환할 파일 추가</value>
+  </data>
+  <data name="TbErr_ImportNoLanguageColumns" xml:space="preserve">
+    <value>{0}에 언어별 용어 열이 없습니다.</value>
+  </data>
+  <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
+    <value>{0}에 {1} 언어가 없습니다.</value>
+  </data>
 </root>

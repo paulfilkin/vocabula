@@ -18,6 +18,7 @@ Press F1 anywhere in vocabula to open help on what you are working on.  Search t
 - [Duplicates and compacting](duplicates-and-compacting.md): finding and merging entries that share a term, and making a file smaller.
 - [Importing and exporting](import-export.md): bringing entries in from MultiTerm XML and spreadsheets, matching them with entries you have, and exporting entries and the definition.
 - [Filters](filters.md): showing only some entries, and making filters that Trados Studio and MultiTerm read too.
+- [Converting glossaries](convert.md): converting many glossaries and termbases between formats at once, with presets, bilingual output and a log.
 - [Extracting terms](extract.md): finding candidate terms and their translations in documents, Studio projects and translation memories, reviewing them and adding them to a termbase.
 - [Trados Cloud](cloud.md): the termbases in a Trados Cloud account: downloading, exporting, importing, uploading a termbase, and templates.
 - [The Assistant](assistant.md): asking an AI model about your termbases and having it change them, with approval and Revert; other programs using its tools.

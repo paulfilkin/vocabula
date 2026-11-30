@@ -15,6 +15,8 @@ public enum ShortcutScope
     Help,
     /// <summary>The Extract workspace (#16), which overlaps only Window.</summary>
     Extract,
+    /// <summary>The Convert workspace (#19), which overlaps only Window.</summary>
+    Convert,
 }
 
 /// <summary>A key with its modifiers.  Number-pad Plus, Minus and digits count as the main keyboard's.</summary>
@@ -124,6 +126,9 @@ public static class ShortcutTable
         new("Help.Back", "Kb_HelpBack", ShortcutScope.Help, S(Key.Left, Alt)),
         new("Help.Forward", "Kb_HelpForward", ShortcutScope.Help, S(Key.Right, Alt)),
 
+        // The Convert workspace (#19): convert, add files.
+        new("Convert.Run", "Kb_ConvertRun", ShortcutScope.Convert, S(Key.F5)),
+        new("Convert.Add", "Kb_ConvertAdd", ShortcutScope.Convert, S(Key.O, Ctrl)),
         // The Extract workspace (#16): run, review, ask the model, add.
         new("Extract.Run", "Kb_ExtractRun", ShortcutScope.Extract, S(Key.F5)),
         new("Extract.New", "Kb_ExtractNew", ShortcutScope.Extract, S(Key.N, Ctrl)),

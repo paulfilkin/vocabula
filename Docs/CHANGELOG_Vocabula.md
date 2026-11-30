@@ -22,6 +22,10 @@
   Min and Core, TBX v2 Basic and default, and TBX 2002), UTX 1.11 and TMX.  Fields are matched to TBX's data categories
   by name and their values to its picklists, and fields a dialect doesn't have travel as notes that come back as the
   fields (#17).
+- The Convert workspace converts glossaries and termbases between formats in a batch: files and folders dropped or
+  added; any format vocabula reads, termbases included, to any it writes; presets; the output beside each file or in
+  one folder, with existing files numbered, replaced or skipped; bilingual output, a file per pair of languages;
+  termbase properties; and a log of what each file gave, saved beside the outputs (#19).
 - Update from file… compares a changed file with a termbase, typically a spreadsheet exported from it and edited, and
   lists the differences entry by entry: changed, new, only in the termbase, and matching more than one entry, each
   change shown term by term and field by field.  Only the ticked changes are written, entries only in the termbase

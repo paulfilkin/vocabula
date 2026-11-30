@@ -5785,4 +5785,154 @@
   <data name="TbErr_ImportWrongFormat" xml:space="preserve">
     <value>{0} は {1} ファイルではありません。</value>
   </data>
+  <data name="Cnv_Files" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="Cnv_Output" xml:space="preserve">
+    <value>出力</value>
+  </data>
+  <data name="Cnv_Log" xml:space="preserve">
+    <value>ログ</value>
+  </data>
+  <data name="Cnv_AddFiles" xml:space="preserve">
+    <value>ファイルを追加…</value>
+  </data>
+  <data name="Cnv_AddFolder" xml:space="preserve">
+    <value>フォルダーを追加…</value>
+  </data>
+  <data name="Cnv_Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Cnv_Clear" xml:space="preserve">
+    <value>一覧をクリア</value>
+  </data>
+  <data name="Cnv_DropHint" xml:space="preserve">
+    <value>用語集、用語ベース、フォルダーをここにドロップするか、上のボタンで追加してください。</value>
+  </data>
+  <data name="Cnv_FileCount" xml:space="preserve">
+    <value>{0:N0} 個のファイル</value>
+  </data>
+  <data name="Cnv_FileFilter" xml:space="preserve">
+    <value>用語集と用語ベース (*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx)|*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx|すべてのファイル (*.*)|*.*</value>
+  </data>
+  <data name="Cnv_Preset" xml:space="preserve">
+    <value>プリセット</value>
+  </data>
+  <data name="Cnv_PresetHint" xml:space="preserve">
+    <value>選ぶとその設定を使います。名前を入力して [保存] を選ぶと、下の設定を保存します。</value>
+  </data>
+  <data name="Cnv_SavePreset" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Cnv_DeletePreset" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Cnv_PresetSaved" xml:space="preserve">
+    <value>プリセット {0} を保存しました。</value>
+  </data>
+  <data name="Cnv_Format" xml:space="preserve">
+    <value>変換先</value>
+  </data>
+  <data name="Cnv_FormatTtb" xml:space="preserve">
+    <value>用語ベース (*.ttb)</value>
+  </data>
+  <data name="Cnv_FormatSdltb" xml:space="preserve">
+    <value>MultiTerm 用語ベース (*.sdltb)</value>
+  </data>
+  <data name="Cnv_Where" xml:space="preserve">
+    <value>ファイルの保存先</value>
+  </data>
+  <data name="Cnv_Beside" xml:space="preserve">
+    <value>各ファイルと同じ場所</value>
+  </data>
+  <data name="Cnv_InFolder" xml:space="preserve">
+    <value>このフォルダー</value>
+  </data>
+  <data name="Cnv_ChooseFolder" xml:space="preserve">
+    <value>変換したファイルのフォルダーを選択</value>
+  </data>
+  <data name="Cnv_Existing" xml:space="preserve">
+    <value>ファイルが既にある場合</value>
+  </data>
+  <data name="Cnv_Number" xml:space="preserve">
+    <value>新しいファイルに番号を付ける</value>
+  </data>
+  <data name="Cnv_Replace" xml:space="preserve">
+    <value>置き換える</value>
+  </data>
+  <data name="Cnv_Skip" xml:space="preserve">
+    <value>そのままにしてスキップ</value>
+  </data>
+  <data name="Cnv_Bilingual" xml:space="preserve">
+    <value>2 言語出力: 各ファイルに 2 言語</value>
+  </data>
+  <data name="Cnv_Source" xml:space="preserve">
+    <value>ソース言語</value>
+  </data>
+  <data name="Cnv_Target" xml:space="preserve">
+    <value>ターゲット言語</value>
+  </data>
+  <data name="Cnv_LanguageHint" xml:space="preserve">
+    <value>en-GB や English などのコードまたは名前。ソースが空なら各ファイルの最初の言語、ターゲットが空ならほかの言語ごとにファイルを作ります。</value>
+  </data>
+  <data name="Cnv_Properties" xml:space="preserve">
+    <value>用語ベースのプロパティ</value>
+  </data>
+  <data name="Cnv_PropertiesHint" xml:space="preserve">
+    <value>用語ベースまたは定義ファイル用です。空欄なら各ファイルの値を使います。</value>
+  </data>
+  <data name="Cnv_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Cnv_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Cnv_Copyright" xml:space="preserve">
+    <value>著作権</value>
+  </data>
+  <data name="Cnv_Convert" xml:space="preserve">
+    <value>変換</value>
+  </data>
+  <data name="Cnv_Converting" xml:space="preserve">
+    <value>{0} を変換中 ({1:N0}/{2:N0})…</value>
+  </data>
+  <data name="Cnv_NoFiles" xml:space="preserve">
+    <value>先に変換するファイルを追加してください。</value>
+  </data>
+  <data name="Cnv_LogStart" xml:space="preserve">
+    <value>{0}: {1:N0} 個のファイルを {2} に変換します。</value>
+  </data>
+  <data name="Cnv_LogFile" xml:space="preserve">
+    <value>{0}: 読み込み {1:N0} 件、除外 {2:N0} 件、失敗 {3:N0} 件、{5} に書き込み {4:N0} 件。</value>
+  </data>
+  <data name="Cnv_LogSkipped" xml:space="preserve">
+    <value>{0}: {1} は既にあるため、そのままにしました。</value>
+  </data>
+  <data name="Cnv_LogError" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Cnv_LogStopped" xml:space="preserve">
+    <value>停止しました。</value>
+  </data>
+  <data name="Cnv_LogEnd" xml:space="preserve">
+    <value>完了: {0:N0} 個のファイルを変換、エラー {1:N0} 個。ログは {2} に保存しました。</value>
+  </data>
+  <data name="Cnv_Done" xml:space="preserve">
+    <value>{0:N0} 個のファイルを変換、エラー {1:N0} 個。</value>
+  </data>
+  <data name="Kb_ScopeConvert" xml:space="preserve">
+    <value>変換ワークスペース</value>
+  </data>
+  <data name="Kb_ConvertRun" xml:space="preserve">
+    <value>変換または停止</value>
+  </data>
+  <data name="Kb_ConvertAdd" xml:space="preserve">
+    <value>変換するファイルを追加</value>
+  </data>
+  <data name="TbErr_ImportNoLanguageColumns" xml:space="preserve">
+    <value>{0} には言語の用語の列がありません。</value>
+  </data>
+  <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
+    <value>{0} に言語 {1} はありません。</value>
+  </data>
 </root>

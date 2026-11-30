@@ -5785,4 +5785,154 @@
   <data name="TbErr_ImportWrongFormat" xml:space="preserve">
     <value>{0} не является файлом {1}.</value>
   </data>
+  <data name="Cnv_Files" xml:space="preserve">
+    <value>Файлы</value>
+  </data>
+  <data name="Cnv_Output" xml:space="preserve">
+    <value>Вывод</value>
+  </data>
+  <data name="Cnv_Log" xml:space="preserve">
+    <value>Журнал</value>
+  </data>
+  <data name="Cnv_AddFiles" xml:space="preserve">
+    <value>Добавить файлы…</value>
+  </data>
+  <data name="Cnv_AddFolder" xml:space="preserve">
+    <value>Добавить папку…</value>
+  </data>
+  <data name="Cnv_Remove" xml:space="preserve">
+    <value>Убрать</value>
+  </data>
+  <data name="Cnv_Clear" xml:space="preserve">
+    <value>Очистить список</value>
+  </data>
+  <data name="Cnv_DropHint" xml:space="preserve">
+    <value>Перетащите сюда глоссарии, термбазы или папки или добавьте их кнопками выше.</value>
+  </data>
+  <data name="Cnv_FileCount" xml:space="preserve">
+    <value>Файлов: {0:N0}</value>
+  </data>
+  <data name="Cnv_FileFilter" xml:space="preserve">
+    <value>Глоссарии и термбазы (*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx)|*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx|Все файлы (*.*)|*.*</value>
+  </data>
+  <data name="Cnv_Preset" xml:space="preserve">
+    <value>Набор настроек</value>
+  </data>
+  <data name="Cnv_PresetHint" xml:space="preserve">
+    <value>Выберите набор, чтобы применить его настройки, или введите имя и нажмите «Сохранить», чтобы сохранить настройки ниже.</value>
+  </data>
+  <data name="Cnv_SavePreset" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Cnv_DeletePreset" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Cnv_PresetSaved" xml:space="preserve">
+    <value>Набор настроек «{0}» сохранён.</value>
+  </data>
+  <data name="Cnv_Format" xml:space="preserve">
+    <value>Преобразовать в</value>
+  </data>
+  <data name="Cnv_FormatTtb" xml:space="preserve">
+    <value>Термбаза (*.ttb)</value>
+  </data>
+  <data name="Cnv_FormatSdltb" xml:space="preserve">
+    <value>Термбаза MultiTerm (*.sdltb)</value>
+  </data>
+  <data name="Cnv_Where" xml:space="preserve">
+    <value>Где сохранить файлы</value>
+  </data>
+  <data name="Cnv_Beside" xml:space="preserve">
+    <value>Рядом с каждым файлом</value>
+  </data>
+  <data name="Cnv_InFolder" xml:space="preserve">
+    <value>В этой папке</value>
+  </data>
+  <data name="Cnv_ChooseFolder" xml:space="preserve">
+    <value>Выберите папку для преобразованных файлов</value>
+  </data>
+  <data name="Cnv_Existing" xml:space="preserve">
+    <value>Если файл уже есть</value>
+  </data>
+  <data name="Cnv_Number" xml:space="preserve">
+    <value>Присвоить новому файлу номер</value>
+  </data>
+  <data name="Cnv_Replace" xml:space="preserve">
+    <value>Заменить</value>
+  </data>
+  <data name="Cnv_Skip" xml:space="preserve">
+    <value>Оставить и пропустить</value>
+  </data>
+  <data name="Cnv_Bilingual" xml:space="preserve">
+    <value>Двуязычный вывод: два языка в каждом файле</value>
+  </data>
+  <data name="Cnv_Source" xml:space="preserve">
+    <value>Исходный язык</value>
+  </data>
+  <data name="Cnv_Target" xml:space="preserve">
+    <value>Целевой язык</value>
+  </data>
+  <data name="Cnv_LanguageHint" xml:space="preserve">
+    <value>Код или название, например en-GB или английский. Без исходного языка берётся первый язык каждого файла; без целевого создаётся по файлу на каждый другой язык.</value>
+  </data>
+  <data name="Cnv_Properties" xml:space="preserve">
+    <value>Свойства термбазы</value>
+  </data>
+  <data name="Cnv_PropertiesHint" xml:space="preserve">
+    <value>Для термбазы или файла определения. Пустое поле сохраняет значение каждого файла.</value>
+  </data>
+  <data name="Cnv_Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Cnv_Description" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="Cnv_Copyright" xml:space="preserve">
+    <value>Авторские права</value>
+  </data>
+  <data name="Cnv_Convert" xml:space="preserve">
+    <value>Преобразовать</value>
+  </data>
+  <data name="Cnv_Converting" xml:space="preserve">
+    <value>Преобразование {0} ({1:N0} из {2:N0})…</value>
+  </data>
+  <data name="Cnv_NoFiles" xml:space="preserve">
+    <value>Сначала добавьте файлы для преобразования.</value>
+  </data>
+  <data name="Cnv_LogStart" xml:space="preserve">
+    <value>{0}: преобразование файлов ({1:N0}) в {2}.</value>
+  </data>
+  <data name="Cnv_LogFile" xml:space="preserve">
+    <value>{0}: прочитано записей {1:N0}, пропущено {2:N0}, с ошибкой {3:N0}, записано в {5}: {4:N0}.</value>
+  </data>
+  <data name="Cnv_LogSkipped" xml:space="preserve">
+    <value>{0}: {1} уже существует и оставлен без изменений.</value>
+  </data>
+  <data name="Cnv_LogError" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Cnv_LogStopped" xml:space="preserve">
+    <value>Остановлено.</value>
+  </data>
+  <data name="Cnv_LogEnd" xml:space="preserve">
+    <value>Готово: преобразовано файлов {0:N0}, с ошибками {1:N0}. Журнал сохранён как {2}.</value>
+  </data>
+  <data name="Cnv_Done" xml:space="preserve">
+    <value>Преобразовано файлов: {0:N0}, с ошибками: {1:N0}.</value>
+  </data>
+  <data name="Kb_ScopeConvert" xml:space="preserve">
+    <value>Рабочая область «Преобразование»</value>
+  </data>
+  <data name="Kb_ConvertRun" xml:space="preserve">
+    <value>Преобразовать или остановить</value>
+  </data>
+  <data name="Kb_ConvertAdd" xml:space="preserve">
+    <value>Добавить файлы для преобразования</value>
+  </data>
+  <data name="TbErr_ImportNoLanguageColumns" xml:space="preserve">
+    <value>В {0} нет столбца терминов на каком-либо языке.</value>
+  </data>
+  <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
+    <value>В {0} нет языка {1}.</value>
+  </data>
 </root>

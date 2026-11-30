@@ -1,0 +1,39 @@
+using Vocabula.Terminology.Exchange;
+
+namespace Vocabula.Ui.Views;
+
+/// <summary>The Convert workspace's choices (#19), kept in settings.json under <c>Convert</c>; a preset holds the same.</summary>
+public sealed class ConvertChoices
+{
+    /// <summary>The output format, by <see cref="ConvertFormat"/> name.</summary>
+    public string Format { get; set; } = nameof(ConvertFormat.Excel);
+
+    /// <summary>Outputs go in <see cref="Folder"/> rather than beside each input.</summary>
+    public bool UseFolder { get; set; }
+    public string Folder { get; set; } = "";
+    public string Existing { get; set; } = nameof(ExistingFiles.Number);
+    public bool Bilingual { get; set; }
+    public string Source { get; set; } = "";
+    public string Target { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Description { get; set; } = "";
+    public string Copyright { get; set; } = "";
+
+    public ConvertChoices Copy() => (ConvertChoices)MemberwiseClone();
+}
+
+/// <summary>A named set of choices.</summary>
+public sealed class ConvertPreset
+{
+    public string Name { get; set; } = "";
+    public ConvertChoices Choices { get; set; } = new();
+}
+
+public sealed class ConvertSettings
+{
+    public ConvertChoices Current { get; set; } = new();
+    public List<ConvertPreset> Presets { get; set; } = [];
+
+    /// <summary>The preset chosen last, or empty.</summary>
+    public string Preset { get; set; } = "";
+}

@@ -5785,4 +5785,154 @@
   <data name="TbErr_ImportWrongFormat" xml:space="preserve">
     <value>{0} 不是 {1} 文件。</value>
   </data>
+  <data name="Cnv_Files" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Cnv_Output" xml:space="preserve">
+    <value>输出</value>
+  </data>
+  <data name="Cnv_Log" xml:space="preserve">
+    <value>日志</value>
+  </data>
+  <data name="Cnv_AddFiles" xml:space="preserve">
+    <value>添加文件…</value>
+  </data>
+  <data name="Cnv_AddFolder" xml:space="preserve">
+    <value>添加文件夹…</value>
+  </data>
+  <data name="Cnv_Remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="Cnv_Clear" xml:space="preserve">
+    <value>清空列表</value>
+  </data>
+  <data name="Cnv_DropHint" xml:space="preserve">
+    <value>将词汇表、术语库或文件夹拖放到此处，或使用上方按钮添加。</value>
+  </data>
+  <data name="Cnv_FileCount" xml:space="preserve">
+    <value>{0:N0} 个文件</value>
+  </data>
+  <data name="Cnv_FileFilter" xml:space="preserve">
+    <value>词汇表和术语库 (*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx)|*.ttb;*.sdltb;*.xml;*.xlsx;*.xlsm;*.csv;*.txt;*.tsv;*.ods;*.tbx;*.utx;*.tmx|所有文件 (*.*)|*.*</value>
+  </data>
+  <data name="Cnv_Preset" xml:space="preserve">
+    <value>预设</value>
+  </data>
+  <data name="Cnv_PresetHint" xml:space="preserve">
+    <value>选择一个以使用其设置，或输入名称并选择“保存”以保留下方的设置。</value>
+  </data>
+  <data name="Cnv_SavePreset" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Cnv_DeletePreset" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Cnv_PresetSaved" xml:space="preserve">
+    <value>已保存预设 {0}。</value>
+  </data>
+  <data name="Cnv_Format" xml:space="preserve">
+    <value>转换为</value>
+  </data>
+  <data name="Cnv_FormatTtb" xml:space="preserve">
+    <value>术语库 (*.ttb)</value>
+  </data>
+  <data name="Cnv_FormatSdltb" xml:space="preserve">
+    <value>MultiTerm 术语库 (*.sdltb)</value>
+  </data>
+  <data name="Cnv_Where" xml:space="preserve">
+    <value>保存文件</value>
+  </data>
+  <data name="Cnv_Beside" xml:space="preserve">
+    <value>在每个文件旁边</value>
+  </data>
+  <data name="Cnv_InFolder" xml:space="preserve">
+    <value>在此文件夹中</value>
+  </data>
+  <data name="Cnv_ChooseFolder" xml:space="preserve">
+    <value>选择存放转换后文件的文件夹</value>
+  </data>
+  <data name="Cnv_Existing" xml:space="preserve">
+    <value>文件已存在时</value>
+  </data>
+  <data name="Cnv_Number" xml:space="preserve">
+    <value>为新文件加上编号</value>
+  </data>
+  <data name="Cnv_Replace" xml:space="preserve">
+    <value>替换</value>
+  </data>
+  <data name="Cnv_Skip" xml:space="preserve">
+    <value>保留并跳过</value>
+  </data>
+  <data name="Cnv_Bilingual" xml:space="preserve">
+    <value>双语输出：每个文件两种语言</value>
+  </data>
+  <data name="Cnv_Source" xml:space="preserve">
+    <value>源语言</value>
+  </data>
+  <data name="Cnv_Target" xml:space="preserve">
+    <value>目标语言</value>
+  </data>
+  <data name="Cnv_LanguageHint" xml:space="preserve">
+    <value>代码或名称，例如 en-GB 或 English。源语言为空时使用每个文件的第一种语言；目标语言为空时为其他每种语言各生成一个文件。</value>
+  </data>
+  <data name="Cnv_Properties" xml:space="preserve">
+    <value>术语库属性</value>
+  </data>
+  <data name="Cnv_PropertiesHint" xml:space="preserve">
+    <value>用于术语库或定义文件。留空则保留每个文件自身的值。</value>
+  </data>
+  <data name="Cnv_Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Cnv_Description" xml:space="preserve">
+    <value>说明</value>
+  </data>
+  <data name="Cnv_Copyright" xml:space="preserve">
+    <value>版权</value>
+  </data>
+  <data name="Cnv_Convert" xml:space="preserve">
+    <value>转换</value>
+  </data>
+  <data name="Cnv_Converting" xml:space="preserve">
+    <value>正在转换 {0}（第 {1:N0} 个，共 {2:N0} 个）…</value>
+  </data>
+  <data name="Cnv_NoFiles" xml:space="preserve">
+    <value>请先添加要转换的文件。</value>
+  </data>
+  <data name="Cnv_LogStart" xml:space="preserve">
+    <value>{0}：正在将 {1:N0} 个文件转换为 {2}。</value>
+  </data>
+  <data name="Cnv_LogFile" xml:space="preserve">
+    <value>{0}：读取 {1:N0} 个条目，排除 {2:N0} 个，失败 {3:N0} 个，写入 {5} {4:N0} 个。</value>
+  </data>
+  <data name="Cnv_LogSkipped" xml:space="preserve">
+    <value>{0}：{1} 已存在，保持原样。</value>
+  </data>
+  <data name="Cnv_LogError" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="Cnv_LogStopped" xml:space="preserve">
+    <value>已停止。</value>
+  </data>
+  <data name="Cnv_LogEnd" xml:space="preserve">
+    <value>完成：已转换 {0:N0} 个文件，{1:N0} 个有错误。日志已保存为 {2}。</value>
+  </data>
+  <data name="Cnv_Done" xml:space="preserve">
+    <value>已转换 {0:N0} 个文件，{1:N0} 个有错误。</value>
+  </data>
+  <data name="Kb_ScopeConvert" xml:space="preserve">
+    <value>转换工作区</value>
+  </data>
+  <data name="Kb_ConvertRun" xml:space="preserve">
+    <value>转换或停止</value>
+  </data>
+  <data name="Kb_ConvertAdd" xml:space="preserve">
+    <value>添加要转换的文件</value>
+  </data>
+  <data name="TbErr_ImportNoLanguageColumns" xml:space="preserve">
+    <value>{0} 中没有某种语言的术语列。</value>
+  </data>
+  <data name="TbErr_ConvertNoLanguage" xml:space="preserve">
+    <value>{0} 中没有语言 {1}。</value>
+  </data>
 </root>
