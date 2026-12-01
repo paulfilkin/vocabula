@@ -7522,4 +7522,49 @@ Procedere?</value>
   <data name="Theme_NoShade" xml:space="preserve">
     <value>Nessuna tonalità di questo colore funziona con tutti i colori a cui è abbinato: modifica invece uno di quelli.</value>
   </data>
+  <data name="Theme_Group_Fonts" xml:space="preserve">
+    <value>Caratteri</value>
+  </data>
+  <data name="Theme_FontName_interface" xml:space="preserve">
+    <value>Interfaccia</value>
+  </data>
+  <data name="Theme_FontDesc_interface" xml:space="preserve">
+    <value>Menu, pulsanti, elenchi, pannelli e finestre. Didascalie ed etichette si adattano alla sua dimensione.</value>
+  </data>
+  <data name="Theme_FontName_headings" xml:space="preserve">
+    <value>Intestazioni</value>
+  </data>
+  <data name="Theme_FontDesc_headings" xml:space="preserve">
+    <value>Titoli di pagine e pannelli. Le intestazioni più grandi e più piccole si adattano alla sua dimensione.</value>
+  </data>
+  <data name="Theme_FontName_terms" xml:space="preserve">
+    <value>Termini</value>
+  </data>
+  <data name="Theme_FontDesc_terms" xml:space="preserve">
+    <value>I termini nella vista della voce.</value>
+  </data>
+  <data name="Theme_FontName_entry" xml:space="preserve">
+    <value>Testo della voce</value>
+  </data>
+  <data name="Theme_FontDesc_entry" xml:space="preserve">
+    <value>Valori dei campi nella vista della voce. Nomi dei campi e cronologia si adattano alla sua dimensione.</value>
+  </data>
+  <data name="Theme_FontFamilyFor" xml:space="preserve">
+    <value>{0}, carattere</value>
+  </data>
+  <data name="Theme_FontSizeFor" xml:space="preserve">
+    <value>{0}, dimensione in punti</value>
+  </data>
+  <data name="Theme_FontMissing" xml:space="preserve">
+    <value>{0} non è installato su questo computer, quindi viene mostrato il carattere predefinito.</value>
+  </data>
+  <data name="Theme_ProblemUnknownFont" xml:space="preserve">
+    <value>imposta un carattere per {0}, che non è una parte di vocabula impostabile da un tema.</value>
+  </data>
+  <data name="Theme_ProblemBadFont" xml:space="preserve">
+    <value>il carattere di {0} non è un nome di carattere.</value>
+  </data>
+  <data name="Theme_ProblemBadSize" xml:space="preserve">
+    <value>la dimensione di {0} non è un numero da {1} a {2}.</value>
+  </data>
 </root>

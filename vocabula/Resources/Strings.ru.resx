@@ -7522,4 +7522,49 @@
   <data name="Theme_NoShade" xml:space="preserve">
     <value>Ни один оттенок этого цвета не подходит ко всем цветам, с которыми он сочетается: измените вместо этого один из них.</value>
   </data>
+  <data name="Theme_Group_Fonts" xml:space="preserve">
+    <value>Шрифты</value>
+  </data>
+  <data name="Theme_FontName_interface" xml:space="preserve">
+    <value>Интерфейс</value>
+  </data>
+  <data name="Theme_FontDesc_interface" xml:space="preserve">
+    <value>Меню, кнопки, списки, панели и окна. Подписи и метки масштабируются вместе с ним.</value>
+  </data>
+  <data name="Theme_FontName_headings" xml:space="preserve">
+    <value>Заголовки</value>
+  </data>
+  <data name="Theme_FontDesc_headings" xml:space="preserve">
+    <value>Заголовки страниц и панелей. Более крупные и более мелкие заголовки масштабируются вместе с ним.</value>
+  </data>
+  <data name="Theme_FontName_terms" xml:space="preserve">
+    <value>Термины</value>
+  </data>
+  <data name="Theme_FontDesc_terms" xml:space="preserve">
+    <value>Термины в представлении записи.</value>
+  </data>
+  <data name="Theme_FontName_entry" xml:space="preserve">
+    <value>Текст записи</value>
+  </data>
+  <data name="Theme_FontDesc_entry" xml:space="preserve">
+    <value>Значения полей в представлении записи. Имена полей и история масштабируются вместе с ним.</value>
+  </data>
+  <data name="Theme_FontFamilyFor" xml:space="preserve">
+    <value>{0}, шрифт</value>
+  </data>
+  <data name="Theme_FontSizeFor" xml:space="preserve">
+    <value>{0}, размер в пунктах</value>
+  </data>
+  <data name="Theme_FontMissing" xml:space="preserve">
+    <value>Шрифт {0} не установлен на этом компьютере, поэтому показан шрифт по умолчанию.</value>
+  </data>
+  <data name="Theme_ProblemUnknownFont" xml:space="preserve">
+    <value>в нём задан шрифт для {0}, а это не та часть vocabula, которую может задавать тема.</value>
+  </data>
+  <data name="Theme_ProblemBadFont" xml:space="preserve">
+    <value>шрифт для {0} не является именем шрифта.</value>
+  </data>
+  <data name="Theme_ProblemBadSize" xml:space="preserve">
+    <value>размер для {0} не является числом от {1} до {2}.</value>
+  </data>
 </root>

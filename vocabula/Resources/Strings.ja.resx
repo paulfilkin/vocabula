@@ -7522,4 +7522,49 @@
   <data name="Theme_NoShade" xml:space="preserve">
     <value>この色のどの濃淡も、組み合わせるすべての色には合いません。代わりにそれらの色のいずれかを変更してください。</value>
   </data>
+  <data name="Theme_Group_Fonts" xml:space="preserve">
+    <value>フォント</value>
+  </data>
+  <data name="Theme_FontName_interface" xml:space="preserve">
+    <value>インターフェイス</value>
+  </data>
+  <data name="Theme_FontDesc_interface" xml:space="preserve">
+    <value>メニュー、ボタン、リスト、パネル、ウィンドウ。キャプションとラベルはこれに合わせて拡大縮小されます。</value>
+  </data>
+  <data name="Theme_FontName_headings" xml:space="preserve">
+    <value>見出し</value>
+  </data>
+  <data name="Theme_FontDesc_headings" xml:space="preserve">
+    <value>ページとパネルのタイトル。大きい見出しと小さい見出しはこれに合わせて拡大縮小されます。</value>
+  </data>
+  <data name="Theme_FontName_terms" xml:space="preserve">
+    <value>用語</value>
+  </data>
+  <data name="Theme_FontDesc_terms" xml:space="preserve">
+    <value>エントリ ビューの用語。</value>
+  </data>
+  <data name="Theme_FontName_entry" xml:space="preserve">
+    <value>エントリのテキスト</value>
+  </data>
+  <data name="Theme_FontDesc_entry" xml:space="preserve">
+    <value>エントリ ビューのフィールド値。フィールド名と履歴はこれに合わせて拡大縮小されます。</value>
+  </data>
+  <data name="Theme_FontFamilyFor" xml:space="preserve">
+    <value>{0}、フォント</value>
+  </data>
+  <data name="Theme_FontSizeFor" xml:space="preserve">
+    <value>{0}、サイズ (ポイント)</value>
+  </data>
+  <data name="Theme_FontMissing" xml:space="preserve">
+    <value>{0} はこのコンピューターにインストールされていないため、既定のフォントで表示しています。</value>
+  </data>
+  <data name="Theme_ProblemUnknownFont" xml:space="preserve">
+    <value>テーマで設定できない vocabula の部分 {0} のフォントが設定されています。</value>
+  </data>
+  <data name="Theme_ProblemBadFont" xml:space="preserve">
+    <value>{0} のフォントがフォント名ではありません。</value>
+  </data>
+  <data name="Theme_ProblemBadSize" xml:space="preserve">
+    <value>{0} のサイズが {1} から {2} までの数値ではありません。</value>
+  </data>
 </root>

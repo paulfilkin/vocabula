@@ -9,6 +9,8 @@
   Theme for Dark on the General page choose the theme each uses, so Match Windows can pair a light and a dark theme of
   your own.  Themes are small JSON files, checked before use; a damaged or foreign file is refused with the reason.
   A Windows contrast theme still takes over (#21).
+- Themes set fonts too: a font and a size for the interface, headings, the terms in the entry view and the entry
+  text, shown at once as you choose.  Captions, labels and the other steps keep their proportion (#105).
 
 ## 0.1.5 - 1 December 2026
 

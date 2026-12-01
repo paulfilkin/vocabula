@@ -338,6 +338,9 @@ public sealed partial class SettingsWindow
         ThemeProblem.BadBase => Strings.Theme_ProblemBadBase,
         ThemeProblem.UnknownKey => string.Format(CultureInfo.CurrentCulture, Strings.Theme_ProblemUnknownKey, LanguageManager.Data(detail)),
         ThemeProblem.BadColour => string.Format(CultureInfo.CurrentCulture, Strings.Theme_ProblemBadColour, ThemeEditorWindow.KeyName(detail)),
+        ThemeProblem.UnknownFont => string.Format(CultureInfo.CurrentCulture, Strings.Theme_ProblemUnknownFont, LanguageManager.Data(detail)),
+        ThemeProblem.BadFont => string.Format(CultureInfo.CurrentCulture, Strings.Theme_ProblemBadFont, ThemeEditorWindow.FontRoleName(detail)),
+        ThemeProblem.BadSize => string.Format(CultureInfo.CurrentCulture, Strings.Theme_ProblemBadSize, ThemeEditorWindow.FontRoleName(detail), ThemeFonts.MinSize, ThemeFonts.MaxSize),
         _ => Strings.Theme_ProblemNotATheme,
     };
 
@@ -398,9 +401,8 @@ public sealed partial class SettingsWindow
             ResizeMode = ResizeMode.NoResize,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             ShowInTaskbar = false,
-            FontFamily = FontFamily,
-            FontSize = 13,
         };
+        UiKit.Typeface(dialog);
         dialog.Themed(BackgroundProperty, "Surface");
         dialog.Themed(ForegroundProperty, "Ink");
         ThemeManager.ApplyTitleBar(dialog);

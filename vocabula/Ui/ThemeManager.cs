@@ -19,7 +19,7 @@ public enum ThemeChoice { System, Light, Dark }
 /// </summary>
 public static class ThemeManager
 {
-    private const int FluentIndex = 0, PaletteIndex = 1;
+    private const int FluentIndex = 0, PaletteIndex = 1, TypeIndex = 3;
 
     public static bool IsDark { get; private set; }
 
@@ -102,16 +102,21 @@ public static class ThemeManager
         if (!contrast && theme is not null) Override(palette, theme);
         IsHighContrast = contrast;
 
+        // The type comes after the styles, which reach it through DynamicResource; a theme's fonts apply in high contrast
+        // too, as a contrast theme changes only the colours (#105).
+        var type = Type(theme);
         if (resources.Count == 0)
         {
             resources.Add(fluent);
             resources.Add(palette);
             resources.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/Ui/Theme.xaml") });
+            resources.Add(type);
         }
         else
         {
             resources[FluentIndex] = fluent;
             resources[PaletteIndex] = palette;
+            resources[TypeIndex] = type;
         }
 
         IsDark = dark;
@@ -134,6 +139,32 @@ public static class ThemeManager
             palette[key] = key.EndsWith("Brush", StringComparison.Ordinal) ? Frozen(colour) : colour;
         }
     }
+
+    /// <summary>
+    /// The four roles' families and every step's size (#105): the theme's where it sets them, else the defaults.  A
+    /// family not installed on this computer is passed over for the default.
+    /// </summary>
+    private static ResourceDictionary Type(CustomTheme? theme)
+    {
+        var type = new ResourceDictionary();
+        foreach (var role in ThemeFonts.Roles)
+        {
+            var font = theme?.Fonts.GetValueOrDefault(role.Name);
+            var family = font?.Family is { } f && IsInstalled(f) ? f : role.DefaultFamily;
+            type[role.FamilyKey] = new FontFamily(family);
+            foreach (var (key, size) in ThemeFonts.Sizes(role, font?.Size ?? role.DefaultSize))
+                type[key] = size;
+        }
+        return type;
+    }
+
+    private static HashSet<string>? _installed;
+
+    /// <summary>The font families installed on this computer, by name, for the editor's list.</summary>
+    public static IReadOnlyCollection<string> InstalledFonts =>
+        _installed ??= Fonts.SystemFontFamilies.Select(f => f.Source).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+    public static bool IsInstalled(string family) => InstalledFonts.Contains(family.Trim());
 
     private static SolidColorBrush Frozen(Color colour)
     {

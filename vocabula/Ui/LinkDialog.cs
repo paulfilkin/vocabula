@@ -37,8 +37,7 @@ public sealed class LinkDialog : Window
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         ShowInTaskbar = false;
         UseLayoutRounding = true;
-        FontFamily = UiKit.Res<FontFamily>("UiFont");
-        FontSize = 13;
+        UiKit.Typeface(this);
         this.Themed(BackgroundProperty, "Surface");
         this.Themed(ForegroundProperty, "Ink");
         ThemeManager.ApplyTitleBar(this);

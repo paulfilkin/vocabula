@@ -7522,4 +7522,49 @@ Continuer ?</value>
   <data name="Theme_NoShade" xml:space="preserve">
     <value>Aucune nuance de cette couleur ne convient à toutes les couleurs auxquelles elle est associée : modifiez plutôt l'une de celles-ci.</value>
   </data>
+  <data name="Theme_Group_Fonts" xml:space="preserve">
+    <value>Polices</value>
+  </data>
+  <data name="Theme_FontName_interface" xml:space="preserve">
+    <value>Interface</value>
+  </data>
+  <data name="Theme_FontDesc_interface" xml:space="preserve">
+    <value>Menus, boutons, listes, volets et fenêtres. Les légendes et libellés s'adaptent à sa taille.</value>
+  </data>
+  <data name="Theme_FontName_headings" xml:space="preserve">
+    <value>Titres</value>
+  </data>
+  <data name="Theme_FontDesc_headings" xml:space="preserve">
+    <value>Titres des pages et des volets. Les titres plus grands et plus petits s'adaptent à sa taille.</value>
+  </data>
+  <data name="Theme_FontName_terms" xml:space="preserve">
+    <value>Termes</value>
+  </data>
+  <data name="Theme_FontDesc_terms" xml:space="preserve">
+    <value>Les termes dans la vue de la fiche.</value>
+  </data>
+  <data name="Theme_FontName_entry" xml:space="preserve">
+    <value>Texte de la fiche</value>
+  </data>
+  <data name="Theme_FontDesc_entry" xml:space="preserve">
+    <value>Valeurs des champs dans la vue de la fiche. Les noms des champs et l'historique s'adaptent à sa taille.</value>
+  </data>
+  <data name="Theme_FontFamilyFor" xml:space="preserve">
+    <value>{0}, police</value>
+  </data>
+  <data name="Theme_FontSizeFor" xml:space="preserve">
+    <value>{0}, taille en points</value>
+  </data>
+  <data name="Theme_FontMissing" xml:space="preserve">
+    <value>{0} n'est pas installée sur cet ordinateur, la police par défaut est donc affichée.</value>
+  </data>
+  <data name="Theme_ProblemUnknownFont" xml:space="preserve">
+    <value>il définit une police pour {0}, qui ne fait pas partie des éléments de vocabula qu'un thème peut définir.</value>
+  </data>
+  <data name="Theme_ProblemBadFont" xml:space="preserve">
+    <value>la police de {0} n'est pas un nom de police.</value>
+  </data>
+  <data name="Theme_ProblemBadSize" xml:space="preserve">
+    <value>la taille de {0} n'est pas un nombre compris entre {1} et {2}.</value>
+  </data>
 </root>

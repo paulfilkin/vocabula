@@ -53,7 +53,10 @@ public sealed class ChatText : RichTextBox
 
     private void Render(string markdown)
     {
-        var document = new FlowDocument { PagePadding = new Thickness(0), FontFamily = UiKit.Res<FontFamily>("UiFont"), FontSize = 13 };
+        var document = new FlowDocument { PagePadding = new Thickness(0) };
+        // The theme's interface font and size (#105).
+        document.SetResourceReference(FlowDocument.FontFamilyProperty, "UiFont");
+        document.SetResourceReference(FlowDocument.FontSizeProperty, "UiFontSize");
         document.SetResourceReference(FlowDocument.ForegroundProperty, "Ink");
         var lines = (markdown ?? string.Empty).Replace("\r\n", "\n").Split('\n');
         List? list = null;

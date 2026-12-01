@@ -7522,4 +7522,49 @@
   <data name="Theme_NoShade" xml:space="preserve">
     <value>אף גוון של צבע זה אינו מתאים לכל הצבעים שהוא משויך אליהם: יש לשנות במקום זאת אחד מהם.</value>
   </data>
+  <data name="Theme_Group_Fonts" xml:space="preserve">
+    <value>גופנים</value>
+  </data>
+  <data name="Theme_FontName_interface" xml:space="preserve">
+    <value>ממשק</value>
+  </data>
+  <data name="Theme_FontDesc_interface" xml:space="preserve">
+    <value>תפריטים, לחצנים, רשימות, חלוניות וחלונות. כיתובים ותוויות משנים את גודלם בהתאם.</value>
+  </data>
+  <data name="Theme_FontName_headings" xml:space="preserve">
+    <value>כותרות</value>
+  </data>
+  <data name="Theme_FontDesc_headings" xml:space="preserve">
+    <value>כותרות של דפים וחלוניות. כותרות גדולות וקטנות יותר משנות את גודלן בהתאם.</value>
+  </data>
+  <data name="Theme_FontName_terms" xml:space="preserve">
+    <value>מונחים</value>
+  </data>
+  <data name="Theme_FontDesc_terms" xml:space="preserve">
+    <value>המונחים בתצוגת הערך.</value>
+  </data>
+  <data name="Theme_FontName_entry" xml:space="preserve">
+    <value>טקסט הערך</value>
+  </data>
+  <data name="Theme_FontDesc_entry" xml:space="preserve">
+    <value>ערכי השדות בתצוגת הערך. שמות השדות וההיסטוריה משנים את גודלם בהתאם.</value>
+  </data>
+  <data name="Theme_FontFamilyFor" xml:space="preserve">
+    <value>{0}, גופן</value>
+  </data>
+  <data name="Theme_FontSizeFor" xml:space="preserve">
+    <value>{0}, גודל בנקודות</value>
+  </data>
+  <data name="Theme_FontMissing" xml:space="preserve">
+    <value>{0} אינו מותקן במחשב זה, ולכן מוצג גופן ברירת המחדל.</value>
+  </data>
+  <data name="Theme_ProblemUnknownFont" xml:space="preserve">
+    <value>הוא מגדיר גופן עבור {0}, שאינו חלק של vocabula שערכת נושא יכולה להגדיר.</value>
+  </data>
+  <data name="Theme_ProblemBadFont" xml:space="preserve">
+    <value>הגופן עבור {0} אינו שם של גופן.</value>
+  </data>
+  <data name="Theme_ProblemBadSize" xml:space="preserve">
+    <value>הגודל עבור {0} אינו מספר בין {1} ל-{2}.</value>
+  </data>
 </root>

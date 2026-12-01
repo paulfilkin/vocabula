@@ -72,7 +72,8 @@ public static class EntryRenderer
     {
         var doc = Document(options, new Thickness(28, 22, 28, 28));
 
-        var title = new Paragraph { Margin = new Thickness(0, 0, 0, 2), FontSize = 12 };
+        var title = new Paragraph { Margin = new Thickness(0, 0, 0, 2) };
+        title.SetResourceReference(TextElement.FontSizeProperty, "EntryTitleSize");
         title.Inlines.Add(Muted(string.Format(CultureInfo.CurrentCulture, Strings.Entry_Number, entry.Id), semiBold: true));
         if (options.TermbaseName is { } tbName)
             title.Inlines.Add(Muted("  ·  " + LanguageManager.Data(tbName)));
@@ -134,13 +135,14 @@ public static class EntryRenderer
     {
         var doc = new FlowDocument
         {
-            FontFamily = UiKit.Res<FontFamily>("UiFont"),
-            FontSize = 13.5,
             PagePadding = options.Compact ? new Thickness(padding.Left * 0.7, padding.Top * 0.6, padding.Right * 0.7, padding.Bottom * 0.6) : padding,
             TextAlignment = TextAlignment.Left,
             IsOptimalParagraphEnabled = false,
             ColumnWidth = 10_000,
         };
+        // The theme's entry text font and size; terms, labels and the title follow their own keys (#105).
+        doc.SetResourceReference(FlowDocument.FontFamilyProperty, "EntryFont");
+        doc.SetResourceReference(FlowDocument.FontSizeProperty, "EntrySize");
         doc.SetResourceReference(FlowDocument.ForegroundProperty, "Ink");
         doc.SetResourceReference(FlowDocument.BackgroundProperty, "Surface");
         return doc;
@@ -201,7 +203,9 @@ public static class EntryRenderer
         var termFieldsFolded = options.Folded.Contains(termFieldsKey);
         foreach (var tg in terms)
         {
-            var term = new Paragraph(new Run(tg.Text)) { FontSize = compact ? 16 : 19, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, compact ? 4 : 8, 0, compact ? 1 : 2) };
+            var term = new Paragraph(new Run(tg.Text)) { FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, compact ? 4 : 8, 0, compact ? 1 : 2) };
+            term.SetResourceReference(TextElement.FontFamilyProperty, "TermFont");
+            term.SetResourceReference(TextElement.FontSizeProperty, compact ? "TermSizeCompact" : "TermSize");
             // A term reads in its own language's direction, whatever the interface's.
             term.FlowDirection = LanguageManager.DirectionOf(lg.Locale);
             if (LanguageManager.XmlLanguageOf(lg.Locale) is { } xmlLang) term.Language = xmlLang;
@@ -251,7 +255,8 @@ public static class EntryRenderer
         string? index, Action<string?, string, string?>? everywhere)
     {
         var margin = new Thickness(depth * 18, compact ? 3 : 6, 0, 0);
-        var label = new Paragraph { Margin = margin, FontSize = 11.5 };
+        var label = new Paragraph { Margin = margin };
+        label.SetResourceReference(TextElement.FontSizeProperty, "EntrySmallSize");
         label.Inlines.Add(Muted(field.Type, semiBold: true));
         blocks.Add(label);
 
@@ -259,7 +264,8 @@ public static class EntryRenderer
         if (file is { IsImage: true } && Picture(file) is { } image)
         {
             blocks.Add(new BlockUIContainer(image) { Margin = new Thickness(depth * 18, 2, 0, 0) });
-            var caption = new Paragraph { Margin = new Thickness(depth * 18, 2, 0, 0), FontSize = 11.5 };
+            var caption = new Paragraph { Margin = new Thickness(depth * 18, 2, 0, 0) };
+            caption.SetResourceReference(TextElement.FontSizeProperty, "EntrySmallSize");
             caption.Inlines.Add(Muted(field.Value));
             blocks.Add(caption);
         }
@@ -332,7 +338,8 @@ public static class EntryRenderer
     {
         var items = history.ToList();
         if (items.Count == 0) return;
-        var p = new Paragraph { Margin = new Thickness(depth * 18, 2, 0, 0), FontSize = 11.5 };
+        var p = new Paragraph { Margin = new Thickness(depth * 18, 2, 0, 0) };
+        p.SetResourceReference(TextElement.FontSizeProperty, "EntrySmallSize");
         var parts = items.Select(t =>
         {
             var when = t.Date?.ToString("g", CultureInfo.CurrentCulture) ?? t.DateText;

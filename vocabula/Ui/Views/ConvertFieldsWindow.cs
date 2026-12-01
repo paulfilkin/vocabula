@@ -33,8 +33,7 @@ public sealed class ConvertFieldsWindow : Window
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         ShowInTaskbar = false;
         UseLayoutRounding = true;
-        FontFamily = UiKit.Res<FontFamily>("UiFont");
-        FontSize = 13;
+        UiKit.Typeface(this);
         this.Themed(BackgroundProperty, "Surface");
         this.Themed(ForegroundProperty, "Ink");
         ThemeManager.ApplyTitleBar(this);
@@ -278,9 +277,8 @@ public sealed class ConvertFieldsWindow : Window
             ResizeMode = ResizeMode.NoResize,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             ShowInTaskbar = false,
-            FontFamily = FontFamily,
-            FontSize = 13,
         };
+        UiKit.Typeface(dialog);
         dialog.Themed(BackgroundProperty, "Surface");
         dialog.Themed(ForegroundProperty, "Ink");
         ThemeManager.ApplyTitleBar(dialog);

@@ -7522,4 +7522,49 @@ Fortfahren?</value>
   <data name="Theme_NoShade" xml:space="preserve">
     <value>Kein Farbton dieser Farbe passt zu allen Farben, mit denen sie gepaart ist: Ändern Sie stattdessen eine von diesen.</value>
   </data>
+  <data name="Theme_Group_Fonts" xml:space="preserve">
+    <value>Schriftarten</value>
+  </data>
+  <data name="Theme_FontName_interface" xml:space="preserve">
+    <value>Oberfläche</value>
+  </data>
+  <data name="Theme_FontDesc_interface" xml:space="preserve">
+    <value>Menüs, Schaltflächen, Listen, Bereiche und Fenster. Beschriftungen werden mit ihr skaliert.</value>
+  </data>
+  <data name="Theme_FontName_headings" xml:space="preserve">
+    <value>Überschriften</value>
+  </data>
+  <data name="Theme_FontDesc_headings" xml:space="preserve">
+    <value>Seiten- und Bereichstitel. Größere und kleinere Überschriften werden mit ihr skaliert.</value>
+  </data>
+  <data name="Theme_FontName_terms" xml:space="preserve">
+    <value>Termini</value>
+  </data>
+  <data name="Theme_FontDesc_terms" xml:space="preserve">
+    <value>Die Termini in der Eintragsansicht.</value>
+  </data>
+  <data name="Theme_FontName_entry" xml:space="preserve">
+    <value>Eintragstext</value>
+  </data>
+  <data name="Theme_FontDesc_entry" xml:space="preserve">
+    <value>Feldwerte in der Eintragsansicht. Feldnamen und Historie werden mit ihr skaliert.</value>
+  </data>
+  <data name="Theme_FontFamilyFor" xml:space="preserve">
+    <value>{0}, Schriftart</value>
+  </data>
+  <data name="Theme_FontSizeFor" xml:space="preserve">
+    <value>{0}, Größe in Punkt</value>
+  </data>
+  <data name="Theme_FontMissing" xml:space="preserve">
+    <value>{0} ist auf diesem Computer nicht installiert, daher wird die Standardschriftart angezeigt.</value>
+  </data>
+  <data name="Theme_ProblemUnknownFont" xml:space="preserve">
+    <value>Die Datei legt eine Schriftart für {0} fest, was kein Teil von vocabula ist, den ein Design festlegen kann.</value>
+  </data>
+  <data name="Theme_ProblemBadFont" xml:space="preserve">
+    <value>Die Schriftart für {0} ist kein Schriftartname.</value>
+  </data>
+  <data name="Theme_ProblemBadSize" xml:space="preserve">
+    <value>Die Größe für {0} ist keine Zahl von {1} bis {2}.</value>
+  </data>
 </root>
