@@ -40,7 +40,19 @@ public enum ReadinessKind
 /// One finding: its kind, the language and term where it applies (null for the termbase as a whole), the entries it
 /// is about (empty for the termbase as a whole) and the values its message needs.
 /// </summary>
-public sealed record ReadinessFinding(ReadinessKind Kind, string? Language, string? Term, IReadOnlyList<int> Entries, params string[] Values);
+public sealed record ReadinessFinding(ReadinessKind Kind, string? Language, string? Term, IReadOnlyList<int> Entries, params string[] Values)
+{
+    /// <summary>
+    /// Whether a later check still finds this (#91): a finding of the same kind and language, about at least one of the
+    /// same entries (or, for the termbase as a whole, about none), and for the same term, except for variants, which
+    /// are about a language of an entry whatever its first term now is.
+    /// </summary>
+    public bool StillIn(IEnumerable<ReadinessFinding> later) => later.Any(f =>
+        f.Kind == Kind
+        && string.Equals(f.Language, Language, StringComparison.OrdinalIgnoreCase)
+        && (Kind == ReadinessKind.VariantsNotMarked || string.Equals(f.Term, Term, StringComparison.OrdinalIgnoreCase))
+        && (Entries.Count == 0 ? f.Entries.Count == 0 : f.Entries.Intersect(Entries).Any()));
+}
 
 /// <summary>
 /// The readiness check's result: the fields it took as status, definition and subject (null for none), the findings

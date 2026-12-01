@@ -6028,9 +6028,6 @@
   <data name="Rdy_MenuTip" xml:space="preserve">
     <value>يتحقق من الحالة والتعريفات والصيغ التي تقرؤها الترجمة بنموذج الذكاء الاصطناعي إلى جانب المصطلحات</value>
   </data>
-  <data name="Rdy_Title" xml:space="preserve">
-    <value>الجاهزية للترجمة بالذكاء الاصطناعي: {0}</value>
-  </data>
   <data name="Rdy_Heading" xml:space="preserve">
     <value>الجاهزية للترجمة بالذكاء الاصطناعي</value>
   </data>
@@ -6963,6 +6960,33 @@
   </data>
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>تغيير «{0}» في مدخل واحد…</value>
+  </data>
+  <data name="Rdy_Done" xml:space="preserve">
+    <value>تم {0} من {1}.</value>
+  </data>
+  <data name="Rdy_Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="Rdy_NextTip" xml:space="preserve">
+    <value>يعرض الملاحظة التالية غير المنجزة ومدخلها</value>
+  </data>
+  <data name="Rdy_Previous" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="Rdy_PreviousTip" xml:space="preserve">
+    <value>يعرض الملاحظة السابقة غير المنجزة ومدخلها</value>
+  </data>
+  <data name="Rdy_MarkName" xml:space="preserve">
+    <value>وضع علامة منجز: {0}</value>
+  </data>
+  <data name="Rdy_DoneName" xml:space="preserve">
+    <value>منجز: {0}</value>
+  </data>
+  <data name="Rdy_EmptyTitle" xml:space="preserve">
+    <value>لم يتم التحقق من أي قاعدة مصطلحات</value>
+  </data>
+  <data name="Rdy_EmptyText" xml:space="preserve">
+    <value>اختر «الجاهزية للترجمة بالذكاء الاصطناعي…» لقاعدة مصطلحات للتحقق منها هنا. تبقى الملاحظات بجانب المصطلحات أثناء تغيير المدخلات، ويتم تحديدها عند إصلاحها.</value>
   </data>
   <data name="Cnv_FormatSettings" xml:space="preserve">
     <value>إعدادات التنسيق</value>

@@ -1312,7 +1312,7 @@ public sealed class TermsPanel : Grid
 
     /// <summary>
     /// The Batch window on some entries of a termbase, starting on the change given (verb, field, match), from the
-    /// Readiness window (#62, #78).  True when something changed.
+    /// Ready for AI translation panel (#62, #78, #91).  True when something changed.
     /// </summary>
     public bool OpenBatchFor(OpenTermbase open, IReadOnlyList<int> entries, BatchStart start)
     {

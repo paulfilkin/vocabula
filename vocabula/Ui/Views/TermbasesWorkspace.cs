@@ -13,7 +13,7 @@ namespace Vocabula.Ui.Views;
 /// </summary>
 public sealed class TermbasesWorkspace : ContentControl
 {
-    private readonly FoldPanel _listPanel, _termsPanel, _detailsPanel;
+    private readonly FoldPanel _listPanel, _termsPanel, _readinessPanel, _detailsPanel;
 
     /// <summary>Upload to Trados Cloud from a termbase's menu; set by the main window (#17).</summary>
     public Action<OpenTermbase>? UploadToCloud { get; set; }
@@ -43,9 +43,18 @@ public sealed class TermbasesWorkspace : ContentControl
         _listPanel = new FoldPanel { Key = "List", Title = Strings.Ws_Termbases, Icon = "Termbase", Side = FoldSide.Start, Size = new GridLength(300), MinSize = 240, CanRemove = true, HeaderTools = headerTools, Body = List };
         _termsPanel = new FoldPanel { Key = "Terms", Title = Strings.Pn_Terms, Icon = "Browse", Side = FoldSide.Start, MinSize = TermsPanel.LeastWidth, CanRemove = true, Body = Terms };
         _detailsPanel = new FoldPanel { Key = "Details", Title = Strings.Pn_Details, Icon = "Info", Side = FoldSide.End, Size = new GridLength(360), MinSize = 280, CanRemove = true, Body = Details };
+        // Ready for AI translation (#91): beside the terms while its findings are worked through; it starts removed.
+        Readiness = new ReadinessPanel((t, id) => { Bring(_termsPanel); Terms.ShowEntry(t, id); }, Terms.OpenBatchFor, EditDefinition, settings);
+        _readinessPanel = new FoldPanel { Key = "Readiness", Title = Strings.Rdy_Heading, Icon = "Check", Side = FoldSide.End, Size = new GridLength(440), MinSize = 340, CanRemove = true, Transient = true, Body = Readiness };
 
         Layout = new FoldLayout(settings, "Termbases") { Margin = new Thickness(12) };
-        Layout.SetPanels(_listPanel, _termsPanel, _detailsPanel);
+        Layout.SetPanels(_listPanel, _termsPanel, _readinessPanel, _detailsPanel);
+        // Removed, the panel lets its termbase go; so does a termbase closed.
+        Layout.ShownChanged += () => { if (!Layout.IsShown(_readinessPanel)) Readiness.Clear(); };
+        termbases.Items.CollectionChanged += (_, _) =>
+        {
+            if (Readiness.Termbase is { } checkedTb && !termbases.Items.Contains(checkedTb)) Layout.SetShown(_readinessPanel, false, focus: false);
+        };
         // While an entry is being edited, its termbase stays the one chosen.
         Terms.EditingChanged += editing => List.IsEnabled = !editing;
         Content = Layout;
@@ -74,6 +83,7 @@ public sealed class TermbasesWorkspace : ContentControl
     public TermbaseListPanel List { get; }
     public TermsPanel Terms { get; }
     public TermbaseDetailsPanel Details { get; }
+    public ReadinessPanel Readiness { get; }
     public FoldLayout Layout { get; }
 
     /// <summary>
@@ -109,6 +119,8 @@ public sealed class TermbasesWorkspace : ContentControl
         }
         Bring(panel);
         Then(panel.FocusInside);
+        // Ready for AI translation brought back from the menu checks the termbase chosen.
+        if (panel == _readinessPanel && Readiness.Termbase is null && Selection.Current is { } t) _ = Readiness.Start(t);
     }
 
     /// <summary>New termbase (TDD 9.2): the definition window; the new termbase opens and is chosen.</summary>
@@ -154,17 +166,16 @@ public sealed class TermbasesWorkspace : ContentControl
         { Owner = UiKit.OwnerOf(this) };
 
     /// <summary>
-    /// Ready for AI translation (#62): the Readiness window for a termbase, beside the main window; Open shows an entry in
-    /// the Terms panel, and Change these entries… opens the Batch window on them.  Not while an entry is being edited.
+    /// Ready for AI translation (#62, #91): the check on a termbase in its panel beside the Terms panel; a finding shows
+    /// its entry in the Terms panel, and Change these entries… opens the Batch window on them.
     /// </summary>
-    public void CheckReadiness(OpenTermbase t)
+    public void CheckReadiness(OpenTermbase t) => _ = StartReadiness(t);
+
+    /// <summary>Brings the Ready for AI translation panel and checks the termbase; done when the check is.</summary>
+    internal Task StartReadiness(OpenTermbase t)
     {
-        if (Terms.IsEditing)
-        {
-            MessageDialog.Show(Window.GetWindow(this), Strings.Def_FinishEditing, Strings.App_Name, MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
-            return;
-        }
-        ReadinessWindowFor(t).Show();
+        Bring(_readinessPanel);
+        return Readiness.Start(t);
     }
 
     /// <summary>
@@ -203,14 +214,6 @@ public sealed class TermbasesWorkspace : ContentControl
 
     internal GlossaryWindow GlossaryWindowFor(OpenTermbase t) =>
         new(t, _settings, _settings.BrowseSource, _settings.BrowseTarget) { Owner = UiKit.OwnerOf(this) };
-
-    internal ReadinessWindow ReadinessWindowFor(OpenTermbase t) =>
-        new(t,
-            id => { Bring(_termsPanel); Terms.ShowEntry(t, id); },
-            (entries, start) => Terms.OpenBatchFor(t, entries, start),
-            () => EditDefinition(t),
-            _settings.BrowseSource, _settings.BrowseTarget)
-        { Owner = UiKit.OwnerOf(this) };
 
     /// <summary>
     /// Import (#81): the Import window for a termbase, beside the main window; importing offers Undo in the status bar.

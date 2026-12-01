@@ -6028,9 +6028,6 @@ Fortfahren?</value>
   <data name="Rdy_MenuTip" xml:space="preserve">
     <value>Prüft Status, Definitionen und Formen, die eine Übersetzung mit einem KI-Modell neben den Termini liest</value>
   </data>
-  <data name="Rdy_Title" xml:space="preserve">
-    <value>Bereit für KI-Übersetzung: {0}</value>
-  </data>
   <data name="Rdy_Heading" xml:space="preserve">
     <value>Bereit für KI-Übersetzung</value>
   </data>
@@ -6963,6 +6960,33 @@ Fortfahren?</value>
   </data>
   <data name="Rdy_ChangeValueOne" xml:space="preserve">
     <value>„{0}“ in 1 Eintrag ändern…</value>
+  </data>
+  <data name="Rdy_Done" xml:space="preserve">
+    <value>{0} von {1} erledigt.</value>
+  </data>
+  <data name="Rdy_Next" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="Rdy_NextTip" xml:space="preserve">
+    <value>Zeigt den nächsten nicht erledigten Befund und seinen Eintrag</value>
+  </data>
+  <data name="Rdy_Previous" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Rdy_PreviousTip" xml:space="preserve">
+    <value>Zeigt den vorigen nicht erledigten Befund und seinen Eintrag</value>
+  </data>
+  <data name="Rdy_MarkName" xml:space="preserve">
+    <value>Als erledigt markieren: {0}</value>
+  </data>
+  <data name="Rdy_DoneName" xml:space="preserve">
+    <value>Erledigt: {0}</value>
+  </data>
+  <data name="Rdy_EmptyTitle" xml:space="preserve">
+    <value>Keine Terminologiedatenbank geprüft</value>
+  </data>
+  <data name="Rdy_EmptyText" xml:space="preserve">
+    <value>Wählen Sie „Bereit für KI-Übersetzung…“ für eine Terminologiedatenbank, um sie hier zu prüfen. Die Befunde bleiben neben den Termini, während Sie die Einträge ändern, und werden abgehakt, sobald sie behoben sind.</value>
   </data>
   <data name="Cnv_FormatSettings" xml:space="preserve">
     <value>Formateinstellungen</value>

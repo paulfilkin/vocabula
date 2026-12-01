@@ -2,6 +2,9 @@
 
 ## 0.1.5 - unreleased
 
+- Ready for AI translation is a panel beside the Terms panel instead of a window, so the entries its findings show are
+  no longer hidden behind it.  Next and Previous step through the findings, and saving an entry checks it again: the
+  findings it fixed are ticked off.  A finding can be ticked by hand too (#91).
 - A `.ttb` with the read-only attribute opened as if it could be changed, and saving its definition or an entry
   stopped with "attempt to write a readonly database".  A `.ttb` that can't be written now opens read-only, with its
   changes unavailable.
