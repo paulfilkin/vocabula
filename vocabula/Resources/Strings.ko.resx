@@ -7156,4 +7156,370 @@
   <data name="Cvf_AddName" xml:space="preserve">
     <value>파일에 있는 그대로의 이름</value>
   </data>
+  <data name="Opt_LightTheme" xml:space="preserve">
+    <value>밝게에 사용할 테마</value>
+  </data>
+  <data name="Opt_DarkTheme" xml:space="preserve">
+    <value>어둡게에 사용할 테마</value>
+  </data>
+  <data name="Opt_ThemeChoicesNote" xml:space="preserve">
+    <value>[Windows 설정에 맞춤]은 Windows와 마찬가지로 밝게 또는 어둡게에 사용할 테마를 사용합니다. 나만의 테마는 [테마] 페이지에서 만들 수 있습니다.</value>
+  </data>
+  <data name="Theme_Page" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="Theme_BuiltInLight" xml:space="preserve">
+    <value>기본 제공, 밝게</value>
+  </data>
+  <data name="Theme_BuiltInDark" xml:space="preserve">
+    <value>기본 제공, 어둡게</value>
+  </data>
+  <data name="Theme_OwnLight" xml:space="preserve">
+    <value>내 테마, 밝게</value>
+  </data>
+  <data name="Theme_OwnDark" xml:space="preserve">
+    <value>내 테마, 어둡게</value>
+  </data>
+  <data name="Theme_Edit" xml:space="preserve">
+    <value>편집…</value>
+  </data>
+  <data name="Theme_New" xml:space="preserve">
+    <value>새로 만들기…</value>
+  </data>
+  <data name="Theme_Duplicate" xml:space="preserve">
+    <value>복제</value>
+  </data>
+  <data name="Theme_Rename" xml:space="preserve">
+    <value>이름 바꾸기…</value>
+  </data>
+  <data name="Theme_Delete" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="Theme_Import" xml:space="preserve">
+    <value>가져오기…</value>
+  </data>
+  <data name="Theme_Export" xml:space="preserve">
+    <value>내보내기…</value>
+  </data>
+  <data name="Theme_PageNote" xml:space="preserve">
+    <value>테마 변경 내용은 바로 저장됩니다. 기본 제공 테마는 변경할 수 없으므로 복제하여 나만의 테마를 만드세요. 밝게와 어둡게에 사용할 테마는 [일반] 페이지에서 선택합니다. Windows 대비 테마가 켜져 있으면 선택한 테마와 관계없이 vocabula는 그 테마를 따릅니다.</value>
+  </data>
+  <data name="Theme_NewTitle" xml:space="preserve">
+    <value>새 테마</value>
+  </data>
+  <data name="Theme_RenameTitle" xml:space="preserve">
+    <value>테마 이름 바꾸기</value>
+  </data>
+  <data name="Theme_Name" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="Theme_StartFrom" xml:space="preserve">
+    <value>시작 테마</value>
+  </data>
+  <data name="Theme_NewDefaultName" xml:space="preserve">
+    <value>내 테마</value>
+  </data>
+  <data name="Theme_CopyName" xml:space="preserve">
+    <value>{0} 복사본</value>
+  </data>
+  <data name="Theme_NameInvalid" xml:space="preserve">
+    <value>테마 이름을 {0}자 이하로 지정하세요.</value>
+  </data>
+  <data name="Theme_NameTaken" xml:space="preserve">
+    <value>{0}(이)라는 테마가 이미 있습니다.</value>
+  </data>
+  <data name="Theme_DeleteQuestion" xml:space="preserve">
+    <value>테마 {0}을(를) 삭제하시겠습니까? 되돌릴 수 없습니다.</value>
+  </data>
+  <data name="Theme_Created" xml:space="preserve">
+    <value>{0}을(를) 만들었습니다.</value>
+  </data>
+  <data name="Theme_Saved" xml:space="preserve">
+    <value>{0}을(를) 저장했습니다.</value>
+  </data>
+  <data name="Theme_Renamed" xml:space="preserve">
+    <value>이름을 {0}(으)로 바꿨습니다.</value>
+  </data>
+  <data name="Theme_Deleted" xml:space="preserve">
+    <value>{0}을(를) 삭제했습니다.</value>
+  </data>
+  <data name="Theme_Imported" xml:space="preserve">
+    <value>{0}을(를) 가져왔습니다.</value>
+  </data>
+  <data name="Theme_Exported" xml:space="preserve">
+    <value>{0}을(를) {1}(으)로 내보냈습니다.</value>
+  </data>
+  <data name="Theme_SaveFailed" xml:space="preserve">
+    <value>테마를 쓸 수 없습니다: {0}</value>
+  </data>
+  <data name="Theme_FileFilter" xml:space="preserve">
+    <value>vocabula 테마</value>
+  </data>
+  <data name="Theme_ImportTitle" xml:space="preserve">
+    <value>테마 가져오기</value>
+  </data>
+  <data name="Theme_ExportTitle" xml:space="preserve">
+    <value>테마 내보내기</value>
+  </data>
+  <data name="Theme_ReadFailed" xml:space="preserve">
+    <value>{0}을(를) 읽을 수 없습니다: {1}</value>
+  </data>
+  <data name="Theme_ImportRefused" xml:space="preserve">
+    <value>{0}은(는) 테마로 사용할 수 없습니다: {1}</value>
+  </data>
+  <data name="Theme_ProblemTooLarge" xml:space="preserve">
+    <value>파일이 64 KB보다 커서 테마에 필요한 크기를 훨씬 넘습니다.</value>
+  </data>
+  <data name="Theme_ProblemNotJson" xml:space="preserve">
+    <value>JSON 파일이 아닙니다.</value>
+  </data>
+  <data name="Theme_ProblemNotATheme" xml:space="preserve">
+    <value>vocabula 테마 파일이 아닙니다.</value>
+  </data>
+  <data name="Theme_ProblemNewerVersion" xml:space="preserve">
+    <value>최신 버전의 vocabula에서 만든 파일입니다(테마 형식 {0}).</value>
+  </data>
+  <data name="Theme_ProblemBadName" xml:space="preserve">
+    <value>이름이 없거나 {0}자보다 깁니다.</value>
+  </data>
+  <data name="Theme_ProblemBadBase" xml:space="preserve">
+    <value>기본 테마가 밝게도 어둡게도 아닙니다.</value>
+  </data>
+  <data name="Theme_ProblemUnknownKey" xml:space="preserve">
+    <value>vocabula의 색이 아닌 {0}을(를) 설정합니다.</value>
+  </data>
+  <data name="Theme_ProblemBadColour" xml:space="preserve">
+    <value>{0}의 색이 #RRGGBB 또는 #AARRGGBB 형식이 아닙니다.</value>
+  </data>
+  <data name="Theme_EditorTitle" xml:space="preserve">
+    <value>테마 편집: {0}</value>
+  </data>
+  <data name="Theme_EditorCaption" xml:space="preserve">
+    <value>변경 내용은 vocabula 전체에 바로 표시됩니다. [저장]은 변경 내용을 유지하고 [취소]는 이전 상태로 되돌립니다. 변경하지 않은 색은 이 테마의 기반이 된 기본 제공 테마의 색을 사용합니다.</value>
+  </data>
+  <data name="Theme_BasedOn" xml:space="preserve">
+    <value>기반: {0}</value>
+  </data>
+  <data name="Theme_Save" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="Theme_PickFor" xml:space="preserve">
+    <value>{0}의 색 선택</value>
+  </data>
+  <data name="Theme_ValueFor" xml:space="preserve">
+    <value>{0}, 색 값</value>
+  </data>
+  <data name="Theme_Reset" xml:space="preserve">
+    <value>초기화</value>
+  </data>
+  <data name="Theme_ResetFor" xml:space="preserve">
+    <value>{0} 초기화</value>
+  </data>
+  <data name="Theme_ResetGroup" xml:space="preserve">
+    <value>그룹 초기화</value>
+  </data>
+  <data name="Theme_ResetAll" xml:space="preserve">
+    <value>모두 초기화</value>
+  </data>
+  <data name="Theme_Contrast" xml:space="preserve">
+    <value>대비</value>
+  </data>
+  <data name="Theme_ContrastNote" xml:space="preserve">
+    <value>WCAG AA 미만인 색 조합이 여기에 나열되고 해당 색 옆에 표시됩니다. 그래도 테마를 저장할 수 있습니다.</value>
+  </data>
+  <data name="Theme_ContrastFine" xml:space="preserve">
+    <value>vocabula가 그리는 모든 색 조합이 WCAG AA를 충족합니다.</value>
+  </data>
+  <data name="Theme_ContrastLow" xml:space="preserve">
+    <value>{1} 위의 {0}: {2}:1, 필요 {3}:1</value>
+  </data>
+  <data name="Theme_Group_Brand" xml:space="preserve">
+    <value>브랜드 및 단추</value>
+  </data>
+  <data name="Theme_Group_TopBar" xml:space="preserve">
+    <value>상단 표시줄</value>
+  </data>
+  <data name="Theme_Group_Text" xml:space="preserve">
+    <value>텍스트</value>
+  </data>
+  <data name="Theme_Group_Backgrounds" xml:space="preserve">
+    <value>배경 및 테두리</value>
+  </data>
+  <data name="Theme_Group_Highlighting" xml:space="preserve">
+    <value>강조 표시</value>
+  </data>
+  <data name="Theme_Group_Warnings" xml:space="preserve">
+    <value>경고 및 오류</value>
+  </data>
+  <data name="Theme_Key_Brand" xml:space="preserve">
+    <value>브랜드</value>
+  </data>
+  <data name="Theme_Desc_Brand" xml:space="preserve">
+    <value>기본 단추, 링크, 테두리 없는 단추 및 아이콘.</value>
+  </data>
+  <data name="Theme_Key_BrandHover" xml:space="preserve">
+    <value>포인터를 올린 브랜드</value>
+  </data>
+  <data name="Theme_Desc_BrandHover" xml:space="preserve">
+    <value>포인터를 올린 기본 단추.</value>
+  </data>
+  <data name="Theme_Key_BrandPressed" xml:space="preserve">
+    <value>누른 브랜드</value>
+  </data>
+  <data name="Theme_Desc_BrandPressed" xml:space="preserve">
+    <value>누르고 있는 동안의 기본 단추.</value>
+  </data>
+  <data name="Theme_Key_OnBrand" xml:space="preserve">
+    <value>브랜드 위 텍스트</value>
+  </data>
+  <data name="Theme_Desc_OnBrand" xml:space="preserve">
+    <value>기본 단추의 텍스트 및 아이콘.</value>
+  </data>
+  <data name="Theme_Key_BrandSoft" xml:space="preserve">
+    <value>연한 브랜드</value>
+  </data>
+  <data name="Theme_Desc_BrandSoft" xml:space="preserve">
+    <value>칩 및 목록에서 선택한 행.</value>
+  </data>
+  <data name="Theme_Key_BrandAccent" xml:space="preserve">
+    <value>강조색</value>
+  </data>
+  <data name="Theme_Desc_BrandAccent" xml:space="preserve">
+    <value>키보드 포커스 테두리 및 선택한 작업 영역 아래의 막대.</value>
+  </data>
+  <data name="Theme_Key_TopBar" xml:space="preserve">
+    <value>상단 표시줄</value>
+  </data>
+  <data name="Theme_Desc_TopBar" xml:space="preserve">
+    <value>창 맨 위를 가로지르는 표시줄.</value>
+  </data>
+  <data name="Theme_Key_TopBarText" xml:space="preserve">
+    <value>상단 표시줄 텍스트</value>
+  </data>
+  <data name="Theme_Desc_TopBarText" xml:space="preserve">
+    <value>이름, 선택한 작업 영역 및 상단 표시줄의 단추.</value>
+  </data>
+  <data name="Theme_Key_TopBarMuted" xml:space="preserve">
+    <value>상단 표시줄 흐린 텍스트</value>
+  </data>
+  <data name="Theme_Desc_TopBarMuted" xml:space="preserve">
+    <value>선택하지 않은 작업 영역.</value>
+  </data>
+  <data name="Theme_Key_TopBarHover" xml:space="preserve">
+    <value>포인터를 올린 상단 표시줄</value>
+  </data>
+  <data name="Theme_Desc_TopBarHover" xml:space="preserve">
+    <value>포인터를 올린 상단 표시줄의 단추 및 작업 영역. 보통 반투명입니다(#AARRGGBB).</value>
+  </data>
+  <data name="Theme_Key_TopBarDivider" xml:space="preserve">
+    <value>상단 표시줄 구분선</value>
+  </data>
+  <data name="Theme_Desc_TopBarDivider" xml:space="preserve">
+    <value>상단 표시줄의 그룹 사이에 있는 선. 보통 반투명입니다(#AARRGGBB).</value>
+  </data>
+  <data name="Theme_Key_Ink" xml:space="preserve">
+    <value>텍스트</value>
+  </data>
+  <data name="Theme_Desc_Ink" xml:space="preserve">
+    <value>모든 곳의 텍스트: 패널, 목록, 항목 및 창.</value>
+  </data>
+  <data name="Theme_Key_Muted" xml:space="preserve">
+    <value>보조 텍스트</value>
+  </data>
+  <data name="Theme_Desc_Muted" xml:space="preserve">
+    <value>캡션, 세부 정보 및 메모.</value>
+  </data>
+  <data name="Theme_Key_Subtle" xml:space="preserve">
+    <value>흐린 표시</value>
+  </data>
+  <data name="Theme_Desc_Subtle" xml:space="preserve">
+    <value>자리 표시자 아이콘 및 검색 돋보기.</value>
+  </data>
+  <data name="Theme_Key_AppBackground" xml:space="preserve">
+    <value>창</value>
+  </data>
+  <data name="Theme_Desc_AppBackground" xml:space="preserve">
+    <value>패널 뒤의 배경.</value>
+  </data>
+  <data name="Theme_Key_Surface" xml:space="preserve">
+    <value>패널</value>
+  </data>
+  <data name="Theme_Desc_Surface" xml:space="preserve">
+    <value>패널, 창 및 항목 보기.</value>
+  </data>
+  <data name="Theme_Key_SurfaceAlt" xml:space="preserve">
+    <value>교대 행</value>
+  </data>
+  <data name="Theme_Desc_SurfaceAlt" xml:space="preserve">
+    <value>목록과 표에서 한 줄 걸러 있는 행.</value>
+  </data>
+  <data name="Theme_Key_Hover" xml:space="preserve">
+    <value>포인터를 올렸을 때</value>
+  </data>
+  <data name="Theme_Desc_Hover" xml:space="preserve">
+    <value>포인터를 올린 행 및 단추.</value>
+  </data>
+  <data name="Theme_Key_Border" xml:space="preserve">
+    <value>구분선</value>
+  </data>
+  <data name="Theme_Desc_Border" xml:space="preserve">
+    <value>패널 가장자리 및 구분선.</value>
+  </data>
+  <data name="Theme_Key_BorderStrong" xml:space="preserve">
+    <value>컨트롤 테두리</value>
+  </data>
+  <data name="Theme_Desc_BorderStrong" xml:space="preserve">
+    <value>상자, 목록 및 단추의 가장자리.</value>
+  </data>
+  <data name="Theme_Key_Highlight" xml:space="preserve">
+    <value>일치 강조 표시</value>
+  </data>
+  <data name="Theme_Desc_Highlight" xml:space="preserve">
+    <value>검색 결과, 문맥 속 용어 및 중복 항목의 공통 용어.</value>
+  </data>
+  <data name="Theme_Key_OnHighlight" xml:space="preserve">
+    <value>강조 표시 위 텍스트</value>
+  </data>
+  <data name="Theme_Desc_OnHighlight" xml:space="preserve">
+    <value>표시된 일치 항목의 텍스트.</value>
+  </data>
+  <data name="Theme_Key_Warning" xml:space="preserve">
+    <value>경고</value>
+  </data>
+  <data name="Theme_Desc_Warning" xml:space="preserve">
+    <value>경고 및 저장하지 않은 변경 내용.</value>
+  </data>
+  <data name="Theme_Key_WarningSoft" xml:space="preserve">
+    <value>경고 배경</value>
+  </data>
+  <data name="Theme_Desc_WarningSoft" xml:space="preserve">
+    <value>경고 뒤.</value>
+  </data>
+  <data name="Theme_Key_Danger" xml:space="preserve">
+    <value>오류</value>
+  </data>
+  <data name="Theme_Desc_Danger" xml:space="preserve">
+    <value>오류 및 [삭제].</value>
+  </data>
+  <data name="Theme_NotEnough" xml:space="preserve">
+    <value>{0}이(가) {1}과(와) 충분히 구별되지 않습니다.</value>
+  </data>
+  <data name="Theme_Try" xml:space="preserve">
+    <value>추천:</value>
+  </data>
+  <data name="Theme_TryDarker" xml:space="preserve">
+    <value>더 어둡게 {0}</value>
+  </data>
+  <data name="Theme_TryLighter" xml:space="preserve">
+    <value>더 밝게 {0}</value>
+  </data>
+  <data name="Theme_UseDarkerFor" xml:space="preserve">
+    <value>{1}에 더 어두운 {0} 사용</value>
+  </data>
+  <data name="Theme_UseLighterFor" xml:space="preserve">
+    <value>{1}에 더 밝은 {0} 사용</value>
+  </data>
+  <data name="Theme_NoShade" xml:space="preserve">
+    <value>이 색의 어떤 음영도 함께 쓰이는 모든 색과 맞지 않습니다. 대신 그 색 중 하나를 변경하세요.</value>
+  </data>
 </root>

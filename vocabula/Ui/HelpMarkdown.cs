@@ -166,6 +166,7 @@ public static class HelpTopics
     public const string Convert = "convert";
     public const string Cloud = "cloud";
     public const string ImportExport = "import-export";
+    public const string ThemeEditor = "settings#editing-a-theme";
 
     /// <summary>The line in the keyboard shortcuts page that the shortcuts' tables take the place of.</summary>
     public const string ShortcutsPlaceholder = "{{shortcuts}}";
@@ -174,6 +175,7 @@ public static class HelpTopics
     public static string SettingsPage(string key) => key switch
     {
         "General" => Settings + "#general",
+        "Themes" => Settings + "#themes",
         "Zoom" => Settings + "#zoom",
         "Accessibility" => Settings + "#accessibility",
         "EntryView" => Settings + "#entry-view",
@@ -187,8 +189,8 @@ public static class HelpTopics
     };
 
     /// <summary>The keys of Settings' pages, for the tests.</summary>
-    public static readonly string[] SettingsPages = ["General", "Zoom", "Accessibility", "EntryView", "Shortcuts", "Updates", "Assistant", "OtherPrograms", "TradosCloud"];
+    public static readonly string[] SettingsPages = ["General", "Themes", "Zoom", "Accessibility", "EntryView", "Shortcuts", "Updates", "Assistant", "OtherPrograms", "TradosCloud"];
 
     public static readonly string[] All =
-        [Contents, GettingStarted, Workspace, Details, OpeningAndSaving, Searching, EntryView, Editing, Links, Shortcuts, Settings, Accessibility, Updates, Assistant, Cloud];
+        [Contents, GettingStarted, Workspace, Details, OpeningAndSaving, Searching, EntryView, Editing, Links, Shortcuts, Settings, Accessibility, Updates, Assistant, Cloud, ThemeEditor];
 }

@@ -1,5 +1,15 @@
 # Vocabula changelog
 
+## 0.1.6 - unreleased
+
+- Themes of your own: Settings has a Themes page where you make, duplicate, rename, delete, import and export themes,
+  and an editor that sets every colour of the interface, grouped by role, each change shown at once.  Pairs of
+  colours below WCAG AA contrast are listed and marked as you choose, each with the nearest darker and lighter shades
+  that would work, one click to use, without stopping you.  Theme for Light and
+  Theme for Dark on the General page choose the theme each uses, so Match Windows can pair a light and a dark theme of
+  your own.  Themes are small JSON files, checked before use; a damaged or foreign file is refused with the reason.
+  A Windows contrast theme still takes over (#21).
+
 ## 0.1.5 - 1 December 2026
 
 - Duplicates and Translation check are panels beside the Terms panel too, like Ready for AI translation, and one of

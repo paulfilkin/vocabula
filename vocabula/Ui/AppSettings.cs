@@ -13,6 +13,11 @@ public sealed class AppSettings
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public ThemeChoice Theme { get; set; } = ThemeChoice.System;
 
+    /// <summary>The themes Light and Dark use (TDD 5.3, #21): "Light" and "Dark" for the built-in ones, else the id of
+    /// one of the person's own in %AppData%\Vocabula\Themes.</summary>
+    public string LightTheme { get; set; } = ThemeStore.Light;
+    public string DarkTheme { get; set; } = ThemeStore.Dark;
+
     /// <summary>The interface language's code (de, ja, ar…), or null to match Windows' display language.</summary>
     public string? Language { get; set; }
 
