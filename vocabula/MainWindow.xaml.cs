@@ -516,7 +516,6 @@ public partial class MainWindow : Window, Updates.IUpdateHost
     /// <summary>--input-model new: a new entry started from an example input model, for check pictures (#65).</summary>
     internal void NewEntryWithExampleModel() => TermbasesWorkspace.Terms.NewEntryWithExampleModel();
 
-    /// <summary>--duplicates: the Duplicates window on the chosen termbase, for check pictures (#52).</summary>
     /// <summary>The Import window with a file (or the Export window when there is none) on the chosen termbase, for check pictures (#81).</summary>
     internal Window? ExchangeWindowForCheck(string? import) =>
         TermbasesWorkspace.Selection.Current is not { } t ? null
@@ -527,12 +526,19 @@ public partial class MainWindow : Window, Updates.IUpdateHost
     internal Ui.UpdateWindow? UpdateWindowForCheck(string file) =>
         TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.UpdateWindowFor(t, System.IO.Path.GetFullPath(file)) : null;
 
-    internal Ui.DuplicatesWindow? DuplicatesWindowForCheck() =>
-        TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.DuplicatesWindowFor(t) : null;
+    /// <summary>--duplicates groups|merge: the Duplicates panel on the chosen termbase, searched, for check pictures (#52, #93).</summary>
+    internal async Task DuplicatesForCheck(bool merge)
+    {
+        if (TermbasesWorkspace.Selection.Current is not { } t) return;
+        await TermbasesWorkspace.StartDuplicates(t);
+        if (merge) TermbasesWorkspace.Duplicates.ShowFirstMerge();
+    }
 
-    /// <summary>--translation-check: the Translation check window on the chosen termbase, for check pictures (#63).</summary>
-    internal Ui.TranslationCheckWindow? TranslationCheckWindowForCheck() =>
-        TermbasesWorkspace.Selection.Current is { } t ? TermbasesWorkspace.TranslationCheckWindowFor(t) : null;
+    /// <summary>--translation-check: the Translation check panel on the chosen termbase, for check pictures (#63, #93).</summary>
+    internal void TranslationCheckForCheck()
+    {
+        if (TermbasesWorkspace.Selection.Current is { } t) TermbasesWorkspace.CheckTranslation(t);
+    }
 
     /// <summary>--history: the History window on the chosen termbase, or the entry the Terms panel shows, for check pictures (#20).</summary>
     internal Ui.HistoryWindow? HistoryWindowForCheck(bool entry) =>

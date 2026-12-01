@@ -2024,9 +2024,6 @@ Dies kann nicht rückgängig gemacht werden.</value>
   <data name="Dup_Menu" xml:space="preserve">
     <value>Duplikate suchen…</value>
   </data>
-  <data name="Dup_Title" xml:space="preserve">
-    <value>Duplikate - {0}</value>
-  </data>
   <data name="Dup_Heading" xml:space="preserve">
     <value>Doppelte Einträge</value>
   </data>
@@ -6181,9 +6178,6 @@ Fortfahren?</value>
   <data name="Tc_MenuTip" xml:space="preserve">
     <value>Sendet einen kurzen Testtext an einen Übersetzungsdienst und prüft, ob er die Termini dieser Terminologiedatenbank verwendet hat</value>
   </data>
-  <data name="Tc_Title" xml:space="preserve">
-    <value>Übersetzungsprüfung: {0}</value>
-  </data>
   <data name="Tc_Heading" xml:space="preserve">
     <value>Übersetzungsprüfung</value>
   </data>
@@ -6987,6 +6981,33 @@ Fortfahren?</value>
   </data>
   <data name="Rdy_EmptyText" xml:space="preserve">
     <value>Wählen Sie „Bereit für KI-Übersetzung…“ für eine Terminologiedatenbank, um sie hier zu prüfen. Die Befunde bleiben neben den Termini, während Sie die Einträge ändern, und werden abgehakt, sobald sie behoben sind.</value>
+  </data>
+  <data name="Dup_EmptyTitle" xml:space="preserve">
+    <value>Keine Terminologiedatenbank durchsucht</value>
+  </data>
+  <data name="Dup_EmptyText" xml:space="preserve">
+    <value>Wählen Sie „Duplikate suchen…“ für eine Terminologiedatenbank, um ihre doppelten Einträge hier zu finden. Die Gruppen bleiben neben den Termini, während Sie die Einträge ändern, und werden abgehakt, sobald sie aufgelöst sind.</value>
+  </data>
+  <data name="Dup_NextTip" xml:space="preserve">
+    <value>Zeigt die nächste nicht erledigte Gruppe und ihren ersten Eintrag</value>
+  </data>
+  <data name="Dup_PreviousTip" xml:space="preserve">
+    <value>Zeigt die vorige nicht erledigte Gruppe und ihren ersten Eintrag</value>
+  </data>
+  <data name="Tc_EmptyTitle" xml:space="preserve">
+    <value>Keine Terminologiedatenbank gewählt</value>
+  </data>
+  <data name="Tc_EmptyText" xml:space="preserve">
+    <value>Wählen Sie „Übersetzungsprüfung…“ für eine Terminologiedatenbank, um hier zu prüfen, wie ein Übersetzungswerkzeug ihre Termini verwendet.</value>
+  </data>
+  <data name="Tc_NextTip" xml:space="preserve">
+    <value>Zeigt das nächste nicht abgehakte Problem und seinen Eintrag</value>
+  </data>
+  <data name="Tc_PreviousTip" xml:space="preserve">
+    <value>Zeigt das vorige nicht abgehakte Problem und seinen Eintrag</value>
+  </data>
+  <data name="Tc_ChangeSettings" xml:space="preserve">
+    <value>Einstellungen ändern</value>
   </data>
   <data name="Cnv_FormatSettings" xml:space="preserve">
     <value>Formateinstellungen</value>

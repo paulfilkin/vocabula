@@ -2024,9 +2024,6 @@
   <data name="Dup_Menu" xml:space="preserve">
     <value>חיפוש כפילויות…</value>
   </data>
-  <data name="Dup_Title" xml:space="preserve">
-    <value>כפילויות - {0}</value>
-  </data>
   <data name="Dup_Heading" xml:space="preserve">
     <value>ערכים כפולים</value>
   </data>
@@ -6181,9 +6178,6 @@
   <data name="Tc_MenuTip" xml:space="preserve">
     <value>שולח טקסט בדיקה קצר לשירות תרגום ובודק אם השתמש במונחים של מאגר המונחים הזה</value>
   </data>
-  <data name="Tc_Title" xml:space="preserve">
-    <value>בדיקת תרגום: {0}</value>
-  </data>
   <data name="Tc_Heading" xml:space="preserve">
     <value>בדיקת תרגום</value>
   </data>
@@ -6987,6 +6981,33 @@
   </data>
   <data name="Rdy_EmptyText" xml:space="preserve">
     <value>בחרו &quot;מוכנות לתרגום בבינה מלאכותית…&quot; עבור מאגר מונחים כדי לבדוק אותו כאן. הממצאים נשארים לצד המונחים בזמן שאתם משנים את הערכים, ומסומנים כשהם מתוקנים.</value>
+  </data>
+  <data name="Dup_EmptyTitle" xml:space="preserve">
+    <value>לא נבדק מאגר מונחים</value>
+  </data>
+  <data name="Dup_EmptyText" xml:space="preserve">
+    <value>בחרו &quot;חיפוש כפילויות…&quot; עבור מאגר מונחים כדי למצוא כאן את הערכים הכפולים שלו. הקבוצות נשארות לצד המונחים בזמן שאתם משנים את הערכים, ומסומנות כשהן נפתרות.</value>
+  </data>
+  <data name="Dup_NextTip" xml:space="preserve">
+    <value>מציג את הקבוצה הבאה שלא טופלה ואת הערך הראשון שלה</value>
+  </data>
+  <data name="Dup_PreviousTip" xml:space="preserve">
+    <value>מציג את הקבוצה הקודמת שלא טופלה ואת הערך הראשון שלה</value>
+  </data>
+  <data name="Tc_EmptyTitle" xml:space="preserve">
+    <value>לא נבחר מאגר מונחים</value>
+  </data>
+  <data name="Tc_EmptyText" xml:space="preserve">
+    <value>בחרו &quot;בדיקת תרגום…&quot; עבור מאגר מונחים כדי לבדוק כאן איך כלי תרגום משתמש במונחים שלו.</value>
+  </data>
+  <data name="Tc_NextTip" xml:space="preserve">
+    <value>מציג את הבעיה הבאה שלא סומנה ואת הערך שלה</value>
+  </data>
+  <data name="Tc_PreviousTip" xml:space="preserve">
+    <value>מציג את הבעיה הקודמת שלא סומנה ואת הערך שלה</value>
+  </data>
+  <data name="Tc_ChangeSettings" xml:space="preserve">
+    <value>שינוי הגדרות</value>
   </data>
   <data name="Cnv_FormatSettings" xml:space="preserve">
     <value>הגדרות התבנית</value>

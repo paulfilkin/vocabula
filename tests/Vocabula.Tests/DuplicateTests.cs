@@ -85,6 +85,30 @@ public sealed class DuplicateTests : IDisposable
     }
 
     [Fact]
+    public void A_search_again_tells_which_groups_are_gone()
+    {
+        using var tb = Termbase();
+        tb.AddEntry(Make(null, ("English", "EN-GB", "printer", null)), "ann");
+        tb.AddEntry(Make(null, ("English", "EN-GB", "Printer", null)), "ann");
+        tb.AddEntry(Make(null, ("English", "EN-GB", "printer", null)), "ann");
+        tb.AddEntry(Make(null, ("English", "EN-GB", "toner", null)), "ann");
+        tb.AddEntry(Make(null, ("English", "EN-GB", "toner", null)), "ann");
+        var before = tb.FindDuplicates(null, DuplicateMatch.IgnoringCase, cancel: Cancel);
+        var printer = before.Single(g => g.Entries.Contains(1));
+        var toner = before.Single(g => g.Entries.Contains(4));
+
+        // One printer goes: the group is still there, with two entries.  A toner's term changes: that group is gone.
+        tb.DeleteEntries([3], "ann", cancel: Cancel);
+        var e = tb.GetEntry(5)!;
+        e.Language("English")!.Terms.First().Text = "toner cartridge";
+        tb.UpdateEntry(e, "ann");
+
+        var later = tb.FindDuplicates(null, DuplicateMatch.IgnoringCase, cancel: Cancel);
+        Assert.Equal([1, 2], printer.FoundIn(later)!.Entries);
+        Assert.Null(toner.FoundIn(later));
+    }
+
+    [Fact]
     public void A_merge_combines_terms_and_fields_and_lists_differences()
     {
         var a = Make("Printing", ("English", "EN-GB", "printer", "Approved"), ("German", "DE-DE", "Drucker", null));

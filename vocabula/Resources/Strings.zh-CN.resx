@@ -2024,9 +2024,6 @@
   <data name="Dup_Menu" xml:space="preserve">
     <value>查找重复项…</value>
   </data>
-  <data name="Dup_Title" xml:space="preserve">
-    <value>重复项 - {0}</value>
-  </data>
   <data name="Dup_Heading" xml:space="preserve">
     <value>重复条目</value>
   </data>
@@ -6181,9 +6178,6 @@
   <data name="Tc_MenuTip" xml:space="preserve">
     <value>将一段简短的测试文本发送给翻译服务，并检查是否使用了此术语库的术语</value>
   </data>
-  <data name="Tc_Title" xml:space="preserve">
-    <value>翻译检查：{0}</value>
-  </data>
   <data name="Tc_Heading" xml:space="preserve">
     <value>翻译检查</value>
   </data>
@@ -6987,6 +6981,33 @@
   </data>
   <data name="Rdy_EmptyText" xml:space="preserve">
     <value>为术语库选择“AI 翻译准备…”即可在此检查。更改条目时，发现会一直显示在术语旁边，修正后会被勾选。</value>
+  </data>
+  <data name="Dup_EmptyTitle" xml:space="preserve">
+    <value>未检查任何术语库</value>
+  </data>
+  <data name="Dup_EmptyText" xml:space="preserve">
+    <value>为术语库选择“查找重复项…”即可在此查找其重复条目。更改条目时，各组会一直显示在术语旁边，解决后会被勾选。</value>
+  </data>
+  <data name="Dup_NextTip" xml:space="preserve">
+    <value>显示下一个未完成的组及其第一个条目</value>
+  </data>
+  <data name="Dup_PreviousTip" xml:space="preserve">
+    <value>显示上一个未完成的组及其第一个条目</value>
+  </data>
+  <data name="Tc_EmptyTitle" xml:space="preserve">
+    <value>未选择术语库</value>
+  </data>
+  <data name="Tc_EmptyText" xml:space="preserve">
+    <value>为术语库选择“翻译检查…”即可在此检查翻译工具如何使用其术语。</value>
+  </data>
+  <data name="Tc_NextTip" xml:space="preserve">
+    <value>显示下一个未勾选的问题及其条目</value>
+  </data>
+  <data name="Tc_PreviousTip" xml:space="preserve">
+    <value>显示上一个未勾选的问题及其条目</value>
+  </data>
+  <data name="Tc_ChangeSettings" xml:space="preserve">
+    <value>更改设置</value>
   </data>
   <data name="Cnv_FormatSettings" xml:space="preserve">
     <value>格式设置</value>

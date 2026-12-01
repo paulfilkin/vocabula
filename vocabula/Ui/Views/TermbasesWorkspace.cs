@@ -13,7 +13,10 @@ namespace Vocabula.Ui.Views;
 /// </summary>
 public sealed class TermbasesWorkspace : ContentControl
 {
-    private readonly FoldPanel _listPanel, _termsPanel, _readinessPanel, _detailsPanel;
+    private readonly FoldPanel _listPanel, _termsPanel, _readinessPanel, _duplicatesPanel, _translationPanel, _detailsPanel;
+
+    /// <summary>The check panels (#91, #93): one of them on show at a time, beside the terms.</summary>
+    private readonly FoldPanel[] _checkPanels;
 
     /// <summary>Upload to Trados Cloud from a termbase's menu; set by the main window (#17).</summary>
     public Action<OpenTermbase>? UploadToCloud { get; set; }
@@ -43,17 +46,30 @@ public sealed class TermbasesWorkspace : ContentControl
         _listPanel = new FoldPanel { Key = "List", Title = Strings.Ws_Termbases, Icon = "Termbase", Side = FoldSide.Start, Size = new GridLength(300), MinSize = 240, CanRemove = true, HeaderTools = headerTools, Body = List };
         _termsPanel = new FoldPanel { Key = "Terms", Title = Strings.Pn_Terms, Icon = "Browse", Side = FoldSide.Start, MinSize = TermsPanel.LeastWidth, CanRemove = true, Body = Terms };
         _detailsPanel = new FoldPanel { Key = "Details", Title = Strings.Pn_Details, Icon = "Info", Side = FoldSide.End, Size = new GridLength(360), MinSize = 280, CanRemove = true, Body = Details };
-        // Ready for AI translation (#91): beside the terms while its findings are worked through; it starts removed.
-        Readiness = new ReadinessPanel((t, id) => { Bring(_termsPanel); Terms.ShowEntry(t, id); }, Terms.OpenBatchFor, EditDefinition, settings);
+        // The checks (#91, #93): Ready for AI translation, Duplicates and Translation check, beside the terms while
+        // their findings are worked through.  They start removed, and one is on show at a time.
+        void ShowEntry(OpenTermbase t, int id) { Bring(_termsPanel); Terms.ShowEntry(t, id); }
+        Readiness = new ReadinessPanel(ShowEntry, Terms.OpenBatchFor, EditDefinition, settings);
         _readinessPanel = new FoldPanel { Key = "Readiness", Title = Strings.Rdy_Heading, Icon = "Check", Side = FoldSide.End, Size = new GridLength(440), MinSize = 340, CanRemove = true, Transient = true, Body = Readiness };
+        Duplicates = new DuplicatesPanel(ShowEntry, Terms.OfferUndo, settings);
+        _duplicatesPanel = new FoldPanel { Key = "Duplicates", Title = Strings.Dup_Heading, Icon = "Copy", Side = FoldSide.End, Size = new GridLength(440), MinSize = 340, CanRemove = true, Transient = true, Body = Duplicates };
+        Translation = new TranslationCheckPanel(() => McpHub?.Invoke(), ShowEntry, settings);
+        _translationPanel = new FoldPanel { Key = "TranslationCheck", Title = Strings.Tc_Heading, Icon = "Language", Side = FoldSide.End, Size = new GridLength(440), MinSize = 340, CanRemove = true, Transient = true, Body = Translation };
+        _checkPanels = [_readinessPanel, _duplicatesPanel, _translationPanel];
 
         Layout = new FoldLayout(settings, "Termbases") { Margin = new Thickness(12) };
-        Layout.SetPanels(_listPanel, _termsPanel, _readinessPanel, _detailsPanel);
-        // Removed, the panel lets its termbase go; so does a termbase closed.
-        Layout.ShownChanged += () => { if (!Layout.IsShown(_readinessPanel)) Readiness.Clear(); };
+        Layout.SetPanels(_listPanel, _termsPanel, _readinessPanel, _duplicatesPanel, _translationPanel, _detailsPanel);
+        // Removed, a check panel lets its termbase go; a termbase closed removes the check panel on it.
+        Layout.ShownChanged += () =>
+        {
+            if (!Layout.IsShown(_readinessPanel)) Readiness.Clear();
+            if (!Layout.IsShown(_duplicatesPanel)) Duplicates.Clear();
+            if (!Layout.IsShown(_translationPanel)) Translation.Clear();
+        };
         termbases.Items.CollectionChanged += (_, _) =>
         {
-            if (Readiness.Termbase is { } checkedTb && !termbases.Items.Contains(checkedTb)) Layout.SetShown(_readinessPanel, false, focus: false);
+            foreach (var (panel, checkedTb) in new[] { (_readinessPanel, Readiness.Termbase), (_duplicatesPanel, Duplicates.Termbase), (_translationPanel, Translation.Termbase) })
+                if (checkedTb is not null && !termbases.Items.Contains(checkedTb)) Layout.SetShown(panel, false, focus: false);
         };
         // While an entry is being edited, its termbase stays the one chosen.
         Terms.EditingChanged += editing => List.IsEnabled = !editing;
@@ -84,7 +100,16 @@ public sealed class TermbasesWorkspace : ContentControl
     public TermsPanel Terms { get; }
     public TermbaseDetailsPanel Details { get; }
     public ReadinessPanel Readiness { get; }
+    public DuplicatesPanel Duplicates { get; }
+    public TranslationCheckPanel Translation { get; }
     public FoldLayout Layout { get; }
+
+    /// <summary>Brings a check panel; the other check panels are removed, so one is on show at a time (#93).</summary>
+    private void BringCheck(FoldPanel panel)
+    {
+        foreach (var other in _checkPanels.Where(p => p != panel)) Layout.SetShown(other, false, focus: false);
+        Bring(panel);
+    }
 
     /// <summary>
     /// Puts a panel on show and open, back if it was removed and unfolded if it was folded; the caller puts the focus
@@ -117,10 +142,14 @@ public sealed class TermbasesWorkspace : ContentControl
             Layout.SetShown(panel, false);
             return;
         }
-        Bring(panel);
+        if (_checkPanels.Contains(panel)) BringCheck(panel);
+        else Bring(panel);
         Then(panel.FocusInside);
-        // Ready for AI translation brought back from the menu checks the termbase chosen.
-        if (panel == _readinessPanel && Readiness.Termbase is null && Selection.Current is { } t) _ = Readiness.Start(t);
+        // A check brought back from the menu works on the termbase chosen.
+        if (Selection.Current is not { } t) return;
+        if (panel == _readinessPanel && Readiness.Termbase is null) _ = Readiness.Start(t);
+        else if (panel == _duplicatesPanel && Duplicates.Termbase is null && !t.Termbase.ReadOnly) _ = Duplicates.Start(t);
+        else if (panel == _translationPanel && Translation.Termbase is null && McpHub is not null) Translation.Start(t);
     }
 
     /// <summary>New termbase (TDD 9.2): the definition window; the new termbase opens and is chosen.</summary>
@@ -144,26 +173,21 @@ public sealed class TermbasesWorkspace : ContentControl
     private readonly Action<string> _status;
 
     /// <summary>
-    /// Find duplicates (#52): the Duplicates window for a termbase, beside the main window; Open shows an entry in the
-    /// Terms panel, and deleting or merging offers Undo in the status bar.  Not while an entry is being edited.
+    /// Find duplicates (#52, #93): the Duplicates panel on a termbase, beside the Terms panel; a group shows its entries
+    /// in the Terms panel, and deleting or merging offers Undo in the status bar.
     /// </summary>
     public void FindDuplicates(OpenTermbase t)
     {
         if (t.Termbase.ReadOnly) return;
-        if (Terms.IsEditing)
-        {
-            MessageDialog.Show(Window.GetWindow(this), Strings.Def_FinishEditing, Strings.App_Name, MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
-            return;
-        }
-        DuplicatesWindowFor(t).Show();
+        _ = StartDuplicates(t);
     }
 
-    internal DuplicatesWindow DuplicatesWindowFor(OpenTermbase t) =>
-        new(t, _settings.UserName,
-            id => { Bring(_termsPanel); Terms.ShowEntry(t, id); },
-            (undo, text) => Terms.OfferUndo(t, undo, text),
-            _settings.BrowseSource, _settings.BrowseTarget)
-        { Owner = UiKit.OwnerOf(this) };
+    /// <summary>Brings the Duplicates panel and finds the termbase's duplicates; done when the search is.</summary>
+    internal Task StartDuplicates(OpenTermbase t)
+    {
+        BringCheck(_duplicatesPanel);
+        return Duplicates.Start(t);
+    }
 
     /// <summary>
     /// Ready for AI translation (#62, #91): the check on a termbase in its panel beside the Terms panel; a finding shows
@@ -174,28 +198,20 @@ public sealed class TermbasesWorkspace : ContentControl
     /// <summary>Brings the Ready for AI translation panel and checks the termbase; done when the check is.</summary>
     internal Task StartReadiness(OpenTermbase t)
     {
-        Bring(_readinessPanel);
+        BringCheck(_readinessPanel);
         return Readiness.Start(t);
     }
 
     /// <summary>
-    /// Translation check (#63): the Translation check window for a termbase, beside the main window; Open shows an entry
-    /// in the Terms panel.  Not while an entry is being edited.
+    /// Translation check (#63, #93): the Translation check panel on a termbase, beside the Terms panel; a result shows its
+    /// entry in the Terms panel.
     /// </summary>
     public void CheckTranslation(OpenTermbase t)
     {
-        if (Terms.IsEditing)
-        {
-            MessageDialog.Show(Window.GetWindow(this), Strings.Def_FinishEditing, Strings.App_Name, MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
-            return;
-        }
-        TranslationCheckWindowFor(t)?.Show();
+        if (McpHub is null) return;
+        BringCheck(_translationPanel);
+        Translation.Start(t);
     }
-
-    internal TranslationCheckWindow? TranslationCheckWindowFor(OpenTermbase t) =>
-        McpHub?.Invoke() is not { } hub ? null
-        : new TranslationCheckWindow(t, hub, id => { Bring(_termsPanel); Terms.ShowEntry(t, id); }, _settings.BrowseSource, _settings.BrowseTarget)
-        { Owner = UiKit.OwnerOf(this) };
 
     /// <summary>
     /// Change history (#20): the History window for a termbase's changes, or one entry's, beside the main window; Open entry

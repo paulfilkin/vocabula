@@ -9,7 +9,7 @@ The **Filter** list under the search box in the Terms panel offers **All entries
 - the alphabetical list shows only the terms of its entries, and says which filter is on;
 - searches find only its entries;
 - **Batch…** offers its entries as the entries to change (see [Batch changes](batch-changes.md));
-- the Duplicates window can look among its entries only (see [Duplicates and compacting](duplicates-and-compacting.md)).
+- the Duplicates panel can look among its entries only (see [Duplicates and compacting](duplicates-and-compacting.md)).
 
 The filter stays chosen for that termbase until you choose another, or close vocabula.  Filters work on one termbase at a time, so the list isn't offered for "All open termbases".
 

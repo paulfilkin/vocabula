@@ -2051,9 +2051,6 @@ This can't be undone.</value>
   <data name="Dup_Menu" xml:space="preserve">
     <value>Find duplicates…</value>
   </data>
-  <data name="Dup_Title" xml:space="preserve">
-    <value>Duplicates - {0}</value>
-  </data>
   <data name="Dup_Heading" xml:space="preserve">
     <value>Duplicate entries</value>
   </data>
@@ -6208,9 +6205,6 @@ Go ahead?</value>
   <data name="Tc_MenuTip" xml:space="preserve">
     <value>Sends a short test text through a translation service and checks it used this termbase's terms</value>
   </data>
-  <data name="Tc_Title" xml:space="preserve">
-    <value>Translation check: {0}</value>
-  </data>
   <data name="Tc_Heading" xml:space="preserve">
     <value>Translation check</value>
   </data>
@@ -7014,6 +7008,33 @@ Go ahead?</value>
   </data>
   <data name="Rdy_EmptyText" xml:space="preserve">
     <value>Choose Ready for AI translation… for a termbase to check it here. The findings stay beside the terms while you change the entries, and are ticked off as they are fixed.</value>
+  </data>
+  <data name="Dup_EmptyTitle" xml:space="preserve">
+    <value>No termbase searched</value>
+  </data>
+  <data name="Dup_EmptyText" xml:space="preserve">
+    <value>Choose Find duplicates… for a termbase to find its duplicate entries here. The groups stay beside the terms while you change the entries, and are ticked off as they are resolved.</value>
+  </data>
+  <data name="Dup_NextTip" xml:space="preserve">
+    <value>Shows the next group not done, and its first entry</value>
+  </data>
+  <data name="Dup_PreviousTip" xml:space="preserve">
+    <value>Shows the previous group not done, and its first entry</value>
+  </data>
+  <data name="Tc_EmptyTitle" xml:space="preserve">
+    <value>No termbase chosen</value>
+  </data>
+  <data name="Tc_EmptyText" xml:space="preserve">
+    <value>Choose Translation check… for a termbase to check here how a translation tool uses its terms.</value>
+  </data>
+  <data name="Tc_NextTip" xml:space="preserve">
+    <value>Shows the next problem not ticked, and its entry</value>
+  </data>
+  <data name="Tc_PreviousTip" xml:space="preserve">
+    <value>Shows the previous problem not ticked, and its entry</value>
+  </data>
+  <data name="Tc_ChangeSettings" xml:space="preserve">
+    <value>Change settings</value>
   </data>
   <data name="Cnv_FormatSettings" xml:space="preserve">
     <value>Format settings</value>
