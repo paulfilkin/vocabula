@@ -1,6 +1,6 @@
 # Vocabula changelog
 
-## 0.1.6 - unreleased
+## 0.1.6 - 1 December 2026
 
 - Themes of your own: Settings has a Themes page where you make, duplicate, rename, delete, import and export themes,
   and an editor that sets every colour of the interface, grouped by role, each change shown at once.  Pairs of
