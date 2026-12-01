@@ -7522,4 +7522,49 @@
   <data name="Theme_NoShade" xml:space="preserve">
     <value>此颜色的任何深浅都无法与其搭配的所有颜色相适应：请改为更改其中一种颜色。</value>
   </data>
+  <data name="Theme_Group_Fonts" xml:space="preserve">
+    <value>字体</value>
+  </data>
+  <data name="Theme_FontName_interface" xml:space="preserve">
+    <value>界面</value>
+  </data>
+  <data name="Theme_FontDesc_interface" xml:space="preserve">
+    <value>菜单、按钮、列表、面板和窗口。说明文字和标签随之缩放。</value>
+  </data>
+  <data name="Theme_FontName_headings" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="Theme_FontDesc_headings" xml:space="preserve">
+    <value>页面和面板标题。较大和较小的标题随之缩放。</value>
+  </data>
+  <data name="Theme_FontName_terms" xml:space="preserve">
+    <value>术语</value>
+  </data>
+  <data name="Theme_FontDesc_terms" xml:space="preserve">
+    <value>条目视图中的术语。</value>
+  </data>
+  <data name="Theme_FontName_entry" xml:space="preserve">
+    <value>条目文本</value>
+  </data>
+  <data name="Theme_FontDesc_entry" xml:space="preserve">
+    <value>条目视图中的字段值。字段名称和历史记录随之缩放。</value>
+  </data>
+  <data name="Theme_FontFamilyFor" xml:space="preserve">
+    <value>{0}，字体</value>
+  </data>
+  <data name="Theme_FontSizeFor" xml:space="preserve">
+    <value>{0}，字号（磅）</value>
+  </data>
+  <data name="Theme_FontMissing" xml:space="preserve">
+    <value>此计算机上未安装 {0}，因此显示默认字体。</value>
+  </data>
+  <data name="Theme_ProblemUnknownFont" xml:space="preserve">
+    <value>它为 {0} 设置了字体，而这不是主题可以设置的 vocabula 部分。</value>
+  </data>
+  <data name="Theme_ProblemBadFont" xml:space="preserve">
+    <value>{0} 的字体不是字体名称。</value>
+  </data>
+  <data name="Theme_ProblemBadSize" xml:space="preserve">
+    <value>{0} 的大小不是 {1} 到 {2} 之间的数字。</value>
+  </data>
 </root>

@@ -7522,4 +7522,49 @@
   <data name="Theme_NoShade" xml:space="preserve">
     <value>لا توجد درجة من هذا اللون تناسب كل الألوان المقترنة به: غيّر أحد تلك الألوان بدلًا من ذلك.</value>
   </data>
+  <data name="Theme_Group_Fonts" xml:space="preserve">
+    <value>الخطوط</value>
+  </data>
+  <data name="Theme_FontName_interface" xml:space="preserve">
+    <value>الواجهة</value>
+  </data>
+  <data name="Theme_FontDesc_interface" xml:space="preserve">
+    <value>قوائم الأوامر والأزرار والقوائم واللوحات والنوافذ. يتغير حجم التسميات التوضيحية والتسميات معه.</value>
+  </data>
+  <data name="Theme_FontName_headings" xml:space="preserve">
+    <value>العناوين</value>
+  </data>
+  <data name="Theme_FontDesc_headings" xml:space="preserve">
+    <value>عناوين الصفحات واللوحات. يتغير حجم العناوين الأكبر والأصغر معه.</value>
+  </data>
+  <data name="Theme_FontName_terms" xml:space="preserve">
+    <value>المصطلحات</value>
+  </data>
+  <data name="Theme_FontDesc_terms" xml:space="preserve">
+    <value>المصطلحات في عرض المدخل.</value>
+  </data>
+  <data name="Theme_FontName_entry" xml:space="preserve">
+    <value>نص المدخل</value>
+  </data>
+  <data name="Theme_FontDesc_entry" xml:space="preserve">
+    <value>قيم الحقول في عرض المدخل. يتغير حجم أسماء الحقول والسجل معه.</value>
+  </data>
+  <data name="Theme_FontFamilyFor" xml:space="preserve">
+    <value>{0}، الخط</value>
+  </data>
+  <data name="Theme_FontSizeFor" xml:space="preserve">
+    <value>{0}، الحجم بالنقاط</value>
+  </data>
+  <data name="Theme_FontMissing" xml:space="preserve">
+    <value>الخط {0} غير مثبّت على هذا الكمبيوتر، لذا يُعرض الخط الافتراضي.</value>
+  </data>
+  <data name="Theme_ProblemUnknownFont" xml:space="preserve">
+    <value>يعيّن خطًا لـ {0}، وهو ليس جزءًا من vocabula يمكن للسمة تعيينه.</value>
+  </data>
+  <data name="Theme_ProblemBadFont" xml:space="preserve">
+    <value>خط {0} ليس اسم خط.</value>
+  </data>
+  <data name="Theme_ProblemBadSize" xml:space="preserve">
+    <value>حجم {0} ليس رقمًا من {1} إلى {2}.</value>
+  </data>
 </root>

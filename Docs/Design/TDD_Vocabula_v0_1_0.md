@@ -883,7 +883,7 @@ vocabula's own.
 
 ### 5.3 Themes of the person's own
 
-People make their own themes (#21): the colours, saved per user, exported and imported.  Fonts and sizes are #105.
+People make their own themes (#21): the colours and fonts (#105), saved per user, exported and imported.
 
 - **The model** (`Ui/ThemeFile.cs`, no WPF, compiled into the tests): a `CustomTheme` has an id, a name, a base
   (`light` or `dark`) and the colours it sets, by the palette's keys.  `ThemeKeys` lists the 25 keys a theme can set,
@@ -915,6 +915,20 @@ People make their own themes (#21): the colours, saved per user, exported and im
   keeps a colour's transparency), its value and Reset (to the base); Reset group and Reset all.  A colour the same as
   the base's is left out of the file.  Every change goes through `ThemeManager.Preview`, so it shows across vocabula
   at once; Save writes the theme, Cancel puts back what was shown.
+- **Fonts** (#105): a theme sets a family and a size (8 to 48 points) for four roles, `ThemeFonts.Roles`: interface
+  (`UiFont`; body 13, captions 12, section labels 11, workspace tabs 13.5), headings (`DisplayFont`; H1 26, H2 18,
+  H3 14), terms in the entry view (`TermFont`; 19, compact 16) and entry text (`EntryFont`; 13.5, field names and
+  history 11.5, the entry's title 12).  One size per role: each step keeps its proportion to the role's default
+  (`ThemeFonts.Sizes`, to the half point).  The families and sizes are not in `Theme.xaml`: `ThemeManager` puts
+  them, from the theme or the defaults, in a fourth dictionary after it, so styles, `MainWindow.xaml`, the entry
+  view, help and the Assistant's text reach them through `DynamicResource` and change live.  Every window calls
+  `UiKit.Typeface` in its constructor.  The other literal sizes in code (notes, small print) stay, and zoom scales
+  everything as before.  The name beside the mark in the top bar keeps its own face.  A family not installed is kept
+  in the theme but drawn in the default, with a note in the editor.  Fonts apply in high contrast too.  The file's
+  optional `fonts` object holds `interface`, `headings`, `terms` and `entry`, each with `family`, `size` or both; an
+  unknown role, an empty name or a size out of range refuses the file (`ThemeProblem.UnknownFont`, `BadFont`,
+  `BadSize`).  The editor's Fonts group follows the colours: a family box (installed fonts, or typed), a size and
+  Reset for each role.
 - **Contrast**: `ThemeContrast.Pairs` is the list `ContrastTests` checks the built-in palettes with (6.4).  The editor
   lists the pairs below their ratio at its foot in words, "*a* doesn't stand out enough from *b*" (a polite live
   region), and marks both colours' rows, with the measured ratio as the value box's help text for screen readers.

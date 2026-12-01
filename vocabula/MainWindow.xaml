@@ -5,7 +5,7 @@
         Title="{x:Static res:Strings.App_Name}" Width="1440" Height="900" MinWidth="960" MinHeight="600"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource AppBackground}"
-        FontFamily="{StaticResource UiFont}" FontSize="13"
+        FontFamily="{DynamicResource UiFont}" FontSize="{DynamicResource UiFontSize}"
         Foreground="{DynamicResource Ink}"
         UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Ideal">
@@ -27,9 +27,10 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <!-- The mark is never mirrored, in a right-to-left interface either. -->
+                    <!-- The mark is never mirrored, in a right-to-left interface either.  The name beside it keeps its own
+                         face and size whatever a theme sets (TDD 5.1, #105). -->
                     <Image Source="{StaticResource IconImage}" Width="34" Height="34" FlowDirection="LeftToRight" />
-                    <TextBlock Text="vocabula" Foreground="{DynamicResource TopBarText}" FontFamily="{StaticResource DisplayFont}"
+                    <TextBlock Text="vocabula" Foreground="{DynamicResource TopBarText}" FontFamily="Segoe UI Variable Display, Segoe UI"
                                FontSize="19" FontWeight="SemiBold" Margin="10,0,0,1" VerticalAlignment="Center" />
                 </StackPanel>
 

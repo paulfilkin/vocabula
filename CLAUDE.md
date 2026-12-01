@@ -142,7 +142,8 @@ as `## <next version> - unreleased`.
 - Colours come from `Ui/Themes/Light.xaml` and `Dark.xaml` through `DynamicResource` (or `UiKit.Themed` in code).
   Every key must be in both files and in `HighContrast.xaml` (as a system colour), and a new pair drawn together goes
   into `ThemeContrast.Pairs` (TDD 6.4).  A new key a theme may set goes into `ThemeKeys` with its name and
-  description strings (TDD 5.3).
+  description strings (TDD 5.3).  Fonts and their sizes come from `ThemeManager` through `DynamicResource` (`UiFont`,
+  `UiFontSize`, `CaptionSize`…; TDD 5.3): a new window calls `UiKit.Typeface(this)`, never sets `FontFamily` itself.
 - A keyboard shortcut is a command in `Ui/ShortcutTable.cs` (id, name string, scope, default), handled through
   `Shortcuts.Matches` or `Shortcuts.Run` and shown with `Shortcuts.Show`; never test a key in a handler (TDD 4.4).
 - Messages and questions use `MessageDialog.Show`, never `MessageBox.Show` (TDD 6.4).  A control without visible text

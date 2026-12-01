@@ -35,6 +35,16 @@ public static class UiKit
 
     public static T Res<T>(string key) => (T)Application.Current.FindResource(key);
 
+    /// <summary>
+    /// A window's text in the interface font and size, following the theme while it is open (#105).  Every window sets
+    /// this in its constructor.
+    /// </summary>
+    public static void Typeface(Window window)
+    {
+        window.SetResourceReference(Control.FontFamilyProperty, "UiFont");
+        window.SetResourceReference(Control.FontSizeProperty, "UiFontSize");
+    }
+
     /// <summary>Makes <paramref name="property"/> follow the theme's brush <paramref name="key"/>.</summary>
     public static T Themed<T>(this T element, DependencyProperty property, string key) where T : FrameworkElement
     {

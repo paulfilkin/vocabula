@@ -101,8 +101,7 @@ public sealed class HelpWindow : Window
         MinHeight = 380;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         UseLayoutRounding = true;
-        FontFamily = UiKit.Res<FontFamily>("UiFont");
-        FontSize = 13;
+        UiKit.Typeface(this);
         this.Themed(BackgroundProperty, "Surface");
         this.Themed(ForegroundProperty, "Ink");
         ThemeManager.ApplyTitleBar(this);
@@ -279,7 +278,6 @@ public sealed class HelpWindow : Window
     {
         var doc = new FlowDocument
         {
-            FontFamily = UiKit.Res<FontFamily>("UiFont"),
             FontSize = 14,
             PagePadding = new Thickness(28, 12, 32, 32),
             TextAlignment = TextAlignment.Left,
@@ -287,6 +285,8 @@ public sealed class HelpWindow : Window
             ColumnWidth = 760,
             LineHeight = 21,
         };
+        // The theme's interface and heading fonts; the help keeps its own sizes (#105).
+        doc.SetResourceReference(FlowDocument.FontFamilyProperty, "UiFont");
         doc.SetResourceReference(FlowDocument.ForegroundProperty, "Ink");
         doc.SetResourceReference(FlowDocument.BackgroundProperty, "Surface");
         foreach (var block in blocks)
@@ -300,7 +300,7 @@ public sealed class HelpWindow : Window
                         FontSize = h.Level switch { 1 => 24, 2 => 18, _ => 15 },
                         Margin = h.Level switch { 1 => new Thickness(0, 0, 0, 12), 2 => new Thickness(0, 20, 0, 6), _ => new Thickness(0, 14, 0, 4) },
                     };
-                    if (h.Level == 1) heading.FontFamily = UiKit.Res<FontFamily>("DisplayFont");
+                    if (h.Level == 1) heading.SetResourceReference(TextElement.FontFamilyProperty, "DisplayFont");
                     AddInlines(heading.Inlines, h.Text, page);
                     _anchors.TryAdd(h.Id, heading);
                     doc.Blocks.Add(heading);

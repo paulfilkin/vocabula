@@ -48,8 +48,7 @@ public sealed class UpdateWindow : Window
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         ShowInTaskbar = false;
         ResizeMode = ResizeMode.CanResizeWithGrip;
-        FontFamily = UiKit.Res<FontFamily>("UiFont");
-        FontSize = 13;
+        UiKit.Typeface(this);
         UseLayoutRounding = true;
         this.Themed(BackgroundProperty, "Surface");
         this.Themed(ForegroundProperty, "Ink");

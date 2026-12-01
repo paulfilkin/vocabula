@@ -31,6 +31,11 @@ public sealed class ThemeEditorWindow : Window
     /// <summary>One colour's controls; <paramref name="Shades"/> holds the shades offered when it is flagged.</summary>
     private sealed record Row(Border Swatch, TextBox Value, FrameworkElement Flag, TextBlock FlagText, WrapPanel Shades);
 
+    /// <summary>One role's font controls (#105): its family, its size and the note shown when the font isn't installed.</summary>
+    private sealed record FontRow(ComboBox Family, TextBox Size, TextBlock Note);
+
+    private readonly Dictionary<string, FontRow> _fontRows = [];
+
     /// <param name="theme">The theme to edit; a copy is changed, and given to <paramref name="saved"/> on Save.</param>
     /// <param name="saved">Writes the theme; it is called before the window closes.</param>
     /// <param name="restore">Shows again what was shown before the editor opened (Cancel, and after Save).</param>
@@ -49,8 +54,7 @@ public sealed class ThemeEditorWindow : Window
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         ShowInTaskbar = false;
         UseLayoutRounding = true;
-        FontFamily = UiKit.Res<FontFamily>("UiFont");
-        FontSize = 13;
+        UiKit.Typeface(this);
         this.Themed(BackgroundProperty, "Surface");
         this.Themed(ForegroundProperty, "Ink");
         ThemeManager.ApplyTitleBar(this);
@@ -63,7 +67,11 @@ public sealed class ThemeEditorWindow : Window
         cancel.IsCancel = true;
         cancel.MinWidth = 90;
         cancel.Margin = new Thickness(8, 0, 0, 0);
-        var resetAll = UiKit.Button("GhostButton", Strings.Theme_ResetAll, (_, _) => Reset(ThemeKeys.All.Select(k => k.Key)), icon: "Undo");
+        var resetAll = UiKit.Button("GhostButton", Strings.Theme_ResetAll, (_, _) =>
+        {
+            _theme.Fonts.Clear();
+            Reset(ThemeKeys.All.Select(k => k.Key));
+        }, icon: "Undo");
 
         var head = new StackPanel();
         head.Children.Add(new TextBlock { Text = Strings.Theme_EditorCaption, Style = UiKit.Res<Style>("Caption"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) });
@@ -86,6 +94,7 @@ public sealed class ThemeEditorWindow : Window
         var body = new StackPanel();
         foreach (var group in Enum.GetValues<ThemeGroup>())
             body.Children.Add(Group(group));
+        body.Children.Add(FontsGroup());
         body.Children.Add(ContrastSection());
         var scroll = new ScrollViewer { Content = body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Focusable = false };
 
@@ -202,6 +211,133 @@ public sealed class ThemeEditorWindow : Window
         return row;
     }
 
+    /// <summary>
+    /// Fonts (#105): for each role, its family (an installed font chosen from the list, or a name typed), its size in
+    /// points and Reset.  Left alone, a role has its default; a font not installed on this computer is kept in the theme
+    /// but shown in the default, with a note.
+    /// </summary>
+    private FrameworkElement FontsGroup()
+    {
+        var name = Strings.Theme_Group_Fonts;
+        var panel = new StackPanel { Margin = new Thickness(0, 6, 0, 12) };
+        var heading = new DockPanel { LastChildFill = true, Margin = new Thickness(2, 0, 0, 6) };
+        var reset = UiKit.Button("GhostButton", Strings.Theme_ResetGroup, (_, _) => { _theme.Fonts.Clear(); Refresh(preview: true); });
+        AutomationProperties.SetName(reset, string.Format(CultureInfo.CurrentCulture, Strings.Theme_ResetFor, name));
+        DockPanel.SetDock(reset, Dock.Right);
+        heading.Children.Add(reset);
+        var title = UiKit.Text(name.ToUpper(CultureInfo.CurrentCulture), "Caption");
+        title.FontWeight = FontWeights.SemiBold;
+        title.VerticalAlignment = VerticalAlignment.Center;
+        heading.Children.Add(title);
+        panel.Children.Add(heading);
+        var fonts = ThemeManager.InstalledFonts.Order(StringComparer.CurrentCultureIgnoreCase).ToList();
+        foreach (var role in ThemeFonts.Roles) panel.Children.Add(FontRowFor(role, fonts));
+        return new NamedGroup(name) { Content = panel };
+    }
+
+    private FrameworkElement FontRowFor(ThemeFonts.Role role, IReadOnlyList<string> fonts)
+    {
+        var name = FontRoleName(role.Name);
+        var row = new Grid { Margin = new Thickness(0, 3, 0, 3) };
+        row.ColumnDefinitions.Add(new ColumnDefinition());
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+        var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(44, 0, 0, 0) };
+        text.Children.Add(new TextBlock { Text = name, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        text.Children.Add(new TextBlock
+        {
+            Text = Strings.ResourceManager.GetString("Theme_FontDesc_" + role.Name, LanguageManager.Culture) ?? "",
+            Style = UiKit.Res<Style>("Caption"),
+            TextWrapping = TextWrapping.Wrap,
+        });
+        var note = new TextBlock { TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed };
+        note.SetResourceReference(TextBlock.ForegroundProperty, "Warning");
+        AutomationProperties.SetLiveSetting(note, AutomationLiveSetting.Polite);
+        text.Children.Add(note);
+        row.Children.Add(text);
+
+        var family = new ComboBox { Width = 210, IsEditable = true, IsTextSearchEnabled = true, ItemsSource = fonts, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
+        AutomationProperties.SetName(family, string.Format(CultureInfo.CurrentCulture, Strings.Theme_FontFamilyFor, name));
+        var size = new TextBox { Width = 56, MaxLength = 5, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0), FlowDirection = FlowDirection.LeftToRight };
+        AutomationProperties.SetName(size, string.Format(CultureInfo.CurrentCulture, Strings.Theme_FontSizeFor, name));
+        var values = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Children = { family, size } };
+        Grid.SetColumn(values, 1);
+        row.Children.Add(values);
+
+        // A family chosen from the list, or typed and left; a size typed, once it is a number in range.
+        family.SelectionChanged += (_, _) => { if (!_showing && family.SelectedItem is string chosen) SetFont(role, chosen, keepSize: true); };
+        family.LostKeyboardFocus += (_, _) => { if (!_showing && !family.IsKeyboardFocusWithin) SetFont(role, family.Text, keepSize: true); };
+        size.TextChanged += (_, _) =>
+        {
+            if (_showing || !double.TryParse(size.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out var points)
+                || points is < ThemeFonts.MinSize or > ThemeFonts.MaxSize) return;
+            SetSize(role, points);
+        };
+        size.LostKeyboardFocus += (_, _) => ShowFont(role);
+
+        var reset = UiKit.Button("GhostButton", Strings.Theme_Reset, (_, _) => { _theme.Fonts.Remove(role.Name); Refresh(preview: true); });
+        AutomationProperties.SetName(reset, string.Format(CultureInfo.CurrentCulture, Strings.Theme_ResetFor, name));
+        reset.Margin = new Thickness(6, 0, 0, 0);
+        reset.VerticalAlignment = VerticalAlignment.Center;
+        Grid.SetColumn(reset, 2);
+        row.Children.Add(reset);
+
+        _fontRows[role.Name] = new FontRow(family, size, note);
+        return row;
+    }
+
+    /// <summary>The name shown for a role's default family: the first in its list.</summary>
+    private static string DefaultName(ThemeFonts.Role role) => role.DefaultFamily.Split(',')[0].Trim();
+
+    private void SetFont(ThemeFonts.Role role, string? text, bool keepSize)
+    {
+        var current = _theme.Fonts.GetValueOrDefault(role.Name);
+        var family = text?.Trim() is { Length: > 0 and <= ThemeFonts.MaxFamily } t && !string.Equals(t, DefaultName(role), StringComparison.OrdinalIgnoreCase) ? t : null;
+        if (family == current?.Family) return;
+        Store(role, family, keepSize ? current?.Size : null);
+    }
+
+    private void SetSize(ThemeFonts.Role role, double points)
+    {
+        var current = _theme.Fonts.GetValueOrDefault(role.Name);
+        double? size = points == role.DefaultSize ? null : points;
+        if (size == current?.Size) return;
+        Store(role, current?.Family, size, writeSize: false);
+    }
+
+    private void Store(ThemeFonts.Role role, string? family, double? size, bool writeSize = true)
+    {
+        if (family is null && size is null) _theme.Fonts.Remove(role.Name);
+        else _theme.Fonts[role.Name] = new ThemeFont(family, size);
+        ShowFont(role, writeSize);
+        ThemeManager.Preview(_theme);
+    }
+
+    /// <summary>A role's family, size and note as the theme stands.</summary>
+    private void ShowFont(ThemeFonts.Role role, bool writeSize = true)
+    {
+        var row = _fontRows[role.Name];
+        var font = _theme.Fonts.GetValueOrDefault(role.Name);
+        _showing = true;
+        try
+        {
+            if (!row.Family.IsKeyboardFocusWithin) row.Family.Text = font?.Family ?? DefaultName(role);
+            if (writeSize && !row.Size.IsKeyboardFocusWithin)
+                row.Size.Text = (font?.Size ?? role.DefaultSize).ToString("0.#", CultureInfo.CurrentCulture);
+        }
+        finally
+        {
+            _showing = false;
+        }
+        var missing = font?.Family is { } f && !ThemeManager.IsInstalled(f);
+        row.Note.Visibility = missing ? Visibility.Visible : Visibility.Collapsed;
+        row.Note.Text = missing ? string.Format(CultureInfo.CurrentCulture, Strings.Theme_FontMissing, LanguageManager.Data(font!.Family!)) : "";
+    }
+
+    /// <summary>A role's name in plain words, from Theme_FontName_&lt;role&gt;.</summary>
+    public static string FontRoleName(string role) => Strings.ResourceManager.GetString("Theme_FontName_" + role, LanguageManager.Culture) ?? role;
+
     /// <summary>The pairs below WCAG AA, read out as they change.</summary>
     private FrameworkElement ContrastSection()
     {
@@ -246,6 +382,8 @@ public sealed class ThemeEditorWindow : Window
         {
             _showing = false;
         }
+        foreach (var role in ThemeFonts.Roles)
+            if (_fontRows.ContainsKey(role.Name)) ShowFont(role);
         ShowContrast();
         if (preview) ThemeManager.Preview(_theme);
     }

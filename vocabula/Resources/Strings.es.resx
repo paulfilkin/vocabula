@@ -7522,4 +7522,49 @@ No se puede deshacer.</value>
   <data name="Theme_NoShade" xml:space="preserve">
     <value>Ningún tono de este color funciona con todos los colores con los que se combina: cambie uno de esos en su lugar.</value>
   </data>
+  <data name="Theme_Group_Fonts" xml:space="preserve">
+    <value>Fuentes</value>
+  </data>
+  <data name="Theme_FontName_interface" xml:space="preserve">
+    <value>Interfaz</value>
+  </data>
+  <data name="Theme_FontDesc_interface" xml:space="preserve">
+    <value>Menús, botones, listas, paneles y ventanas. Las leyendas y etiquetas se ajustan con ella.</value>
+  </data>
+  <data name="Theme_FontName_headings" xml:space="preserve">
+    <value>Encabezados</value>
+  </data>
+  <data name="Theme_FontDesc_headings" xml:space="preserve">
+    <value>Títulos de páginas y paneles. Los encabezados más grandes y más pequeños se ajustan con ella.</value>
+  </data>
+  <data name="Theme_FontName_terms" xml:space="preserve">
+    <value>Términos</value>
+  </data>
+  <data name="Theme_FontDesc_terms" xml:space="preserve">
+    <value>Los términos en la vista de entrada.</value>
+  </data>
+  <data name="Theme_FontName_entry" xml:space="preserve">
+    <value>Texto de entrada</value>
+  </data>
+  <data name="Theme_FontDesc_entry" xml:space="preserve">
+    <value>Valores de campo en la vista de entrada. Los nombres de campo y el historial se ajustan con ella.</value>
+  </data>
+  <data name="Theme_FontFamilyFor" xml:space="preserve">
+    <value>{0}, fuente</value>
+  </data>
+  <data name="Theme_FontSizeFor" xml:space="preserve">
+    <value>{0}, tamaño en puntos</value>
+  </data>
+  <data name="Theme_FontMissing" xml:space="preserve">
+    <value>{0} no está instalada en este equipo, así que se muestra la fuente predeterminada.</value>
+  </data>
+  <data name="Theme_ProblemUnknownFont" xml:space="preserve">
+    <value>define una fuente para {0}, que no es una parte de vocabula que un tema pueda definir.</value>
+  </data>
+  <data name="Theme_ProblemBadFont" xml:space="preserve">
+    <value>la fuente de {0} no es un nombre de fuente.</value>
+  </data>
+  <data name="Theme_ProblemBadSize" xml:space="preserve">
+    <value>el tamaño de {0} no es un número de {1} a {2}.</value>
+  </data>
 </root>

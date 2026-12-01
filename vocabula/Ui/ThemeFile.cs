@@ -26,7 +26,50 @@ public sealed class CustomTheme
     /// <summary>Colours by key, as #RRGGBB or #AARRGGBB in capitals.</summary>
     public Dictionary<string, string> Colours { get; set; } = new(StringComparer.Ordinal);
 
-    public CustomTheme Copy(string name) => new() { Name = name, Base = Base, Colours = new(Colours, StringComparer.Ordinal) };
+    /// <summary>Fonts by role (<see cref="ThemeFonts.Roles"/>); a role it doesn't set, or a part of one, has the default (#105).</summary>
+    public Dictionary<string, ThemeFont> Fonts { get; set; } = new(StringComparer.Ordinal);
+
+    public CustomTheme Copy(string name) => new()
+    {
+        Name = name,
+        Base = Base,
+        Colours = new(Colours, StringComparer.Ordinal),
+        Fonts = new(Fonts, StringComparer.Ordinal),
+    };
+}
+
+/// <summary>A role's font: its family and its size in points, each null for the default.</summary>
+public sealed record ThemeFont(string? Family, double? Size);
+
+/// <summary>
+/// The four roles a theme sets a font for (#105), each with its family key, default family and size, and the size
+/// keys of its steps as they stand at the default size.  A theme sets one size per role; each step scales with it, so
+/// headings stay larger than body text.  No WPF: <c>ThemeManager</c> puts the values in the resources.
+/// </summary>
+public static class ThemeFonts
+{
+    public const double MinSize = 8, MaxSize = 48;
+    public const int MaxFamily = 100;
+
+    /// <summary>Segoe UI Variable is the Windows 11 interface face; Segoe UI is there on Windows 10.  Windows' own font
+    /// fallback covers the scripts terms come in (CJK, Arabic, Hebrew, Indic, Thai and so on).</summary>
+    public const string TextFamily = "Segoe UI Variable Text, Segoe UI", DisplayFamily = "Segoe UI Variable Display, Segoe UI";
+
+    public sealed record Role(string Name, string FamilyKey, string DefaultFamily, double DefaultSize, (string Key, double Size)[] Steps);
+
+    public static readonly Role[] Roles =
+    [
+        new("interface", "UiFont", TextFamily, 13, [("UiFontSize", 13), ("CaptionSize", 12), ("LabelSize", 11), ("TabSize", 13.5)]),
+        new("headings", "DisplayFont", DisplayFamily, 18, [("H1Size", 26), ("H2Size", 18), ("H3Size", 14)]),
+        new("terms", "TermFont", TextFamily, 19, [("TermSize", 19), ("TermSizeCompact", 16)]),
+        new("entry", "EntryFont", TextFamily, 13.5, [("EntrySize", 13.5), ("EntrySmallSize", 11.5), ("EntryTitleSize", 12)]),
+    ];
+
+    public static Role? Find(string name) => Roles.FirstOrDefault(r => r.Name == name);
+
+    /// <summary>Each step's size for a role at <paramref name="size"/>, in proportion to the default, to the half point.</summary>
+    public static IEnumerable<(string Key, double Size)> Sizes(Role role, double size) =>
+        role.Steps.Select(s => (s.Key, Math.Round(s.Size * size / role.DefaultSize * 2) / 2));
 }
 
 /// <summary>
@@ -90,13 +133,20 @@ public enum ThemeProblem
     UnknownKey,
     /// <summary>A colour that isn't #RRGGBB or #AARRGGBB; the detail is the key.</summary>
     BadColour,
+    /// <summary>A font for a role that isn't one of <see cref="ThemeFonts.Roles"/>; the detail is the role (#105).</summary>
+    UnknownFont,
+    /// <summary>A font name that is empty, too long or not text; the detail is the role.</summary>
+    BadFont,
+    /// <summary>A size that isn't a number from 8 to 48; the detail is the role.</summary>
+    BadSize,
 }
 
 /// <summary>
 /// The theme file (TDD 5.3): a small JSON document, data only.
 /// <code>
 /// { "format": "vocabula-theme", "version": 1, "name": "Harbour", "base": "dark",
-///   "colours": { "Brand": "#3FA7D6", "Surface": "#14202A" } }
+///   "colours": { "Brand": "#3FA7D6", "Surface": "#14202A" },
+///   "fonts": { "terms": { "family": "Atkinson Hyperlegible", "size": 21 } } }
 /// </code>
 /// Reading checks everything before a theme is used: a file that fails is refused whole, with the reason.
 /// </summary>
@@ -126,7 +176,7 @@ public static class ThemeFile
             if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("format", out var format)
                 || format.ValueKind != JsonValueKind.String || format.GetString() != Format)
                 return (null, ThemeProblem.NotATheme, "");
-            if (!root.TryGetProperty("version", out var version) || !version.TryGetInt32(out var v) || v < 1)
+            if (!root.TryGetProperty("version", out var version) || version.ValueKind != JsonValueKind.Number || !version.TryGetInt32(out var v) || v < 1)
                 return (null, ThemeProblem.NotATheme, "");
             if (v > Version) return (null, ThemeProblem.NewerVersion, v.ToString(CultureInfo.InvariantCulture));
 
@@ -151,6 +201,29 @@ public static class ThemeFile
                     theme.Colours[colour.Name] = hex;
                 }
             }
+            if (root.TryGetProperty("fonts", out var fonts))
+            {
+                if (fonts.ValueKind != JsonValueKind.Object) return (null, ThemeProblem.NotATheme, "");
+                foreach (var font in fonts.EnumerateObject())
+                {
+                    if (ThemeFonts.Find(font.Name) is null) return (null, ThemeProblem.UnknownFont, font.Name);
+                    if (font.Value.ValueKind != JsonValueKind.Object) return (null, ThemeProblem.BadFont, font.Name);
+                    string? family = null;
+                    double? size = null;
+                    if (font.Value.TryGetProperty("family", out var f))
+                    {
+                        family = f.ValueKind == JsonValueKind.String ? f.GetString()!.Trim() : null;
+                        if (family is not { Length: > 0 and <= ThemeFonts.MaxFamily }) return (null, ThemeProblem.BadFont, font.Name);
+                    }
+                    if (font.Value.TryGetProperty("size", out var s))
+                    {
+                        if (s.ValueKind != JsonValueKind.Number || !s.TryGetDouble(out var points) || points is < ThemeFonts.MinSize or > ThemeFonts.MaxSize)
+                            return (null, ThemeProblem.BadSize, font.Name);
+                        size = points;
+                    }
+                    if (family is not null || size is not null) theme.Fonts[font.Name] = new ThemeFont(family, size);
+                }
+            }
             return (theme, ThemeProblem.None, "");
         }
     }
@@ -170,6 +243,19 @@ public static class ThemeFile
             foreach (var (key, _) in ThemeKeys.All)
                 if (theme.Colours.TryGetValue(key, out var hex)) writer.WriteString(key, hex);
             writer.WriteEndObject();
+            if (theme.Fonts.Count > 0)
+            {
+                writer.WriteStartObject("fonts");
+                foreach (var role in ThemeFonts.Roles)
+                {
+                    if (!theme.Fonts.TryGetValue(role.Name, out var font) || (font.Family is null && font.Size is null)) continue;
+                    writer.WriteStartObject(role.Name);
+                    if (font.Family is { } family) writer.WriteString("family", family);
+                    if (font.Size is { } size) writer.WriteNumber("size", size);
+                    writer.WriteEndObject();
+                }
+                writer.WriteEndObject();
+            }
             writer.WriteEndObject();
         }
         return Encoding.UTF8.GetString(stream.ToArray());

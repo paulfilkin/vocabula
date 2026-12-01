@@ -7549,4 +7549,49 @@ Go ahead?</value>
   <data name="Theme_NoShade" xml:space="preserve">
     <value>No shade of this colour works with all the colours it is paired with: change one of those instead.</value>
   </data>
+  <data name="Theme_Group_Fonts" xml:space="preserve">
+    <value>Fonts</value>
+  </data>
+  <data name="Theme_FontName_interface" xml:space="preserve">
+    <value>Interface</value>
+  </data>
+  <data name="Theme_FontDesc_interface" xml:space="preserve">
+    <value>Menus, buttons, lists, panels and windows. Captions and labels scale with it.</value>
+  </data>
+  <data name="Theme_FontName_headings" xml:space="preserve">
+    <value>Headings</value>
+  </data>
+  <data name="Theme_FontDesc_headings" xml:space="preserve">
+    <value>Page and panel titles. Larger and smaller headings scale with it.</value>
+  </data>
+  <data name="Theme_FontName_terms" xml:space="preserve">
+    <value>Terms</value>
+  </data>
+  <data name="Theme_FontDesc_terms" xml:space="preserve">
+    <value>The terms in the entry view.</value>
+  </data>
+  <data name="Theme_FontName_entry" xml:space="preserve">
+    <value>Entry text</value>
+  </data>
+  <data name="Theme_FontDesc_entry" xml:space="preserve">
+    <value>Field values in the entry view. Field names and history scale with it.</value>
+  </data>
+  <data name="Theme_FontFamilyFor" xml:space="preserve">
+    <value>{0}, font</value>
+  </data>
+  <data name="Theme_FontSizeFor" xml:space="preserve">
+    <value>{0}, size in points</value>
+  </data>
+  <data name="Theme_FontMissing" xml:space="preserve">
+    <value>{0} isn't installed on this computer, so the default font is shown.</value>
+  </data>
+  <data name="Theme_ProblemUnknownFont" xml:space="preserve">
+    <value>it sets a font for {0}, which isn't a part of vocabula a theme can set.</value>
+  </data>
+  <data name="Theme_ProblemBadFont" xml:space="preserve">
+    <value>the font for {0} isn't a font name.</value>
+  </data>
+  <data name="Theme_ProblemBadSize" xml:space="preserve">
+    <value>the size for {0} isn't a number from {1} to {2}.</value>
+  </data>
 </root>

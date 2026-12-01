@@ -7522,4 +7522,49 @@
   <data name="Theme_NoShade" xml:space="preserve">
     <value>이 색의 어떤 음영도 함께 쓰이는 모든 색과 맞지 않습니다. 대신 그 색 중 하나를 변경하세요.</value>
   </data>
+  <data name="Theme_Group_Fonts" xml:space="preserve">
+    <value>글꼴</value>
+  </data>
+  <data name="Theme_FontName_interface" xml:space="preserve">
+    <value>인터페이스</value>
+  </data>
+  <data name="Theme_FontDesc_interface" xml:space="preserve">
+    <value>메뉴, 단추, 목록, 패널 및 창. 캡션과 레이블은 이 글꼴에 맞춰 크기가 조정됩니다.</value>
+  </data>
+  <data name="Theme_FontName_headings" xml:space="preserve">
+    <value>제목</value>
+  </data>
+  <data name="Theme_FontDesc_headings" xml:space="preserve">
+    <value>페이지 및 패널 제목. 더 큰 제목과 더 작은 제목은 이 글꼴에 맞춰 크기가 조정됩니다.</value>
+  </data>
+  <data name="Theme_FontName_terms" xml:space="preserve">
+    <value>용어</value>
+  </data>
+  <data name="Theme_FontDesc_terms" xml:space="preserve">
+    <value>항목 보기의 용어.</value>
+  </data>
+  <data name="Theme_FontName_entry" xml:space="preserve">
+    <value>항목 텍스트</value>
+  </data>
+  <data name="Theme_FontDesc_entry" xml:space="preserve">
+    <value>항목 보기의 필드 값. 필드 이름과 기록은 이 글꼴에 맞춰 크기가 조정됩니다.</value>
+  </data>
+  <data name="Theme_FontFamilyFor" xml:space="preserve">
+    <value>{0}, 글꼴</value>
+  </data>
+  <data name="Theme_FontSizeFor" xml:space="preserve">
+    <value>{0}, 크기(포인트)</value>
+  </data>
+  <data name="Theme_FontMissing" xml:space="preserve">
+    <value>{0}이(가) 이 컴퓨터에 설치되어 있지 않으므로 기본 글꼴로 표시됩니다.</value>
+  </data>
+  <data name="Theme_ProblemUnknownFont" xml:space="preserve">
+    <value>테마에서 설정할 수 없는 vocabula 부분인 {0}의 글꼴을 설정합니다.</value>
+  </data>
+  <data name="Theme_ProblemBadFont" xml:space="preserve">
+    <value>{0}의 글꼴이 글꼴 이름이 아닙니다.</value>
+  </data>
+  <data name="Theme_ProblemBadSize" xml:space="preserve">
+    <value>{0}의 크기가 {1}에서 {2} 사이의 숫자가 아닙니다.</value>
+  </data>
 </root>

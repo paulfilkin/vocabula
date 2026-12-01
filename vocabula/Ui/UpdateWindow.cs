@@ -70,8 +70,7 @@ public sealed class UpdateWindow : Window
         ShowInTaskbar = false;
         ResizeMode = ResizeMode.CanResizeWithGrip;
         UseLayoutRounding = true;
-        FontFamily = UiKit.Res<FontFamily>("UiFont");
-        FontSize = 13;
+        UiKit.Typeface(this);
         this.Themed(BackgroundProperty, "Surface");
         this.Themed(ForegroundProperty, "Ink");
         ThemeManager.ApplyTitleBar(this);

@@ -33,6 +33,48 @@ public sealed class ThemeFileTests
     }
 
     [Fact]
+    public void Fonts_round_trip_and_leave_unset_parts_out()
+    {
+        var theme = Sample();
+        theme.Fonts["terms"] = new ThemeFont("Atkinson Hyperlegible", 21);
+        theme.Fonts["interface"] = new ThemeFont(null, 14.5);
+        theme.Fonts["headings"] = new ThemeFont("Georgia", null);
+        var text = ThemeFile.Write(theme);
+        var (read, problem, _) = ThemeFile.Read(text);
+        Assert.Equal(ThemeProblem.None, problem);
+        Assert.Equal(theme.Fonts.OrderBy(f => f.Key), read!.Fonts.OrderBy(f => f.Key));
+        Assert.DoesNotContain("entry", text);
+        Assert.Equal(text, ThemeFile.Write(read));
+    }
+
+    [Theory]
+    [InlineData("""{ "body": { "size": 12 } }""", ThemeProblem.UnknownFont, "body")]
+    [InlineData("""{ "terms": "Georgia" }""", ThemeProblem.BadFont, "terms")]
+    [InlineData("""{ "terms": { "family": "" } }""", ThemeProblem.BadFont, "terms")]
+    [InlineData("""{ "terms": { "family": 12 } }""", ThemeProblem.BadFont, "terms")]
+    [InlineData("""{ "entry": { "size": 7.5 } }""", ThemeProblem.BadSize, "entry")]
+    [InlineData("""{ "entry": { "size": 49 } }""", ThemeProblem.BadSize, "entry")]
+    [InlineData("""{ "entry": { "size": "big" } }""", ThemeProblem.BadSize, "entry")]
+    public void A_bad_font_is_refused_with_its_role(string fonts, ThemeProblem expected, string detail)
+    {
+        var (theme, problem, found) = ThemeFile.Read($$"""{ "format": "vocabula-theme", "version": 1, "name": "x", "base": "light", "fonts": {{fonts}} }""");
+        Assert.Null(theme);
+        Assert.Equal(expected, problem);
+        Assert.Equal(detail, found);
+    }
+
+    [Fact]
+    public void A_role_s_steps_scale_with_its_size()
+    {
+        var headings = ThemeFonts.Find("headings")!;
+        Assert.Equal([("H1Size", 26.0), ("H2Size", 18.0), ("H3Size", 14.0)], ThemeFonts.Sizes(headings, headings.DefaultSize));
+        Assert.Equal([("H1Size", 32.0), ("H2Size", 22.0), ("H3Size", 17.0)], ThemeFonts.Sizes(headings, 22));
+        // Each role's default size is one of its steps, so a theme without fonts looks as before.
+        foreach (var role in ThemeFonts.Roles)
+            Assert.Contains(role.Steps, s => s.Size == role.DefaultSize);
+    }
+
+    [Fact]
     public void A_file_with_no_colours_is_its_base()
     {
         var (theme, problem, _) = ThemeFile.Read("""{ "format": "vocabula-theme", "version": 1, "name": "Plain", "base": "light" }""");
@@ -58,6 +100,7 @@ public sealed class ThemeFileTests
     [InlineData("""{ "name": "x", "base": "light" }""", ThemeProblem.NotATheme, "")]
     [InlineData("""{ "format": "something-else", "version": 1, "name": "x", "base": "light" }""", ThemeProblem.NotATheme, "")]
     [InlineData("""{ "format": "vocabula-theme", "name": "x", "base": "light" }""", ThemeProblem.NotATheme, "")]
+    [InlineData("""{ "format": "vocabula-theme", "version": "1", "name": "x", "base": "light" }""", ThemeProblem.NotATheme, "")]
     [InlineData("""{ "format": "vocabula-theme", "version": 2, "name": "x", "base": "light" }""", ThemeProblem.NewerVersion, "2")]
     [InlineData("""{ "format": "vocabula-theme", "version": 1, "name": "  ", "base": "light" }""", ThemeProblem.BadName, "")]
     [InlineData("""{ "format": "vocabula-theme", "version": 1, "base": "light" }""", ThemeProblem.BadName, "")]
@@ -221,6 +264,12 @@ public sealed class ThemeFileTests
             Need("Theme_Problem" + problem);
         foreach (var group in Enum.GetValues<ThemeGroup>())
             Need("Theme_Group_" + group);
+        Need("Theme_Group_Fonts");
+        foreach (var role in ThemeFonts.Roles)
+        {
+            Need("Theme_FontName_" + role.Name);
+            Need("Theme_FontDesc_" + role.Name);
+        }
         foreach (var (key, _) in ThemeKeys.All)
         {
             Need("Theme_Key_" + key);
