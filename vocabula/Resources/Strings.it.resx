@@ -2024,9 +2024,6 @@ Non è possibile annullare.</value>
   <data name="Dup_Menu" xml:space="preserve">
     <value>Trova duplicati…</value>
   </data>
-  <data name="Dup_Title" xml:space="preserve">
-    <value>Duplicati - {0}</value>
-  </data>
   <data name="Dup_Heading" xml:space="preserve">
     <value>Voci duplicate</value>
   </data>
@@ -6181,9 +6178,6 @@ Procedere?</value>
   <data name="Tc_MenuTip" xml:space="preserve">
     <value>Invia un breve testo di prova a un servizio di traduzione e controlla che abbia usato i termini di questa termbase</value>
   </data>
-  <data name="Tc_Title" xml:space="preserve">
-    <value>Verifica della traduzione: {0}</value>
-  </data>
   <data name="Tc_Heading" xml:space="preserve">
     <value>Verifica della traduzione</value>
   </data>
@@ -6987,6 +6981,33 @@ Procedere?</value>
   </data>
   <data name="Rdy_EmptyText" xml:space="preserve">
     <value>Scegli «Pronta per la traduzione con IA…» per una termbase per controllarla qui. I rilievi restano accanto ai termini mentre modifichi le voci e vengono spuntati man mano che sono corretti.</value>
+  </data>
+  <data name="Dup_EmptyTitle" xml:space="preserve">
+    <value>Nessuna termbase esaminata</value>
+  </data>
+  <data name="Dup_EmptyText" xml:space="preserve">
+    <value>Scegli «Trova duplicati…» per una termbase per trovarne qui le voci duplicate. I gruppi restano accanto ai termini mentre modifichi le voci e vengono spuntati man mano che sono risolti.</value>
+  </data>
+  <data name="Dup_NextTip" xml:space="preserve">
+    <value>Mostra il gruppo successivo non risolto e la sua prima voce</value>
+  </data>
+  <data name="Dup_PreviousTip" xml:space="preserve">
+    <value>Mostra il gruppo precedente non risolto e la sua prima voce</value>
+  </data>
+  <data name="Tc_EmptyTitle" xml:space="preserve">
+    <value>Nessuna termbase scelta</value>
+  </data>
+  <data name="Tc_EmptyText" xml:space="preserve">
+    <value>Scegli «Verifica della traduzione…» per una termbase per controllare qui come uno strumento di traduzione ne usa i termini.</value>
+  </data>
+  <data name="Tc_NextTip" xml:space="preserve">
+    <value>Mostra il problema successivo non spuntato e la sua voce</value>
+  </data>
+  <data name="Tc_PreviousTip" xml:space="preserve">
+    <value>Mostra il problema precedente non spuntato e la sua voce</value>
+  </data>
+  <data name="Tc_ChangeSettings" xml:space="preserve">
+    <value>Modifica le impostazioni</value>
   </data>
   <data name="Cnv_FormatSettings" xml:space="preserve">
     <value>Impostazioni del formato</value>

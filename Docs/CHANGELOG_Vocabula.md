@@ -2,6 +2,9 @@
 
 ## 0.1.5 - unreleased
 
+- Duplicates and Translation check are panels beside the Terms panel too, like Ready for AI translation, and one of
+  the three is on show at a time.  Next and Previous step through the groups or the problems.  Duplicate groups that
+  a merge, deletion or change resolves are ticked off; translation results are ticked by hand (#93).
 - Ready for AI translation is a panel beside the Terms panel instead of a window, so the entries its findings show are
   no longer hidden behind it.  Next and Previous step through the findings, and saving an entry checks it again: the
   findings it fixed are ticked off.  A finding can be ticked by hand too (#91).

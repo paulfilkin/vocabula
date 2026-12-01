@@ -1378,7 +1378,7 @@ public sealed class TermsPanel : Grid
     /// <summary>After the Assistant changed entries (TDD 12): the list and the entry drawn again, as after a batch.</summary>
     public void AfterAssistantChange() => AfterBatch();
 
-    /// <summary>Shows an entry of a termbase in the panel (from the Duplicates window, #52).</summary>
+    /// <summary>Shows an entry of a termbase in the panel (from the check panels, #52, #91, #93).</summary>
     public void ShowEntry(OpenTermbase open, int entryId)
     {
         if (_editor is not null) return;

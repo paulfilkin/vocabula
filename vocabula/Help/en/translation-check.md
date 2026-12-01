@@ -6,7 +6,7 @@ The check uses the MCP servers set up in Settings › MCP servers (see [The Assi
 
 ## Setting it up
 
-Select **Translation check…** in Termbase details, or right-click a termbase in the Termbases panel.  On the left:
+Select **Translation check…** in Termbase details, or right-click a termbase in the Termbases panel.  The Translation check panel opens beside the Terms panel with its settings.  It folds and closes like the other panels, and only one of Translation check, Ready for AI translation and Duplicates is on show at a time.
 
 - **Translation tool**: the tools of your connected servers that take a text, those that translate first.
 - **Text goes in**, **Source language goes in** and **Target language goes in**: which of the tool's settings take the text and the languages.  vocabula guesses them from the tool's description; change them when the guess is wrong.  A tool without a source language setting detects it itself: choose (none).
@@ -18,7 +18,7 @@ An entry is used when it has a term in the source language and a preferred term 
 
 ## Sending
 
-**Prepare** shows what will be sent before anything is: how many terms, calls and characters, the server and tool, and the first call's settings with the text, one numbered line for each term.  The service may count the calls against its limits or credits.  **Send** sends them, one target language at a time; **Cancel** stops after the call in progress.
+**Prepare** shows what will be sent before anything is: how many terms, calls and characters, the server and tool, and the first call's settings with the text, one numbered line for each term.  The service may count the calls against its limits or credits.  **Send** sends them, one target language at a time; **Cancel** stops after the call in progress.  **Change settings** goes back to the settings.
 
 ## Results
 
@@ -32,6 +32,6 @@ One row for each term and target language, with problems first:
 | Not used | None of the entry's target terms is there. |
 | Forbidden term used | A term marked forbidden or deprecated is there, whatever else is. |
 
-Each row shows the translated line and opens its entry.  When the translation loses the line numbers, each term is looked for in the whole translation, and the results say so.
+Each row shows the translated line and its entry; choose a row, or its entry number, and the entry is shown in the Terms panel.  **Next** and **Previous** step through the problems not yet ticked.  Tick a row when you have dealt with it: the panel doesn't tick rows itself, because finding out whether a change worked means sending the text again.  When the translation loses the line numbers, each term is looked for in the whole translation, and the results say so.
 
 What the service returns is checked as text: a term that appears for another reason counts as used.

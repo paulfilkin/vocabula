@@ -2024,9 +2024,6 @@ Cette opération est irréversible.</value>
   <data name="Dup_Menu" xml:space="preserve">
     <value>Rechercher les doublons…</value>
   </data>
-  <data name="Dup_Title" xml:space="preserve">
-    <value>Doublons - {0}</value>
-  </data>
   <data name="Dup_Heading" xml:space="preserve">
     <value>Fiches en double</value>
   </data>
@@ -6181,9 +6178,6 @@ Continuer ?</value>
   <data name="Tc_MenuTip" xml:space="preserve">
     <value>Envoie un court texte de test à un service de traduction et vérifie qu'il a utilisé les termes de cette base terminologique</value>
   </data>
-  <data name="Tc_Title" xml:space="preserve">
-    <value>Vérification de traduction : {0}</value>
-  </data>
   <data name="Tc_Heading" xml:space="preserve">
     <value>Vérification de traduction</value>
   </data>
@@ -6987,6 +6981,33 @@ Continuer ?</value>
   </data>
   <data name="Rdy_EmptyText" xml:space="preserve">
     <value>Choisissez « Prête pour la traduction par IA… » pour une base terminologique afin de la vérifier ici. Les constats restent à côté des termes pendant que vous modifiez les fiches, et sont cochés à mesure qu&apos;ils sont corrigés.</value>
+  </data>
+  <data name="Dup_EmptyTitle" xml:space="preserve">
+    <value>Aucune base terminologique examinée</value>
+  </data>
+  <data name="Dup_EmptyText" xml:space="preserve">
+    <value>Choisissez « Rechercher les doublons… » pour une base terminologique afin d&apos;y trouver ici les fiches en double. Les groupes restent à côté des termes pendant que vous modifiez les fiches, et sont cochés à mesure qu&apos;ils sont résolus.</value>
+  </data>
+  <data name="Dup_NextTip" xml:space="preserve">
+    <value>Affiche le groupe suivant non traité et sa première fiche</value>
+  </data>
+  <data name="Dup_PreviousTip" xml:space="preserve">
+    <value>Affiche le groupe précédent non traité et sa première fiche</value>
+  </data>
+  <data name="Tc_EmptyTitle" xml:space="preserve">
+    <value>Aucune base terminologique choisie</value>
+  </data>
+  <data name="Tc_EmptyText" xml:space="preserve">
+    <value>Choisissez « Vérification de traduction… » pour une base terminologique afin de vérifier ici comment un outil de traduction utilise ses termes.</value>
+  </data>
+  <data name="Tc_NextTip" xml:space="preserve">
+    <value>Affiche le problème suivant non coché et sa fiche</value>
+  </data>
+  <data name="Tc_PreviousTip" xml:space="preserve">
+    <value>Affiche le problème précédent non coché et sa fiche</value>
+  </data>
+  <data name="Tc_ChangeSettings" xml:space="preserve">
+    <value>Modifier les paramètres</value>
   </data>
   <data name="Cnv_FormatSettings" xml:space="preserve">
     <value>Paramètres du format</value>

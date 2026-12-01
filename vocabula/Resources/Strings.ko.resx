@@ -2024,9 +2024,6 @@
   <data name="Dup_Menu" xml:space="preserve">
     <value>중복 찾기…</value>
   </data>
-  <data name="Dup_Title" xml:space="preserve">
-    <value>중복 - {0}</value>
-  </data>
   <data name="Dup_Heading" xml:space="preserve">
     <value>중복 항목</value>
   </data>
@@ -6181,9 +6178,6 @@
   <data name="Tc_MenuTip" xml:space="preserve">
     <value>짧은 테스트 텍스트를 번역 서비스로 보내 이 텀베이스의 용어를 사용했는지 확인합니다</value>
   </data>
-  <data name="Tc_Title" xml:space="preserve">
-    <value>번역 확인: {0}</value>
-  </data>
   <data name="Tc_Heading" xml:space="preserve">
     <value>번역 확인</value>
   </data>
@@ -6987,6 +6981,33 @@
   </data>
   <data name="Rdy_EmptyText" xml:space="preserve">
     <value>텀베이스에서 AI 번역 준비…를 선택하면 여기서 확인합니다. 항목을 변경하는 동안 발견 내용이 용어 옆에 남아 있고, 수정되면 체크 표시됩니다.</value>
+  </data>
+  <data name="Dup_EmptyTitle" xml:space="preserve">
+    <value>검색한 텀베이스 없음</value>
+  </data>
+  <data name="Dup_EmptyText" xml:space="preserve">
+    <value>텀베이스에서 중복 찾기…를 선택하면 여기서 중복 항목을 찾습니다. 항목을 변경하는 동안 그룹이 용어 옆에 남아 있고, 해결되면 체크 표시됩니다.</value>
+  </data>
+  <data name="Dup_NextTip" xml:space="preserve">
+    <value>완료되지 않은 다음 그룹과 첫 항목을 표시합니다</value>
+  </data>
+  <data name="Dup_PreviousTip" xml:space="preserve">
+    <value>완료되지 않은 이전 그룹과 첫 항목을 표시합니다</value>
+  </data>
+  <data name="Tc_EmptyTitle" xml:space="preserve">
+    <value>선택한 텀베이스 없음</value>
+  </data>
+  <data name="Tc_EmptyText" xml:space="preserve">
+    <value>텀베이스에서 번역 확인…을 선택하면 번역 도구가 그 용어를 어떻게 사용하는지 여기서 확인합니다.</value>
+  </data>
+  <data name="Tc_NextTip" xml:space="preserve">
+    <value>체크되지 않은 다음 문제와 그 항목을 표시합니다</value>
+  </data>
+  <data name="Tc_PreviousTip" xml:space="preserve">
+    <value>체크되지 않은 이전 문제와 그 항목을 표시합니다</value>
+  </data>
+  <data name="Tc_ChangeSettings" xml:space="preserve">
+    <value>설정 변경</value>
   </data>
   <data name="Cnv_FormatSettings" xml:space="preserve">
     <value>형식 설정</value>

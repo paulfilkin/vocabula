@@ -14,7 +14,17 @@ public enum DuplicateMatch
 }
 
 /// <summary>Entries that share a term in a language: the language, the term as one of them has it, and the entries.</summary>
-public sealed record DuplicateGroup(string Language, string Term, IReadOnlyList<int> Entries);
+public sealed record DuplicateGroup(string Language, string Term, IReadOnlyList<int> Entries)
+{
+    /// <summary>
+    /// This group as a later search found it (#93): the group in the same language with the same term (ignoring case and
+    /// accents) and at least one of the same entries, or null when it is gone (merged, deleted, or the term changed).
+    /// </summary>
+    public DuplicateGroup? FoundIn(IEnumerable<DuplicateGroup> later) => later.FirstOrDefault(g =>
+        string.Equals(g.Language, Language, StringComparison.OrdinalIgnoreCase)
+        && string.Compare(g.Term, Term, CultureInfo.InvariantCulture, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) == 0
+        && g.Entries.Intersect(Entries).Any());
+}
 
 /// <summary>
 /// A field that occurs once where entries being merged have different values: where it is (a key the choices use, the

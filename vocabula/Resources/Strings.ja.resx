@@ -2024,9 +2024,6 @@
   <data name="Dup_Menu" xml:space="preserve">
     <value>重複を検索…</value>
   </data>
-  <data name="Dup_Title" xml:space="preserve">
-    <value>重複 - {0}</value>
-  </data>
   <data name="Dup_Heading" xml:space="preserve">
     <value>重複したエントリ</value>
   </data>
@@ -6181,9 +6178,6 @@
   <data name="Tc_MenuTip" xml:space="preserve">
     <value>短いテスト テキストを翻訳サービスに送り、この用語ベースの用語が使われたかを確認します</value>
   </data>
-  <data name="Tc_Title" xml:space="preserve">
-    <value>翻訳チェック: {0}</value>
-  </data>
   <data name="Tc_Heading" xml:space="preserve">
     <value>翻訳チェック</value>
   </data>
@@ -6987,6 +6981,33 @@
   </data>
   <data name="Rdy_EmptyText" xml:space="preserve">
     <value>用語ベースで「AI 翻訳の準備…」を選ぶと、ここで確認できます。エントリを変更する間、指摘は用語の横に表示され、修正されるとチェックが付きます。</value>
+  </data>
+  <data name="Dup_EmptyTitle" xml:space="preserve">
+    <value>検索した用語ベースはありません</value>
+  </data>
+  <data name="Dup_EmptyText" xml:space="preserve">
+    <value>用語ベースで「重複を検索…」を選ぶと、ここで重複したエントリを見つけます。エントリを変更する間、グループは用語の横に表示され、解消されるとチェックが付きます。</value>
+  </data>
+  <data name="Dup_NextTip" xml:space="preserve">
+    <value>完了していない次のグループとその最初のエントリを表示します</value>
+  </data>
+  <data name="Dup_PreviousTip" xml:space="preserve">
+    <value>完了していない前のグループとその最初のエントリを表示します</value>
+  </data>
+  <data name="Tc_EmptyTitle" xml:space="preserve">
+    <value>用語ベースが選ばれていません</value>
+  </data>
+  <data name="Tc_EmptyText" xml:space="preserve">
+    <value>用語ベースで「翻訳チェック…」を選ぶと、翻訳ツールがその用語をどう使うかをここで確認できます。</value>
+  </data>
+  <data name="Tc_NextTip" xml:space="preserve">
+    <value>チェックの付いていない次の問題とそのエントリを表示します</value>
+  </data>
+  <data name="Tc_PreviousTip" xml:space="preserve">
+    <value>チェックの付いていない前の問題とそのエントリを表示します</value>
+  </data>
+  <data name="Tc_ChangeSettings" xml:space="preserve">
+    <value>設定を変更</value>
   </data>
   <data name="Cnv_FormatSettings" xml:space="preserve">
     <value>形式の設定</value>
