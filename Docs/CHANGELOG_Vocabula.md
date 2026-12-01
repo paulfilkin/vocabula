@@ -1,6 +1,6 @@
 # Vocabula changelog
 
-## 0.1.5 - unreleased
+## 0.1.5 - 1 December 2026
 
 - Duplicates and Translation check are panels beside the Terms panel too, like Ready for AI translation, and one of
   the three is on show at a time.  Next and Previous step through the groups or the problems.  Duplicate groups that
