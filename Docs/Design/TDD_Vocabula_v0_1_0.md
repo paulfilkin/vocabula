@@ -72,7 +72,9 @@ into a working copy and written only on an explicit Save as .sdltb.
   buttons show their icons only, and below 1140 px the workspace tabs do too, with their names as tooltips.
 - **Workspaces**, in tab order: Termbases, Convert, Extract, Cloud.  Convert is 4.6, Extract 4.5, Cloud 13.2.  The workspace open at exit is reopened at
   start-up; "Browse", the workspace before the Termbases panels (#28), is read as Termbases.
-- **Termbases workspace** (`Ui/Views/TermbasesWorkspace.cs`): three folding panels (4.1).  The termbase chosen in
+- **Termbases workspace** (`Ui/Views/TermbasesWorkspace.cs`): three folding panels (4.1), and between Terms and
+  Termbase details the check panels (Ready for AI translation, Duplicates, Translation check; #91, #93), one of them
+  on show at a time.  The termbase chosen in
   the first (`Ui/TermbaseSelection.cs`: one termbase, "All open termbases", or none) is the one the other two show;
   it is remembered.  A termbase just opened becomes the chosen one; at start-up the one chosen last time is.
   Shortcuts anywhere in the workspace: Ctrl+O opens, Ctrl+Shift+N new termbase, Ctrl+F searches, Ctrl+N new entry,
@@ -299,46 +301,62 @@ into a working copy and written only on an explicit Save as .sdltb.
     edited: the editor works from the definition as it is.
   - Opened from the Termbases panel's header, Ctrl+Shift+N and Menu › New termbase…; Termbase definition… from a
     row's right-click and the Termbase details panel.  F1 opens its help page.
-- **Duplicates** (`Ui/DuplicatesWindow.cs`, #52, 9.11): a window beside the main window (owned, not modal) for one
-  termbase, not while an entry is being edited.  One line says what counts as the same ("Entries that share a term
-  [in any language] [ignoring case]"; exactly, ignoring case, or ignoring case and accents), and the search runs on
-  opening and on each change, on a background thread with progress.  Groups on the left ("printer, English, 3
-  entries", named so for screen readers); a group's entries side by side on the right, each drawn by the entry
-  renderer with the shared term marked (`Highlight`), with Open (the entry in the Terms panel, `TermsPanel.ShowEntry`)
-  and Delete (after asking; Undo in the status bar).  **Merge these entries…** shows the differences to choose between
-  (radio buttons per value, "Approved (entry 12)", each group named with its field) beside the merged entry, drawn
-  again after each choice and checked with `EntryValidator`; **Merge into entry N** saves it and offers Undo
-  (`TermsPanel.OfferUndo`, shared with batch changes).  `--duplicates groups|merge` shows it for check pictures and
-  the accessibility report.
-- **Ready for AI translation** (`Ui/ReadinessWindow.cs`, #62, 9.20): a window beside the main window (owned, not
-  modal) for one termbase, not while an entry is being edited; read-only termbases too, with changing switched off.
-  Ready for AI translation… in the Termbase details panel and a row's right-click.  The check runs on opening, on Check
-  again and on choosing a filter's entries (when the termbase has filters), on a background thread with progress.  A
-  line counts the findings and says which fields were read as status, definition and subject.  The kinds found on the
-  left with their counts (`Rdy_<kind>Title`); the chosen kind on the right: what it means and what to do
-  (`Rdy_<kind>Help`), and its findings (`Rdy_<kind>`: {0} the language, {1} the term, {2} the value, {3} how many
-  entries), each with up to six entry numbers that open the entry in the Terms panel.  The batch changes a kind offers
+- **Duplicates** (`Ui/Views/DuplicatesPanel.cs`, #52, #93, 9.11): a check panel (4.1) beside the Terms panel for one
+  termbase, not for a read-only one.  One line says what counts as the same ("Entries that share a term [in any
+  language] [ignoring case]"; exactly, ignoring case, or ignoring case and accents), and the search runs on opening
+  and on each change, on a background thread with progress.  The groups follow ("printer, English, 3 entries", named
+  so for screen readers), each with its entries (Entry N, which shows it in the Terms panel through
+  `TermsPanel.ShowEntry`, and a bin that deletes it after asking, with Undo in the status bar) and **Merge these
+  entries…**.  Choosing a group shows its first entry; **Next** and **Previous** step through the groups not done.
+  The merge shows the differences to choose between (radio buttons per value, "Approved (entry 12)", each group named
+  with its field) above the merged entry, drawn by the entry renderer with the shared term marked (`Highlight`), again
+  after each choice and checked with `EntryValidator`; **Merge into entry N** saves it and offers Undo
+  (`TermsPanel.OfferUndo`, shared with batch changes), and Back returns to the groups.  On `TtbTermbase.Written`
+  (after 600 ms, several writes giving one search) the groups are found again with the same choices:
+  `DuplicateGroup.FoundIn` (the same language, the same term ignoring case and accents, a shared entry) keeps a
+  group's row with its entries as they now are, or ticks it as resolved and greys it.  A group can be ticked by hand,
+  and a hand tick stays.  A merge being chosen stays on show.  Ticks last until the search runs again or the panel is
+  removed.  `--duplicates groups|merge` pictures the main window with the panel for check pictures and the
+  accessibility report.
+- **Ready for AI translation** (`Ui/Views/ReadinessPanel.cs`, #62, #91, 9.20): a check panel (4.1) beside the Terms
+  panel for one termbase; read-only termbases too, with changing switched off.  Ready for AI translation… in the
+  Termbase details panel and a row's right-click.  The check runs on opening, on Check again and on choosing a filter's
+  entries (when the termbase has filters), on a background thread with progress.  A line counts the findings and says
+  which fields were read as status, definition and subject.  A list of the kinds found with how many are still to do
+  (`Rdy_<kind>Title`); for the chosen kind, what it means and what to do (`Rdy_<kind>Help`), and its findings
+  (`Rdy_<kind>`: {0} the language, {1} the term, {2} the value, {3} how many entries), each with a tick box and up to
+  six entry numbers that show the entry in the Terms panel; choosing a finding shows its first entry.  **Next** and
+  **Previous** step through the findings not done, across kinds.  On `TtbTermbase.Written` (after 600 ms, several
+  writes giving one check) the findings' entries are checked again and `ReadinessFinding.StillIn` decides each (the
+  same kind and language, a shared entry or none for the termbase as a whole, and the same term except for variants):
+  one no longer found is ticked and greyed, one found again is opened again, and one ticked by hand stays ticked.  A
+  line says how many are done.  Ticks last until the check runs again or the panel is removed.  The batch changes a kind offers
   (`BatchesFor`, #78) open the Batch window on their entries (`TermsPanel.OpenBatchFor` with a `BatchStart`, scope
   "selected"): Terms without a status, **Change these N entries…** adding the status field where it is missing; a
   status not in the list or not recognised, **Change "value" in N entries…** for each value, changing the status field
   where it is exactly that value.  Variants, missing definitions, a term in several entries and inflected forms need a
-  decision for each entry, so they offer no batch change, only their entries.  After a change the check runs again
-  and the status bar offers Undo.  Findings about the termbase as a
-  whole offer Termbase definition….  `--readiness` shows it for check pictures and reports.
-- **Translation check** (`Ui/TranslationCheckWindow.cs`, #63, 9.21): a window beside the main window for one termbase,
-  not while an entry is being edited.  Translation check… in the Termbase details panel and a row's right-click.  On the
-  left: the connected servers' tools that take a text (`McpTranslation.TakesText`, ordered by `Rank`), refilled when the
-  hub changes, with a line when none is connected; which parameters take the text and the languages (guessed by
+  decision for each entry, so they offer no batch change, only their entries.  After a change the findings it fixed
+  are ticked and the status bar offers Undo.  Findings about the termbase as a
+  whole offer Termbase definition….  `--readiness` pictures the main window with the panel for check pictures and
+  reports.
+- **Translation check** (`Ui/Views/TranslationCheckPanel.cs`, #63, #93, 9.21): a check panel (4.1) beside the Terms
+  panel for one termbase.  Translation check… in the Termbase details panel and a row's right-click.  First the
+  settings: the connected servers' tools that take a text (`McpTranslation.TakesText`, ordered by `Rank`), refilled
+  when the hub changes, with a line when none is connected; which parameters take the text and the languages (guessed by
   `McpTranslation.Guess`, (none) for a language); the code form; the source language and target languages (check
   boxes, the Terms panel's target ticked); 20, 50, 100 or all entries (at random, a seed per Prepare); a filter's entries.
   **Prepare** builds the items on a background thread and shows what will be sent: terms, calls and characters, the
   server and tool, the note that calls may count against the service's limits or credits, and the first call's
-  arguments as JSON.  **Send** makes one call per target language (`McpTranslation.CheckAsync`) with progress and
-  Cancel; a failed call is reported and the others go on.  The results: counts by outcome, a line when the numbers were
+  arguments as JSON, in place of the settings, with **Change settings** to go back.  **Send** makes one call per
+  target language (`McpTranslation.CheckAsync`) with progress and Cancel; a failed call is reported and the others go
+  on.  The results: counts by outcome, a line when the numbers were
   lost, and a row per term and language (forbidden first, then by outcome) with the expected term, the outcome
-  (`Tc_Outcome<outcome>`; Brand, Ink or Warning), forbidden terms found (Danger), the translated line and the entry to
-  open.  The hub is the Assistant's (`TermbasesWorkspace.McpHub`, given by the main window), so the servers connect
-  when first needed.  `--translation-check` shows it for check pictures.
+  (`Tc_Outcome<outcome>`; Brand, Ink or Warning), forbidden terms found (Danger), the translated line, the entry to
+  show in the Terms panel and a tick box.  Choosing a row shows its entry; **Next** and **Previous** step through the
+  problems (a forbidden term, or no preferred term) not ticked.  Rows are ticked by hand only: whether a change worked
+  means calling the service again.  The hub is the Assistant's (`TermbasesWorkspace.McpHub`, given by the main
+  window), so the servers connect when first needed.  `--translation-check` pictures the main window with the panel
+  for check pictures.
 - **Glossary document** (`Ui/GlossaryWindow.cs`, #18, 9.22): a window beside the main window for one termbase;
   Glossary document… in the Termbase details panel and a row's right-click.  The choices on the left in sections
   (Layout, Cover page, Content, Arrangement, Formatting), the preview on the right: a `FlowDocument` drawn from the same
@@ -472,6 +490,11 @@ into a working copy and written only on an explicit Save as .sdltb.
   choosing one removes it or brings it back, open, in its place and at its width, with the focus in it.  The last
   workspace panel on show can't be unticked.  Choosing a Termbases panel from another workspace goes to Termbases
   first.  When the Terms panel is removed, the next panel on show takes the space left.
+- **Check panels** (#91, #93): a panel can be transient (`FoldPanel.Transient`): removed when the layout starts, and
+  whether it is on show isn't remembered (its width and fold are).  The Termbases workspace's three check panels are
+  transient; bringing one removes the other two (`TermbasesWorkspace.BringCheck`), removing one lets its termbase go,
+  and closing a termbase removes a check panel on it.  Menu › Panels lists them too, and bringing one back from there
+  starts it on the termbase chosen.
 - **Remembered** in `settings.json`: widths dragged to (`PanelWidths`), folded panels (`FoldedPanels`) and removed
   panels (`HiddenPanels`), each under "Layout.Panel" (`Termbases.Details`); the Assistant's in `AssistantWidth`,
   `AssistantOpen` and `AssistantFolded`.  Screenshot mode starts with every panel open.
@@ -1016,9 +1039,9 @@ Vocabula aims at WCAG 2.2 level AA, read for a desktop program as WCAG2ICT does 
 | `--input-model edit\|new` | For check pictures and reports: the Input model window on the chosen termbase with an example model (the first entry field required, the first language field, each term field, a picklist on its last value and read-only), or a new entry started from that model in the editor |
 | `--filter edit\|list` | For check pictures and reports: the Filter window on the chosen termbase with an example filter and its count, or the first filter chosen in the Terms panel |
 | `--import <file>`, `--export [xml\|excel\|csv\|txt]` | For check pictures and reports: the Import window on the chosen termbase with that file compared, or the Export window in that format (#81, #82) |
-| `--duplicates groups\|merge` | For check pictures and reports: the Duplicates window on the chosen termbase with its groups found, and with `merge` the first group's merge |
-| `--readiness` | For check pictures and reports: the Ready for AI translation window on the chosen termbase, checked (#62) |
-| `--translation-check` | For check pictures and reports: the Translation check window on the chosen termbase (#63) |
+| `--duplicates groups\|merge` | For check pictures and reports: the main window with the Duplicates panel on the chosen termbase, its groups found, and with `merge` the first group's merge (#52, #93) |
+| `--readiness` | For check pictures and reports: the main window with the Ready for AI translation panel on the chosen termbase, checked (#62, #91) |
+| `--translation-check` | For check pictures and reports: the main window with the Translation check panel on the chosen termbase (#63, #93) |
 | `--extract-memory` | With `--extract`: the translation memory lookup window on the candidates without a translation (#64) |
 | `--glossary` | For check pictures and reports: the Glossary document window on the chosen termbase with its preview (#18) |
 | `--history termbase\|entry` | For check pictures and reports: the History window on the chosen termbase, or on the entry the Terms panel shows (#20) |
@@ -1103,7 +1126,10 @@ None means the code shows instead (4).
   yet (see 10).
 - `TtbTermbase.Open` checks the tables, reads the definition (an error if it is missing or unreadable) and the
   indexes, and lists what is wrong but usable as warnings: no schema, a language with no index, no name.  Errors
-  and warnings are codes with values (`Storage/TermbaseErrors.cs`, 6.3).
+  and warnings are codes with values (`Storage/TermbaseErrors.cs`, 6.3).  Opened for writing, a file SQLite can only
+  open read-only (the read-only attribute, permissions, read-only media; SQLite says nothing, so `Open` asks
+  `sqlite3_db_readonly`) is opened read-only, with `WriteProtected` set (#89); the application logs it, and every
+  change is then unavailable as for any read-only termbase.
 - One connection stays open, with `synchronous=NORMAL` and a 30-second busy timeout.  Calls are serialised with a
   lock.
 - Writes, each one transaction (immediate, so it holds the write lock from the start):
@@ -1316,7 +1342,8 @@ version (newer, required, same, older, a beta on the stable channel, another pro
 `DefinitionChangeTests` (#50, no test data): a definition's checks, a clone sharing nothing, usage (terms, fields,
 places, picklist values), a saved change (languages and fields added and removed, picklist values, name and
 description) read back from the file with its tables, schema and input model and the entry still valid, each refusal
-leaving the termbase as it was, sub-fields in the schema, and every language of `MultiTermLocales.All` reading back.
+leaving the termbase as it was, sub-fields in the schema, every language of `MultiTermLocales.All` reading back, and a
+write-protected file opening read-only and left unchanged (#89).
 
 `LanguageFlagsTests` (#54): the flag for each kind of code, none for AR, EO, LA, ES-419 and unknown codes, the
 badge's text, every language of `MultiTermLocales.All` taking a flag the set has or none, and every drawing in
@@ -1331,7 +1358,7 @@ list, a search, a batch scope and duplicates narrowed by a filter; and, with tes
 read and run, and the IATE timing.
 
 `DuplicateTests` (#52): finding by language and comparison (case, accents, German, half- and full-width Japanese),
-a merge combining terms and fields with its differences and choices, saving a merge (others deleted, files copied,
+a later search telling which groups are gone (`DuplicateGroup.FoundIn`, #93), a merge combining terms and fields with its differences and choices, saving a merge (others deleted, files copied,
 links repointed, history, search) and its undo back to the stored text, a merge with a locked entry changing nothing,
 compacting after deletions (smaller, no free pages, entries and search unchanged), and the IATE timing (with test
 data).
@@ -1965,7 +1992,8 @@ kind has its string).
   one or two letters with the same stem (printers beside printer), in any entry; the base form is the value.  Possible
   only: the help says to check each.
 - Tests (`ReadinessTests`): each kind on a termbase made for it and none on a ready entry, a termbase without status
-  or definition fields, a text status field read by meaning, and checking only some entries.  `AssistantToolTests`
+  or definition fields, a text status field read by meaning, checking only some entries, and a check of the entries
+  again telling which findings were fixed (`ReadinessFinding.StillIn`, #91).  `AssistantToolTests`
   call `check_readiness`.
 
 ### 9.21 Translation check (`Exchange/TranslationCheck.cs`, `Ai/Mcp/McpTranslation.cs`, #63)

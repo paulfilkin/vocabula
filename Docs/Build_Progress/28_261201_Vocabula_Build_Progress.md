@@ -2,8 +2,7 @@
 
 ## Kickoff prompt for the next session
 
-Read `CLAUDE.md` and note 28.  Check that the TDD has the three paragraphs listed under "TDD" below, and do the hand
-checks.
+Read `CLAUDE.md` and note 28.  Check #97 is merged, and do the hand checks.
 
 ## Agreed
 
@@ -41,13 +40,14 @@ checks.
 
 ## TDD
 
-The TDD is not in the repository, so these were not added; add them in the main checkout:
+The TDD is in the repository; it was taken for local-only and left out of #89, #91 and #93, then brought up to date
+in #97:
 
+- 4: the check panels in the Termbases workspace; 4.1, transient panels and one check panel at a time (`BringCheck`).
+- The Duplicates, Ready for AI translation and Translation check entries rewritten as panels, with the re-checks on
+  `Written` (`DuplicateGroup.FoundIn`, `ReadinessFinding.StillIn`) and translation results ticked by hand.
 - 9 (`TtbTermbase.Open`): a file SQLite can only open read-only is opened read-only, with `WriteProtected` set.
-- The Termbases workspace: Ready for AI translation as a transient folding panel between Terms and Termbase details,
-  its re-check on `Written` and `ReadinessFinding.StillIn`.
-- Duplicates and Translation check as panels, one check panel at a time (`BringCheck`), `DuplicateGroup.FoundIn`, and
-  translation results ticked by hand.
+- The command-line table and the tests (`DefinitionChangeTests`, `DuplicateTests`, `ReadinessTests`).
 
 ## Hand checks still to do
 
