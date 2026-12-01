@@ -9,7 +9,8 @@ namespace Vocabula.Ui;
 
 /// <summary>
 /// Settings (the cog in the top bar, or Ctrl+,): Vocabula's settings, a list of pages on the left and the chosen page
-/// beside it (TDD 4.2).  General: the theme and the name written into entry history.  Zoom (TDD 4.3).  Accessibility
+/// beside it (TDD 4.2).  General: the theme, the themes Light and Dark use, and the name written into entry history.
+/// Themes: the built-in themes and the person's own (TDD 5.3, #21; SettingsWindow.Themes.cs).  Zoom (TDD 4.3).  Accessibility
 /// (TDD 6.4).  Entry view: the entry toolbar's View and Layout choices (TDD 4, #31).  Updates
 /// (TDD 10): automatic or manual check, the stable or beta channel, and Check now.  MCP servers: other servers' tools for the
 /// Assistant (#22, TDD 12.9).  Trados Cloud: the accounts (TDD 13).  The theme shows at once while chosen; OK saves
@@ -114,6 +115,7 @@ public sealed partial class SettingsWindow : Window
         _pageTitle.Margin = new Thickness(4, 0, 0, 10);
 
         AddPage("General", Strings.Opt_General, "Theme", GeneralPage());
+        AddPage("Themes", Strings.Theme_Page, "Layout", ThemesPage());
         AddPage("Zoom", Strings.Opt_Zoom, "Zoom", ZoomPage());
         AddPage("Accessibility", Strings.Opt_Accessibility, "Accessibility", AccessibilityPage());
         AddPage("EntryView", Strings.Opt_EntryView, "Layout", EntryViewPage());
@@ -182,7 +184,8 @@ public sealed partial class SettingsWindow : Window
         Closed += (_, _) =>
         {
             Shortcuts.Recording = false;
-            if (DialogResult != true && _settings.Theme != _themeBefore) ThemeManager.Apply(_themeBefore);
+            if (DialogResult != true && (PendingTheme != _themeBefore || _lightId != _lightBefore || _darkId != _darkBefore))
+                ThemeManager.Apply(_themeBefore, _lightBefore, _darkBefore);
             if (DialogResult != true)
             {
                 Zoom.FollowTextSize = _followBefore;
@@ -225,8 +228,9 @@ public sealed partial class SettingsWindow : Window
         var current = _settings.Theme switch { ThemeChoice.Light => _themeLight, ThemeChoice.Dark => _themeDark, _ => _themeSystem };
         current.IsChecked = true;
         // The theme shows at once, so it can be judged before OK.
-        foreach (var (button, choice) in new[] { (_themeSystem, ThemeChoice.System), (_themeLight, ThemeChoice.Light), (_themeDark, ThemeChoice.Dark) })
-            button.Checked += (_, _) => ThemeManager.Apply(choice);
+        foreach (var button in new[] { _themeSystem, _themeLight, _themeDark })
+            button.Checked += (_, _) => PreviewTheme();
+        PrepareThemes();
 
         _userName.Text = _settings.UserName;
         _userName.HorizontalAlignment = HorizontalAlignment.Left;
@@ -238,6 +242,8 @@ public sealed partial class SettingsWindow : Window
         page.Children.Add(_themeSystem);
         page.Children.Add(_themeLight);
         page.Children.Add(_themeDark);
+        page.Children.Add(ThemeChoices());
+        page.Children.Add(Note(Strings.Opt_ThemeChoicesNote));
         var nameLabel = Label(Strings.Opt_UserName, 14);
         nameLabel.TextWrapping = TextWrapping.Wrap;
         page.Children.Add(nameLabel);
@@ -654,7 +660,9 @@ public sealed partial class SettingsWindow : Window
     /// <summary>OK: the choices into the settings, which the caller saves.</summary>
     private void Apply()
     {
-        _settings.Theme = _themeLight.IsChecked == true ? ThemeChoice.Light : _themeDark.IsChecked == true ? ThemeChoice.Dark : ThemeChoice.System;
+        _settings.Theme = PendingTheme;
+        _settings.LightTheme = _lightId;
+        _settings.DarkTheme = _darkId;
         if (_userName.Text.Trim() is { Length: > 0 } name) _settings.UserName = name;
         _settings.HistoryKeep = _keepDays.IsChecked == true ? Terminology.Storage.HistoryKeepKind.Days
             : _keepVersions.IsChecked == true ? Terminology.Storage.HistoryKeepKind.Versions

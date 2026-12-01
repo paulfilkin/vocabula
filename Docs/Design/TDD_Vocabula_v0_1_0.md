@@ -817,7 +817,7 @@ library's `Converter` (9.19), one file at a time on a background thread.
 palette (`Ui/Themes/Light.xaml`, `Dark.xaml` or `HighContrast.xaml`) and `Ui/Theme.xaml` (type, icons, styles).  Changing theme swaps
 the first two; styles use `DynamicResource`, so open windows redraw in place.  Title bars follow through
 `DwmSetWindowAttribute` (immersive dark mode).  "Match Windows" reads `AppsUseLightTheme` at start-up and when
-chosen.
+chosen.  Light and Dark each use a theme: the built-in palette, or one of the person's own over it (5.3).
 
 The palette comes from the Vocabula mark: deep teal `#0E6E6E` is the brand colour (buttons, focus, selections) and
 warm copper the accent (the selected tab's bar, keyboard focus frames), `#D27334` in the interface: a shade darker
@@ -880,6 +880,48 @@ vocabula's own.
   `XamlReader` when first shown, frozen and kept.
 - **Credit**: About names the set and its licence and opens `ThirdPartyNotices.txt`, which is copied beside the
   program, so the installer ships it.
+
+### 5.3 Themes of the person's own
+
+People make their own themes (#21): the colours, saved per user, exported and imported.  Fonts and sizes are #105.
+
+- **The model** (`Ui/ThemeFile.cs`, no WPF, compiled into the tests): a `CustomTheme` has an id, a name, a base
+  (`light` or `dark`) and the colours it sets, by the palette's keys.  `ThemeKeys` lists the 25 keys a theme can set,
+  each in a group by role (brand and buttons, top bar, text, backgrounds and borders, highlighting, warnings), not by
+  part of the application, because each colour is shared across parts.  `SelectedEdge` (high contrast only) and
+  Fluent's eleven accent keys are not among them: `ThemeContrast.Accents` works the accents out from `Brand`,
+  `BrandHover` and `BrandPressed`, as the built-in palettes pair them (the lighter steps tints of the brand, the
+  darker a shade of the pressed colour).  A key a theme doesn't set comes from its base palette.
+- **The file**: JSON, data only, at most 64 KB: `format` (`vocabula-theme`), `version` (1), `name` (1 to 60
+  characters), `base` and `colours` (`#RRGGBB` or `#AARRGGBB`, written in capitals in the editor's order).
+  `ThemeFile.Read` checks everything before a theme is used and refuses the whole file with a code
+  (`ThemeProblem`: too large, not JSON, not a theme, a newer version, a bad name or base, an unknown key, a bad
+  colour) and the key or version concerned, which the application words.  The id isn't in the file.
+- **The store** (`ThemeStore`): one `<id>.json` per theme in `%AppData%\Vocabula\Themes`, the id sixteen lower-case
+  hex digits fixed when the theme is made, so renaming changes only the name inside.  A file that doesn't read is
+  passed over.  Export writes `<name>.json`; an import gets a new id, and "name (2)" when the name is taken.
+- **Using a theme**: settings keep `LightTheme` and `DarkTheme` (7), `Light` and `Dark` for the built-in ones.
+  `ThemeManager.Apply` loads the theme for the side chosen and sets its colours, and the accents, over a fresh copy
+  of the base palette before swapping it in, so open windows redraw in place as before.  A theme that has gone is
+  replaced by the built-in one.  The base decides the title bar and Fluent's dictionary.  High contrast still takes
+  over whatever is chosen (6.4).  The mark's colours are written into its drawings (5.1), so no theme changes them.
+- **Settings**: General gains Theme for Light and Theme for Dark, shown at once and kept by OK.  The Themes page lists
+  the built-in themes and the person's own, each with a strip of seven of its colours (drawn in those colours, not
+  themed), and Edit, New (a name and a theme to start from, then the editor), Duplicate, Rename, Delete, Import and
+  Export.  The page acts on the files at once; Settings' Cancel doesn't undo it.  The built-in themes can't be edited,
+  renamed or deleted.
+- **The editor** (`Ui/ThemeEditorWindow.cs`): the name, then each group's colours, each with its name and where it
+  shows (`Theme_Key_<key>`, `Theme_Desc_<key>`), a swatch that opens Windows' colour dialog (`ChooseColor`, which
+  keeps a colour's transparency), its value and Reset (to the base); Reset group and Reset all.  A colour the same as
+  the base's is left out of the file.  Every change goes through `ThemeManager.Preview`, so it shows across vocabula
+  at once; Save writes the theme, Cancel puts back what was shown.
+- **Contrast**: `ThemeContrast.Pairs` is the list `ContrastTests` checks the built-in palettes with (6.4).  The editor
+  lists the pairs below their ratio at its foot in words, "*a* doesn't stand out enough from *b*" (a polite live
+  region), and marks both colours' rows, with the measured ratio as the value box's help text for screen readers.
+  Under each marked colour, `ThemeContrast.Shades` offers the nearest darker and lighter shade, same hue and
+  saturation, lightness in steps of 0.5 %, that passes against every colour it is paired with (the others as they
+  are), as buttons that use it; when neither way passes, the row says to change a partner instead (decision 15 on
+  #21).  It never stops a save.  A see-through colour isn't judged and gets no shades.
 
 ## 6. Strings
 
@@ -971,7 +1013,8 @@ Vocabula aims at WCAG 2.2 level AA, read for a desktop program as WCAG2ICT does 
 - **Contrast** (1.4.3, 1.4.11): `ContrastTests` reads the Light and Dark palettes and checks every pair the interface
   draws: text at 4.5:1 (body text, captions, links, buttons, the top bar, warnings) and non-text at 3:1 (icons, the
   keyboard focus frame, input and button borders, the selected tab's bar).  Dividers and panel edges are decorative
-  and not checked.  A new colour pair goes into the test.  Every key is in all three palettes (a test).
+  and not checked.  A new colour pair goes into `ThemeContrast.Pairs`, which the test reads and the theme editor
+  flags with (5.3).  Every key is in all three palettes (a test).
 - **High contrast**: the system colours throughout (5).
 - **Resize text** (1.4.4): zoom from 50 to 300 % (4.3), and Windows' text size (Settings › Accessibility › Text size,
   100 to 225 %, the `TextScaleFactor` Windows keeps) multiplied into it, followed live.  Settings › Accessibility
@@ -1005,7 +1048,8 @@ Vocabula aims at WCAG 2.2 level AA, read for a desktop program as WCAG2ICT does 
 
 ## 7. Settings, secrets and log
 
-- Settings: `%AppData%\Vocabula\settings.json` (`Ui/AppSettings.cs`): theme, interface language (null for
+- Settings: `%AppData%\Vocabula\settings.json` (`Ui/AppSettings.cs`): theme and the themes Light and Dark use (5.3),
+  interface language (null for
   Match Windows), workspace, window placement, folding panels and the Assistant panel (4.1), the search type and
   options (4), the entry view's layout
   and folded sections (4), whether flags show (4), keyboard shortcuts changed from the defaults (4.4), updates (10), the
@@ -1028,7 +1072,8 @@ Vocabula aims at WCAG 2.2 level AA, read for a desktop program as WCAG2ICT does 
 | Argument | Effect |
 |---|---|
 | `--workspace <name>` | Start on that workspace (Termbases, Convert, Extract, Cloud; Browse is read as Termbases).  In screenshot mode the Cloud workspace shows an invented account, its termbases and templates (13.2) |
-| `--theme light\|dark\|system` | Theme for this run, not saved |
+| `--theme light\|dark\|system\|<name>` | Theme for this run, not saved; a name chooses one of the person's own themes (5.3) |
+| `--theme-editor` | For check pictures and reports: the theme editor on the theme named with `--theme`, or on an example dark theme with a few colours set, one pair below AA (5.3, #21); nothing is saved |
 | `--assistant` | Show the Assistant panel |
 | `--language <code>` | Interface language for this run (6.1), not saved |
 | `--noautoupdate` | No update check at start-up (10); Check for updates… still works |

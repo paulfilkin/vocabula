@@ -7156,4 +7156,370 @@
   <data name="Cvf_AddName" xml:space="preserve">
     <value>الاسم كما هو في الملفات</value>
   </data>
+  <data name="Opt_LightTheme" xml:space="preserve">
+    <value>سمة الوضع الفاتح</value>
+  </data>
+  <data name="Opt_DarkTheme" xml:space="preserve">
+    <value>سمة الوضع الداكن</value>
+  </data>
+  <data name="Opt_ThemeChoicesNote" xml:space="preserve">
+    <value>يستخدم خيار مطابقة Windows سمة الوضع الفاتح أو سمة الوضع الداكن، كما يفعل Windows. أنشئ سماتك الخاصة في صفحة السمات.</value>
+  </data>
+  <data name="Theme_Page" xml:space="preserve">
+    <value>السمات</value>
+  </data>
+  <data name="Theme_BuiltInLight" xml:space="preserve">
+    <value>مضمّنة، فاتحة</value>
+  </data>
+  <data name="Theme_BuiltInDark" xml:space="preserve">
+    <value>مضمّنة، داكنة</value>
+  </data>
+  <data name="Theme_OwnLight" xml:space="preserve">
+    <value>سمتك، فاتحة</value>
+  </data>
+  <data name="Theme_OwnDark" xml:space="preserve">
+    <value>سمتك، داكنة</value>
+  </data>
+  <data name="Theme_Edit" xml:space="preserve">
+    <value>تحرير…</value>
+  </data>
+  <data name="Theme_New" xml:space="preserve">
+    <value>جديد…</value>
+  </data>
+  <data name="Theme_Duplicate" xml:space="preserve">
+    <value>تكرار</value>
+  </data>
+  <data name="Theme_Rename" xml:space="preserve">
+    <value>إعادة تسمية…</value>
+  </data>
+  <data name="Theme_Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Theme_Import" xml:space="preserve">
+    <value>استيراد…</value>
+  </data>
+  <data name="Theme_Export" xml:space="preserve">
+    <value>تصدير…</value>
+  </data>
+  <data name="Theme_PageNote" xml:space="preserve">
+    <value>تُحفظ التغييرات على السمات فورًا. لا يمكن تغيير السمات المضمّنة: كرّر إحداها لإنشاء سمتك الخاصة. اختر السمة التي يستخدمها الوضعان الفاتح والداكن في صفحة عام. عند تشغيل سمة تباين في Windows، يتّبعها vocabula أيًّا كانت السمة المختارة.</value>
+  </data>
+  <data name="Theme_NewTitle" xml:space="preserve">
+    <value>سمة جديدة</value>
+  </data>
+  <data name="Theme_RenameTitle" xml:space="preserve">
+    <value>إعادة تسمية السمة</value>
+  </data>
+  <data name="Theme_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Theme_StartFrom" xml:space="preserve">
+    <value>البدء من</value>
+  </data>
+  <data name="Theme_NewDefaultName" xml:space="preserve">
+    <value>سمتي</value>
+  </data>
+  <data name="Theme_CopyName" xml:space="preserve">
+    <value>نسخة من {0}</value>
+  </data>
+  <data name="Theme_NameInvalid" xml:space="preserve">
+    <value>أعطِ السمة اسمًا لا يزيد على {0} حرفًا.</value>
+  </data>
+  <data name="Theme_NameTaken" xml:space="preserve">
+    <value>توجد سمة باسم {0} بالفعل.</value>
+  </data>
+  <data name="Theme_DeleteQuestion" xml:space="preserve">
+    <value>هل تريد حذف السمة {0}؟ لا يمكن التراجع عن ذلك.</value>
+  </data>
+  <data name="Theme_Created" xml:space="preserve">
+    <value>تم إنشاء {0}.</value>
+  </data>
+  <data name="Theme_Saved" xml:space="preserve">
+    <value>تم حفظ {0}.</value>
+  </data>
+  <data name="Theme_Renamed" xml:space="preserve">
+    <value>تمت إعادة التسمية إلى {0}.</value>
+  </data>
+  <data name="Theme_Deleted" xml:space="preserve">
+    <value>تم حذف {0}.</value>
+  </data>
+  <data name="Theme_Imported" xml:space="preserve">
+    <value>تم استيراد {0}.</value>
+  </data>
+  <data name="Theme_Exported" xml:space="preserve">
+    <value>تم تصدير {0} إلى {1}.</value>
+  </data>
+  <data name="Theme_SaveFailed" xml:space="preserve">
+    <value>تعذرت كتابة السمة: {0}</value>
+  </data>
+  <data name="Theme_FileFilter" xml:space="preserve">
+    <value>سمات vocabula</value>
+  </data>
+  <data name="Theme_ImportTitle" xml:space="preserve">
+    <value>استيراد سمة</value>
+  </data>
+  <data name="Theme_ExportTitle" xml:space="preserve">
+    <value>تصدير سمة</value>
+  </data>
+  <data name="Theme_ReadFailed" xml:space="preserve">
+    <value>تعذرت قراءة {0}: {1}</value>
+  </data>
+  <data name="Theme_ImportRefused" xml:space="preserve">
+    <value>لا يمكن استخدام {0} كسمة: {1}</value>
+  </data>
+  <data name="Theme_ProblemTooLarge" xml:space="preserve">
+    <value>الملف أكبر من 64 KB، وهذا أكثر بكثير مما تحتاج إليه السمة.</value>
+  </data>
+  <data name="Theme_ProblemNotJson" xml:space="preserve">
+    <value>ليس ملف JSON.</value>
+  </data>
+  <data name="Theme_ProblemNotATheme" xml:space="preserve">
+    <value>ليس ملف سمة من vocabula.</value>
+  </data>
+  <data name="Theme_ProblemNewerVersion" xml:space="preserve">
+    <value>أُنشئ بإصدار أحدث من vocabula (تنسيق السمة {0}).</value>
+  </data>
+  <data name="Theme_ProblemBadName" xml:space="preserve">
+    <value>اسمه مفقود أو أطول من {0} حرفًا.</value>
+  </data>
+  <data name="Theme_ProblemBadBase" xml:space="preserve">
+    <value>أساسه ليس فاتحًا ولا داكنًا.</value>
+  </data>
+  <data name="Theme_ProblemUnknownKey" xml:space="preserve">
+    <value>يعيّن {0}، وهو ليس من ألوان vocabula.</value>
+  </data>
+  <data name="Theme_ProblemBadColour" xml:space="preserve">
+    <value>لون {0} غير مكتوب بالصيغة #RRGGBB أو #AARRGGBB.</value>
+  </data>
+  <data name="Theme_EditorTitle" xml:space="preserve">
+    <value>تحرير السمة: {0}</value>
+  </data>
+  <data name="Theme_EditorCaption" xml:space="preserve">
+    <value>تظهر التغييرات فورًا في كل أنحاء vocabula. يحتفظ حفظ بها، ويعيد إلغاء ما كان من قبل. اللون الذي لا تغيّره يؤخذ من السمة المضمّنة التي تستند إليها هذه السمة.</value>
+  </data>
+  <data name="Theme_BasedOn" xml:space="preserve">
+    <value>تستند إلى: {0}</value>
+  </data>
+  <data name="Theme_Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Theme_PickFor" xml:space="preserve">
+    <value>اختيار لون {0}</value>
+  </data>
+  <data name="Theme_ValueFor" xml:space="preserve">
+    <value>{0}، قيمة اللون</value>
+  </data>
+  <data name="Theme_Reset" xml:space="preserve">
+    <value>إعادة تعيين</value>
+  </data>
+  <data name="Theme_ResetFor" xml:space="preserve">
+    <value>إعادة تعيين {0}</value>
+  </data>
+  <data name="Theme_ResetGroup" xml:space="preserve">
+    <value>إعادة تعيين المجموعة</value>
+  </data>
+  <data name="Theme_ResetAll" xml:space="preserve">
+    <value>إعادة تعيين الكل</value>
+  </data>
+  <data name="Theme_Contrast" xml:space="preserve">
+    <value>التباين</value>
+  </data>
+  <data name="Theme_ContrastNote" xml:space="preserve">
+    <value>تُدرج هنا أزواج الألوان التي تقل عن WCAG AA وتُعلَّم بجانب ألوانها. لا يزال بإمكانك حفظ السمة.</value>
+  </data>
+  <data name="Theme_ContrastFine" xml:space="preserve">
+    <value>كل أزواج الألوان التي يرسمها vocabula تستوفي WCAG AA.</value>
+  </data>
+  <data name="Theme_ContrastLow" xml:space="preserve">
+    <value>{0} على {1}: {2}:1، المطلوب {3}:1</value>
+  </data>
+  <data name="Theme_Group_Brand" xml:space="preserve">
+    <value>لون العلامة والأزرار</value>
+  </data>
+  <data name="Theme_Group_TopBar" xml:space="preserve">
+    <value>الشريط العلوي</value>
+  </data>
+  <data name="Theme_Group_Text" xml:space="preserve">
+    <value>النص</value>
+  </data>
+  <data name="Theme_Group_Backgrounds" xml:space="preserve">
+    <value>الخلفيات والحدود</value>
+  </data>
+  <data name="Theme_Group_Highlighting" xml:space="preserve">
+    <value>الإبراز</value>
+  </data>
+  <data name="Theme_Group_Warnings" xml:space="preserve">
+    <value>التحذيرات والأخطاء</value>
+  </data>
+  <data name="Theme_Key_Brand" xml:space="preserve">
+    <value>لون العلامة</value>
+  </data>
+  <data name="Theme_Desc_Brand" xml:space="preserve">
+    <value>الأزرار الرئيسية والارتباطات والأزرار بلا حدود والأيقونات.</value>
+  </data>
+  <data name="Theme_Key_BrandHover" xml:space="preserve">
+    <value>لون العلامة تحت المؤشر</value>
+  </data>
+  <data name="Theme_Desc_BrandHover" xml:space="preserve">
+    <value>الأزرار الرئيسية تحت المؤشر.</value>
+  </data>
+  <data name="Theme_Key_BrandPressed" xml:space="preserve">
+    <value>لون العلامة عند الضغط</value>
+  </data>
+  <data name="Theme_Desc_BrandPressed" xml:space="preserve">
+    <value>الأزرار الرئيسية أثناء الضغط عليها.</value>
+  </data>
+  <data name="Theme_Key_OnBrand" xml:space="preserve">
+    <value>النص على لون العلامة</value>
+  </data>
+  <data name="Theme_Desc_OnBrand" xml:space="preserve">
+    <value>النص والأيقونات على الأزرار الرئيسية.</value>
+  </data>
+  <data name="Theme_Key_BrandSoft" xml:space="preserve">
+    <value>درجة فاتحة من لون العلامة</value>
+  </data>
+  <data name="Theme_Desc_BrandSoft" xml:space="preserve">
+    <value>الشارات والصف المحدد في القوائم.</value>
+  </data>
+  <data name="Theme_Key_BrandAccent" xml:space="preserve">
+    <value>لون التمييز</value>
+  </data>
+  <data name="Theme_Desc_BrandAccent" xml:space="preserve">
+    <value>إطار تركيز لوحة المفاتيح والشريط أسفل مساحة العمل المحددة.</value>
+  </data>
+  <data name="Theme_Key_TopBar" xml:space="preserve">
+    <value>الشريط العلوي</value>
+  </data>
+  <data name="Theme_Desc_TopBar" xml:space="preserve">
+    <value>الشريط الممتد أعلى النافذة.</value>
+  </data>
+  <data name="Theme_Key_TopBarText" xml:space="preserve">
+    <value>نص الشريط العلوي</value>
+  </data>
+  <data name="Theme_Desc_TopBarText" xml:space="preserve">
+    <value>الاسم ومساحة العمل المحددة وأزرار الشريط العلوي.</value>
+  </data>
+  <data name="Theme_Key_TopBarMuted" xml:space="preserve">
+    <value>النص الباهت في الشريط العلوي</value>
+  </data>
+  <data name="Theme_Desc_TopBarMuted" xml:space="preserve">
+    <value>مساحات العمل غير المحددة.</value>
+  </data>
+  <data name="Theme_Key_TopBarHover" xml:space="preserve">
+    <value>الشريط العلوي تحت المؤشر</value>
+  </data>
+  <data name="Theme_Desc_TopBarHover" xml:space="preserve">
+    <value>الأزرار ومساحات العمل في الشريط العلوي تحت المؤشر. شفاف جزئيًا عادةً (#AARRGGBB).</value>
+  </data>
+  <data name="Theme_Key_TopBarDivider" xml:space="preserve">
+    <value>فاصل الشريط العلوي</value>
+  </data>
+  <data name="Theme_Desc_TopBarDivider" xml:space="preserve">
+    <value>الخطوط بين المجموعات في الشريط العلوي. شفاف جزئيًا عادةً (#AARRGGBB).</value>
+  </data>
+  <data name="Theme_Key_Ink" xml:space="preserve">
+    <value>النص</value>
+  </data>
+  <data name="Theme_Desc_Ink" xml:space="preserve">
+    <value>النص في كل مكان: اللوحات والقوائم والمدخلات والنوافذ.</value>
+  </data>
+  <data name="Theme_Key_Muted" xml:space="preserve">
+    <value>النص الثانوي</value>
+  </data>
+  <data name="Theme_Desc_Muted" xml:space="preserve">
+    <value>التسميات التوضيحية والتفاصيل والملاحظات.</value>
+  </data>
+  <data name="Theme_Key_Subtle" xml:space="preserve">
+    <value>العلامات الباهتة</value>
+  </data>
+  <data name="Theme_Desc_Subtle" xml:space="preserve">
+    <value>أيقونات العناصر النائبة وعدسة البحث.</value>
+  </data>
+  <data name="Theme_Key_AppBackground" xml:space="preserve">
+    <value>النافذة</value>
+  </data>
+  <data name="Theme_Desc_AppBackground" xml:space="preserve">
+    <value>الخلفية خلف اللوحات.</value>
+  </data>
+  <data name="Theme_Key_Surface" xml:space="preserve">
+    <value>اللوحات</value>
+  </data>
+  <data name="Theme_Desc_Surface" xml:space="preserve">
+    <value>اللوحات والنوافذ وعرض المدخل.</value>
+  </data>
+  <data name="Theme_Key_SurfaceAlt" xml:space="preserve">
+    <value>الصفوف المتناوبة</value>
+  </data>
+  <data name="Theme_Desc_SurfaceAlt" xml:space="preserve">
+    <value>صف من كل صفين في القوائم والجداول.</value>
+  </data>
+  <data name="Theme_Key_Hover" xml:space="preserve">
+    <value>تحت المؤشر</value>
+  </data>
+  <data name="Theme_Desc_Hover" xml:space="preserve">
+    <value>الصفوف والأزرار تحت المؤشر.</value>
+  </data>
+  <data name="Theme_Key_Border" xml:space="preserve">
+    <value>الفواصل</value>
+  </data>
+  <data name="Theme_Desc_Border" xml:space="preserve">
+    <value>حواف اللوحات والخطوط الفاصلة.</value>
+  </data>
+  <data name="Theme_Key_BorderStrong" xml:space="preserve">
+    <value>حدود عناصر التحكم</value>
+  </data>
+  <data name="Theme_Desc_BorderStrong" xml:space="preserve">
+    <value>حواف المربعات والقوائم والأزرار.</value>
+  </data>
+  <data name="Theme_Key_Highlight" xml:space="preserve">
+    <value>إبراز التطابقات</value>
+  </data>
+  <data name="Theme_Desc_Highlight" xml:space="preserve">
+    <value>نتائج البحث، والمصطلح في سياقه، والمصطلح المشترك في التكرار.</value>
+  </data>
+  <data name="Theme_Key_OnHighlight" xml:space="preserve">
+    <value>النص على الإبراز</value>
+  </data>
+  <data name="Theme_Desc_OnHighlight" xml:space="preserve">
+    <value>نص التطابق المُبرَز.</value>
+  </data>
+  <data name="Theme_Key_Warning" xml:space="preserve">
+    <value>تحذير</value>
+  </data>
+  <data name="Theme_Desc_Warning" xml:space="preserve">
+    <value>التحذيرات والتغييرات غير المحفوظة.</value>
+  </data>
+  <data name="Theme_Key_WarningSoft" xml:space="preserve">
+    <value>خلفية التحذير</value>
+  </data>
+  <data name="Theme_Desc_WarningSoft" xml:space="preserve">
+    <value>خلف التحذيرات.</value>
+  </data>
+  <data name="Theme_Key_Danger" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="Theme_Desc_Danger" xml:space="preserve">
+    <value>الأخطاء وزر حذف.</value>
+  </data>
+  <data name="Theme_NotEnough" xml:space="preserve">
+    <value>لا يتميز {0} بما يكفي عن {1}.</value>
+  </data>
+  <data name="Theme_Try" xml:space="preserve">
+    <value>جرّب:</value>
+  </data>
+  <data name="Theme_TryDarker" xml:space="preserve">
+    <value>أغمق {0}</value>
+  </data>
+  <data name="Theme_TryLighter" xml:space="preserve">
+    <value>أفتح {0}</value>
+  </data>
+  <data name="Theme_UseDarkerFor" xml:space="preserve">
+    <value>استخدام اللون الأغمق {0} لـ {1}</value>
+  </data>
+  <data name="Theme_UseLighterFor" xml:space="preserve">
+    <value>استخدام اللون الأفتح {0} لـ {1}</value>
+  </data>
+  <data name="Theme_NoShade" xml:space="preserve">
+    <value>لا توجد درجة من هذا اللون تناسب كل الألوان المقترنة به: غيّر أحد تلك الألوان بدلًا من ذلك.</value>
+  </data>
 </root>

@@ -74,7 +74,14 @@ public partial class App : Application
             var settings = screenshot ? new AppSettings { ReadOnly = true } : AppSettings.Load();
             // The language first: it decides the strings and the direction of every window made after it.
             LanguageManager.Apply(args.Language ?? settings.Language);
-            ThemeManager.Apply(args.Theme ?? settings.Theme);
+            ThemeManager.Apply(args.Theme ?? settings.Theme, settings.LightTheme, settings.DarkTheme);
+            // --theme with a theme's name: that theme of the person's own for this run (#21).
+            var named = args.ThemeName is { } themeName
+                ? ThemeManager.Store.List().FirstOrDefault(t => string.Equals(t.Name, themeName, StringComparison.CurrentCultureIgnoreCase) || t.Id == themeName)
+                : null;
+            if (named is not null)
+                ThemeManager.Apply(named.Base == ThemeBase.Dark ? ThemeChoice.Dark : ThemeChoice.Light,
+                    named.Base == ThemeBase.Light ? named.Id : null, named.Base == ThemeBase.Dark ? named.Id : null);
 
             if (args.Workspace is not null) settings.Workspace = args.Workspace;
             if (args.Assistant) settings.AssistantOpen = true;
@@ -100,7 +107,7 @@ public partial class App : Application
             {
                 window.HideVersion();
                 // With --definition, the picture or report is of the definition window instead.
-                if (args.Definition is null && args.Batch is null && !args.ExtractMemory && !args.Glossary && args.History is null && !args.ConvertFields && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null && args.Update is null && !args.ExtractStopWords) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
+                if (args.Definition is null && args.Batch is null && !args.ExtractMemory && !args.Glossary && args.History is null && !args.ConvertFields && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null && args.Update is null && !args.ExtractStopWords && !args.ThemeEditor) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
             }
             window.Show();
             var opening = window.OpenAtStartAsync(args.Files, showTermbases: args.Workspace is null, edit: args.Edit, search: args.Search, all: args.All, source: args.Source);
@@ -123,6 +130,7 @@ public partial class App : Application
             if (args.Import is not null || args.Export) _ = ShowExchangeAsync(window, opening, args, output);
             if (args.Update is { } update) _ = ShowUpdateAsync(window, opening, update, args, output);
             if (args.ExtractAdd is { } tab) _ = ShowExtractAddAsync(window, opening, tab, args, output);
+            if (args.ThemeEditor) _ = ShowThemeEditorAsync(window, opening, named, args, output);
             if (Instance is { } instance)
             {
                 instance.Problem = Log.Warn;
@@ -308,6 +316,24 @@ public partial class App : Application
         window.Show();
     }
 
+    /// <summary>
+    /// --theme-editor: the theme editor on the theme named with --theme, or on a new dark theme with a few colours set
+    /// (one pair below WCAG AA, so the contrast list shows), for check pictures (#21).  Nothing is saved.
+    /// </summary>
+    private static async Task ShowThemeEditorAsync(Vocabula.MainWindow main, Task opening, CustomTheme? named, CommandLine args, string? output)
+    {
+        await opening;
+        var theme = named ?? new CustomTheme
+        {
+            Name = Strings.Theme_NewDefaultName,
+            Base = ThemeBase.Dark,
+            Colours = new(StringComparer.Ordinal) { ["Brand"] = "#3FA7D6", ["BrandHover"] = "#5BB6DE", ["BrandPressed"] = "#2E8FBC", ["Muted"] = "#6E7F86" },
+        };
+        var window = new ThemeEditorWindow(theme, _ => { }, () => { }) { Owner = main };
+        if (output is not null) ScreenshotRunner.Prepare(window, output, args.Width, args.Height, args.Scale, report: args.Report is not null);
+        window.Show();
+    }
+
     /// <summary>This vocabula as the one per user, listening for later starts; null in screenshot mode.</summary>
     public static SingleInstance? Instance { get; private set; }
 
@@ -330,7 +356,8 @@ public partial class App : Application
 /// <c>--screenshot &lt;png&gt;</c> draws the window behind the others, saves its picture and exits, reading and writing
 /// no settings; <c>--size WxH</c> (default 1440x900) and <c>--scale 1.5</c> (the picture's resolution, default the
 /// monitor's) go with it.  <c>--workspace &lt;name&gt;</c> starts on a workspace, <c>--theme light|dark|system</c> overrides
-/// the theme for this run, and <c>--assistant</c> opens the Assistant panel.  <c>--edit</c> opens the first entry of
+/// the theme for this run (or a theme of the person's own, by its name; #21), and <c>--assistant</c> opens the Assistant
+/// panel.  <c>--theme-editor</c> opens the theme editor on that theme, or on a new one, for check pictures (#21).  <c>--edit</c> opens the first entry of
 /// the Terms panel in the editor (for check pictures).  <c>--zoom 200</c> zooms for this run, not saved.
 /// <c>--entry-view</c> and <c>--entry-fields</c> set the entry view's layout (#31), kept like a choice in the toolbar.
 /// <c>--export-help &lt;folder&gt;</c> writes the help pages as HTML and exits (TDD 11).
@@ -441,6 +468,12 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
     public bool ConvertFields { get; init; }
     public string? ConvertFilter { get; init; }
 
+    /// <summary><c>--theme name</c>: a theme of the person's own, by its name, for this run (#21).</summary>
+    public string? ThemeName { get; init; }
+
+    /// <summary><c>--theme-editor</c>: the theme editor on the theme named with <c>--theme</c>, or a new one, for check pictures (#21).</summary>
+    public bool ThemeEditor { get; init; }
+
     public static CommandLine Parse(string[] a)
     {
         var files = new List<string>();
@@ -448,6 +481,8 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
         int width = 1440, height = 900;
         double? scale = null;
         ThemeChoice? theme = null;
+        string? themeName = null;
+        var themeEditor = false;
         var assistant = false;
         var edit = false;
         var all = false;
@@ -513,7 +548,9 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                 case "--language" when next is not null: language = a[++i]; break;
                 case "--zoom" when next is not null && double.TryParse(next.TrimEnd('%'), NumberStyles.Float, CultureInfo.InvariantCulture, out var z) && z is >= 50 and <= 300:
                     zoom = z / 100; i++; break;
-                case "--theme" when next is not null && Enum.TryParse<ThemeChoice>(next, true, out var t): theme = t; i++; break;
+                case "--theme" when next is not null && Enum.TryParse<ThemeChoice>(next, true, out var t) && !int.TryParse(next, out _): theme = t; i++; break;
+                case "--theme" when next is not null: themeName = a[++i]; break;
+                case "--theme-editor": themeEditor = true; break;
                 case "--entry-view" when next is not null:
                     entryView = next.ToLowerInvariant() switch { "terms" => EntryViewKind.TermsOnly, "termfields" => EntryViewKind.TermFields, "full" => EntryViewKind.Full, _ => null };
                     i++;
@@ -531,6 +568,6 @@ public sealed record CommandLine(string? Screenshot, int Width, int Height, doub
                     break;
             }
         }
-        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Readiness = readiness, TranslationCheck = translationCheck, ExtractMemory = extractMemory, Glossary = glossary, History = history, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, ExtractAdd = extractAdd, ExtractStopWords = extractStopWords, ExtractOpen = extractOpen, Convert = convert, ConvertMerge = convertMerge, ConvertFields = convertFields, ConvertFilter = convertFilter, Import = import, Update = update, Export = export, ExportFormat = exportFormat };
+        return new CommandLine(screenshot, width, height, scale, workspace, theme, assistant, files) { Edit = edit, Search = search, All = all, Source = source, Language = language, Zoom = zoom, Report = report, EntryView = entryView, EntryFields = entryFields, ExportHelp = exportHelp, Definition = definition, Batch = batch, Duplicates = duplicates, Readiness = readiness, TranslationCheck = translationCheck, ExtractMemory = extractMemory, Glossary = glossary, History = history, Filter = filter, InputModel = inputModel, Extract = extract, ExtractSelect = extractSelect, ExtractAdd = extractAdd, ExtractStopWords = extractStopWords, ExtractOpen = extractOpen, Convert = convert, ConvertMerge = convertMerge, ConvertFields = convertFields, ConvertFilter = convertFilter, Import = import, Update = update, Export = export, ExportFormat = exportFormat, ThemeName = themeName, ThemeEditor = themeEditor };
     }
 }

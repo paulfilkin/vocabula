@@ -34,6 +34,9 @@
     <Compile Include="..\..\vocabula\Ui\ShortcutTable.cs" Link="Linked\ShortcutTable.cs" />
     <!-- So does the help pages' Markdown reader (TDD 11). -->
     <Compile Include="..\..\vocabula\Ui\HelpMarkdown.cs" Link="Linked\HelpMarkdown.cs" />
+    <!-- And the theme file, the person's themes on disk and the contrast pairs (TDD 5.3, #21). -->
+    <Compile Include="..\..\vocabula\Ui\ThemeFile.cs" Link="Linked\ThemeFile.cs" />
+    <Compile Include="..\..\vocabula\Ui\ThemeContrast.cs" Link="Linked\ThemeContrast.cs" />
     <!-- And the one-vocabula-per-user hand-over (TDD 4, #55). -->
     <Compile Include="..\..\vocabula\Core\SingleInstance.cs" Link="Linked\SingleInstance.cs" />
     <!-- The Assistant (TDD 12): its session, providers, tools and MCP server need nothing from WPF, only the log, the

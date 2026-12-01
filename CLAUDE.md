@@ -49,7 +49,9 @@ Vocabula must install and run on a machine with neither product installed.
 │  │                         Extract workspace, #16), SettingsWindow.Cloud and CloudText (Trados Cloud, #17),
 │  │                         Views/Cloud* (the Cloud workspace, its windows and screenshot samples, #17), Views/Convert* (the
 │  │                         Convert workspace, #19, and its field list, #83),
-│  │                         SettingsWindow.Mcp and McpHelperWindow (other MCP servers, #22)
+│  │                         SettingsWindow.Mcp and McpHelperWindow (other MCP servers, #22),
+│  │                         ThemeFile and ThemeContrast (themes of the person's own and the contrast pairs, no WPF),
+│  │                         ThemeEditorWindow and SettingsWindow.Themes (the Themes page, TDD 5.3, #21)
 │  ├─ Ai/                    the Assistant (TDD 12, #18), no WPF: AssistantSession (the request loop), ChatProviders,
 │  │                         Ollama, ContextFit, ToolGroups, ChatItems, ConversationStore, AssistantSettings,
 │  │                         TokenCost (prices and costs, TDD 12.7); Tools/ (TermTools: the terminology tools, EntryJson,
@@ -75,7 +77,8 @@ Vocabula must install and run on a machine with neither product installed.
 │                            the update client, the shortcut table, the help pages, the single-instance hand-over,
 │                            the flags, filters, search (Best match) and the stemmers, input models, the Assistant
 │                            and its tools and MCP server (compiled in from vocabula/Ai with Strings.resx), term
-│                            extraction, the Trados Cloud client (compiled in from vocabula/Cloud)
+│                            extraction, the Trados Cloud client (compiled in from vocabula/Cloud), theme files
+│                            (compiled in from vocabula/Ui/ThemeFile.cs and ThemeContrast.cs)
 ├─ global.json               selects the Microsoft Testing Platform for dotnet test
 ├─ Docs/                     plan, research, design record (artwork and the flag set in Design/), changelog,
 │                            build progress
@@ -98,7 +101,8 @@ termbases; without it they are skipped.  New behaviour in the terminology librar
 "Build and test" check on every pull request) runs them without test data:
 `dotnet test --project "tests/Vocabula.Tests/Vocabula.Tests.csproj" -c Release -p:TreatWarningsAsErrors=true`.
 
-Command line: `--workspace <Termbases|Convert|Extract|Cloud>`, `--theme <light|dark|system>`, `--assistant`,
+Command line: `--workspace <Termbases|Convert|Extract|Cloud>`, `--theme <light|dark|system|name>` (a name chooses one of
+the person's own themes), `--theme-editor` (the theme editor, for check pictures), `--assistant`,
 `--language <code>` (de, ja, ar…, not saved), `--noautoupdate`, and termbase file paths to open.
 `--edit`, `--search text`, `--source name` and `--all` set up the Terms panel for check pictures (TDD 8), and
 `--entry-view terms|termfields|full` and `--entry-fields above|below|beside|off` its entry's layout.
@@ -137,7 +141,8 @@ as `## <next version> - unreleased`.
   `xunit.runner.visualstudio` and `Microsoft.NET.Test.Sdk`.  Ask before adding any other.
 - Colours come from `Ui/Themes/Light.xaml` and `Dark.xaml` through `DynamicResource` (or `UiKit.Themed` in code).
   Every key must be in both files and in `HighContrast.xaml` (as a system colour), and a new pair drawn together goes
-  into `ContrastTests` (TDD 6.4).
+  into `ThemeContrast.Pairs` (TDD 6.4).  A new key a theme may set goes into `ThemeKeys` with its name and
+  description strings (TDD 5.3).
 - A keyboard shortcut is a command in `Ui/ShortcutTable.cs` (id, name string, scope, default), handled through
   `Shortcuts.Matches` or `Shortcuts.Run` and shown with `Shortcuts.Show`; never test a key in a handler (TDD 4.4).
 - Messages and questions use `MessageDialog.Show`, never `MessageBox.Show` (TDD 6.4).  A control without visible text

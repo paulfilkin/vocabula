@@ -7183,4 +7183,370 @@ Go ahead?</value>
   <data name="Cvf_AddName" xml:space="preserve">
     <value>Name, as it is in the files</value>
   </data>
+  <data name="Opt_LightTheme" xml:space="preserve">
+    <value>Theme for Light</value>
+  </data>
+  <data name="Opt_DarkTheme" xml:space="preserve">
+    <value>Theme for Dark</value>
+  </data>
+  <data name="Opt_ThemeChoicesNote" xml:space="preserve">
+    <value>Match Windows uses the theme for Light or the theme for Dark, as Windows does. Make your own themes on the Themes page.</value>
+  </data>
+  <data name="Theme_Page" xml:space="preserve">
+    <value>Themes</value>
+  </data>
+  <data name="Theme_BuiltInLight" xml:space="preserve">
+    <value>Built in, light</value>
+  </data>
+  <data name="Theme_BuiltInDark" xml:space="preserve">
+    <value>Built in, dark</value>
+  </data>
+  <data name="Theme_OwnLight" xml:space="preserve">
+    <value>Your theme, light</value>
+  </data>
+  <data name="Theme_OwnDark" xml:space="preserve">
+    <value>Your theme, dark</value>
+  </data>
+  <data name="Theme_Edit" xml:space="preserve">
+    <value>Edit…</value>
+  </data>
+  <data name="Theme_New" xml:space="preserve">
+    <value>New…</value>
+  </data>
+  <data name="Theme_Duplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="Theme_Rename" xml:space="preserve">
+    <value>Rename…</value>
+  </data>
+  <data name="Theme_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Theme_Import" xml:space="preserve">
+    <value>Import…</value>
+  </data>
+  <data name="Theme_Export" xml:space="preserve">
+    <value>Export…</value>
+  </data>
+  <data name="Theme_PageNote" xml:space="preserve">
+    <value>Changes to themes are saved at once. The built-in themes can't be changed: duplicate one to make your own. Choose which theme Light and Dark use on the General page. When a Windows contrast theme is on, vocabula follows it whatever theme is chosen.</value>
+  </data>
+  <data name="Theme_NewTitle" xml:space="preserve">
+    <value>New theme</value>
+  </data>
+  <data name="Theme_RenameTitle" xml:space="preserve">
+    <value>Rename theme</value>
+  </data>
+  <data name="Theme_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Theme_StartFrom" xml:space="preserve">
+    <value>Start from</value>
+  </data>
+  <data name="Theme_NewDefaultName" xml:space="preserve">
+    <value>My theme</value>
+  </data>
+  <data name="Theme_CopyName" xml:space="preserve">
+    <value>{0} copy</value>
+  </data>
+  <data name="Theme_NameInvalid" xml:space="preserve">
+    <value>Give the theme a name of up to {0} characters.</value>
+  </data>
+  <data name="Theme_NameTaken" xml:space="preserve">
+    <value>There is already a theme called {0}.</value>
+  </data>
+  <data name="Theme_DeleteQuestion" xml:space="preserve">
+    <value>Delete the theme {0}? This can't be undone.</value>
+  </data>
+  <data name="Theme_Created" xml:space="preserve">
+    <value>{0} created.</value>
+  </data>
+  <data name="Theme_Saved" xml:space="preserve">
+    <value>{0} saved.</value>
+  </data>
+  <data name="Theme_Renamed" xml:space="preserve">
+    <value>Renamed to {0}.</value>
+  </data>
+  <data name="Theme_Deleted" xml:space="preserve">
+    <value>{0} deleted.</value>
+  </data>
+  <data name="Theme_Imported" xml:space="preserve">
+    <value>{0} imported.</value>
+  </data>
+  <data name="Theme_Exported" xml:space="preserve">
+    <value>{0} exported to {1}.</value>
+  </data>
+  <data name="Theme_SaveFailed" xml:space="preserve">
+    <value>The theme couldn't be written: {0}</value>
+  </data>
+  <data name="Theme_FileFilter" xml:space="preserve">
+    <value>vocabula themes</value>
+  </data>
+  <data name="Theme_ImportTitle" xml:space="preserve">
+    <value>Import a theme</value>
+  </data>
+  <data name="Theme_ExportTitle" xml:space="preserve">
+    <value>Export a theme</value>
+  </data>
+  <data name="Theme_ReadFailed" xml:space="preserve">
+    <value>{0} couldn't be read: {1}</value>
+  </data>
+  <data name="Theme_ImportRefused" xml:space="preserve">
+    <value>{0} can't be used as a theme: {1}</value>
+  </data>
+  <data name="Theme_ProblemTooLarge" xml:space="preserve">
+    <value>the file is larger than 64 KB, far more than a theme needs.</value>
+  </data>
+  <data name="Theme_ProblemNotJson" xml:space="preserve">
+    <value>it isn't a JSON file.</value>
+  </data>
+  <data name="Theme_ProblemNotATheme" xml:space="preserve">
+    <value>it isn't a vocabula theme file.</value>
+  </data>
+  <data name="Theme_ProblemNewerVersion" xml:space="preserve">
+    <value>it was made by a newer vocabula (theme format {0}).</value>
+  </data>
+  <data name="Theme_ProblemBadName" xml:space="preserve">
+    <value>its name is missing or longer than {0} characters.</value>
+  </data>
+  <data name="Theme_ProblemBadBase" xml:space="preserve">
+    <value>its base is neither light nor dark.</value>
+  </data>
+  <data name="Theme_ProblemUnknownKey" xml:space="preserve">
+    <value>it sets {0}, which isn't one of vocabula's colours.</value>
+  </data>
+  <data name="Theme_ProblemBadColour" xml:space="preserve">
+    <value>the colour for {0} isn't written as #RRGGBB or #AARRGGBB.</value>
+  </data>
+  <data name="Theme_EditorTitle" xml:space="preserve">
+    <value>Edit theme: {0}</value>
+  </data>
+  <data name="Theme_EditorCaption" xml:space="preserve">
+    <value>Changes show at once across vocabula. Save keeps them; Cancel puts back what was there before. A colour you don't change comes from the built-in theme this one is based on.</value>
+  </data>
+  <data name="Theme_BasedOn" xml:space="preserve">
+    <value>Based on: {0}</value>
+  </data>
+  <data name="Theme_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Theme_PickFor" xml:space="preserve">
+    <value>Choose the colour for {0}</value>
+  </data>
+  <data name="Theme_ValueFor" xml:space="preserve">
+    <value>{0}, colour value</value>
+  </data>
+  <data name="Theme_Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Theme_ResetFor" xml:space="preserve">
+    <value>Reset {0}</value>
+  </data>
+  <data name="Theme_ResetGroup" xml:space="preserve">
+    <value>Reset group</value>
+  </data>
+  <data name="Theme_ResetAll" xml:space="preserve">
+    <value>Reset all</value>
+  </data>
+  <data name="Theme_Contrast" xml:space="preserve">
+    <value>Contrast</value>
+  </data>
+  <data name="Theme_ContrastNote" xml:space="preserve">
+    <value>Colour pairs below WCAG AA are listed here and marked beside their colours. You can still save the theme.</value>
+  </data>
+  <data name="Theme_ContrastFine" xml:space="preserve">
+    <value>Every colour pair vocabula draws meets WCAG AA.</value>
+  </data>
+  <data name="Theme_ContrastLow" xml:space="preserve">
+    <value>{0} on {1}: {2}:1, needs {3}:1</value>
+  </data>
+  <data name="Theme_Group_Brand" xml:space="preserve">
+    <value>Brand and buttons</value>
+  </data>
+  <data name="Theme_Group_TopBar" xml:space="preserve">
+    <value>Top bar</value>
+  </data>
+  <data name="Theme_Group_Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Theme_Group_Backgrounds" xml:space="preserve">
+    <value>Backgrounds and borders</value>
+  </data>
+  <data name="Theme_Group_Highlighting" xml:space="preserve">
+    <value>Highlighting</value>
+  </data>
+  <data name="Theme_Group_Warnings" xml:space="preserve">
+    <value>Warnings and errors</value>
+  </data>
+  <data name="Theme_Key_Brand" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="Theme_Desc_Brand" xml:space="preserve">
+    <value>Primary buttons, links, ghost buttons and icons.</value>
+  </data>
+  <data name="Theme_Key_BrandHover" xml:space="preserve">
+    <value>Brand under the pointer</value>
+  </data>
+  <data name="Theme_Desc_BrandHover" xml:space="preserve">
+    <value>Primary buttons under the pointer.</value>
+  </data>
+  <data name="Theme_Key_BrandPressed" xml:space="preserve">
+    <value>Brand pressed</value>
+  </data>
+  <data name="Theme_Desc_BrandPressed" xml:space="preserve">
+    <value>Primary buttons while pressed.</value>
+  </data>
+  <data name="Theme_Key_OnBrand" xml:space="preserve">
+    <value>Text on brand</value>
+  </data>
+  <data name="Theme_Desc_OnBrand" xml:space="preserve">
+    <value>Text and icons on primary buttons.</value>
+  </data>
+  <data name="Theme_Key_BrandSoft" xml:space="preserve">
+    <value>Brand tint</value>
+  </data>
+  <data name="Theme_Desc_BrandSoft" xml:space="preserve">
+    <value>Chips and the selected row in lists.</value>
+  </data>
+  <data name="Theme_Key_BrandAccent" xml:space="preserve">
+    <value>Accent</value>
+  </data>
+  <data name="Theme_Desc_BrandAccent" xml:space="preserve">
+    <value>The keyboard focus frame and the bar under the selected workspace.</value>
+  </data>
+  <data name="Theme_Key_TopBar" xml:space="preserve">
+    <value>Top bar</value>
+  </data>
+  <data name="Theme_Desc_TopBar" xml:space="preserve">
+    <value>The bar across the top of the window.</value>
+  </data>
+  <data name="Theme_Key_TopBarText" xml:space="preserve">
+    <value>Top bar text</value>
+  </data>
+  <data name="Theme_Desc_TopBarText" xml:space="preserve">
+    <value>The name, the selected workspace and the top bar's buttons.</value>
+  </data>
+  <data name="Theme_Key_TopBarMuted" xml:space="preserve">
+    <value>Top bar dimmed text</value>
+  </data>
+  <data name="Theme_Desc_TopBarMuted" xml:space="preserve">
+    <value>Workspaces that aren't selected.</value>
+  </data>
+  <data name="Theme_Key_TopBarHover" xml:space="preserve">
+    <value>Top bar under the pointer</value>
+  </data>
+  <data name="Theme_Desc_TopBarHover" xml:space="preserve">
+    <value>Buttons and workspaces in the top bar under the pointer. Usually see-through (#AARRGGBB).</value>
+  </data>
+  <data name="Theme_Key_TopBarDivider" xml:space="preserve">
+    <value>Top bar divider</value>
+  </data>
+  <data name="Theme_Desc_TopBarDivider" xml:space="preserve">
+    <value>The lines between groups in the top bar. Usually see-through (#AARRGGBB).</value>
+  </data>
+  <data name="Theme_Key_Ink" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Theme_Desc_Ink" xml:space="preserve">
+    <value>Text everywhere: panels, lists, entries and windows.</value>
+  </data>
+  <data name="Theme_Key_Muted" xml:space="preserve">
+    <value>Secondary text</value>
+  </data>
+  <data name="Theme_Desc_Muted" xml:space="preserve">
+    <value>Captions, details and notes.</value>
+  </data>
+  <data name="Theme_Key_Subtle" xml:space="preserve">
+    <value>Faint marks</value>
+  </data>
+  <data name="Theme_Desc_Subtle" xml:space="preserve">
+    <value>Placeholder icons and the search glass.</value>
+  </data>
+  <data name="Theme_Key_AppBackground" xml:space="preserve">
+    <value>Window</value>
+  </data>
+  <data name="Theme_Desc_AppBackground" xml:space="preserve">
+    <value>The background behind the panels.</value>
+  </data>
+  <data name="Theme_Key_Surface" xml:space="preserve">
+    <value>Panels</value>
+  </data>
+  <data name="Theme_Desc_Surface" xml:space="preserve">
+    <value>Panels, windows and the entry view.</value>
+  </data>
+  <data name="Theme_Key_SurfaceAlt" xml:space="preserve">
+    <value>Alternate rows</value>
+  </data>
+  <data name="Theme_Desc_SurfaceAlt" xml:space="preserve">
+    <value>Every other row in lists and tables.</value>
+  </data>
+  <data name="Theme_Key_Hover" xml:space="preserve">
+    <value>Under the pointer</value>
+  </data>
+  <data name="Theme_Desc_Hover" xml:space="preserve">
+    <value>Rows and buttons under the pointer.</value>
+  </data>
+  <data name="Theme_Key_Border" xml:space="preserve">
+    <value>Dividers</value>
+  </data>
+  <data name="Theme_Desc_Border" xml:space="preserve">
+    <value>Panel edges and dividing lines.</value>
+  </data>
+  <data name="Theme_Key_BorderStrong" xml:space="preserve">
+    <value>Control borders</value>
+  </data>
+  <data name="Theme_Desc_BorderStrong" xml:space="preserve">
+    <value>The edges of boxes, lists and buttons.</value>
+  </data>
+  <data name="Theme_Key_Highlight" xml:space="preserve">
+    <value>Match highlight</value>
+  </data>
+  <data name="Theme_Desc_Highlight" xml:space="preserve">
+    <value>Search hits, a term in its context and a duplicate's shared term.</value>
+  </data>
+  <data name="Theme_Key_OnHighlight" xml:space="preserve">
+    <value>Text on highlight</value>
+  </data>
+  <data name="Theme_Desc_OnHighlight" xml:space="preserve">
+    <value>The text of a marked match.</value>
+  </data>
+  <data name="Theme_Key_Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Theme_Desc_Warning" xml:space="preserve">
+    <value>Warnings and unsaved changes.</value>
+  </data>
+  <data name="Theme_Key_WarningSoft" xml:space="preserve">
+    <value>Warning background</value>
+  </data>
+  <data name="Theme_Desc_WarningSoft" xml:space="preserve">
+    <value>Behind warnings.</value>
+  </data>
+  <data name="Theme_Key_Danger" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Theme_Desc_Danger" xml:space="preserve">
+    <value>Errors and Delete.</value>
+  </data>
+  <data name="Theme_NotEnough" xml:space="preserve">
+    <value>{0} doesn't stand out enough from {1}.</value>
+  </data>
+  <data name="Theme_Try" xml:space="preserve">
+    <value>Try:</value>
+  </data>
+  <data name="Theme_TryDarker" xml:space="preserve">
+    <value>Darker {0}</value>
+  </data>
+  <data name="Theme_TryLighter" xml:space="preserve">
+    <value>Lighter {0}</value>
+  </data>
+  <data name="Theme_UseDarkerFor" xml:space="preserve">
+    <value>Use the darker {0} for {1}</value>
+  </data>
+  <data name="Theme_UseLighterFor" xml:space="preserve">
+    <value>Use the lighter {0} for {1}</value>
+  </data>
+  <data name="Theme_NoShade" xml:space="preserve">
+    <value>No shade of this colour works with all the colours it is paired with: change one of those instead.</value>
+  </data>
 </root>

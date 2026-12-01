@@ -7156,4 +7156,370 @@
   <data name="Cvf_AddName" xml:space="preserve">
     <value>Имя в том виде, как оно есть в файлах</value>
   </data>
+  <data name="Opt_LightTheme" xml:space="preserve">
+    <value>Тема для светлого режима</value>
+  </data>
+  <data name="Opt_DarkTheme" xml:space="preserve">
+    <value>Тема для тёмного режима</value>
+  </data>
+  <data name="Opt_ThemeChoicesNote" xml:space="preserve">
+    <value>В режиме «Как в Windows» используется тема для светлого или тёмного режима, как в Windows. Собственные темы создаются на странице «Темы».</value>
+  </data>
+  <data name="Theme_Page" xml:space="preserve">
+    <value>Темы</value>
+  </data>
+  <data name="Theme_BuiltInLight" xml:space="preserve">
+    <value>Встроенная, светлая</value>
+  </data>
+  <data name="Theme_BuiltInDark" xml:space="preserve">
+    <value>Встроенная, тёмная</value>
+  </data>
+  <data name="Theme_OwnLight" xml:space="preserve">
+    <value>Ваша тема, светлая</value>
+  </data>
+  <data name="Theme_OwnDark" xml:space="preserve">
+    <value>Ваша тема, тёмная</value>
+  </data>
+  <data name="Theme_Edit" xml:space="preserve">
+    <value>Изменить…</value>
+  </data>
+  <data name="Theme_New" xml:space="preserve">
+    <value>Создать…</value>
+  </data>
+  <data name="Theme_Duplicate" xml:space="preserve">
+    <value>Дублировать</value>
+  </data>
+  <data name="Theme_Rename" xml:space="preserve">
+    <value>Переименовать…</value>
+  </data>
+  <data name="Theme_Delete" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Theme_Import" xml:space="preserve">
+    <value>Импорт…</value>
+  </data>
+  <data name="Theme_Export" xml:space="preserve">
+    <value>Экспорт…</value>
+  </data>
+  <data name="Theme_PageNote" xml:space="preserve">
+    <value>Изменения тем сохраняются сразу. Встроенные темы изменить нельзя: продублируйте одну из них, чтобы создать свою. Какую тему использовать для светлого и тёмного режима, выбирается на странице «Общие». Если в Windows включена контрастная тема, vocabula следует ей независимо от выбранной темы.</value>
+  </data>
+  <data name="Theme_NewTitle" xml:space="preserve">
+    <value>Новая тема</value>
+  </data>
+  <data name="Theme_RenameTitle" xml:space="preserve">
+    <value>Переименовать тему</value>
+  </data>
+  <data name="Theme_Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Theme_StartFrom" xml:space="preserve">
+    <value>На основе</value>
+  </data>
+  <data name="Theme_NewDefaultName" xml:space="preserve">
+    <value>Моя тема</value>
+  </data>
+  <data name="Theme_CopyName" xml:space="preserve">
+    <value>{0} (копия)</value>
+  </data>
+  <data name="Theme_NameInvalid" xml:space="preserve">
+    <value>Задайте теме имя длиной не более {0} символов.</value>
+  </data>
+  <data name="Theme_NameTaken" xml:space="preserve">
+    <value>Тема с именем {0} уже существует.</value>
+  </data>
+  <data name="Theme_DeleteQuestion" xml:space="preserve">
+    <value>Удалить тему {0}? Это действие нельзя отменить.</value>
+  </data>
+  <data name="Theme_Created" xml:space="preserve">
+    <value>Тема {0} создана.</value>
+  </data>
+  <data name="Theme_Saved" xml:space="preserve">
+    <value>Тема {0} сохранена.</value>
+  </data>
+  <data name="Theme_Renamed" xml:space="preserve">
+    <value>Переименовано в {0}.</value>
+  </data>
+  <data name="Theme_Deleted" xml:space="preserve">
+    <value>Тема {0} удалена.</value>
+  </data>
+  <data name="Theme_Imported" xml:space="preserve">
+    <value>Тема {0} импортирована.</value>
+  </data>
+  <data name="Theme_Exported" xml:space="preserve">
+    <value>Тема {0} экспортирована в {1}.</value>
+  </data>
+  <data name="Theme_SaveFailed" xml:space="preserve">
+    <value>Не удалось записать тему: {0}</value>
+  </data>
+  <data name="Theme_FileFilter" xml:space="preserve">
+    <value>Темы vocabula</value>
+  </data>
+  <data name="Theme_ImportTitle" xml:space="preserve">
+    <value>Импорт темы</value>
+  </data>
+  <data name="Theme_ExportTitle" xml:space="preserve">
+    <value>Экспорт темы</value>
+  </data>
+  <data name="Theme_ReadFailed" xml:space="preserve">
+    <value>Не удалось прочитать {0}: {1}</value>
+  </data>
+  <data name="Theme_ImportRefused" xml:space="preserve">
+    <value>{0} нельзя использовать как тему: {1}</value>
+  </data>
+  <data name="Theme_ProblemTooLarge" xml:space="preserve">
+    <value>файл больше 64 KB, а это намного больше, чем нужно для темы.</value>
+  </data>
+  <data name="Theme_ProblemNotJson" xml:space="preserve">
+    <value>это не файл JSON.</value>
+  </data>
+  <data name="Theme_ProblemNotATheme" xml:space="preserve">
+    <value>это не файл темы vocabula.</value>
+  </data>
+  <data name="Theme_ProblemNewerVersion" xml:space="preserve">
+    <value>он создан более новой версией vocabula (формат темы {0}).</value>
+  </data>
+  <data name="Theme_ProblemBadName" xml:space="preserve">
+    <value>имя отсутствует или длиннее {0} символов.</value>
+  </data>
+  <data name="Theme_ProblemBadBase" xml:space="preserve">
+    <value>основа не светлая и не тёмная.</value>
+  </data>
+  <data name="Theme_ProblemUnknownKey" xml:space="preserve">
+    <value>в нём задан цвет {0}, которого нет среди цветов vocabula.</value>
+  </data>
+  <data name="Theme_ProblemBadColour" xml:space="preserve">
+    <value>цвет для {0} записан не в виде #RRGGBB или #AARRGGBB.</value>
+  </data>
+  <data name="Theme_EditorTitle" xml:space="preserve">
+    <value>Изменение темы: {0}</value>
+  </data>
+  <data name="Theme_EditorCaption" xml:space="preserve">
+    <value>Изменения сразу видны во всём vocabula. «Сохранить» сохраняет их, «Отмена» возвращает прежнее состояние. Цвет, который вы не меняете, берётся из встроенной темы, на которой основана эта.</value>
+  </data>
+  <data name="Theme_BasedOn" xml:space="preserve">
+    <value>Основа: {0}</value>
+  </data>
+  <data name="Theme_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Theme_PickFor" xml:space="preserve">
+    <value>Выбрать цвет для {0}</value>
+  </data>
+  <data name="Theme_ValueFor" xml:space="preserve">
+    <value>{0}, значение цвета</value>
+  </data>
+  <data name="Theme_Reset" xml:space="preserve">
+    <value>Сбросить</value>
+  </data>
+  <data name="Theme_ResetFor" xml:space="preserve">
+    <value>Сбросить {0}</value>
+  </data>
+  <data name="Theme_ResetGroup" xml:space="preserve">
+    <value>Сбросить группу</value>
+  </data>
+  <data name="Theme_ResetAll" xml:space="preserve">
+    <value>Сбросить все</value>
+  </data>
+  <data name="Theme_Contrast" xml:space="preserve">
+    <value>Контраст</value>
+  </data>
+  <data name="Theme_ContrastNote" xml:space="preserve">
+    <value>Пары цветов ниже уровня WCAG AA перечислены здесь и отмечены рядом с их цветами. Тему всё равно можно сохранить.</value>
+  </data>
+  <data name="Theme_ContrastFine" xml:space="preserve">
+    <value>Все пары цветов, которые рисует vocabula, соответствуют WCAG AA.</value>
+  </data>
+  <data name="Theme_ContrastLow" xml:space="preserve">
+    <value>{0} на {1}: {2}:1, требуется {3}:1</value>
+  </data>
+  <data name="Theme_Group_Brand" xml:space="preserve">
+    <value>Фирменный цвет и кнопки</value>
+  </data>
+  <data name="Theme_Group_TopBar" xml:space="preserve">
+    <value>Верхняя панель</value>
+  </data>
+  <data name="Theme_Group_Text" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="Theme_Group_Backgrounds" xml:space="preserve">
+    <value>Фон и границы</value>
+  </data>
+  <data name="Theme_Group_Highlighting" xml:space="preserve">
+    <value>Выделение</value>
+  </data>
+  <data name="Theme_Group_Warnings" xml:space="preserve">
+    <value>Предупреждения и ошибки</value>
+  </data>
+  <data name="Theme_Key_Brand" xml:space="preserve">
+    <value>Фирменный цвет</value>
+  </data>
+  <data name="Theme_Desc_Brand" xml:space="preserve">
+    <value>Основные кнопки, ссылки, кнопки без рамки и значки.</value>
+  </data>
+  <data name="Theme_Key_BrandHover" xml:space="preserve">
+    <value>Фирменный цвет под указателем</value>
+  </data>
+  <data name="Theme_Desc_BrandHover" xml:space="preserve">
+    <value>Основные кнопки под указателем.</value>
+  </data>
+  <data name="Theme_Key_BrandPressed" xml:space="preserve">
+    <value>Фирменный цвет при нажатии</value>
+  </data>
+  <data name="Theme_Desc_BrandPressed" xml:space="preserve">
+    <value>Основные кнопки во время нажатия.</value>
+  </data>
+  <data name="Theme_Key_OnBrand" xml:space="preserve">
+    <value>Текст на фирменном цвете</value>
+  </data>
+  <data name="Theme_Desc_OnBrand" xml:space="preserve">
+    <value>Текст и значки на основных кнопках.</value>
+  </data>
+  <data name="Theme_Key_BrandSoft" xml:space="preserve">
+    <value>Светлый фирменный цвет</value>
+  </data>
+  <data name="Theme_Desc_BrandSoft" xml:space="preserve">
+    <value>Метки и выбранная строка в списках.</value>
+  </data>
+  <data name="Theme_Key_BrandAccent" xml:space="preserve">
+    <value>Акцент</value>
+  </data>
+  <data name="Theme_Desc_BrandAccent" xml:space="preserve">
+    <value>Рамка фокуса клавиатуры и полоса под выбранной рабочей областью.</value>
+  </data>
+  <data name="Theme_Key_TopBar" xml:space="preserve">
+    <value>Верхняя панель</value>
+  </data>
+  <data name="Theme_Desc_TopBar" xml:space="preserve">
+    <value>Панель вдоль верхнего края окна.</value>
+  </data>
+  <data name="Theme_Key_TopBarText" xml:space="preserve">
+    <value>Текст верхней панели</value>
+  </data>
+  <data name="Theme_Desc_TopBarText" xml:space="preserve">
+    <value>Название, выбранная рабочая область и кнопки верхней панели.</value>
+  </data>
+  <data name="Theme_Key_TopBarMuted" xml:space="preserve">
+    <value>Приглушённый текст верхней панели</value>
+  </data>
+  <data name="Theme_Desc_TopBarMuted" xml:space="preserve">
+    <value>Невыбранные рабочие области.</value>
+  </data>
+  <data name="Theme_Key_TopBarHover" xml:space="preserve">
+    <value>Верхняя панель под указателем</value>
+  </data>
+  <data name="Theme_Desc_TopBarHover" xml:space="preserve">
+    <value>Кнопки и рабочие области на верхней панели под указателем. Обычно полупрозрачный (#AARRGGBB).</value>
+  </data>
+  <data name="Theme_Key_TopBarDivider" xml:space="preserve">
+    <value>Разделитель верхней панели</value>
+  </data>
+  <data name="Theme_Desc_TopBarDivider" xml:space="preserve">
+    <value>Линии между группами на верхней панели. Обычно полупрозрачный (#AARRGGBB).</value>
+  </data>
+  <data name="Theme_Key_Ink" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="Theme_Desc_Ink" xml:space="preserve">
+    <value>Текст везде: панели, списки, записи и окна.</value>
+  </data>
+  <data name="Theme_Key_Muted" xml:space="preserve">
+    <value>Второстепенный текст</value>
+  </data>
+  <data name="Theme_Desc_Muted" xml:space="preserve">
+    <value>Подписи, подробности и примечания.</value>
+  </data>
+  <data name="Theme_Key_Subtle" xml:space="preserve">
+    <value>Бледные знаки</value>
+  </data>
+  <data name="Theme_Desc_Subtle" xml:space="preserve">
+    <value>Значки-заполнители и лупа поиска.</value>
+  </data>
+  <data name="Theme_Key_AppBackground" xml:space="preserve">
+    <value>Окно</value>
+  </data>
+  <data name="Theme_Desc_AppBackground" xml:space="preserve">
+    <value>Фон за панелями.</value>
+  </data>
+  <data name="Theme_Key_Surface" xml:space="preserve">
+    <value>Панели</value>
+  </data>
+  <data name="Theme_Desc_Surface" xml:space="preserve">
+    <value>Панели, окна и представление записи.</value>
+  </data>
+  <data name="Theme_Key_SurfaceAlt" xml:space="preserve">
+    <value>Чередующиеся строки</value>
+  </data>
+  <data name="Theme_Desc_SurfaceAlt" xml:space="preserve">
+    <value>Каждая вторая строка в списках и таблицах.</value>
+  </data>
+  <data name="Theme_Key_Hover" xml:space="preserve">
+    <value>Под указателем</value>
+  </data>
+  <data name="Theme_Desc_Hover" xml:space="preserve">
+    <value>Строки и кнопки под указателем.</value>
+  </data>
+  <data name="Theme_Key_Border" xml:space="preserve">
+    <value>Разделители</value>
+  </data>
+  <data name="Theme_Desc_Border" xml:space="preserve">
+    <value>Края панелей и разделительные линии.</value>
+  </data>
+  <data name="Theme_Key_BorderStrong" xml:space="preserve">
+    <value>Границы элементов управления</value>
+  </data>
+  <data name="Theme_Desc_BorderStrong" xml:space="preserve">
+    <value>Края полей, списков и кнопок.</value>
+  </data>
+  <data name="Theme_Key_Highlight" xml:space="preserve">
+    <value>Выделение совпадений</value>
+  </data>
+  <data name="Theme_Desc_Highlight" xml:space="preserve">
+    <value>Результаты поиска, термин в контексте и общий термин дубликата.</value>
+  </data>
+  <data name="Theme_Key_OnHighlight" xml:space="preserve">
+    <value>Текст на выделении</value>
+  </data>
+  <data name="Theme_Desc_OnHighlight" xml:space="preserve">
+    <value>Текст отмеченного совпадения.</value>
+  </data>
+  <data name="Theme_Key_Warning" xml:space="preserve">
+    <value>Предупреждение</value>
+  </data>
+  <data name="Theme_Desc_Warning" xml:space="preserve">
+    <value>Предупреждения и несохранённые изменения.</value>
+  </data>
+  <data name="Theme_Key_WarningSoft" xml:space="preserve">
+    <value>Фон предупреждения</value>
+  </data>
+  <data name="Theme_Desc_WarningSoft" xml:space="preserve">
+    <value>За предупреждениями.</value>
+  </data>
+  <data name="Theme_Key_Danger" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="Theme_Desc_Danger" xml:space="preserve">
+    <value>Ошибки и «Удалить».</value>
+  </data>
+  <data name="Theme_NotEnough" xml:space="preserve">
+    <value>{0} недостаточно выделяется на фоне {1}.</value>
+  </data>
+  <data name="Theme_Try" xml:space="preserve">
+    <value>Попробуйте:</value>
+  </data>
+  <data name="Theme_TryDarker" xml:space="preserve">
+    <value>Темнее {0}</value>
+  </data>
+  <data name="Theme_TryLighter" xml:space="preserve">
+    <value>Светлее {0}</value>
+  </data>
+  <data name="Theme_UseDarkerFor" xml:space="preserve">
+    <value>Использовать более тёмный оттенок {0} для {1}</value>
+  </data>
+  <data name="Theme_UseLighterFor" xml:space="preserve">
+    <value>Использовать более светлый оттенок {0} для {1}</value>
+  </data>
+  <data name="Theme_NoShade" xml:space="preserve">
+    <value>Ни один оттенок этого цвета не подходит ко всем цветам, с которыми он сочетается: измените вместо этого один из них.</value>
+  </data>
 </root>

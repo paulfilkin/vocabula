@@ -7156,4 +7156,370 @@
   <data name="Cvf_AddName" xml:space="preserve">
     <value>ファイル内のままの名前</value>
   </data>
+  <data name="Opt_LightTheme" xml:space="preserve">
+    <value>ライト用のテーマ</value>
+  </data>
+  <data name="Opt_DarkTheme" xml:space="preserve">
+    <value>ダーク用のテーマ</value>
+  </data>
+  <data name="Opt_ThemeChoicesNote" xml:space="preserve">
+    <value>[Windows の設定に合わせる] では、Windows と同様にライト用またはダーク用のテーマを使います。独自のテーマは [テーマ] ページで作成できます。</value>
+  </data>
+  <data name="Theme_Page" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="Theme_BuiltInLight" xml:space="preserve">
+    <value>組み込み、ライト</value>
+  </data>
+  <data name="Theme_BuiltInDark" xml:space="preserve">
+    <value>組み込み、ダーク</value>
+  </data>
+  <data name="Theme_OwnLight" xml:space="preserve">
+    <value>独自のテーマ、ライト</value>
+  </data>
+  <data name="Theme_OwnDark" xml:space="preserve">
+    <value>独自のテーマ、ダーク</value>
+  </data>
+  <data name="Theme_Edit" xml:space="preserve">
+    <value>編集…</value>
+  </data>
+  <data name="Theme_New" xml:space="preserve">
+    <value>新規…</value>
+  </data>
+  <data name="Theme_Duplicate" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="Theme_Rename" xml:space="preserve">
+    <value>名前の変更…</value>
+  </data>
+  <data name="Theme_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Theme_Import" xml:space="preserve">
+    <value>インポート…</value>
+  </data>
+  <data name="Theme_Export" xml:space="preserve">
+    <value>エクスポート…</value>
+  </data>
+  <data name="Theme_PageNote" xml:space="preserve">
+    <value>テーマへの変更はすぐに保存されます。組み込みテーマは変更できません。複製して独自のテーマを作成してください。ライトとダークで使うテーマは [全般] ページで選択します。Windows のコントラスト テーマがオンのときは、選択したテーマに関係なく vocabula はそれに従います。</value>
+  </data>
+  <data name="Theme_NewTitle" xml:space="preserve">
+    <value>新しいテーマ</value>
+  </data>
+  <data name="Theme_RenameTitle" xml:space="preserve">
+    <value>テーマの名前の変更</value>
+  </data>
+  <data name="Theme_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Theme_StartFrom" xml:space="preserve">
+    <value>元にするテーマ</value>
+  </data>
+  <data name="Theme_NewDefaultName" xml:space="preserve">
+    <value>マイ テーマ</value>
+  </data>
+  <data name="Theme_CopyName" xml:space="preserve">
+    <value>{0} のコピー</value>
+  </data>
+  <data name="Theme_NameInvalid" xml:space="preserve">
+    <value>テーマの名前は {0} 文字以内で指定してください。</value>
+  </data>
+  <data name="Theme_NameTaken" xml:space="preserve">
+    <value>{0} という名前のテーマは既にあります。</value>
+  </data>
+  <data name="Theme_DeleteQuestion" xml:space="preserve">
+    <value>テーマ {0} を削除しますか? 元に戻すことはできません。</value>
+  </data>
+  <data name="Theme_Created" xml:space="preserve">
+    <value>{0} を作成しました。</value>
+  </data>
+  <data name="Theme_Saved" xml:space="preserve">
+    <value>{0} を保存しました。</value>
+  </data>
+  <data name="Theme_Renamed" xml:space="preserve">
+    <value>名前を {0} に変更しました。</value>
+  </data>
+  <data name="Theme_Deleted" xml:space="preserve">
+    <value>{0} を削除しました。</value>
+  </data>
+  <data name="Theme_Imported" xml:space="preserve">
+    <value>{0} をインポートしました。</value>
+  </data>
+  <data name="Theme_Exported" xml:space="preserve">
+    <value>{0} を {1} にエクスポートしました。</value>
+  </data>
+  <data name="Theme_SaveFailed" xml:space="preserve">
+    <value>テーマを書き込めませんでした: {0}</value>
+  </data>
+  <data name="Theme_FileFilter" xml:space="preserve">
+    <value>vocabula テーマ</value>
+  </data>
+  <data name="Theme_ImportTitle" xml:space="preserve">
+    <value>テーマのインポート</value>
+  </data>
+  <data name="Theme_ExportTitle" xml:space="preserve">
+    <value>テーマのエクスポート</value>
+  </data>
+  <data name="Theme_ReadFailed" xml:space="preserve">
+    <value>{0} を読み取れませんでした: {1}</value>
+  </data>
+  <data name="Theme_ImportRefused" xml:space="preserve">
+    <value>{0} はテーマとして使用できません: {1}</value>
+  </data>
+  <data name="Theme_ProblemTooLarge" xml:space="preserve">
+    <value>ファイルが 64 KB を超えています。テーマに必要なサイズをはるかに上回ります。</value>
+  </data>
+  <data name="Theme_ProblemNotJson" xml:space="preserve">
+    <value>JSON ファイルではありません。</value>
+  </data>
+  <data name="Theme_ProblemNotATheme" xml:space="preserve">
+    <value>vocabula のテーマ ファイルではありません。</value>
+  </data>
+  <data name="Theme_ProblemNewerVersion" xml:space="preserve">
+    <value>新しいバージョンの vocabula で作成されています (テーマ形式 {0})。</value>
+  </data>
+  <data name="Theme_ProblemBadName" xml:space="preserve">
+    <value>名前がないか、{0} 文字を超えています。</value>
+  </data>
+  <data name="Theme_ProblemBadBase" xml:space="preserve">
+    <value>ベースがライトでもダークでもありません。</value>
+  </data>
+  <data name="Theme_ProblemUnknownKey" xml:space="preserve">
+    <value>vocabula の色ではない {0} が設定されています。</value>
+  </data>
+  <data name="Theme_ProblemBadColour" xml:space="preserve">
+    <value>{0} の色が #RRGGBB または #AARRGGBB の形式で書かれていません。</value>
+  </data>
+  <data name="Theme_EditorTitle" xml:space="preserve">
+    <value>テーマの編集: {0}</value>
+  </data>
+  <data name="Theme_EditorCaption" xml:space="preserve">
+    <value>変更は vocabula 全体にすぐに反映されます。[保存] で変更を保持し、[キャンセル] で元の状態に戻します。変更しない色は、このテーマの元になった組み込みテーマの色になります。</value>
+  </data>
+  <data name="Theme_BasedOn" xml:space="preserve">
+    <value>ベース: {0}</value>
+  </data>
+  <data name="Theme_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Theme_PickFor" xml:space="preserve">
+    <value>{0} の色を選択</value>
+  </data>
+  <data name="Theme_ValueFor" xml:space="preserve">
+    <value>{0}、色の値</value>
+  </data>
+  <data name="Theme_Reset" xml:space="preserve">
+    <value>リセット</value>
+  </data>
+  <data name="Theme_ResetFor" xml:space="preserve">
+    <value>{0} をリセット</value>
+  </data>
+  <data name="Theme_ResetGroup" xml:space="preserve">
+    <value>グループをリセット</value>
+  </data>
+  <data name="Theme_ResetAll" xml:space="preserve">
+    <value>すべてリセット</value>
+  </data>
+  <data name="Theme_Contrast" xml:space="preserve">
+    <value>コントラスト</value>
+  </data>
+  <data name="Theme_ContrastNote" xml:space="preserve">
+    <value>WCAG AA を下回る色の組み合わせがここに一覧表示され、その色の横に印が付きます。それでもテーマは保存できます。</value>
+  </data>
+  <data name="Theme_ContrastFine" xml:space="preserve">
+    <value>vocabula が描画するすべての色の組み合わせが WCAG AA を満たしています。</value>
+  </data>
+  <data name="Theme_ContrastLow" xml:space="preserve">
+    <value>{1} 上の {0}: {2}:1、必要値 {3}:1</value>
+  </data>
+  <data name="Theme_Group_Brand" xml:space="preserve">
+    <value>ブランドとボタン</value>
+  </data>
+  <data name="Theme_Group_TopBar" xml:space="preserve">
+    <value>上部バー</value>
+  </data>
+  <data name="Theme_Group_Text" xml:space="preserve">
+    <value>テキスト</value>
+  </data>
+  <data name="Theme_Group_Backgrounds" xml:space="preserve">
+    <value>背景と枠線</value>
+  </data>
+  <data name="Theme_Group_Highlighting" xml:space="preserve">
+    <value>強調表示</value>
+  </data>
+  <data name="Theme_Group_Warnings" xml:space="preserve">
+    <value>警告とエラー</value>
+  </data>
+  <data name="Theme_Key_Brand" xml:space="preserve">
+    <value>ブランド</value>
+  </data>
+  <data name="Theme_Desc_Brand" xml:space="preserve">
+    <value>プライマリ ボタン、リンク、枠なしボタン、アイコン。</value>
+  </data>
+  <data name="Theme_Key_BrandHover" xml:space="preserve">
+    <value>ポインターを置いたブランド</value>
+  </data>
+  <data name="Theme_Desc_BrandHover" xml:space="preserve">
+    <value>ポインターを置いたプライマリ ボタン。</value>
+  </data>
+  <data name="Theme_Key_BrandPressed" xml:space="preserve">
+    <value>押したブランド</value>
+  </data>
+  <data name="Theme_Desc_BrandPressed" xml:space="preserve">
+    <value>押している間のプライマリ ボタン。</value>
+  </data>
+  <data name="Theme_Key_OnBrand" xml:space="preserve">
+    <value>ブランド上のテキスト</value>
+  </data>
+  <data name="Theme_Desc_OnBrand" xml:space="preserve">
+    <value>プライマリ ボタンのテキストとアイコン。</value>
+  </data>
+  <data name="Theme_Key_BrandSoft" xml:space="preserve">
+    <value>ブランドの淡色</value>
+  </data>
+  <data name="Theme_Desc_BrandSoft" xml:space="preserve">
+    <value>チップと、リストで選択されている行。</value>
+  </data>
+  <data name="Theme_Key_BrandAccent" xml:space="preserve">
+    <value>アクセント</value>
+  </data>
+  <data name="Theme_Desc_BrandAccent" xml:space="preserve">
+    <value>キーボード フォーカスの枠と、選択されているワークスペースの下のバー。</value>
+  </data>
+  <data name="Theme_Key_TopBar" xml:space="preserve">
+    <value>上部バー</value>
+  </data>
+  <data name="Theme_Desc_TopBar" xml:space="preserve">
+    <value>ウィンドウの上部にわたるバー。</value>
+  </data>
+  <data name="Theme_Key_TopBarText" xml:space="preserve">
+    <value>上部バーのテキスト</value>
+  </data>
+  <data name="Theme_Desc_TopBarText" xml:space="preserve">
+    <value>名前、選択されているワークスペース、上部バーのボタン。</value>
+  </data>
+  <data name="Theme_Key_TopBarMuted" xml:space="preserve">
+    <value>上部バーの淡いテキスト</value>
+  </data>
+  <data name="Theme_Desc_TopBarMuted" xml:space="preserve">
+    <value>選択されていないワークスペース。</value>
+  </data>
+  <data name="Theme_Key_TopBarHover" xml:space="preserve">
+    <value>ポインターを置いた上部バー</value>
+  </data>
+  <data name="Theme_Desc_TopBarHover" xml:space="preserve">
+    <value>ポインターを置いた上部バーのボタンとワークスペース。通常は半透明です (#AARRGGBB)。</value>
+  </data>
+  <data name="Theme_Key_TopBarDivider" xml:space="preserve">
+    <value>上部バーの区切り線</value>
+  </data>
+  <data name="Theme_Desc_TopBarDivider" xml:space="preserve">
+    <value>上部バーのグループ間の線。通常は半透明です (#AARRGGBB)。</value>
+  </data>
+  <data name="Theme_Key_Ink" xml:space="preserve">
+    <value>テキスト</value>
+  </data>
+  <data name="Theme_Desc_Ink" xml:space="preserve">
+    <value>あらゆる場所のテキスト: パネル、リスト、エントリ、ウィンドウ。</value>
+  </data>
+  <data name="Theme_Key_Muted" xml:space="preserve">
+    <value>補助テキスト</value>
+  </data>
+  <data name="Theme_Desc_Muted" xml:space="preserve">
+    <value>キャプション、詳細、注記。</value>
+  </data>
+  <data name="Theme_Key_Subtle" xml:space="preserve">
+    <value>淡い記号</value>
+  </data>
+  <data name="Theme_Desc_Subtle" xml:space="preserve">
+    <value>プレースホルダーのアイコンと検索の虫眼鏡。</value>
+  </data>
+  <data name="Theme_Key_AppBackground" xml:space="preserve">
+    <value>ウィンドウ</value>
+  </data>
+  <data name="Theme_Desc_AppBackground" xml:space="preserve">
+    <value>パネルの後ろの背景。</value>
+  </data>
+  <data name="Theme_Key_Surface" xml:space="preserve">
+    <value>パネル</value>
+  </data>
+  <data name="Theme_Desc_Surface" xml:space="preserve">
+    <value>パネル、ウィンドウ、エントリ ビュー。</value>
+  </data>
+  <data name="Theme_Key_SurfaceAlt" xml:space="preserve">
+    <value>交互の行</value>
+  </data>
+  <data name="Theme_Desc_SurfaceAlt" xml:space="preserve">
+    <value>リストと表の 1 行おきの行。</value>
+  </data>
+  <data name="Theme_Key_Hover" xml:space="preserve">
+    <value>ポインターを置いたとき</value>
+  </data>
+  <data name="Theme_Desc_Hover" xml:space="preserve">
+    <value>ポインターを置いた行とボタン。</value>
+  </data>
+  <data name="Theme_Key_Border" xml:space="preserve">
+    <value>区切り線</value>
+  </data>
+  <data name="Theme_Desc_Border" xml:space="preserve">
+    <value>パネルの端と区切り線。</value>
+  </data>
+  <data name="Theme_Key_BorderStrong" xml:space="preserve">
+    <value>コントロールの枠線</value>
+  </data>
+  <data name="Theme_Desc_BorderStrong" xml:space="preserve">
+    <value>ボックス、リスト、ボタンの枠。</value>
+  </data>
+  <data name="Theme_Key_Highlight" xml:space="preserve">
+    <value>一致の強調表示</value>
+  </data>
+  <data name="Theme_Desc_Highlight" xml:space="preserve">
+    <value>検索結果、文脈中の用語、重複の共通用語。</value>
+  </data>
+  <data name="Theme_Key_OnHighlight" xml:space="preserve">
+    <value>強調表示上のテキスト</value>
+  </data>
+  <data name="Theme_Desc_OnHighlight" xml:space="preserve">
+    <value>マークされた一致のテキスト。</value>
+  </data>
+  <data name="Theme_Key_Warning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="Theme_Desc_Warning" xml:space="preserve">
+    <value>警告と未保存の変更。</value>
+  </data>
+  <data name="Theme_Key_WarningSoft" xml:space="preserve">
+    <value>警告の背景</value>
+  </data>
+  <data name="Theme_Desc_WarningSoft" xml:space="preserve">
+    <value>警告の背後。</value>
+  </data>
+  <data name="Theme_Key_Danger" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <data name="Theme_Desc_Danger" xml:space="preserve">
+    <value>エラーと [削除]。</value>
+  </data>
+  <data name="Theme_NotEnough" xml:space="preserve">
+    <value>{0} と {1} の差が十分ではありません。</value>
+  </data>
+  <data name="Theme_Try" xml:space="preserve">
+    <value>候補:</value>
+  </data>
+  <data name="Theme_TryDarker" xml:space="preserve">
+    <value>濃く {0}</value>
+  </data>
+  <data name="Theme_TryLighter" xml:space="preserve">
+    <value>淡く {0}</value>
+  </data>
+  <data name="Theme_UseDarkerFor" xml:space="preserve">
+    <value>{1} に濃い {0} を使用</value>
+  </data>
+  <data name="Theme_UseLighterFor" xml:space="preserve">
+    <value>{1} に淡い {0} を使用</value>
+  </data>
+  <data name="Theme_NoShade" xml:space="preserve">
+    <value>この色のどの濃淡も、組み合わせるすべての色には合いません。代わりにそれらの色のいずれかを変更してください。</value>
+  </data>
 </root>

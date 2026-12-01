@@ -7,9 +7,50 @@ Settings that are chosen where they are used stay there: the workspace, the pane
 ## General
 
 - **Theme**: Match Windows, Light or Dark.  The theme shows at once while you choose, so you can judge it.  When a Windows contrast theme is on, vocabula follows it whatever is chosen here.
+- **Theme for Light** and **Theme for Dark**: the theme each uses, the built-in one or one of your own (see [Themes](#themes)).  Match Windows uses one or the other, as Windows does.
 - **Name for entry history**: written into the history of the entries you create and change.  Windows' user name to begin with.
 - **Change history**: how long `.ttb` termbases keep the changes vocabula records: every change, a number of days, or a number of changes for each entry.  See [Change history](change-history.md).
 - **Termbase files**: which program opens `.ttb` and `.sdltb` files, and **Use vocabula** to make it vocabula.  This changes Windows' setting at once, not on OK.  See [Opening and saving termbases](opening-and-saving.md#double-clicking-a-termbase).
+
+## Themes
+
+Your own colours for vocabula, to match your other tools or your company's colours, or to read more comfortably.  The page lists the built-in Light and Dark themes and your own, each with a strip of its main colours.  Choose which theme Light and Dark use on the [General](#general) page.
+
+- **Edit…** opens one of your themes in the editor.  Double-clicking it does the same.
+- **New…** asks for a name and the theme to start from, then opens the editor.  Nothing is saved until you choose Save there.
+- **Duplicate** copies the theme chosen, built-in or your own, as "*name* copy".
+- **Rename…** and **Delete** change your own themes.  A theme in use that you delete is replaced by the built-in one.
+- **Import…** reads a theme file.  A file that isn't a vocabula theme, is damaged or sets a colour vocabula doesn't have is refused, with the reason, and nothing changes.  A theme with the same name as one of yours is imported as "*name* (2)".
+- **Export…** writes the theme chosen to a file, to share or keep.  A built-in theme is written with all its colours.
+
+The built-in themes can't be changed.  Changes on this page are saved at once: **Cancel** in Settings doesn't undo them.  Your themes are kept in `%AppData%\Vocabula\Themes`.  When a Windows contrast theme is on, vocabula uses its colours whatever theme is chosen.
+
+### Editing a theme
+
+The editor shows the theme's name and every colour it can set, in groups: brand and buttons, top bar, text, backgrounds and borders, highlighting, and warnings and errors.  Each colour has its name, where it shows, a swatch and its value.
+
+- Click the swatch to choose the colour in Windows' colour dialog, or type its value as `#RRGGBB`.  The two top bar colours drawn over the bar are usually see-through, `#AARRGGBB`, where `AA` is how opaque.
+- **Reset** puts one colour back to the built-in theme the theme is based on; **Reset group** and **Reset all** do the same for a group or every colour.  A colour you leave alone comes from that built-in theme.
+- Each change shows at once across vocabula.  **Save** keeps the theme; **Cancel** puts back what was there before.
+
+**Contrast**: the editor checks the colour pairs vocabula draws against WCAG AA, text at 4.5:1 and other marks such as borders and the focus frame at 3:1.  A pair below that is listed at the foot of the editor, as "*text* doesn't stand out enough from *background*", and marked beside both colours.  Under each of the two, **Try** offers the nearest darker and lighter shade of that colour that works with every colour it is paired with; click one to use it.  When no shade of a colour works, change one of the colours it is paired with instead.  Screen readers give the measured ratio with the colour's value.  You can still save the theme.
+
+**The theme file** is a small JSON file, data only, which you can write by hand:
+
+```json
+{
+  "format": "vocabula-theme",
+  "version": 1,
+  "name": "Harbour",
+  "base": "dark",
+  "colours": {
+    "Brand": "#3FA7D6",
+    "Surface": "#14202A"
+  }
+}
+```
+
+`base` is `light` or `dark`: the title bar and Windows' own controls follow it, and every colour the file doesn't set comes from that built-in theme.  The colours' names are vocabula's own, as an exported theme lists them.
 
 ## Zoom
 
