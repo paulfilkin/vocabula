@@ -113,23 +113,18 @@ Convert workspace with those files converted (`--convert-merge <language>` merge
 writing settings or the log; `--size 1280x800` and `--scale 2` go with it.  Pictures go in `vocabula/shots/`
 (untracked).
 
-The version is `<Version>` in `vocabula/Vocabula.csproj` (0.1.1) and four lines of `vocabula/Vocabula.iss`.
+The version is `<Version>` in `vocabula/Vocabula.csproj` and four lines of `vocabula/Vocabula.iss`.
 Installer: `dotnet publish vocabula/Vocabula.csproj -c Release -r win-x64 --self-contained true`, then
 `& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" vocabula\Vocabula.iss`, for trying out only.  Releases are made with
 multifariousRelease, start to finish: it writes the version and the changelog heading, makes and merges the release
-pull request, builds, signs, publishes to WordPress and GitHub, and tags.  Never change the version, date a changelog
-heading, or make a release branch, pull request, tag or GitHub release by hand; keep new changelog entries under a
-heading such as `## 0.1.2 - unreleased`.
+pull request, builds, signs, publishes to WordPress and GitHub, and tags.  Keep new changelog entries under a heading such
+as `## <next version> - unreleased`.
 
 ## Working rules for this project
 
-- Agree a plan before writing code, and do not deviate from it once agreed.
 - Documentation is updated with the code: a change to a format, model or user-visible behaviour updates the TDD in
   the same slice, and so is its help page in `vocabula/Help/en/` (TDD 11; `HelpTests` check the links).  Each session
   ends with a build progress note in `Docs/Build_Progress/`.
-- Never commit or push without being asked.  Propose the commit message and wait for approval.
-- British English, no em-dashes.  Prose is double-spaced between sentences; code, comments, commit messages and
-  UI strings are single-spaced.
 - Every user-visible string goes in `Resources/Strings.resx` (keys `Component_Purpose`).  Never hard-code UI text.
   A new string goes into all ten `Strings.<culture>.resx` too, following `Docs/Research/Interface_Glossary.md`;
   the tests fail on a missing translation or a changed placeholder.  Translations are unreviewed (TDD 6.1).
@@ -153,7 +148,6 @@ heading such as `## 0.1.2 - unreleased`.
   One agreed exception (#54, TDD 5.2): the flags beside languages are the open flag-icons set (MIT), its SVGs and
   licence in `Docs/Design/Flags/`, turned into drawings in `vocabula/Ui/Flags/` by `tools/FlagConvert` (run by hand
   when the set is updated), credited in About and `vocabula/ThirdPartyNotices.txt`.
-- Copyright notices name "multifarious".
 - The name as people see it is "vocabula", lowercase, even at the start of a sentence: every interface string, the
   file properties, the installer and shortcuts (TDD 1, #43; a test checks the strings).  File, folder, assembly and
   namespace names keep `Vocabula`.
