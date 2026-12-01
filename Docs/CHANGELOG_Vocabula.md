@@ -10,7 +10,7 @@
   findings it fixed are ticked off.  A finding can be ticked by hand too (#91).
 - A `.ttb` with the read-only attribute opened as if it could be changed, and saving its definition or an entry
   stopped with "attempt to write a readonly database".  A `.ttb` that can't be written now opens read-only, with its
-  changes unavailable.
+  changes unavailable (#89).
 
 ## 0.1.4 - 30 November 2026
 
