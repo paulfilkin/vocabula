@@ -21,7 +21,7 @@
     <AssemblyTitle>vocabula</AssemblyTitle>
     <Company>multifarious</Company>
     <Copyright>© multifarious</Copyright>
-    <Version>0.1.5</Version>
+    <Version>0.1.6</Version>
     <!-- The informational version is the plain <Version> (no +commit hash), as the update check will compare it. -->
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <!-- The Fluent theme is still flagged as experimental in WPF. -->
