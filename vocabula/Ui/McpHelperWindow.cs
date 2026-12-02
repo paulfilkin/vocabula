@@ -59,6 +59,9 @@ public sealed class McpHelperWindow : Window
     /// <summary>The person's answers, by question key.</summary>
     public Dictionary<string, string> Answers { get; } = new();
 
+    /// <summary>Weava was named or its address given (#110): Settings selects or adds the Weava server instead.</summary>
+    public bool ChoseWeava { get; private set; }
+
     public McpHelperWindow(AssistantSettings assistant)
     {
         _assistant = assistant;
@@ -373,8 +376,13 @@ public sealed class McpHelperWindow : Window
                 return;
             }
 
-            // Weava by name (#66): its published address.
-            if (query.Equals("Weava", StringComparison.OrdinalIgnoreCase)) query = McpPresets.WeavaUrl;
+            // Weava by name or address (#110): it has its own settings, so the helper hands it to Settings unprobed.
+            if (query.Equals("Weava", StringComparison.OrdinalIgnoreCase) || McpPresets.IsWeava(query))
+            {
+                ChoseWeava = true;
+                DialogResult = true;
+                return;
+            }
             if (Uri.TryCreate(query, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp))
             {
                 Progress(F(Strings.McpHelp_Checking, LanguageManager.Data(uri.Host)));

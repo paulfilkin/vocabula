@@ -24,6 +24,10 @@ public sealed class CloudSettings
     [JsonIgnore]
     public IReadOnlyList<CloudAccount> Ready => Accounts.Where(a => a.IsConfigured).ToList();
 
+    /// <summary>The accounts with a client ID and secret, which is all a sign-in to Weava needs (#110).</summary>
+    [JsonIgnore]
+    public IReadOnlyList<CloudAccount> WithCredentials => Accounts.Where(a => a.HasCredentials).ToList();
+
     [JsonIgnore]
     public CloudAccount? Default => Ready.FirstOrDefault(a => a.Id == DefaultAccountId) ?? Ready.FirstOrDefault();
 
@@ -75,7 +79,11 @@ public sealed class CloudAccount
     public DateTime TokenExpiresUtc { get; set; }
 
     [JsonIgnore]
-    public bool IsConfigured => TenantId.Trim().Length > 0 && ClientId.Trim().Length > 0 && ClientSecret.Length > 0;
+    public bool IsConfigured => TenantId.Trim().Length > 0 && HasCredentials;
+
+    /// <summary>A client ID and secret, enough for a token (Weava needs no account ID, #110).</summary>
+    [JsonIgnore]
+    public bool HasCredentials => ClientId.Trim().Length > 0 && ClientSecret.Length > 0;
 
     public string GetSecret() => ClientSecret.Length > 0 ? SecretStore.Unprotect(ClientSecret) : "";
 
@@ -268,20 +276,40 @@ public sealed class TradosCloudClient
 
     /// <summary>
     /// The account's access token, kept and reused as for every request (#66: an MCP server signed in with this account
-    /// shares it); renewed when <paramref name="renew"/>.
+    /// shares it); renewed when <paramref name="renew"/>.  A client ID and secret are enough: Weava needs no account ID
+    /// (#110).
     /// </summary>
-    public Task<string> AccessTokenAsync(bool renew, CancellationToken cancel) => TokenAsync(renew, cancel);
+    public Task<string> AccessTokenAsync(bool renew, CancellationToken cancel) => TokenAsync(renew, needsAccountId: false, cancel);
 
-    private async Task<string> TokenAsync(bool renew, CancellationToken cancel)
+    private Task<string> TokenAsync(bool renew, CancellationToken cancel) => TokenAsync(renew, needsAccountId: true, cancel);
+
+    private async Task<string> TokenAsync(bool renew, bool needsAccountId, CancellationToken cancel)
     {
-        if (!Account.IsConfigured) throw new CloudException(new CloudFailure(CloudProblem.NotSetUp));
+        if (needsAccountId ? !Account.IsConfigured : !Account.HasCredentials) throw new CloudException(new CloudFailure(CloudProblem.NotSetUp));
         if (!renew && Account.TokenClient == ClientKey && Account.TokenExpiresUtc - TokenMargin > DateTime.UtcNow && Account.GetToken() is { Length: > 0 } kept)
             return kept;
 
+        var (token, seconds) = await RequestTokenAsync(_http, AuthAddress, ClientKey, Account.GetSecret(), cancel);
+        Account.SetToken(token);
+        Account.TokenClient = ClientKey;
+        Account.TokenExpiresUtc = DateTime.UtcNow.AddSeconds(seconds);
+        _save();
+        Log.Info($"Trados Cloud: new access token for {Account.ApiHost}, valid for {seconds / 3600.0:0.#} hours");
+        return token;
+    }
+
+    /// <summary>
+    /// A client-credentials token for a client ID and secret from the sign-in service, with the seconds it lasts.  Also
+    /// used for Weava's own client ID and secret (#110).
+    /// </summary>
+    /// <param name="http">The client to send it with; null for the shared one.</param>
+    /// <param name="authAddress">The sign-in service's token address; only the tests change it.</param>
+    public static async Task<(string Token, int Seconds)> RequestTokenAsync(HttpClient? http, string authAddress, string clientId, string secret, CancellationToken cancel)
+    {
         var body = new JsonObject
         {
-            ["client_id"] = ClientKey,
-            ["client_secret"] = Account.GetSecret(),
+            ["client_id"] = clientId.Trim(),
+            ["client_secret"] = secret,
             ["grant_type"] = "client_credentials",
             ["audience"] = Audience,
         };
@@ -290,11 +318,11 @@ public sealed class TradosCloudClient
         HttpResponseMessage response;
         try
         {
-            response = await _http.PostAsync(AuthAddress, new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json"), timeout.Token);
+            response = await (http ?? SharedHttp).PostAsync(authAddress, new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json"), timeout.Token);
         }
         catch (Exception ex) when (ex is HttpRequestException || (ex is OperationCanceledException && !cancel.IsCancellationRequested))
         {
-            throw new CloudException(new CloudFailure(CloudProblem.SignInUnreachable, new Uri(AuthAddress).Host, ex.Message));
+            throw new CloudException(new CloudFailure(CloudProblem.SignInUnreachable, new Uri(authAddress).Host, ex.Message));
         }
         using (response)
         {
@@ -312,12 +340,7 @@ public sealed class TradosCloudClient
             var token = Text(json?["access_token"]);
             if (token.Length == 0) throw new CloudException(new CloudFailure(CloudProblem.NoToken));
             var seconds = json?["expires_in"] is JsonValue e && e.TryGetValue<int>(out var s) ? s : 86400;
-            Account.SetToken(token);
-            Account.TokenClient = ClientKey;
-            Account.TokenExpiresUtc = DateTime.UtcNow.AddSeconds(seconds);
-            _save();
-            Log.Info($"Trados Cloud: new access token for {Account.ApiHost}, valid for {seconds / 3600.0:0.#} hours");
-            return token;
+            return (token, seconds);
         }
     }
 

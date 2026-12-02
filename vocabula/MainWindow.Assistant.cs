@@ -49,8 +49,8 @@ public partial class MainWindow : IAssistantHost, ITermHost, IExtractHost, IClou
     }
 
     /// <summary>
-    /// A server's browser sign-in got new tokens in a working copy (the hub's or Settings'): they go into the saved server
-    /// with the same id and address, and are saved (#22).
+    /// A server's browser sign-in, or Weava's own client ID and secret (#110), got new tokens in a working copy (the hub's
+    /// or Settings'): they go into the saved server with the same id and address, and are saved (#22).
     /// </summary>
     private void McpTokensChanged(Ai.Mcp.McpServerConfig changed)
     {
@@ -58,7 +58,11 @@ public partial class MainWindow : IAssistantHost, ITermHost, IExtractHost, IClou
         {
             var saved = _settings.Assistant.McpServers.FirstOrDefault(s => string.Equals(s.Id, changed.Id, StringComparison.OrdinalIgnoreCase));
             if (saved == null || !string.Equals(saved.Url.Trim(), changed.Url.Trim(), StringComparison.OrdinalIgnoreCase)) return;
-            if (!ReferenceEquals(saved, changed)) saved.OAuth.TakeTokensFrom(changed.OAuth);
+            if (!ReferenceEquals(saved, changed))
+            {
+                saved.OAuth.TakeTokensFrom(changed.OAuth);
+                saved.Credentials.TakeTokenFrom(changed.Credentials);
+            }
             _settings.Save();
         }
         if (Dispatcher.CheckAccess()) Keep();

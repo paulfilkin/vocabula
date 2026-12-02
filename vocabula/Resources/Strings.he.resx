@@ -5936,7 +5936,7 @@
     <value>הוספת Weava</value>
   </data>
   <data name="McpOpt_AddWeavaTip" xml:space="preserve">
-    <value>Weava של RWS: הכתובת ממולאת, כניסה עם חשבון Trados Cloud שלך</value>
+    <value>Weava של RWS: הכתובת ממולאת, כניסה עם מזהה לקוח וסוד</value>
   </data>
   <data name="McpOpt_TradosAccount" xml:space="preserve">
     <value>כניסה עם חשבון Trados Cloud</value>
@@ -5953,8 +5953,44 @@
   <data name="McpOpt_WeavaAdded" xml:space="preserve">
     <value>Weava נוסף, עם כניסה בחשבון Trados Cloud ברירת המחדל שלך. בחרו בדיקת חיבור כדי לראות את הכלים.</value>
   </data>
-  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
-    <value>Weava נוסף, עם כניסה בדפדפן בשמך. בחרו כניסה, או הגדירו חשבון בהגדרות › Trados Cloud כדי להיכנס איתו.</value>
+  <data name="McpOpt_WeavaAddedOwn" xml:space="preserve">
+    <value>Weava נוסף. הקלידו את מזהה הלקוח והסוד שלו, או בחרו חשבון Trados Cloud, ואז בחרו בדיקת החיבור.</value>
+  </data>
+  <data name="McpOpt_WeavaIntro" xml:space="preserve">
+    <value>Weava של RWS בכתובת {0}. הכניסה נעשית עם מזהה הלקוח והסוד של יישום Trados שמנהל רשם עבור Weava: מוקלדים כאן, או אלה של חשבון Trados Cloud מהגדרות › Trados Cloud.</value>
+  </data>
+  <data name="McpOpt_WeavaSignInWith" xml:space="preserve">
+    <value>כניסה עם</value>
+  </data>
+  <data name="McpOpt_WeavaOwn" xml:space="preserve">
+    <value>מזהה הלקוח והסוד האלה</value>
+  </data>
+  <data name="McpOpt_WeavaClientId" xml:space="preserve">
+    <value>מזהה לקוח</value>
+  </data>
+  <data name="McpOpt_WeavaSecret" xml:space="preserve">
+    <value>סוד לקוח</value>
+  </data>
+  <data name="McpOpt_WeavaOwnHint" xml:space="preserve">
+    <value>מהכרטיסייה API Access של יישום Trados. הסוד נשמר מוצפן.</value>
+  </data>
+  <data name="McpSrv_WeavaNoCredentials" xml:space="preserve">
+    <value>Weava צריך מזהה לקוח וסוד, או חשבון Trados Cloud להיכנס איתו. הגדירו אותם בהגדרות › שרתי MCP.</value>
+  </data>
+  <data name="McpSrv_WeavaCredentialsRefused" xml:space="preserve">
+    <value>שירות הכניסה דחה את מזהה הלקוח והסוד של Weava: {0}. בדקו את שניהם, ושהם שייכים ליישום Trados שנרשם עבור Weava.</value>
+  </data>
+  <data name="McpSrv_WeavaRefused" xml:space="preserve">
+    <value>הכניסה עם מזהה הלקוח והסוד הצליחה, אבל Weava לא קיבל אותם. מנהל צריך לרשום את הלקוח הזה עבור הדייר של Weava, ומשתמש השירות שלו צריך גישה לדייר.</value>
+  </data>
+  <data name="McpSrv_WeavaDailyLimit" xml:space="preserve">
+    <value>Weava הפסיק לקבל היום קריאות לכלים מהדייר הזה: המכסה היומית נוצלה, וכל קריאה נספרת. המכסה מתאפסת ביום הבא.</value>
+  </data>
+  <data name="McpSrv_WeavaNoTools" xml:space="preserve">
+    <value>Weava לא מציג ללקוח הזה כלים. הכלים שלקוח רואה נקבעים על ידי מנהל עבור הדייר ועבור הלקוח, ועל ידי המינוי.</value>
+  </data>
+  <data name="McpSrv_WeavaNoTransform" xml:space="preserve">
+    <value>כלי ההמרה אינם ביניהם; RWS מפעילה אותם לכל חשבון בנפרד.</value>
   </data>
   <data name="McpSrv_TradosNoAccount" xml:space="preserve">
     <value>חשבון Trados Cloud שהשרת הזה נכנס איתו כבר לא מוגדר. בחרו אחר בהגדרות › שרתי MCP.</value>
@@ -5964,9 +6000,6 @@
   </data>
   <data name="McpSrv_TradosRefused" xml:space="preserve">
     <value>השרת לא קיבל את הכניסה של חשבון Trados Cloud. מנהל צריך להפעיל את היישום של החשבון עבור השרת הזה; החשבון עצמו נכנס.</value>
-  </data>
-  <data name="Mcp_NoteWeava" xml:space="preserve">
-    <value>נכנס עם חשבון Trados Cloud שלך מהגדרות › Trados Cloud, או בדפדפן בשמך. מנהל מפעיל את היישום של החשבון עבור Weava.</value>
   </data>
   <data name="Cnv_Merge" xml:space="preserve">
     <value>מיזוג הקבצים לקובץ אחד</value>

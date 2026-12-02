@@ -5936,7 +5936,7 @@
     <value>Добавить Weava</value>
   </data>
   <data name="McpOpt_AddWeavaTip" xml:space="preserve">
-    <value>Weava от RWS: адрес уже указан, вход с вашей учётной записью Trados Cloud</value>
+    <value>Weava от RWS: адрес уже указан, вход по идентификатору клиента и секрету</value>
   </data>
   <data name="McpOpt_TradosAccount" xml:space="preserve">
     <value>Войти с учётной записью Trados Cloud</value>
@@ -5953,8 +5953,44 @@
   <data name="McpOpt_WeavaAdded" xml:space="preserve">
     <value>Weava добавлен; вход с учётной записью Trados Cloud по умолчанию. Выберите «Проверить подключение», чтобы увидеть инструменты.</value>
   </data>
-  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
-    <value>Weava добавлен; вход в браузере от вашего имени. Выберите «Войти» или настройте учётную запись в «Параметры › Trados Cloud», чтобы входить с ней.</value>
+  <data name="McpOpt_WeavaAddedOwn" xml:space="preserve">
+    <value>Weava добавлен. Введите его идентификатор клиента и секрет или выберите учётную запись Trados Cloud, затем выберите «Проверить подключение».</value>
+  </data>
+  <data name="McpOpt_WeavaIntro" xml:space="preserve">
+    <value>Weava от RWS по адресу {0}. Вход выполняется с идентификатором клиента и секретом приложения Trados, которое администратор зарегистрировал для Weava: введёнными здесь или взятыми из учётной записи Trados Cloud в «Параметры › Trados Cloud».</value>
+  </data>
+  <data name="McpOpt_WeavaSignInWith" xml:space="preserve">
+    <value>Способ входа</value>
+  </data>
+  <data name="McpOpt_WeavaOwn" xml:space="preserve">
+    <value>Этот идентификатор клиента и секрет</value>
+  </data>
+  <data name="McpOpt_WeavaClientId" xml:space="preserve">
+    <value>Идентификатор клиента</value>
+  </data>
+  <data name="McpOpt_WeavaSecret" xml:space="preserve">
+    <value>Секрет клиента</value>
+  </data>
+  <data name="McpOpt_WeavaOwnHint" xml:space="preserve">
+    <value>С вкладки API Access приложения Trados. Секрет хранится в зашифрованном виде.</value>
+  </data>
+  <data name="McpSrv_WeavaNoCredentials" xml:space="preserve">
+    <value>Для Weava нужны идентификатор клиента и секрет или учётная запись Trados Cloud для входа. Задайте их в «Параметры › Серверы MCP».</value>
+  </data>
+  <data name="McpSrv_WeavaCredentialsRefused" xml:space="preserve">
+    <value>Служба входа отклонила идентификатор клиента и секрет Weava: {0}. Проверьте оба значения и то, что они относятся к приложению Trados, зарегистрированному для Weava.</value>
+  </data>
+  <data name="McpSrv_WeavaRefused" xml:space="preserve">
+    <value>Вход по идентификатору клиента и секрету выполнен, но Weava их не принял. Администратор должен зарегистрировать этого клиента для тенанта Weava, а его служебному пользователю нужен доступ к тенанту.</value>
+  </data>
+  <data name="McpSrv_WeavaDailyLimit" xml:space="preserve">
+    <value>Weava больше не принимает сегодня вызовы инструментов от этого тенанта: дневной лимит исчерпан, и учитывается каждый вызов. Лимит сбрасывается на следующий день.</value>
+  </data>
+  <data name="McpSrv_WeavaNoTools" xml:space="preserve">
+    <value>Weava не показывает этому клиенту ни одного инструмента. Какие инструменты видит клиент, определяют администратор (для тенанта и для клиента) и подписка.</value>
+  </data>
+  <data name="McpSrv_WeavaNoTransform" xml:space="preserve">
+    <value>Инструментов преобразования среди них нет; RWS включает их для каждой учётной записи отдельно.</value>
   </data>
   <data name="McpSrv_TradosNoAccount" xml:space="preserve">
     <value>Учётная запись Trados Cloud, с которой входит этот сервер, больше не настроена. Выберите другую в «Параметры › Серверы MCP».</value>
@@ -5964,9 +6000,6 @@
   </data>
   <data name="McpSrv_TradosRefused" xml:space="preserve">
     <value>Сервер не принял вход учётной записи Trados Cloud. Администратор должен разрешить приложение учётной записи для этого сервера; сама учётная запись вошла успешно.</value>
-  </data>
-  <data name="Mcp_NoteWeava" xml:space="preserve">
-    <value>Вход с вашей учётной записью Trados Cloud из «Параметры › Trados Cloud» или в браузере от вашего имени. Администратор разрешает приложение учётной записи для Weava.</value>
   </data>
   <data name="Cnv_Merge" xml:space="preserve">
     <value>Объединить файлы в один</value>

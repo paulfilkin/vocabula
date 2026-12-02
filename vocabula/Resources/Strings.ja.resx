@@ -5936,7 +5936,7 @@
     <value>Weava を追加</value>
   </data>
   <data name="McpOpt_AddWeavaTip" xml:space="preserve">
-    <value>RWS の Weava: アドレスを入力済み、Trados Cloud アカウントでサインイン</value>
+    <value>RWS の Weava: アドレスを入力済み、クライアント ID とシークレットでサインイン</value>
   </data>
   <data name="McpOpt_TradosAccount" xml:space="preserve">
     <value>Trados Cloud アカウントでサインイン</value>
@@ -5953,8 +5953,44 @@
   <data name="McpOpt_WeavaAdded" xml:space="preserve">
     <value>Weava を追加しました。既定の Trados Cloud アカウントでサインインします。ツールを見るには [接続をテスト] を選んでください。</value>
   </data>
-  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
-    <value>Weava を追加しました。ブラウザーでご自身としてサインインします。[サインイン] を選ぶか、[設定] › [Trados Cloud] でアカウントを設定してください。</value>
+  <data name="McpOpt_WeavaAddedOwn" xml:space="preserve">
+    <value>Weava を追加しました。クライアント ID とシークレットを入力するか Trados Cloud アカウントを選び、[接続をテスト] を選んでください。</value>
+  </data>
+  <data name="McpOpt_WeavaIntro" xml:space="preserve">
+    <value>{0} の RWS の Weava。管理者が Weava 用に登録した Trados アプリケーションのクライアント ID とシークレットでサインインします。ここで入力するか、[設定] › [Trados Cloud] の Trados Cloud アカウントのものを使います。</value>
+  </data>
+  <data name="McpOpt_WeavaSignInWith" xml:space="preserve">
+    <value>サインインに使用</value>
+  </data>
+  <data name="McpOpt_WeavaOwn" xml:space="preserve">
+    <value>このクライアント ID とシークレット</value>
+  </data>
+  <data name="McpOpt_WeavaClientId" xml:space="preserve">
+    <value>クライアント ID</value>
+  </data>
+  <data name="McpOpt_WeavaSecret" xml:space="preserve">
+    <value>クライアント シークレット</value>
+  </data>
+  <data name="McpOpt_WeavaOwnHint" xml:space="preserve">
+    <value>Trados アプリケーションの API Access タブにあります。シークレットは暗号化して保存されます。</value>
+  </data>
+  <data name="McpSrv_WeavaNoCredentials" xml:space="preserve">
+    <value>Weava には、クライアント ID とシークレット、またはサインインに使う Trados Cloud アカウントが必要です。[設定] › [MCP サーバー] で設定してください。</value>
+  </data>
+  <data name="McpSrv_WeavaCredentialsRefused" xml:space="preserve">
+    <value>サインイン サービスが Weava のクライアント ID とシークレットを拒否しました: {0}。両方を確認し、Weava 用に登録された Trados アプリケーションのものであることも確認してください。</value>
+  </data>
+  <data name="McpSrv_WeavaRefused" xml:space="preserve">
+    <value>クライアント ID とシークレットでサインインできましたが、Weava に受け付けられませんでした。管理者がこのクライアントを Weava のテナントに登録する必要があり、そのサービス ユーザーにはテナントへのアクセス権が必要です。</value>
+  </data>
+  <data name="McpSrv_WeavaDailyLimit" xml:space="preserve">
+    <value>Weava は本日、このテナントからのツール呼び出しの受け付けを停止しました。1 日の上限に達しています (呼び出しはすべてカウントされます)。翌日にリセットされます。</value>
+  </data>
+  <data name="McpSrv_WeavaNoTools" xml:space="preserve">
+    <value>Weava はこのクライアントにツールを表示していません。クライアントに表示されるツールは、管理者がテナントとクライアントに対して行う設定と、サブスクリプションによって決まります。</value>
+  </data>
+  <data name="McpSrv_WeavaNoTransform" xml:space="preserve">
+    <value>変換ツールはその中にありません。RWS がアカウントごとに有効にします。</value>
   </data>
   <data name="McpSrv_TradosNoAccount" xml:space="preserve">
     <value>このサーバーがサインインに使う Trados Cloud アカウントは設定されていません。[設定] › [MCP サーバー] で別のアカウントを選んでください。</value>
@@ -5964,9 +6000,6 @@
   </data>
   <data name="McpSrv_TradosRefused" xml:space="preserve">
     <value>サーバーは Trados Cloud アカウントのサインインを受け付けませんでした。管理者がこのサーバーでアカウントのアプリケーションを有効にする必要があります。アカウント自体のサインインは成功しています。</value>
-  </data>
-  <data name="Mcp_NoteWeava" xml:space="preserve">
-    <value>[設定] › [Trados Cloud] の Trados Cloud アカウントで、またはブラウザーでご自身としてサインインします。管理者がアカウントのアプリケーションを Weava で有効にします。</value>
   </data>
   <data name="Cnv_Merge" xml:space="preserve">
     <value>ファイルを 1 つに結合</value>

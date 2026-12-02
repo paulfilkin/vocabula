@@ -148,6 +148,9 @@ public sealed class McpClientTests
         /// <summary>Every request is refused with 403, as a server that hasn't enabled the caller (#66).</summary>
         public bool Refuse { get; set; }
 
+        /// <summary>tools/call answers with this text as an error (Weava's daily limit, #110); null for the echo.</summary>
+        public string? CallError { get; set; }
+
         private static int FreePort()
         {
             var socket = new TcpListener(IPAddress.Loopback, 0);
@@ -209,6 +212,7 @@ public sealed class McpClientTests
                         new JsonObject { ["name"] = "echo", ["description"] = "Says it back.", ["inputSchema"] = new JsonObject { ["type"] = "object", ["properties"] = new JsonObject { ["text"] = new JsonObject { ["type"] = "string" } } }, ["annotations"] = new JsonObject { ["readOnlyHint"] = true } },
                         new JsonObject { ["name"] = "erase", ["description"] = "Deletes.", ["annotations"] = new JsonObject { ["destructiveHint"] = true } }),
                 },
+                "tools/call" when CallError is { } error => new JsonObject { ["isError"] = true, ["content"] = new JsonArray(new JsonObject { ["type"] = "text", ["text"] = error }) },
                 "tools/call" => new JsonObject { ["content"] = new JsonArray(new JsonObject { ["type"] = "text", ["text"] = "echo: " + message["params"]?["arguments"]?["text"] }) },
                 _ => new JsonObject(),
             };
@@ -231,7 +235,7 @@ public sealed class McpClientTests
     // ---- Weava and Trados Cloud accounts (#66) ----
 
     [Fact]
-    public void Weava_is_added_with_its_address_and_signs_in_with_a_Trados_Cloud_account_or_the_browser()
+    public void Weava_is_added_with_its_address_and_signs_in_with_a_Trados_Cloud_account_or_its_own_credentials()
     {
         var weava = McpPresets.Weava("acc-1", ["weava"]);
         Assert.Equal(("Weava", "weava2", McpTransportKind.Http, McpPresets.WeavaUrl), (weava.Name, weava.Id, weava.Transport, weava.Url));
@@ -240,11 +244,194 @@ public sealed class McpClientTests
         Assert.Equal("acc-1", weava.TradosAccount);
         Assert.False(weava.OAuth.Enabled);
         Assert.True(McpPresets.IsWeava(weava));
-        var browser = McpPresets.Weava(null, []);
-        Assert.Equal("", browser.TradosAccount);
-        Assert.True(browser.OAuth.Enabled);
-        Assert.False(McpPresets.IsWeava(new McpServerConfig { Url = "https://mcp.example.com/mcp" }));
+        // Without an account: its own client ID and secret, never the browser (#110).
+        var own = McpPresets.Weava(null, []);
+        Assert.Equal("", own.TradosAccount);
+        Assert.False(own.OAuth.Enabled);
+        Assert.False(McpPresets.IsWeava(new McpServerConfig { Transport = McpTransportKind.Http, Url = "https://mcp.example.com/mcp" }));
         Assert.Equal("Weava", SetupPlan.FromUrl(McpPresets.WeavaUrl).Name);
+    }
+
+    // ---- Weava's own connection (#110) ----
+
+    [Fact]
+    public void A_Weava_server_saved_with_browser_sign_in_or_headers_is_corrected_and_keeps_its_policies()
+    {
+        var old = McpPresets.Weava(null, []);
+        old.OAuth.Enabled = true;
+        old.OAuth.ClientId = "typed";
+        old.Headers["Authorization"] = "Bearer pasted";
+        old.ToolPolicies["lw_translate"] = ToolPolicy.Allow;
+        // As settings.json holds it.
+        var loaded = System.Text.Json.JsonSerializer.Deserialize<McpServerConfig>(System.Text.Json.JsonSerializer.Serialize(old))!;
+        Assert.True(McpPresets.Correct(loaded));
+        Assert.False(loaded.OAuth.Enabled);
+        Assert.Equal("", loaded.OAuth.ClientId);
+        Assert.Empty(loaded.Headers);
+        Assert.Equal(ToolPolicy.Allow, loaded.ToolPolicies["lw_translate"]);
+        Assert.False(McpPresets.Correct(loaded));
+
+        // Another server keeps its browser sign-in and headers.
+        var other = new McpServerConfig { Transport = McpTransportKind.Http, Url = "https://mcp.example.com/mcp", Headers = { ["X-Team"] = "terms" } };
+        other.OAuth.Enabled = true;
+        Assert.False(McpPresets.Correct(other));
+        Assert.True(other.OAuth.Enabled);
+        Assert.Single(other.Headers);
+    }
+
+    [Fact]
+    public void Weavas_daily_limit_is_recognised()
+    {
+        Assert.True(McpPresets.IsDailyLimit("Daily usage limit reached for MCP tool calls"));
+        Assert.False(McpPresets.IsDailyLimit("Unexpected keyword argument"));
+        Assert.False(McpPresets.IsDailyLimit(null));
+    }
+
+    /// <summary>A stand-in sign-in service: a token for the right client ID and secret, 401 for any other.</summary>
+    private sealed class TokenStandIn : IDisposable
+    {
+        private readonly HttpListener _listener = new();
+
+        public TokenStandIn()
+        {
+            var socket = new TcpListener(IPAddress.Loopback, 0);
+            socket.Start();
+            var port = ((IPEndPoint)socket.LocalEndpoint).Port;
+            socket.Stop();
+            Url = $"http://localhost:{port}/oauth/token/";
+            _listener.Prefixes.Add(Url);
+            _listener.Start();
+            _ = Task.Run(Serve);
+        }
+
+        public string Url { get; }
+        public int Requests;
+
+        private async Task Serve()
+        {
+            while (true)
+            {
+                HttpListenerContext context;
+                try { context = await _listener.GetContextAsync(); }
+                catch (Exception ex) when (ex is HttpListenerException or ObjectDisposedException) { return; }
+                Interlocked.Increment(ref Requests);
+                using var reader = new StreamReader(context.Request.InputStream, Encoding.UTF8);
+                var body = JsonNode.Parse(await reader.ReadToEndAsync())!;
+                bool right = body["client_id"]?.GetValue<string>() == "weava-client" && body["client_secret"]?.GetValue<string>() == "weava-secret";
+                var answer = right ? new JsonObject { ["access_token"] = "fresh-" + Requests, ["expires_in"] = 3600 }
+                    : new JsonObject { ["error"] = "access_denied", ["error_description"] = "Unauthorized" };
+                context.Response.StatusCode = right ? 200 : 401;
+                var bytes = Encoding.UTF8.GetBytes(answer.ToJsonString());
+                context.Response.ContentType = "application/json";
+                await context.Response.OutputStream.WriteAsync(bytes);
+                context.Response.Close();
+            }
+        }
+
+        public void Dispose() => _listener.Close();
+    }
+
+    private static McpServerConfig WeavaAt(string url, string clientId, string secret)
+    {
+        var config = McpPresets.Weava(null, []);
+        config.Url = url;
+        config.TimeoutSeconds = 10;
+        config.Credentials.ClientId = clientId;
+        config.Credentials.ClientSecret = secret.Length > 0 ? Vocabula.Core.SecretStore.Protect(secret) : "";
+        return config;
+    }
+
+    [Fact]
+    public async Task Weava_signs_in_with_its_own_client_ID_and_secret_keeps_the_token_and_words_its_refusals()
+    {
+        var auth = McpTradosSignIn.AuthAddress;
+        using var tokens = new TokenStandIn();
+        using var server = new StandIn();
+        McpPresets.TestHost.Value = "localhost";
+        McpTradosSignIn.AuthAddress = tokens.Url;
+        var saved = 0;
+        void Count(McpServerConfig _) => Interlocked.Increment(ref saved);
+        McpOAuth.TokensChanged += Count;
+        try
+        {
+            var config = WeavaAt(server.Url, "weava-client", "weava-secret");
+            // A typed header is never sent to Weava.
+            config.Headers["Authorization"] = "Bearer typed";
+            var (ok, message, tools) = await McpHub.TestAsync(config, _ => { }, Cancel);
+            Assert.True(ok, message);
+            Assert.Equal(2, tools.Count);
+            Assert.All(server.Authorizations.Where(a => a.Length > 0), a => Assert.Equal("Bearer fresh-1", a));
+            // The stand-in has no transformation tools, which the result explains.
+            Assert.Contains(Vocabula.Resources.Strings.McpSrv_WeavaNoTransform, message);
+
+            // The token is kept with the server, saved, and reused.
+            Assert.Equal("weava-client", config.Credentials.TokenClient);
+            Assert.Equal("fresh-1", Vocabula.Core.SecretStore.Unprotect(config.Credentials.Token));
+            Assert.True(saved > 0);
+            Assert.True((await McpHub.TestAsync(config, _ => { }, Cancel)).Ok);
+            Assert.Equal(1, tokens.Requests);
+
+            // Weava refuses the token: the client isn't registered for the tenant.
+            server.Refuse = true;
+            var (refused, why, _) = await McpHub.TestAsync(config, _ => { }, Cancel);
+            Assert.False(refused);
+            Assert.Contains(Vocabula.Resources.Strings.McpSrv_WeavaRefused, why);
+            server.Refuse = false;
+
+            // The sign-in service refuses the client ID and secret.
+            var wrong = WeavaAt(server.Url, "weava-client", "not-the-secret");
+            var (rejected, said, _) = await McpHub.TestAsync(wrong, _ => { }, Cancel);
+            Assert.False(rejected);
+            Assert.StartsWith(Vocabula.Resources.Strings.McpSrv_WeavaCredentialsRefused[..Vocabula.Resources.Strings.McpSrv_WeavaCredentialsRefused.IndexOf("{0}", StringComparison.Ordinal)], said);
+
+            // Neither credentials nor an account.
+            var none = WeavaAt(server.Url, "", "");
+            var (empty, told, _) = await McpHub.TestAsync(none, _ => { }, Cancel);
+            Assert.False(empty);
+            Assert.Equal(Vocabula.Resources.Strings.McpSrv_WeavaNoCredentials, told);
+        }
+        finally
+        {
+            McpOAuth.TokensChanged -= Count;
+            McpTradosSignIn.AuthAddress = auth;
+            McpPresets.TestHost.Value = null;
+        }
+    }
+
+    [Fact]
+    public async Task Weava_signs_in_with_a_Trados_Cloud_account_that_has_no_account_ID()
+    {
+        var accounts = McpTradosSignIn.Accounts;
+        using var server = new StandIn();
+        McpPresets.TestHost.Value = "localhost";
+        try
+        {
+            var cloud = Accounts(out var id);
+            cloud.Accounts[0].TenantId = "";
+            McpTradosSignIn.Accounts = () => cloud;
+            var config = WeavaAt(server.Url, "", "");
+            config.TradosAccount = id;
+            var (ok, message, _) = await McpHub.TestAsync(config, _ => { }, Cancel);
+            Assert.True(ok, message);
+            Assert.Contains("Bearer kept-token", server.Authorizations);
+        }
+        finally
+        {
+            McpTradosSignIn.Accounts = accounts;
+            McpPresets.TestHost.Value = null;
+        }
+    }
+
+    [Fact]
+    public async Task Weavas_daily_limit_in_a_tool_result_is_worded_for_the_person()
+    {
+        using var server = new StandIn { CallError = "Daily usage limit reached for MCP tool calls" };
+        var config = new McpServerConfig { Id = "standin", Name = "Stand-in", Transport = McpTransportKind.Http, Url = server.Url, TimeoutSeconds = 10 };
+        await using var hub = new McpHub();
+        await hub.ApplyAsync([config], Cancel);
+        var result = await hub.CallAsync("standin", "echo", new JsonObject { ["text"] = "x" }, Cancel);
+        Assert.True(result.IsError);
+        Assert.StartsWith(Vocabula.Resources.Strings.McpSrv_WeavaDailyLimit, result.Text);
     }
 
     /// <summary>A Trados Cloud account with a token kept and still good, so no sign-in request is made.</summary>

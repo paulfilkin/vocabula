@@ -5936,7 +5936,7 @@
     <value>إضافة Weava</value>
   </data>
   <data name="McpOpt_AddWeavaTip" xml:space="preserve">
-    <value>Weava من RWS: العنوان مُعبأ، وتسجيل الدخول بحساب Trados Cloud</value>
+    <value>Weava من RWS: العنوان مُعبأ، وتسجيل الدخول بمعرّف عميل وسر</value>
   </data>
   <data name="McpOpt_TradosAccount" xml:space="preserve">
     <value>تسجيل الدخول بحساب Trados Cloud</value>
@@ -5953,8 +5953,44 @@
   <data name="McpOpt_WeavaAdded" xml:space="preserve">
     <value>أُضيف Weava، ويُسجَّل الدخول بحساب Trados Cloud الافتراضي. اختر اختبار الاتصال لرؤية أدواته.</value>
   </data>
-  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
-    <value>أُضيف Weava، ويُسجَّل الدخول في المتصفح باسمك. اختر تسجيل الدخول، أو أعدّ حسابًا في الإعدادات › Trados Cloud لتسجيل الدخول به.</value>
+  <data name="McpOpt_WeavaAddedOwn" xml:space="preserve">
+    <value>أُضيف Weava. اكتب معرّف العميل والسر، أو اختر حساب Trados Cloud، ثم اختر اختبار الاتصال.</value>
+  </data>
+  <data name="McpOpt_WeavaIntro" xml:space="preserve">
+    <value>Weava من RWS على {0}. يسجّل الدخول بمعرّف العميل والسر لتطبيق Trados سجّله المسؤول لـ Weava: يُكتبان هنا، أو يُؤخذان من حساب Trados Cloud في الإعدادات › Trados Cloud.</value>
+  </data>
+  <data name="McpOpt_WeavaSignInWith" xml:space="preserve">
+    <value>تسجيل الدخول باستخدام</value>
+  </data>
+  <data name="McpOpt_WeavaOwn" xml:space="preserve">
+    <value>معرّف العميل والسر هذان</value>
+  </data>
+  <data name="McpOpt_WeavaClientId" xml:space="preserve">
+    <value>معرّف العميل</value>
+  </data>
+  <data name="McpOpt_WeavaSecret" xml:space="preserve">
+    <value>سر العميل</value>
+  </data>
+  <data name="McpOpt_WeavaOwnHint" xml:space="preserve">
+    <value>من علامة التبويب API Access في تطبيق Trados. يُحفظ السر مشفّرًا.</value>
+  </data>
+  <data name="McpSrv_WeavaNoCredentials" xml:space="preserve">
+    <value>يحتاج Weava إلى معرّف عميل وسر، أو إلى حساب Trados Cloud لتسجيل الدخول به. اضبطهما في الإعدادات › خوادم MCP.</value>
+  </data>
+  <data name="McpSrv_WeavaCredentialsRefused" xml:space="preserve">
+    <value>رفضت خدمة تسجيل الدخول معرّف العميل والسر الخاصين بـ Weava: {0}. تحقق منهما، ومن أنهما يخصّان تطبيق Trados المسجَّل لـ Weava.</value>
+  </data>
+  <data name="McpSrv_WeavaRefused" xml:space="preserve">
+    <value>نجح تسجيل الدخول بمعرّف العميل والسر، لكن Weava لم يقبلهما. يجب أن يسجّل المسؤول هذا العميل لمستأجر Weava، ويحتاج مستخدم الخدمة الخاص به إلى الوصول إلى المستأجر.</value>
+  </data>
+  <data name="McpSrv_WeavaDailyLimit" xml:space="preserve">
+    <value>توقف Weava عن قبول استدعاءات الأدوات من هذا المستأجر لهذا اليوم: نفدت الحصة اليومية، وكل استدعاء يُحتسب. تُعاد الحصة في اليوم التالي.</value>
+  </data>
+  <data name="McpSrv_WeavaNoTools" xml:space="preserve">
+    <value>لا يعرض Weava أي أدوات لهذا العميل. تتحدد الأدوات التي يراها العميل بإعدادات المسؤول للمستأجر وللعميل، وبالاشتراك.</value>
+  </data>
+  <data name="McpSrv_WeavaNoTransform" xml:space="preserve">
+    <value>أدوات التحويل ليست من بينها؛ تُفعّلها RWS لكل حساب على حدة.</value>
   </data>
   <data name="McpSrv_TradosNoAccount" xml:space="preserve">
     <value>لم يعد حساب Trados Cloud الذي يسجّل به هذا الخادم الدخول مُعدًّا. اختر حسابًا آخر في الإعدادات › خوادم MCP.</value>
@@ -5964,9 +6000,6 @@
   </data>
   <data name="McpSrv_TradosRefused" xml:space="preserve">
     <value>لم يقبل الخادم تسجيل دخول حساب Trados Cloud. يجب على المسؤول تفعيل تطبيق الحساب لهذا الخادم؛ أما الحساب نفسه فقد سجّل الدخول.</value>
-  </data>
-  <data name="Mcp_NoteWeava" xml:space="preserve">
-    <value>يسجّل الدخول بحساب Trados Cloud من الإعدادات › Trados Cloud، أو في المتصفح باسمك. يُفعّل المسؤول تطبيق الحساب لـ Weava.</value>
   </data>
   <data name="Cnv_Merge" xml:space="preserve">
     <value>دمج الملفات في ملف واحد</value>

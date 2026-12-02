@@ -155,6 +155,9 @@ public sealed class McpClient : IAsyncDisposable
         }
         if (builder.Length == 0 && result?["structuredContent"] is JsonNode structured)
             builder.Append(structured.ToJsonString());
+        // Weava's daily allowance of tool calls used up (#110): said in the person's words, the server's after it.
+        if (isError && McpPresets.IsDailyLimit(builder.ToString()))
+            return new McpCallResult(Strings.McpSrv_WeavaDailyLimit + "\n" + builder, true);
         return new McpCallResult(builder.ToString(), isError);
     }
 
@@ -177,7 +180,11 @@ public sealed class McpClient : IAsyncDisposable
             await _transport.SendAsync(message, timeout.Token);
             var response = await waiter.Task;
             if (response["error"] is JsonObject error)
-                throw new McpException(error["message"]?.GetValue<string>() ?? Strings.McpSrv_ServerError, error["code"]?.GetValue<int>());
+            {
+                var text = error["message"]?.GetValue<string>();
+                // Weava's daily allowance of tool calls (#110), worded for the person.
+                throw new McpException(McpPresets.IsDailyLimit(text) ? Strings.McpSrv_WeavaDailyLimit : text ?? Strings.McpSrv_ServerError, error["code"]?.GetValue<int>());
+            }
             return response["result"];
         }
         catch (OperationCanceledException) when (!cancel.IsCancellationRequested)
@@ -558,7 +565,11 @@ internal sealed class HttpTransport : IMcpTransport
         _config = config;
         _onMessage = onMessage;
         _log = log;
+        _weava = McpPresets.IsWeava(config);
     }
+
+    /// <summary>Weava's server (#110): signed in with a client ID and secret, its refusals worded for it.</summary>
+    private readonly bool _weava;
 
     public bool IsOpen => _open;
     public string? ProtocolVersion { get; set; }
@@ -579,7 +590,8 @@ internal sealed class HttpTransport : IMcpTransport
     private HttpRequestMessage NewRequest(HttpMethod method, string? token = null)
     {
         var request = new HttpRequestMessage(method, _config.Url.Trim());
-        foreach (var (key, value) in _config.Headers)
+        // Weava (#110) takes its token alone, never typed headers.
+        foreach (var (key, value) in _weava ? new Dictionary<string, string>() : _config.Headers)
             if (token == null || !key.Equals("Authorization", StringComparison.OrdinalIgnoreCase))
                 request.Headers.TryAddWithoutValidation(key, SecretStore.Unprotect(value));
         if (token != null)
@@ -640,10 +652,17 @@ internal sealed class HttpTransport : IMcpTransport
                 if (!response.IsSuccessStatusCode)
                 {
                     string body = await response.Content.ReadAsStringAsync(cancel);
+                    if (McpPresets.IsDailyLimit(body))
+                        throw new McpException(Strings.McpSrv_WeavaDailyLimit);
                     if (body.Length > 300)
                         body = body[..300] + "…";
                     string hint = string.Empty;
-                    if (_config.TradosAccount.Length > 0 && response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+                    if (_weava && response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+                    {
+                        // Weava (#110): the client ID and secret were given a token, so the client isn't registered for the tenant.
+                        hint = " " + Strings.McpSrv_WeavaRefused;
+                    }
+                    else if (_config.TradosAccount.Length > 0 && response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
                     {
                         // Signed in with a Trados Cloud account: the account's application isn't enabled for this server.
                         hint = " " + Strings.McpSrv_TradosRefused;
@@ -671,9 +690,10 @@ internal sealed class HttpTransport : IMcpTransport
         }
     }
 
-    /// <summary>The token to send: a Trados Cloud account's (#66), a browser sign-in's, or none.</summary>
+    /// <summary>The token to send: Weava's (#110), a Trados Cloud account's (#66), a browser sign-in's, or none.</summary>
     private async Task<string?> TokenAsync(bool force, CancellationToken cancel)
     {
+        if (_weava) return await McpTradosSignIn.TokenAsync(_config, force, cancel);
         if (_config.TradosAccount.Length > 0) return await McpTradosSignIn.TokenAsync(_config.TradosAccount, force, cancel);
         return _config.OAuth.Enabled ? await McpOAuth.AccessTokenAsync(_config, _http, force, _log, cancel) : null;
     }
@@ -732,7 +752,7 @@ internal sealed class HttpTransport : IMcpTransport
         {
             try
             {
-                string? token = _config.TradosAccount.Length > 0 ? McpTradosSignIn.KeptToken(_config.TradosAccount)
+                string? token = _weava || _config.TradosAccount.Length > 0 ? McpTradosSignIn.KeptToken(_config)
                     : _config.OAuth is { Enabled: true, IsSignedIn: true } ? SecretStore.Unprotect(_config.OAuth.AccessToken) : null;
                 using var request = NewRequest(HttpMethod.Delete, token);
                 using var wait = new CancellationTokenSource(TimeSpan.FromSeconds(2));

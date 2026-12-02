@@ -41,6 +41,12 @@ public sealed class McpServerConfig
     /// </summary>
     public string TradosAccount { get; set; } = string.Empty;
 
+    /// <summary>
+    /// A client ID and secret of the server's own, for Weava (#110) when no Trados Cloud account is chosen, with the token
+    /// they were given.
+    /// </summary>
+    public McpClientCredentials Credentials { get; set; } = new();
+
     /// <summary>Seconds to wait for any one answer from the server.</summary>
     public int TimeoutSeconds { get; set; } = 60;
 
@@ -199,6 +205,44 @@ public sealed class McpOAuthSettings
         ObtainedUtc = other.ObtainedUtc;
         ExpiresUtc = other.ExpiresUtc;
         GrantedScopes = other.GrantedScopes;
+    }
+}
+
+/// <summary>
+/// A client ID and secret that sign in with the client-credentials grant (Weava, #110), and the token kept for them.  The
+/// secret and the token are kept encrypted (SecretStore).
+/// </summary>
+public sealed class McpClientCredentials
+{
+    public string ClientId { get; set; } = string.Empty;
+
+    /// <summary>The client secret, encrypted.</summary>
+    public string ClientSecret { get; set; } = string.Empty;
+
+    /// <summary>The last token, encrypted, reused until shortly before it expires.</summary>
+    public string Token { get; set; } = string.Empty;
+
+    /// <summary>The client ID the token was issued for.</summary>
+    public string TokenClient { get; set; } = string.Empty;
+    public DateTime TokenExpiresUtc { get; set; }
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsSet => ClientId.Trim().Length > 0 && ClientSecret.Length > 0;
+
+    public void ForgetToken()
+    {
+        Token = string.Empty;
+        TokenClient = string.Empty;
+        TokenExpiresUtc = default;
+    }
+
+    /// <summary>The token from another copy when it is for the same client and lasts longer.</summary>
+    public void TakeTokenFrom(McpClientCredentials other)
+    {
+        if (other.Token.Length == 0 || other.TokenClient != ClientId.Trim() || other.TokenExpiresUtc <= TokenExpiresUtc) return;
+        Token = other.Token;
+        TokenClient = other.TokenClient;
+        TokenExpiresUtc = other.TokenExpiresUtc;
     }
 }
 
