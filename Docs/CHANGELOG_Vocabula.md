@@ -1,6 +1,6 @@
 # Vocabula changelog
 
-## 0.1.7 - unreleased
+## 0.1.7 - 2 December 2026
 
 - Weava connects as Weava, not as any MCP server: it signs in with a client ID and secret alone, typed on the Weava
   server or taken from a Trados Cloud account (which no longer needs an account ID for this), and shows only those
