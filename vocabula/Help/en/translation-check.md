@@ -35,3 +35,5 @@ One row for each term and target language, with problems first:
 Each row shows the translated line and its entry; choose a row, or its entry number, and the entry is shown in the Terms panel.  **Next** and **Previous** step through the problems not yet ticked.  Tick a row when you have dealt with it: the panel doesn't tick rows itself, because finding out whether a change worked means sending the text again.  When the translation loses the line numbers, each term is looked for in the whole translation, and the results say so.
 
 What the service returns is checked as text: a term that appears for another reason counts as used.
+
+A term counted as used can still be in a wrong sentence: the check doesn't look at its grammar or at the words around it, so read the translated line too.  Each term is sent in a short sentence of its own, so a long document, with several terms in one sentence or one term inside another, may come out worse than the check shows.
