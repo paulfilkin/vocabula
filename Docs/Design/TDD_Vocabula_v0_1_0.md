@@ -2445,13 +2445,27 @@ and what is written for the model stay English.
   (`TradosCloudClient.AccessTokenAsync`, 13.1), kept with the account and shared with the Cloud workspace, so the server
   costs no extra sign-ins; it takes the place of browser sign-in and is renewed once when the server answers 401.  A
   401 or 403 then says an administrator has to enable the account's application for the server.  The main window points
-  `McpTradosSignIn.Accounts` at the saved accounts, and Settings at its working copy while it is open.  Add Weava adds
-  `McpPresets.Weava`: Weava's published address, read-only tools allowed, the rest Ask, the default Trados Cloud account,
-  or browser sign-in without one; when a Weava server exists it is selected instead.  The MCP Helper knows Weava by name
-  and by its address (a host under `t2.trados.com`) and gives a server it sets up the same settings.
+  `McpTradosSignIn.Accounts` at the saved accounts, and Settings at its working copy while it is open.
+- **Weava** (`McpPresets`, `McpTradosSignIn.TokenAsync(config)`, #66, #110): a server at a host under `t2.trados.com`
+  is Weava's, and connects as Weava does, not as a generic server.  It signs in with a client ID and secret alone, by
+  the client-credentials grant, with the sign-in service and audience fixed (`TradosCloudClient.RequestTokenAsync`):
+  either a Trados Cloud account's (which needs no account ID for this; `CloudAccount.HasCredentials`) or its own
+  (`McpServerConfig.Credentials`, the secret and the token encrypted, the token kept until five minutes before it
+  expires and saved through `McpOAuth.TokensChanged`).  No browser sign-in and no headers: `McpPresets.Correct` takes
+  them off a Weava server when the settings load and when it is edited, keeping its tool policies.  A 401 or 403 says
+  the client isn't registered for the tenant; a refused client ID and secret, missing credentials and the tenant's
+  daily allowance of tool calls (`IsDailyLimit`, in an HTTP refusal, a JSON-RPC error or a tool's result) each have
+  their words.  Test connection explains no tools (visibility is configuration) and absent transformation tools
+  (enabled per account).  Add Weava adds `McpPresets.Weava` (read-only tools allowed, the rest Ask, the default Trados
+  Cloud account if there is one) or selects the one there; in Settings the Weava server shows its own fields (what it
+  is and where, Sign in with: this client ID and secret or an account) in place of the transport's.  The MCP Helper,
+  given Weava's name or address, hands it to Settings without probing it.
 - Tests (`McpClientTests`): importing a Claude configuration, tool policies, model names, ToolBudget and find_tools, and
   the client and hub against a stand-in Streamable HTTP server (connect, list, call, switch off, unreachable, refused;
-  signed in with a Trados Cloud account's kept token, refused, the account missing), and the Weava preset.
+  signed in with a Trados Cloud account's kept token, refused, the account missing), and Weava: the preset, the
+  correction, its own credentials against a stand-in sign-in service (the token kept and reused, no typed header sent,
+  each refusal's words), an account without an account ID, and the daily limit (`McpPresets.TestHost` makes the
+  stand-in Weava's for one test).
 
 ## 13. Trados Cloud (#17)
 

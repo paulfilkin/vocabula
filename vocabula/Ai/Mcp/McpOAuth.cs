@@ -39,6 +39,9 @@ public static class McpOAuth
     /// <summary>Raised after signing in or refreshing changed a server's tokens (on any thread), so they can be saved.</summary>
     public static event Action<McpServerConfig>? TokensChanged;
 
+    /// <summary>Raises <see cref="TokensChanged"/> for a token got another way (Weava's own client ID and secret, #110).</summary>
+    internal static void RaiseTokensChanged(McpServerConfig config) => TokensChanged?.Invoke(config);
+
     private static readonly ConcurrentDictionary<string, SemaphoreSlim> Locks = new(StringComparer.OrdinalIgnoreCase);
 
     // ---- Discovery --------------------------------------------------------------------------------------

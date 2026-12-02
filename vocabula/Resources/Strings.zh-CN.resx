@@ -5936,7 +5936,7 @@
     <value>添加 Weava</value>
   </data>
   <data name="McpOpt_AddWeavaTip" xml:space="preserve">
-    <value>RWS 的 Weava：已填入地址，使用您的 Trados Cloud 帐户登录</value>
+    <value>RWS 的 Weava：已填入地址，使用客户端 ID 和密钥登录</value>
   </data>
   <data name="McpOpt_TradosAccount" xml:space="preserve">
     <value>使用 Trados Cloud 帐户登录</value>
@@ -5953,8 +5953,44 @@
   <data name="McpOpt_WeavaAdded" xml:space="preserve">
     <value>已添加 Weava，将使用您的默认 Trados Cloud 帐户登录。选择“测试连接”以查看其工具。</value>
   </data>
-  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
-    <value>已添加 Weava，将在浏览器中以您本人身份登录。选择“登录”，或在“设置 › Trados Cloud”中设置帐户以使用该帐户登录。</value>
+  <data name="McpOpt_WeavaAddedOwn" xml:space="preserve">
+    <value>已添加 Weava。请输入其客户端 ID 和密钥，或选择一个 Trados Cloud 帐户，然后选择“测试连接”。</value>
+  </data>
+  <data name="McpOpt_WeavaIntro" xml:space="preserve">
+    <value>位于 {0} 的 RWS Weava。它使用管理员为 Weava 注册的 Trados 应用程序的客户端 ID 和密钥登录：在此处输入，或使用“设置 › Trados Cloud”中某个 Trados Cloud 帐户的客户端 ID 和密钥。</value>
+  </data>
+  <data name="McpOpt_WeavaSignInWith" xml:space="preserve">
+    <value>登录方式</value>
+  </data>
+  <data name="McpOpt_WeavaOwn" xml:space="preserve">
+    <value>此客户端 ID 和密钥</value>
+  </data>
+  <data name="McpOpt_WeavaClientId" xml:space="preserve">
+    <value>客户端 ID</value>
+  </data>
+  <data name="McpOpt_WeavaSecret" xml:space="preserve">
+    <value>客户端密钥</value>
+  </data>
+  <data name="McpOpt_WeavaOwnHint" xml:space="preserve">
+    <value>来自 Trados 应用程序的 API Access 选项卡。密钥以加密方式保存。</value>
+  </data>
+  <data name="McpSrv_WeavaNoCredentials" xml:space="preserve">
+    <value>Weava 需要客户端 ID 和密钥，或用于登录的 Trados Cloud 帐户。请在“设置 › MCP 服务器”中设置。</value>
+  </data>
+  <data name="McpSrv_WeavaCredentialsRefused" xml:space="preserve">
+    <value>登录服务拒绝了 Weava 的客户端 ID 和密钥：{0}。请检查这两项，并确认它们属于为 Weava 注册的 Trados 应用程序。</value>
+  </data>
+  <data name="McpSrv_WeavaRefused" xml:space="preserve">
+    <value>客户端 ID 和密钥已成功登录，但 Weava 未接受。管理员必须为 Weava 租户注册此客户端，且其服务用户需要拥有该租户的访问权限。</value>
+  </data>
+  <data name="McpSrv_WeavaDailyLimit" xml:space="preserve">
+    <value>Weava 今天已停止接受来自此租户的工具调用：每日额度已用完，每次调用都会计入。额度将在次日重置。</value>
+  </data>
+  <data name="McpSrv_WeavaNoTools" xml:space="preserve">
+    <value>Weava 未向此客户端显示任何工具。客户端可以看到哪些工具，取决于管理员对租户和客户端的设置以及订阅。</value>
+  </data>
+  <data name="McpSrv_WeavaNoTransform" xml:space="preserve">
+    <value>其中没有转换工具；RWS 按帐户启用这些工具。</value>
   </data>
   <data name="McpSrv_TradosNoAccount" xml:space="preserve">
     <value>此服务器用于登录的 Trados Cloud 帐户已不再设置。请在“设置 › MCP 服务器”中选择其他帐户。</value>
@@ -5964,9 +6000,6 @@
   </data>
   <data name="McpSrv_TradosRefused" xml:space="preserve">
     <value>服务器未接受 Trados Cloud 帐户的登录。管理员需要为此服务器启用该帐户的应用程序；帐户本身已登录。</value>
-  </data>
-  <data name="Mcp_NoteWeava" xml:space="preserve">
-    <value>使用“设置 › Trados Cloud”中的 Trados Cloud 帐户登录，或在浏览器中以您本人身份登录。管理员为 Weava 启用该帐户的应用程序。</value>
   </data>
   <data name="Cnv_Merge" xml:space="preserve">
     <value>将文件合并为一个</value>

@@ -210,7 +210,14 @@ public sealed class McpHub : IAsyncDisposable
         {
             await client.ConnectAsync(cancel);
             var tools = await client.ListToolsAsync(cancel);
-            return (true, string.Format(CultureInfo.CurrentCulture, Strings.McpSrv_TestOk, AssistantText.Data($"{client.ServerName} {client.ServerVersion}".Trim()), client.NegotiatedVersion, tools.Count), tools);
+            var message = string.Format(CultureInfo.CurrentCulture, Strings.McpSrv_TestOk, AssistantText.Data($"{client.ServerName} {client.ServerVersion}".Trim()), client.NegotiatedVersion, tools.Count);
+            // Weava (#110): which tools a client sees is configuration, so a short list is explained, not reported as a fault.
+            if (McpPresets.IsWeava(config))
+            {
+                if (tools.Count == 0) message += " " + Strings.McpSrv_WeavaNoTools;
+                else if (tools.All(t => t.Name != McpPresets.TransformationTool)) message += " " + Strings.McpSrv_WeavaNoTransform;
+            }
+            return (true, message, tools);
         }
         catch (Exception ex) when (ex is McpException or IOException or HttpRequestException or InvalidOperationException or OperationCanceledException or System.Text.Json.JsonException)
         {

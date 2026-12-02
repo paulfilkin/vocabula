@@ -5963,7 +5963,7 @@ Go ahead?</value>
     <value>Add Weava</value>
   </data>
   <data name="McpOpt_AddWeavaTip" xml:space="preserve">
-    <value>RWS's Weava: its address filled in, signed in with your Trados Cloud account</value>
+    <value>RWS's Weava: its address filled in, signed in with a client ID and secret</value>
   </data>
   <data name="McpOpt_TradosAccount" xml:space="preserve">
     <value>Sign in with a Trados Cloud account</value>
@@ -5980,8 +5980,44 @@ Go ahead?</value>
   <data name="McpOpt_WeavaAdded" xml:space="preserve">
     <value>Weava added, signing in with your default Trados Cloud account. Choose Test the connection to see its tools.</value>
   </data>
-  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
-    <value>Weava added, signing in in the browser as yourself. Choose Sign in, or set up a Trados Cloud account in Settings › Trados Cloud to sign in with it.</value>
+  <data name="McpOpt_WeavaAddedOwn" xml:space="preserve">
+    <value>Weava added. Type its client ID and secret, or choose a Trados Cloud account, then choose Test connection.</value>
+  </data>
+  <data name="McpOpt_WeavaIntro" xml:space="preserve">
+    <value>RWS's Weava at {0}. It signs in with the client ID and secret of a Trados application that an administrator has registered for Weava: typed here, or those of a Trados Cloud account from Settings › Trados Cloud.</value>
+  </data>
+  <data name="McpOpt_WeavaSignInWith" xml:space="preserve">
+    <value>Sign in with</value>
+  </data>
+  <data name="McpOpt_WeavaOwn" xml:space="preserve">
+    <value>This client ID and secret</value>
+  </data>
+  <data name="McpOpt_WeavaClientId" xml:space="preserve">
+    <value>Client ID</value>
+  </data>
+  <data name="McpOpt_WeavaSecret" xml:space="preserve">
+    <value>Client secret</value>
+  </data>
+  <data name="McpOpt_WeavaOwnHint" xml:space="preserve">
+    <value>From the Trados application's API Access tab. The secret is kept encrypted.</value>
+  </data>
+  <data name="McpSrv_WeavaNoCredentials" xml:space="preserve">
+    <value>Weava needs a client ID and secret, or a Trados Cloud account to sign in with. Set them in Settings › MCP servers.</value>
+  </data>
+  <data name="McpSrv_WeavaCredentialsRefused" xml:space="preserve">
+    <value>The sign-in service refused Weava's client ID and secret: {0}. Check both, and that they belong to the Trados application registered for Weava.</value>
+  </data>
+  <data name="McpSrv_WeavaRefused" xml:space="preserve">
+    <value>The client ID and secret signed in, but Weava didn't accept them. An administrator has to register this client for the Weava tenant, and its service user needs access to the tenant.</value>
+  </data>
+  <data name="McpSrv_WeavaDailyLimit" xml:space="preserve">
+    <value>Weava has stopped taking tool calls from this tenant for today: its daily allowance is used up, and every call counts. It resets the next day.</value>
+  </data>
+  <data name="McpSrv_WeavaNoTools" xml:space="preserve">
+    <value>Weava shows this client no tools. Which tools a client sees is set by an administrator for the tenant and for the client, and by the subscription.</value>
+  </data>
+  <data name="McpSrv_WeavaNoTransform" xml:space="preserve">
+    <value>The transformation tools aren't among them; RWS enables those per account.</value>
   </data>
   <data name="McpSrv_TradosNoAccount" xml:space="preserve">
     <value>The Trados Cloud account this server signs in with is no longer set up. Choose another in Settings › MCP servers.</value>
@@ -5991,9 +6027,6 @@ Go ahead?</value>
   </data>
   <data name="McpSrv_TradosRefused" xml:space="preserve">
     <value>The server didn't accept the Trados Cloud account's sign-in. An administrator has to enable the account's application for this server; the account itself signed in.</value>
-  </data>
-  <data name="Mcp_NoteWeava" xml:space="preserve">
-    <value>Signs in with your Trados Cloud account from Settings › Trados Cloud, or in the browser as yourself. An administrator enables the account's application for Weava.</value>
   </data>
   <data name="Cnv_Merge" xml:space="preserve">
     <value>Merge the files into one</value>

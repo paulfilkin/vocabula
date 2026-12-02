@@ -229,8 +229,6 @@ public sealed class SetupPlan
         var weava = McpPresets.IsWeava(url);
         var plan = new SetupPlan { Name = weava ? "Weava" : NameFromHost(uri), Source = Strings.Mcp_SourceAddress, Transport = McpTransportKind.Http, Url = uri.AbsoluteUri };
         plan.Notes.Add(Text(Strings.Mcp_NoteConnectsHttp, uri.AbsoluteUri));
-        // Weava (#66): signed in with a Trados Cloud account from Settings › Trados Cloud, or in the browser.
-        if (weava) plan.Notes.Add(Strings.Mcp_NoteWeava);
         return plan;
     }
 

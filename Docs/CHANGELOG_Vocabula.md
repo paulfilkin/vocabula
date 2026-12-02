@@ -1,5 +1,13 @@
 # Vocabula changelog
 
+## 0.1.7 - unreleased
+
+- Weava connects as Weava, not as any MCP server: it signs in with a client ID and secret alone, typed on the Weava
+  server or taken from a Trados Cloud account (which no longer needs an account ID for this), and shows only those
+  fields.  Browser sign-in, which couldn't work for Weava, is gone, and a Weava server set up earlier is put right.
+  Refusals say what to fix: the client ID and secret, the client's registration for the tenant, a short tool list,
+  or the tenant's daily allowance of tool calls.  The MCP Helper hands Weava to its own settings (#110).
+
 ## 0.1.6 - 1 December 2026
 
 - Themes of your own: Settings has a Themes page where you make, duplicate, rename, delete, import and export themes,

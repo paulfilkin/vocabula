@@ -113,7 +113,10 @@ public sealed partial class SettingsWindow
         _serverEditor.Children.Add(_serverEnabled);
         _transport.Items.Add(new ComboBoxItem { Content = Strings.McpOpt_TransportStdio, Tag = McpTransportKind.Stdio });
         _transport.Items.Add(new ComboBoxItem { Content = Strings.McpOpt_TransportHttp, Tag = McpTransportKind.Http });
-        Field(_serverEditor, Strings.McpOpt_ConnectsBy, _transport);
+        Field(_transportField, Strings.McpOpt_ConnectsBy, _transport);
+        _serverEditor.Children.Add(_transportField);
+        // Weava (#110): its own fields in place of the transport's.
+        _serverEditor.Children.Add(WeavaFields());
 
         Field(_stdioFields, Strings.McpOpt_Command, _command, Strings.McpOpt_CommandHint);
         Field(_stdioFields, Strings.McpOpt_Arguments, _arguments, Strings.McpOpt_ArgumentsHint);
@@ -189,10 +192,14 @@ public sealed partial class SettingsWindow
 
     private bool Http => (_transport.SelectedItem as ComboBoxItem)?.Tag is McpTransportKind.Http;
 
+    /// <summary>The fields for how the chosen server connects: Weava's own (#110), or those of its transport.</summary>
     private void ShowTransport()
     {
-        _stdioFields.Visibility = Http ? Visibility.Collapsed : Visibility.Visible;
-        _httpFields.Visibility = Http ? Visibility.Visible : Visibility.Collapsed;
+        var weava = _editing is { } config && McpPresets.IsWeava(config);
+        _transportField.Visibility = weava ? Visibility.Collapsed : Visibility.Visible;
+        _weavaFields.Visibility = weava ? Visibility.Visible : Visibility.Collapsed;
+        _stdioFields.Visibility = weava || Http ? Visibility.Collapsed : Visibility.Visible;
+        _httpFields.Visibility = !weava && Http ? Visibility.Visible : Visibility.Collapsed;
     }
 
     /// <summary>The list of servers again, with the given one chosen.</summary>
@@ -250,6 +257,7 @@ public sealed partial class SettingsWindow
             _environment.Text = string.Join(Environment.NewLine, config.Environment.Select(p => $"{p.Key}={SecretStore.Unprotect(p.Value)}"));
             _url.Text = config.Url;
             FillTradosAccounts(config.TradosAccount);
+            ShowWeava(config);
             _headers.Text = string.Join(Environment.NewLine, config.Headers.Select(p => $"{p.Key}: {SecretStore.Unprotect(p.Value)}"));
             _timeout.Text = config.TimeoutSeconds.ToString(CultureInfo.CurrentCulture);
             _defaultPolicy.SelectedItem = _defaultPolicy.Items.Cast<ComboBoxItem>().First(i => (ToolPolicy)i.Tag == config.DefaultPolicy);
@@ -330,12 +338,20 @@ public sealed partial class SettingsWindow
         c.WorkingDirectory = _workingFolder.Text.Trim().Length > 0 ? _workingFolder.Text.Trim() : null;
         c.Environment = Pairs(_environment.Text, '=');
         c.Url = _url.Text.Trim();
-        if (_tradosAccount.Items.Count > 0) c.TradosAccount = (_tradosAccount.SelectedItem as ComboBoxItem)?.Tag as string ?? "";
-        c.Headers = Pairs(_headers.Text, ':');
         c.TimeoutSeconds = int.TryParse(_timeout.Text, NumberStyles.Integer, CultureInfo.CurrentCulture, out var seconds) ? Math.Clamp(seconds, 5, 3600) : 60;
         if ((_defaultPolicy.SelectedItem as ComboBoxItem)?.Tag is ToolPolicy policy) c.DefaultPolicy = policy;
         c.AllowReadOnlyTools = _allowReadOnly.IsChecked == true;
-        CommitOAuth(c);
+        if (McpPresets.IsWeava(c))
+        {
+            // Weava (#110): a client ID and secret, or a Trados Cloud account; no headers and no browser sign-in.
+            CommitWeava(c);
+        }
+        else
+        {
+            if (_tradosAccount.Items.Count > 0) c.TradosAccount = (_tradosAccount.SelectedItem as ComboBoxItem)?.Tag as string ?? "";
+            c.Headers = Pairs(_headers.Text, ':');
+            CommitOAuth(c);
+        }
         if (_serverList.Items.Cast<ListBoxItem>().FirstOrDefault(i => i.Tag == c) is { } item)
         {
             item.Content = ServerRow(c);
@@ -395,17 +411,80 @@ public sealed partial class SettingsWindow
         }
         var server = McpPresets.Weava(_cloud.Default?.Id, _servers.Select(s => s.Id));
         AddServer(server);
-        _mcpTestResult.Text = server.TradosAccount.Length > 0 ? Strings.McpOpt_WeavaAdded : Strings.McpOpt_WeavaAddedBrowser;
+        _mcpTestResult.Text = server.TradosAccount.Length > 0 ? Strings.McpOpt_WeavaAdded : Strings.McpOpt_WeavaAddedOwn;
     }
 
-    /// <summary>A Weava server the MCP Helper set up gets the preset's policies and sign-in.</summary>
+    /// <summary>A Weava server the MCP Helper set up from pasted settings gets the preset's policies and sign-in.</summary>
     private void Weava(McpServerConfig server)
     {
         var preset = McpPresets.Weava(_cloud.Default?.Id, []);
         server.AllowReadOnlyTools = preset.AllowReadOnlyTools;
         server.DefaultPolicy = preset.DefaultPolicy;
         server.TradosAccount = preset.TradosAccount;
-        server.OAuth.Enabled = preset.OAuth.Enabled;
+        McpPresets.Correct(server);
+    }
+
+    // ---- Weava's own fields (#110) ----
+
+    private readonly StackPanel _transportField = new(), _weavaFields = new() { Visibility = Visibility.Collapsed }, _weavaOwn = new();
+    private readonly TextBlock _weavaIntro = new() { FontSize = 12, Margin = new Thickness(0, 10, 0, 0), TextWrapping = TextWrapping.Wrap };
+    private readonly ComboBox _weavaSource = new() { Width = 360, HorizontalAlignment = HorizontalAlignment.Left };
+    private readonly TextBox _weavaClientId = Box();
+    private readonly PasswordBox _weavaSecret = new() { Width = 360, HorizontalAlignment = HorizontalAlignment.Left };
+
+    /// <summary>
+    /// Weava's fields: what it is and where it is, then what it signs in with: a client ID and secret typed here, or a
+    /// Trados Cloud account (whose account ID it doesn't need).
+    /// </summary>
+    private FrameworkElement WeavaFields()
+    {
+        _weavaFields.Children.Add(_weavaIntro.Themed(TextBlock.ForegroundProperty, "Muted"));
+        Field(_weavaFields, Strings.McpOpt_WeavaSignInWith, _weavaSource);
+        Field(_weavaOwn, Strings.McpOpt_WeavaClientId, _weavaClientId);
+        Field(_weavaOwn, Strings.McpOpt_WeavaSecret, _weavaSecret, Strings.McpOpt_WeavaOwnHint);
+        _weavaFields.Children.Add(_weavaOwn);
+        _weavaSource.SelectionChanged += (_, _) =>
+        {
+            ShowWeavaOwn();
+            CommitServerEditor();
+        };
+        _weavaClientId.TextChanged += (_, _) => CommitServerEditor();
+        _weavaSecret.PasswordChanged += (_, _) => CommitServerEditor();
+        return _weavaFields;
+    }
+
+    /// <summary>The Weava fields for the server shown (called while the editor is filled).</summary>
+    private void ShowWeava(McpServerConfig config)
+    {
+        if (!McpPresets.IsWeava(config)) return;
+        _weavaIntro.Text = string.Format(CultureInfo.CurrentCulture, Strings.McpOpt_WeavaIntro, LanguageManager.Data(config.Url.Trim()));
+        _weavaSource.Items.Clear();
+        _weavaSource.Items.Add(new ComboBoxItem { Content = Strings.McpOpt_WeavaOwn, Tag = "" });
+        foreach (var account in _cloud.WithCredentials)
+            _weavaSource.Items.Add(new ComboBoxItem { Content = LanguageManager.Data(account.Name.Trim().Length > 0 ? account.Name : account.ClientId), Tag = account.Id });
+        _weavaSource.SelectedItem = _weavaSource.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == config.TradosAccount) ?? _weavaSource.Items[0];
+        _weavaClientId.Text = config.Credentials.ClientId;
+        _weavaSecret.Password = SecretStore.Unprotect(config.Credentials.ClientSecret);
+        ShowWeavaOwn();
+    }
+
+    private void ShowWeavaOwn() =>
+        _weavaOwn.Visibility = (_weavaSource.SelectedItem as ComboBoxItem)?.Tag is "" ? Visibility.Visible : Visibility.Collapsed;
+
+    /// <summary>Weava's fields into the server being edited; a changed client ID or secret drops the token kept for the old one.</summary>
+    private void CommitWeava(McpServerConfig c)
+    {
+        c.TradosAccount = (_weavaSource.SelectedItem as ComboBoxItem)?.Tag as string ?? "";
+        var own = c.Credentials;
+        var clientId = _weavaClientId.Text.Trim();
+        var secret = _weavaSecret.Password.Trim();
+        if (clientId != own.ClientId || secret != SecretStore.Unprotect(own.ClientSecret))
+        {
+            own.ForgetToken();
+            own.ClientId = clientId;
+            own.ClientSecret = secret.Length > 0 ? SecretStore.Protect(secret) : "";
+        }
+        McpPresets.Correct(c);
     }
 
     private void RemoveServer()
@@ -427,7 +506,14 @@ public sealed partial class SettingsWindow
     {
         CommitServerEditor();
         var window = new McpHelperWindow(_settings.Assistant) { Owner = this };
-        if (window.ShowDialog() != true || window.Plan is not { } plan) return;
+        if (window.ShowDialog() != true) return;
+        // Weava by name or address (#110): the Weava server, not a generic one.
+        if (window.ChoseWeava)
+        {
+            AddWeava();
+            return;
+        }
+        if (window.Plan is not { } plan) return;
         if (_editing is { } current && current.Url.Trim().Length == 0 && current.Command.Trim().Length == 0)
         {
             plan.FillIn(current, window.Answers);
@@ -498,6 +584,8 @@ public sealed partial class SettingsWindow
                 config.OAuth.TakeTokensFrom(probe.OAuth);
                 ShowOAuthStatus(config);
             }
+            // Weava's own client ID and secret (#110): the token they were given is kept.
+            config.Credentials.TakeTokenFrom(probe.Credentials);
             _mcpTestResult.Text = message;
             if (ok)
             {
@@ -737,7 +825,10 @@ public sealed partial class SettingsWindow
         foreach (var server in _servers.Where(s => !_oauthTouched.Contains(s.Id)))
             if (_settings.Assistant.McpServers.FirstOrDefault(s => s.Id == server.Id) is { } saved
                 && string.Equals(saved.Url.Trim(), server.Url.Trim(), StringComparison.OrdinalIgnoreCase))
+            {
                 server.OAuth.TakeTokensFrom(saved.OAuth);
+                server.Credentials.TakeTokenFrom(saved.Credentials);
+            }
         _settings.Assistant.McpServers = _servers.Select(s => s.Clone()).ToList();
     }
 }

@@ -5936,7 +5936,7 @@ Continuer ?</value>
     <value>Ajouter Weava</value>
   </data>
   <data name="McpOpt_AddWeavaTip" xml:space="preserve">
-    <value>Weava de RWS : son adresse remplie, connexion avec votre compte Trados Cloud</value>
+    <value>Weava de RWS : son adresse remplie, connexion avec un ID client et un secret</value>
   </data>
   <data name="McpOpt_TradosAccount" xml:space="preserve">
     <value>Se connecter avec un compte Trados Cloud</value>
@@ -5953,8 +5953,44 @@ Continuer ?</value>
   <data name="McpOpt_WeavaAdded" xml:space="preserve">
     <value>Weava ajouté, connexion avec votre compte Trados Cloud par défaut. Choisissez Tester la connexion pour voir ses outils.</value>
   </data>
-  <data name="McpOpt_WeavaAddedBrowser" xml:space="preserve">
-    <value>Weava ajouté, connexion dans le navigateur en votre nom. Choisissez Se connecter, ou configurez un compte dans Paramètres › Trados Cloud pour vous connecter avec lui.</value>
+  <data name="McpOpt_WeavaAddedOwn" xml:space="preserve">
+    <value>Weava ajouté. Saisissez son ID client et son secret, ou choisissez un compte Trados Cloud, puis choisissez Tester la connexion.</value>
+  </data>
+  <data name="McpOpt_WeavaIntro" xml:space="preserve">
+    <value>Weava de RWS à l'adresse {0}. Il se connecte avec l'ID client et le secret d'une application Trados qu'un administrateur a enregistrée pour Weava : saisis ici, ou ceux d'un compte Trados Cloud de Paramètres › Trados Cloud.</value>
+  </data>
+  <data name="McpOpt_WeavaSignInWith" xml:space="preserve">
+    <value>Se connecter avec</value>
+  </data>
+  <data name="McpOpt_WeavaOwn" xml:space="preserve">
+    <value>Cet ID client et ce secret</value>
+  </data>
+  <data name="McpOpt_WeavaClientId" xml:space="preserve">
+    <value>ID client</value>
+  </data>
+  <data name="McpOpt_WeavaSecret" xml:space="preserve">
+    <value>Secret client</value>
+  </data>
+  <data name="McpOpt_WeavaOwnHint" xml:space="preserve">
+    <value>Dans l'onglet API Access de l'application Trados. Le secret est conservé chiffré.</value>
+  </data>
+  <data name="McpSrv_WeavaNoCredentials" xml:space="preserve">
+    <value>Weava a besoin d'un ID client et d'un secret, ou d'un compte Trados Cloud pour se connecter. Définissez-les dans Paramètres › Serveurs MCP.</value>
+  </data>
+  <data name="McpSrv_WeavaCredentialsRefused" xml:space="preserve">
+    <value>Le service de connexion a refusé l'ID client et le secret de Weava : {0}. Vérifiez les deux, et qu'ils appartiennent à l'application Trados enregistrée pour Weava.</value>
+  </data>
+  <data name="McpSrv_WeavaRefused" xml:space="preserve">
+    <value>L'ID client et le secret ont permis la connexion, mais Weava ne les a pas acceptés. Un administrateur doit enregistrer ce client pour le locataire Weava, et son utilisateur de service doit avoir accès au locataire.</value>
+  </data>
+  <data name="McpSrv_WeavaDailyLimit" xml:space="preserve">
+    <value>Weava n'accepte plus d'appels d'outils de ce locataire pour aujourd'hui : son quota quotidien est épuisé, et chaque appel compte. Il est réinitialisé le lendemain.</value>
+  </data>
+  <data name="McpSrv_WeavaNoTools" xml:space="preserve">
+    <value>Weava ne montre aucun outil à ce client. Les outils qu'un client voit sont définis par un administrateur pour le locataire et pour le client, et par l'abonnement.</value>
+  </data>
+  <data name="McpSrv_WeavaNoTransform" xml:space="preserve">
+    <value>Les outils de transformation n'en font pas partie ; RWS les active par compte.</value>
   </data>
   <data name="McpSrv_TradosNoAccount" xml:space="preserve">
     <value>Le compte Trados Cloud avec lequel ce serveur se connecte n'est plus configuré. Choisissez-en un autre dans Paramètres › Serveurs MCP.</value>
@@ -5964,9 +6000,6 @@ Continuer ?</value>
   </data>
   <data name="McpSrv_TradosRefused" xml:space="preserve">
     <value>Le serveur n'a pas accepté la connexion du compte Trados Cloud. Un administrateur doit activer l'application du compte pour ce serveur ; le compte lui-même s'est connecté.</value>
-  </data>
-  <data name="Mcp_NoteWeava" xml:space="preserve">
-    <value>Se connecte avec votre compte Trados Cloud de Paramètres › Trados Cloud, ou dans le navigateur en votre nom. Un administrateur active l'application du compte pour Weava.</value>
   </data>
   <data name="Cnv_Merge" xml:space="preserve">
     <value>Fusionner les fichiers en un seul</value>

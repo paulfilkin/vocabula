@@ -183,7 +183,12 @@ public sealed class AppSettings
         try
         {
             if (File.Exists(FilePath))
-                return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath), Options) ?? new AppSettings();
+            {
+                var settings = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath), Options) ?? new AppSettings();
+                // A Weava server saved before #110 loses its browser sign-in and headers; its tool policies stay.
+                foreach (var server in settings.Assistant.McpServers) Ai.Mcp.McpPresets.Correct(server);
+                return settings;
+            }
         }
         catch (Exception ex)
         {
