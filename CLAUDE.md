@@ -66,6 +66,8 @@ Vocabula must install and run on a machine with neither product installed.
 │  ├─ App.xaml / MainWindow.xaml   start-up and command line, top bar, workspaces, Assistant panel, status bar
 │  ├─ app.manifest           per-monitor V2 DPI, long paths, Windows 10/11
 │  ├─ Vocabula.iss           Inno Setup installer script
+│  ├─ Installer/             Languages.iss (the installer's languages and vocabula's own texts in them, TDD 6.1, #23)
+│  │                         and ChineseSimplified.isl (Inno Setup's official translation, unmodified)
 │  └─ Vocabula.csproj
 ├─ terminology/              Vocabula.Terminology: entry and definition model, termbase storage, search and the
 │                            Snowball stemmers in Search/Stemming, Extraction/ (term extraction's readers,
@@ -78,7 +80,7 @@ Vocabula must install and run on a machine with neither product installed.
 │                            the flags, filters, search (Best match) and the stemmers, input models, the Assistant
 │                            and its tools and MCP server (compiled in from vocabula/Ai with Strings.resx), term
 │                            extraction, the Trados Cloud client (compiled in from vocabula/Cloud), theme files
-│                            (compiled in from vocabula/Ui/ThemeFile.cs and ThemeContrast.cs)
+│                            (compiled in from vocabula/Ui/ThemeFile.cs and ThemeContrast.cs), the installer's languages
 ├─ global.json               selects the Microsoft Testing Platform for dotnet test
 ├─ Docs/                     plan, research, design record (artwork and the flag set in Design/), changelog,
 │                            build progress

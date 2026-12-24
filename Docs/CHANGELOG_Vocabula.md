@@ -2,6 +2,8 @@
 
 ## 0.1.8 - unreleased
 
+- The installer is in the same eleven languages as the interface.  It asks which to use, with Windows' own already
+  chosen; updates from inside vocabula don't ask (#23).
 - Translation check took a different hyphenated German compound for another form of the term: "Gerät-Handbuch" counted
   as "Geräte-Handbuch", and a translation with "Geräte-Handbuch" was reported as using a forbidden "Gerät-Handbuch".
   In German, only the ending of a hyphenated compound's last part can now differ (#124).
