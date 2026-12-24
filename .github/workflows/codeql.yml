@@ -7,6 +7,13 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    # Changes only inside these paths don't start the analysis. The list is kept in .github/designated-driver.json.
+    paths-ignore:
+      - 'Docs/**'
+      - '*.md'
+      - 'LICENSE'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/pull_request_template.md'
   schedule:
     - cron: '30 6 * * 1'
 
