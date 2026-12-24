@@ -1,6 +1,6 @@
 # Vocabula changelog
 
-## 0.1.8 - unreleased
+## 0.1.8 - 24 December 2026
 
 - The installer is in the same eleven languages as the interface.  It asks which to use, with Windows' own already
   chosen; updates from inside vocabula don't ask (#23).
