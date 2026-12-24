@@ -12,6 +12,13 @@ public abstract class Stemmer
 {
     /// <summary>The stem of a word given in lower case, accents kept.</summary>
     public abstract string Stem(string word);
+
+    /// <summary>
+    /// Whether only the last part of a hyphenated compound inflects, so a different ending on an earlier part makes a
+    /// different term (Gerät-Handbuch, Geräte-Handbuch).  False where an earlier part can inflect (timbres-poste,
+    /// passers-by).  The stems don't depend on it.
+    /// </summary>
+    public virtual bool OnlyLastPartInflects => false;
 }
 
 /// <summary>The stemmer for a language, or none: other languages fall back to matching whole words.</summary>

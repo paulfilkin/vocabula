@@ -161,7 +161,9 @@ public static class TranslationCheck
 
     /// <summary>
     /// Whether a term is in a text, folded as searching does (case, widths, dashes), as whole words (anywhere in
-    /// languages written without spaces); with a stemmer, word by word by their stems.  The term as found, or null.
+    /// languages written without spaces); with a stemmer, word by word by their stems, except that where only the last
+    /// part of a hyphenated compound inflects (<see cref="Stemmer.OnlyLastPartInflects"/>) a part joined to the next by
+    /// a hyphen, in the term or in the text, has to be the same word.  The term as found, or null.
     /// </summary>
     public static string? Contains(string text, string term, CultureInfo culture, Stemmer? stemmer)
     {
@@ -183,13 +185,24 @@ public static class TranslationCheck
             }
             return null;
         }
-        var termStems = TermKey.Words(key).Select(w => stemmer.Stem(key.Substring(w.Start, w.Length))).ToList();
+        var termWords = TermKey.Words(key);
+        var termStems = termWords.Select(w => stemmer.Stem(key.Substring(w.Start, w.Length))).ToList();
         if (termStems.Count == 0) return null;
         var words = TermKey.Words(folded.Text);
         var stems = words.Select(w => stemmer.Stem(folded.Text.Substring(w.Start, w.Length))).ToList();
+
+        // Whether the term's word k can be the text's word n; the term's last word is always compared by its stem.
+        bool Same(int k, int n)
+        {
+            if (termStems[k] != stems[n]) return false;
+            if (!stemmer.OnlyLastPartInflects || k == termWords.Count - 1) return true;
+            if (!Joined(key, termWords, k) && !Joined(folded.Text, words, n)) return true;
+            return key.AsSpan(termWords[k].Start, termWords[k].Length).SequenceEqual(folded.Text.AsSpan(words[n].Start, words[n].Length));
+        }
+
         for (var i = 0; i + termStems.Count <= stems.Count; i++)
         {
-            if (!termStems.Select((s, k) => s == stems[i + k]).All(x => x)) continue;
+            if (!termStems.Select((_, k) => Same(k, i + k)).All(x => x)) continue;
             var first = words[i];
             var last = words[i + termStems.Count - 1];
             var span = folded.Original(first.Start, last.End - first.Start);
@@ -197,4 +210,8 @@ public static class TranslationCheck
         }
         return null;
     }
+
+    /// <summary>Whether a word of a folded text is joined to the next by a hyphen alone.</summary>
+    private static bool Joined(string folded, List<TextSpan> words, int n) =>
+        n + 1 < words.Count && words[n + 1].Start == words[n].End + 1 && folded[words[n].End] == '-';
 }
