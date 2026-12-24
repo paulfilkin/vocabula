@@ -971,6 +971,15 @@ Every user-visible string is in `Resources/Strings.resx`, keys `Component_Purpos
   fallback draws Japanese and Chinese with their own glyphs).
 - Tests (`InterfaceStringsTests`): every language file has every key, none empty, the same placeholders as the
   English, and file filters with the same patterns.
+- **The installer** (#23) has the same eleven languages.  `vocabula/Installer/Languages.iss`, included by
+  `Vocabula.iss`, lists them, English first (the fallback), and holds vocabula's own texts: the termbase file options
+  and the file type's name.  The heading and the type's name are the interface's `Ft_Title` and `Ft_TypeName`, so
+  Settings and the installer write the same name.  The rest of the wizard, the desktop shortcut and launch options
+  included, is in Inno Setup's own translations; Simplified Chinese, which Inno Setup 6 doesn't come with, is its
+  official file from 7.1.1, unmodified, beside `Languages.iss`.  Setup always asks for the language, with Windows'
+  own already chosen, except in a silent update.  The choice doesn't reach the application, which keeps its own
+  setting.  Tests (`InstallerLanguageTests`): every interface language is there with every text, and the shared two
+  match.
 
 ### 6.2 Right to left
 

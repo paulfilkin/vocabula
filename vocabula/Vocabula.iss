@@ -40,6 +40,12 @@ SetupIconFile=Resources\Vocabula.ico
 PrivilegesRequired=lowest
 ; The termbase file types below change what opens .ttb and .sdltb: Explorer is told when they do.
 ChangesAssociations=yes
+; Setup asks for its language, with Windows' own already chosen (#23).  A silent update doesn't ask.  The choice is for
+; Setup only: vocabula has its own language setting.
+ShowLanguageDialog=yes
+
+; [Languages], and vocabula's own texts in each language ({cm:…} below).
+#include "Installer\Languages.iss"
 
 [Files]
 ; Everything from the self-contained publish folder
@@ -57,20 +63,20 @@ Name: "{group}\vocabula"; Filename: "{app}\Vocabula.exe"; WorkingDir: "{app}"
 Name: "{autodesktop}\vocabula"; Filename: "{app}\Vocabula.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Tasks]
-Name: "desktopicon"; Description: "Create a &desktop icon"; GroupDescription: "Additional icons:"
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 ; Termbase files (#55): .ttb opens with vocabula unless unticked; .sdltb, MultiTerm's own format, only if ticked.
 ; An update keeps the choices made before (Inno Setup remembers tasks).
-Name: "openttb"; Description: "Open .&ttb termbases with vocabula"; GroupDescription: "Termbase files:"
-Name: "opensdltb"; Description: "Open .&sdltb termbases with vocabula"; GroupDescription: "Termbase files:"; Flags: unchecked
+Name: "openttb"; Description: "{cm:OpenTtb}"; GroupDescription: "{cm:TermbaseFiles}"
+Name: "opensdltb"; Description: "{cm:OpenSdltb}"; GroupDescription: "{cm:TermbaseFiles}"; Flags: unchecked
 
 [Registry]
 ; vocabula's file types, per user (HKCU, as the whole install is), so they take precedence over a registration made
 ; for all users (Trados Studio's) and need no administrator rights.  Ui/FileTypes.cs writes the same keys from
 ; Settings.  Uninstalling removes them, and the other program's registration applies again.
-Root: HKCU; Subkey: "Software\Classes\Vocabula.Termbase.ttb"; ValueType: string; ValueData: "vocabula termbase"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\Vocabula.Termbase.ttb"; ValueType: string; ValueData: "{cm:TermbaseType}"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\Vocabula.Termbase.ttb\DefaultIcon"; ValueType: string; ValueData: """{app}\Vocabula.exe"",0"
 Root: HKCU; Subkey: "Software\Classes\Vocabula.Termbase.ttb\shell\open\command"; ValueType: string; ValueData: """{app}\Vocabula.exe"" ""%1"""
-Root: HKCU; Subkey: "Software\Classes\Vocabula.Termbase.sdltb"; ValueType: string; ValueData: "vocabula termbase"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\Vocabula.Termbase.sdltb"; ValueType: string; ValueData: "{cm:TermbaseType}"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\Vocabula.Termbase.sdltb\DefaultIcon"; ValueType: string; ValueData: """{app}\Vocabula.exe"",0"
 Root: HKCU; Subkey: "Software\Classes\Vocabula.Termbase.sdltb\shell\open\command"; ValueType: string; ValueData: """{app}\Vocabula.exe"" ""%1"""
 ; Offered in Open with for both, whatever is chosen.
@@ -86,7 +92,7 @@ Root: HKCU; Subkey: "Software\Classes\.ttb"; ValueType: string; ValueName: ""; V
 Root: HKCU; Subkey: "Software\Classes\.sdltb"; ValueType: string; ValueName: ""; ValueData: "Vocabula.Termbase.sdltb"; Flags: uninsdeletevalue; Tasks: opensdltb
 ; vocabula as a registered application, so it is listed in Windows' Default apps.
 Root: HKCU; Subkey: "Software\multifarious\vocabula\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "vocabula"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\multifarious\vocabula\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "vocabula termbase"
+Root: HKCU; Subkey: "Software\multifarious\vocabula\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "{cm:TermbaseType}"
 Root: HKCU; Subkey: "Software\multifarious\vocabula\Capabilities\FileAssociations"; ValueType: string; ValueName: ".ttb"; ValueData: "Vocabula.Termbase.ttb"
 Root: HKCU; Subkey: "Software\multifarious\vocabula\Capabilities\FileAssociations"; ValueType: string; ValueName: ".sdltb"; ValueData: "Vocabula.Termbase.sdltb"
 Root: HKCU; Subkey: "Software\multifarious\vocabula"; Flags: uninsdeletekeyifempty
@@ -95,7 +101,7 @@ Root: HKCU; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueN
 
 [Run]
 ; Option to launch after an interactive install
-Filename: "{app}\Vocabula.exe"; Description: "Launch vocabula"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Vocabula.exe"; Description: "{cm:LaunchProgram,vocabula}"; Flags: nowait postinstall skipifsilent
 ; After a silent update started by the program itself (/VERYSILENT), start it again
 Filename: "{app}\Vocabula.exe"; Flags: nowait; Check: IsSilentInstall
 
