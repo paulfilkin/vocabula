@@ -324,15 +324,19 @@ public sealed class TtbTermbaseTests : IDisposable
     [Fact]
     public void Existing_termbases_open_with_their_names_and_languages()
     {
+        var withEntries = 0;
         foreach (var file in TestData.TtbFiles())
         {
             using var tb = TtbTermbase.Open(file, readOnly: true);
             Assert.False(string.IsNullOrWhiteSpace(tb.Name));
             Assert.NotEmpty(tb.Indexes);
-            Assert.True(tb.EntryCount > 0, Path.GetFileName(file));
+            // A termbase without entries is valid.
+            if (tb.EntryCount == 0) continue;
+            withEntries++;
             var first = tb.GetEntry(tb.EntryIds(0, 1)[0]);
             Assert.NotNull(first);
         }
+        Assert.True(withEntries > 0, "No termbase in the test data has entries.");
     }
 
     /// <summary>

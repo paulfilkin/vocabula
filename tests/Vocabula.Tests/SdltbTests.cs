@@ -31,13 +31,23 @@ public sealed class SdltbTests(ITestOutputHelper output) : IDisposable
         return Path.Combine(_folder, name);
     }
 
-    /// <summary>A copy of a test file in this test's own folder.</summary>
+    private int _copies;
+
+    /// <summary>
+    /// A copy of a test file, in a numbered subfolder of this test's folder: the test data has files with the same name
+    /// in different folders.  What a test writes from the copy goes beside it (<see cref="Beside"/>).
+    /// </summary>
     private string Copy(string file)
     {
-        var copy = NewPath(Path.GetFileName(file));
+        var folder = NewPath((++_copies).ToString(CultureInfo.InvariantCulture));
+        Directory.CreateDirectory(folder);
+        var copy = Path.Combine(folder, Path.GetFileName(file));
         File.Copy(file, copy);
         return copy;
     }
+
+    /// <summary>A path beside a copy, with its name and another extension.</summary>
+    private static string Beside(string copy, string extension) => Path.ChangeExtension(copy, extension);
 
     /// <summary>Every .sdltb under 20 MB in the test data; skips the test when there is none.</summary>
     private static IReadOnlyList<string> SdltbFiles()
@@ -314,10 +324,10 @@ public sealed class SdltbTests(ITestOutputHelper output) : IDisposable
         {
             var name = Path.GetFileNameWithoutExtension(file);
             var copy = Copy(file);
-            var ttb = NewPath(name + ".ttb");
+            var ttb = Beside(copy, ".ttb");
             var report = TtbTermbase.ImportSdltb(copy, ttb, cancel: Cancel);
             Assert.Equal(0, report.UnreadableEntries);
-            var exported = NewPath(name + ".out.sdltb");
+            var exported = Beside(copy, ".out.sdltb");
             using (var tb = TtbTermbase.Open(ttb)) tb.ExportSdltb(exported, cancel: Cancel);
 
             var before = ReadAll(copy);
@@ -370,8 +380,9 @@ public sealed class SdltbTests(ITestOutputHelper output) : IDisposable
         {
             var migrated = Path.Combine(TestData.Folder!, "migrated", Path.GetFileNameWithoutExtension(file) + ".ttb");
             if (!File.Exists(migrated)) continue;
-            var ttb = NewPath(Path.GetFileNameWithoutExtension(file) + ".ttb");
-            TtbTermbase.ImportSdltb(Copy(file), ttb, cancel: Cancel);
+            var copy = Copy(file);
+            var ttb = Beside(copy, ".ttb");
+            TtbTermbase.ImportSdltb(copy, ttb, cancel: Cancel);
 
             static List<string> Query(string path, string sql)
             {
