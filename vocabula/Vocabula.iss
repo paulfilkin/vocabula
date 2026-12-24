@@ -12,9 +12,9 @@
 
 [Setup]
 AppName=vocabula
-AppVersion=0.1.7
-AppVerName=vocabula 0.1.7
-VersionInfoVersion=0.1.7.0
+AppVersion=0.1.8
+AppVerName=vocabula 0.1.8
+VersionInfoVersion=0.1.8.0
 VersionInfoDescription=vocabula: terminology management.
 AppComments=Terminology management.
 AppPublisher=multifarious
@@ -29,7 +29,7 @@ UninstallDisplayIcon={app}\Vocabula.exe
 Compression=lzma2
 SolidCompression=yes
 OutputDir=..\Releases
-OutputBaseFilename=VocabulaSetup-0.1.7
+OutputBaseFilename=VocabulaSetup-0.1.8
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
