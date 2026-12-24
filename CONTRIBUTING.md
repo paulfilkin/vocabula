@@ -20,11 +20,11 @@ Nobody pushes to `main`.  Every change arrives through a pull request, passes th
 
 Every change starts from an issue.  Open one with the **Feature** or **Bug** form on the repository's Issues tab.  The form adds the type label (`feature`, `bug`); add `docs` or `chore` where they fit, and `blocked` while an issue is waiting on something else.  An issue is ready to work on once it has acceptance criteria and isn't labelled `blocked`.
 
-The [project board](https://github.com/users/paulfilkin/projects/11) shows every issue in one of GitHub's three columns: Todo, In Progress and Done.  The columns are left as GitHub made them, so its built-in automations do the moving.
+The [project board](https://github.com/users/paulfilkin/projects/11) shows every issue in one of its columns: Backlog, Todo, In Progress, In review and Done.  GitHub's own columns are Todo, In Progress and Done; Designated Driver adds Backlog and In review beside them, which keeps GitHub's built-in automations working.  Pull requests stay off the board and show on their issue's card.
 
-- A new issue is added to the board automatically, in Todo.  One that is not ready to pick up is labelled `blocked`.
+- A new issue is added to the board automatically, in Backlog, until someone has read it and moves it to Todo.  One that is not ready to pick up is labelled `blocked`.
 - Opening a pull request with `Closes #42` links it to the issue.
-- You move it to In Progress when you assign it to yourself; Designated Driver's Start work does both.
+- You move it to In Progress when you assign it to yourself; Designated Driver's Start work does both, and its Submit moves the card to In review when the pull request opens.
 - Merging the pull request, or closing the issue, moves it to Done.
 
 1. Pick a ready issue and assign it to yourself, so nobody else starts the same work.
@@ -46,6 +46,7 @@ Every pull request runs two workflows on GitHub.  Both must pass before a merge.
 
 - It fails if a data file, key, certificate or `.env` file is in the repository.
 - It builds the project with warnings treated as errors, then runs the tests and the self-test where the project has them.
+- It skips the build and the tests when every file the pull request changes is inside `Docs/**`, `*.md`, `LICENSE`, `.github/ISSUE_TEMPLATE/**` or `.github/pull_request_template.md`.  The check for data and keys still runs, and the check passes, so a change to the documents doesn't wait for a build.  `*` matches within a folder and `**` across folders; the list is kept in `.github/designated-driver.json`.
 
 **Guard** (`.github/workflows/guard.yml`):
 
@@ -94,6 +95,16 @@ Claude Code, Copilot and similar tools are allowed, with these conditions:
 - The same checks and review apply.
 - Don't paste personal data or secrets into an assistant.
 - If you use Claude Code, the conventions in this file are the ones to give it.
+
+**For the assistant.**  Follow `Docs\Working with Git.md`, sections 9 ("Several pull requests at once") and 10 ("Working with others").  Before you act, check the open pull requests, the local branches and `git worktree list`, and tell the user first, with what you suggest, when:
+
+- the work would start a second branch while another is open, or change files an open pull request changes: suggest finishing that one first;
+- the work covers more than one issue: suggest one branch for each;
+- you would switch branches, merge or reset in a folder that another tool or session may be using: suggest a worktree;
+- a merge stops on a conflict: say what each side did in each file and which lines you would keep, and wait where one side rewrote lines the other side still has an old copy of;
+- the branch or pull request is someone else's: don't push to it, rebase it or close it; suggest asking the author.
+
+Never force-push, rebase a pushed branch, or merge a pull request unless the user asks.
 
 ## 9. What the reviewer checks
 

@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
 
       - name: Check that no data, keys or certificates are committed
         shell: pwsh
@@ -31,16 +33,46 @@ jobs:
           }
           Write-Host "No data, keys or certificates found."
 
+      - name: Find whether the changes need a build
+        id: changes
+        shell: pwsh
+        run: |
+          # Changes only inside these paths don't need a build. The list is kept in .github/designated-driver.json.
+          $noBuild = @('^Docs/.*$', '^[^/]*\.md$', '^LICENSE$', '^\.github/ISSUE_TEMPLATE/.*$', '^\.github/pull_request_template\.md$')
+          $base = $null
+          if ($env:GITHUB_EVENT_NAME -eq 'pull_request') { $base = 'HEAD^1' }
+          elseif ($env:GITHUB_EVENT_NAME -eq 'push') {
+            $before = (Get-Content -Raw $env:GITHUB_EVENT_PATH | ConvertFrom-Json).before
+            if ($before -and $before -notmatch '^0+$') {
+              git fetch --quiet --depth=1 origin $before
+              if ($LASTEXITCODE -eq 0) { $base = $before }
+            }
+          }
+          $build = 'true'
+          if ($base) {
+            # --no-renames: without it Git lists only a moved file's new name, so code moved into Docs would skip the build.
+            $changed = @(git -c core.quotePath=false diff --no-renames --name-only $base HEAD)
+            if ($LASTEXITCODE -eq 0 -and $changed.Count -gt 0) {
+              $needs = @($changed | Where-Object { $path = $_; -not @($noBuild | Where-Object { $path -cmatch $_ }) })
+              if ($needs.Count -eq 0) { $build = 'false' }
+            }
+          }
+          "build=$build" >> $env:GITHUB_OUTPUT
+          if ($build -eq 'true') { Write-Host 'The changes need a build.' } else { Write-Host "Only changes that don't need a build, so the build is skipped." }
+
       - name: Set up .NET
+        if: steps.changes.outputs.build == 'true'
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
       - name: Build (warnings are errors)
+        if: steps.changes.outputs.build == 'true'
         run: dotnet build "vocabula/Vocabula.csproj" -c Release -warnaserror
 
       # global.json selects the Microsoft Testing Platform, so the project is named with --project, and warnings are
       # made errors with the MSBuild property: -warnaserror would be passed to the test application, which refuses it.
       # VOCABULA_TESTDATA isn't set here, so the tests that read real termbases are skipped.
       - name: Unit tests
+        if: steps.changes.outputs.build == 'true'
         run: dotnet test --project "tests/Vocabula.Tests/Vocabula.Tests.csproj" -c Release -p:TreatWarningsAsErrors=true

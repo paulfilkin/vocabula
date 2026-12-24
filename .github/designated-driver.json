@@ -3,10 +3,12 @@
   "setUp": "2026-11-29",
   "language": "dotnet",
   "options": {
-    "releaseWorkflow": true,
+    "releaseWorkflow": false,
     "codeQl": true,
     "discussions": false,
-    "reviewRequired": true
+    "reviewRequired": true,
+    "pluginCheck": false,
+    "wordPressOrg": false
   },
   "board": {
     "owner": "paulfilkin",
@@ -21,6 +23,7 @@
     "testProject": "tests\\Vocabula.Tests\\Vocabula.Tests.csproj",
     "buildCommand": "",
     "testCommand": "",
+    "pluginFolder": "",
     "checklist": [
       "one-issue",
       "builds",
@@ -31,7 +34,15 @@
       "style"
     ],
     "behindLimit": 10,
-    "topics": []
+    "topics": [],
+    "allowedSecretFiles": [],
+    "noBuildPaths": [
+      "Docs/**",
+      "*.md",
+      "LICENSE",
+      ".github/ISSUE_TEMPLATE/**",
+      ".github/pull_request_template.md"
+    ]
   },
   "hasAnswers": true
 }
