@@ -2071,6 +2071,13 @@ server's translation tool (12.9) and the translation is checked.
   searching folds them (`TermKey.Fold`, accents counting), as whole words, or anywhere in languages written without
   spaces; with the target language's stemmer, word by word by their stems.  Outcomes: `Used` (a preferred term as it
   is), `UsedInflected` (by stems), `AdmittedUsed`, `NotUsed`; forbidden terms found are listed apart, by stems too.
+- **Hyphenated compounds** (`Stemmer.OnlyLastPartInflects`, #124): true for German only, where the last part alone
+  inflects.  A part joined to the next by a hyphen, in the term or in the text, then has to be the same word once
+  folded; the match's last word, and words separated by spaces, are compared by stem.  So "Geräte-Handbuchs" is a form
+  of "Geräte-Handbuch" and "Gerät-Handbuch" isn't.  In the other languages every part is compared by stem, because the
+  first can inflect ("timbres-poste", "passers-by").  German matches lost by this: "Roten-Liste-Art" for
+  "Rote-Liste-Art", "Geraete-Handbuch" for "Geräte-Handbuch" and "Rot-Kabel" for "rotes Kabel".  Search, extraction,
+  memory lookup and Ready for AI translation don't use the property.
 - **The tool** (`McpTranslation`, no interface text): `TextParameters` (string or string-array parameters), `Rank`
   ("translat" in the name, then the description; file and document tools last), `Guess` (the text, source and target
   parameters by their names, then by "lang" or "locale"; two-letter codes when a language parameter's allowed values
@@ -2079,8 +2086,9 @@ server's translation tool (12.9) and the translation is checked.
   field named like a translation, breadth first, string lists joined by lines; otherwise the answer as it is), and
   `CheckAsync` (one call through `McpHub.CallAsync`; a tool error is an `McpException` with its text).
 - Tests (`TranslationCheckTests`): the items from context sentences and statuses, a filter, a count and a seed; reading
-  back by lines and as a whole, inflected, admitted and forbidden terms; whole words and unspaced scripts; guessing the
-  parameters, codes, arguments and reading answers; a run against the stand-in MCP server (`McpClientTests.StandIn`).
+  back by lines and as a whole, inflected, admitted and forbidden terms; whole words and unspaced scripts; hyphenated
+  compounds in German, French and English; guessing the parameters, codes, arguments and reading answers; a run against
+  the stand-in MCP server (`McpClientTests.StandIn`).
 
 ### 9.22 Glossary documents (`Exchange/Glossary.cs`, `Exchange/GlossaryDocx.cs`, #18)
 

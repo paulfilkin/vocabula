@@ -113,6 +113,44 @@ public sealed class TranslationCheckTests : IDisposable
         Assert.Null(TranslationCheck.Lines("1. a\n1. b", 2));
     }
 
+    [Theory]
+    // Only the last part of a hyphenated German compound inflects.
+    [InlineData("de-DE", "Geräte-Handbuch", "Das Gerät-Handbuch liegt bei.", null)]
+    [InlineData("de-DE", "Geräte-Handbuch", "Das Geräten-Handbuch liegt bei.", null)]
+    [InlineData("de-DE", "Geräte-Handbuch", "Das Gerät Handbuch liegt bei.", null)]
+    [InlineData("de-DE", "Geräte-Handbuch", "Die Seiten des Geräte-Handbuchs", "Geräte-Handbuchs")]
+    [InlineData("de-DE", "Geräte-Handbuch", "Die Geräte-Handbücher liegen bei.", "Geräte-Handbücher")]
+    [InlineData("de-DE", "Geräte-Handbuch", "Das Geräte Handbuch liegt bei.", "Geräte Handbuch")]
+    [InlineData("de-DE", "Geräte-Handbuch", "Statt des Gerät-Handbuchs die Seiten des Geräte-Handbuchs", "Geräte-Handbuchs")]
+    [InlineData("de-DE", "Auftrags-Nummer", "Die Auftrag-Nummer fehlt.", null)]
+    // Words separated by spaces each inflect, but not once a hyphen joins them in the text.
+    [InlineData("de-DE", "rotes Kabel", "Die Länge des roten Kabels", "roten Kabels")]
+    [InlineData("de-DE", "rotes Kabel", "Das Rot-Kabel fehlt.", null)]
+    // In other languages the first part can inflect.
+    [InlineData("fr-FR", "timbre-poste", "Deux timbres-poste rares", "timbres-poste")]
+    [InlineData("en-GB", "passer-by", "Two passers-by stopped.", "passers-by")]
+    public void The_parts_of_a_hyphenated_compound_are_compared_as_the_language_inflects_them(string locale, string term, string text, string? found)
+    {
+        var culture = CultureInfo.GetCultureInfo(locale);
+        Assert.Equal(found, TranslationCheck.Contains(text, term, culture, Stemmers.For(culture)));
+    }
+
+    [Fact]
+    public void A_different_hyphenated_compound_is_not_a_form_of_the_preferred_term()
+    {
+        TranslationTestItem[] items =
+        [
+            Item("device manual", ["Geräte-Handbuch"], forbidden: ["Gerät-Handbuch"]),
+            Item("the device manual", ["Geräte-Handbuch"], forbidden: ["Gerät-Handbuch"]),
+            Item("a device manual", ["Geräte-Handbuch"]),
+        ];
+        var results = TranslationCheck.Evaluate(items, "1. Geräte-Handbuch\n2. das Gerät-Handbuch\n3. ein Gerät-Handbuch", "DE-DE");
+        Assert.Equal([TranslationOutcome.Used, TranslationOutcome.NotUsed, TranslationOutcome.NotUsed], results.Select(r => r.Outcome));
+        Assert.Empty(results[0].ForbiddenFound);
+        Assert.Equal(["Gerät-Handbuch"], results[1].ForbiddenFound);
+        Assert.Empty(results[2].ForbiddenFound);
+    }
+
     private static McpToolInfo Tool(string name, string schema, string description = "") =>
         new() { Name = name, Description = description, InputSchema = JsonNode.Parse(schema)!.AsObject() };
 
