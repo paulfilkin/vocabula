@@ -1,5 +1,11 @@
 # Vocabula changelog
 
+## 0.1.8 - unreleased
+
+- Translation check took a different hyphenated German compound for another form of the term: "Gerät-Handbuch" counted
+  as "Geräte-Handbuch", and a translation with "Geräte-Handbuch" was reported as using a forbidden "Gerät-Handbuch".
+  In German, only the ending of a hyphenated compound's last part can now differ (#124).
+
 ## 0.1.7 - 2 December 2026
 
 - Weava connects as Weava, not as any MCP server: it signs in with a client ID and secret alone, typed on the Weava

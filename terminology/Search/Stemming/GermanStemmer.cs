@@ -17,6 +17,8 @@ internal sealed class GermanStemmer : Stemmer
 
     private static readonly string[] Step4Suffixes = ["'s", "'sch", "'"];
 
+    public override bool OnlyLastPartInflects => true;
+
     public override string Stem(string word)
     {
         var s = new StringBuilder(word);
