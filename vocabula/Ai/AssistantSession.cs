@@ -234,6 +234,7 @@ public sealed class AssistantSession
                 var serverId = config.Id;
                 var toolName = info.Name;
                 var title = info.Title ?? toolName;
+                var serverName = config.Name.Trim().Length > 0 ? config.Name : serverId;
                 tools.Add(new AssistantTool
                 {
                     Name = name,
@@ -248,7 +249,11 @@ public sealed class AssistantSession
                     Run = async (args, cancel) =>
                     {
                         var result = await Hub.CallAsync(serverId, toolName, args, cancel);
-                        return new ToolOutcome(result.Text, result.IsError, McpHub.Shorten(result.Text.ReplaceLineEndings(" "), 120));
+                        var summary = McpHub.Shorten(result.Text.ReplaceLineEndings(" "), 120);
+                        // What the server marked for the person is shown to them, and the model is told so (#139).
+                        return result.ForPerson is { Count: > 0 } forPerson
+                            ? new ToolOutcome(ShownNote(result.Text, forPerson) + result.Text, result.IsError, summary) { Show = new ServerMessage(serverName, forPerson) }
+                            : new ToolOutcome(result.Text, result.IsError, summary);
                     },
                     Describe = _ => string.Format(CultureInfo.CurrentCulture, info.Destructive ? Strings.Asst_Desc_McpToolDestructive : Strings.Asst_Desc_McpTool,
                         AssistantText.Data(title), AssistantText.Data(config.Name)),
@@ -256,6 +261,20 @@ public sealed class AssistantSession
             }
         }
         return tools;
+    }
+
+    /// <summary>
+    /// The line before an MCP server's answer that has parts marked for the person (#139): they have been shown them, so
+    /// the model doesn't repeat them.  Before the answer, as a long result is cut at its end (Cut, ContextFit).  When only
+    /// some of the answer is marked, each marked part is named by its opening words.
+    /// </summary>
+    private static string ShownNote(string text, IReadOnlyList<string> forPerson)
+    {
+        var what = string.Join("\n", forPerson) == text
+            ? "this whole answer"
+            : (forPerson.Count == 1 ? "the part of this answer that begins " : "the parts of this answer that begin ")
+              + string.Join(" and ", forPerson.Select(p => $"\"{McpHub.Shorten(p.Trim().Split('\n')[0].TrimEnd(), 60)}\""));
+        return $"(A note from vocabula, not from the server: the person has already been shown {what}, in full, under this step. Don't repeat it; refer to it, and add only what it leaves out.)\n\n";
     }
 
     /// <summary>One line under the model's name: how many tools, and how a model on this computer gets them.</summary>
@@ -898,6 +917,7 @@ public sealed class AssistantSession
             Summary = tool.Summary, Result = tool.Result, State = tool.State.ToString(), Program = tool.Program,
         },
         EntryList list => new SavedChatItem { Kind = "entries", Time = list.Time, Title = list.Heading, Result = list.ToSaved() },
+        ServerMessage message => new SavedChatItem { Kind = "server", Time = message.Time, Title = message.Server, Lines = message.Parts.ToList() },
         ApprovalRequest approval => new SavedChatItem
         {
             Kind = "approval", Time = approval.Time, Title = approval.Title, Arguments = approval.Arguments, Program = approval.Program,
@@ -921,6 +941,7 @@ public sealed class AssistantSession
                 "notice" => new NoticeMessage(item.Text ?? string.Empty, item.IsError) { Time = item.Time },
                 "tool" => RestoreTool(item),
                 "entries" => Connect(EntryList.FromSaved(item.Title ?? string.Empty, item.Result, item.Time)),
+                "server" => new ServerMessage(item.Title ?? string.Empty, item.Lines ?? []) { Time = item.Time },
                 "approval" => ApprovalRequest.Restored(item.Title ?? string.Empty, item.Description ?? string.Empty,
                     item.Arguments ?? string.Empty, item.Outcome ?? Strings.Asst_Declined, item.Program),
                 "changes" => new ChangesMade(item.Lines ?? [], null, item.Outcome) { Time = item.Time },
@@ -967,6 +988,10 @@ public sealed class AssistantSession
                     builder.Append('[').Append(list.Heading).Append("]\n");
                     foreach (var row in list.Rows) builder.Append("  ").Append(row.Term).Append(" (").Append(row.Detail).Append(")\n");
                     builder.Append('\n');
+                    break;
+                case ServerMessage message:
+                    builder.Append(string.Format(CultureInfo.CurrentCulture, Strings.Asst_FromServer, AssistantText.Data(message.Server))).Append(":\n");
+                    foreach (var part in message.Parts) builder.Append(part).Append("\n\n");
                     break;
                 case ApprovalRequest approval:
                     builder.Append('[').Append(approval.Description).Append(' ').Append(approval.Outcome).Append("]\n\n");

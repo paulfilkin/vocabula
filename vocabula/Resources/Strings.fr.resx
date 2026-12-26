@@ -2598,6 +2598,9 @@ Cette opération est irréversible.</value>
   <data name="Asst_HitsFound" xml:space="preserve">
     <value>Résultats : {0:N0}</value>
   </data>
+  <data name="Asst_FromServer" xml:space="preserve">
+    <value>De {0}</value>
+  </data>
   <data name="Asst_HitsHeading" xml:space="preserve">
     <value>{0:N0} résultats pour {1}</value>
   </data>
@@ -2804,6 +2807,9 @@ Cette opération est irréversible.</value>
   </data>
   <data name="Asst_SetUpBanner" xml:space="preserve">
     <value>Choisissez un modèle d'IA et ajoutez sa clé d'API dans les Paramètres avant de poser une question.</value>
+  </data>
+  <data name="Asst_ShowAllText" xml:space="preserve">
+    <value>Tout afficher</value>
   </data>
   <data name="Asst_ShowAll" xml:space="preserve">
     <value>Afficher les {0:N0}</value>

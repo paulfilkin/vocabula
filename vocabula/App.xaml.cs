@@ -106,6 +106,7 @@ public partial class App : Application
             if (screenshot)
             {
                 window.HideVersion();
+                if (args.Assistant) window.ShowAssistantSample();
                 // With --definition, the picture or report is of the definition window instead.
                 if (args.Definition is null && args.Batch is null && !args.ExtractMemory && !args.Glossary && args.History is null && !args.ConvertFields && args.Filter is not "edit" && args.InputModel is not "edit" && args.Import is null && !args.Export && args.ExtractAdd is null && args.Update is null && !args.ExtractStopWords && !args.ThemeEditor) ScreenshotRunner.Prepare(window, output!, args.Width, args.Height, args.Scale, report: args.Report is not null);
             }

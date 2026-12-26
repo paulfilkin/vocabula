@@ -2598,6 +2598,9 @@ No se puede deshacer.</value>
   <data name="Asst_HitsFound" xml:space="preserve">
     <value>Resultados: {0:N0}</value>
   </data>
+  <data name="Asst_FromServer" xml:space="preserve">
+    <value>De {0}</value>
+  </data>
   <data name="Asst_HitsHeading" xml:space="preserve">
     <value>{0:N0} resultados para {1}</value>
   </data>
@@ -2804,6 +2807,9 @@ No se puede deshacer.</value>
   </data>
   <data name="Asst_SetUpBanner" xml:space="preserve">
     <value>Elija un modelo de IA y añada su clave de API en Configuración antes de preguntar.</value>
+  </data>
+  <data name="Asst_ShowAllText" xml:space="preserve">
+    <value>Mostrar todo</value>
   </data>
   <data name="Asst_ShowAll" xml:space="preserve">
     <value>Mostrar los {0:N0}</value>

@@ -264,7 +264,14 @@ public sealed class McpToolInfo
 }
 
 /// <summary>A tool's answer (tools/call): its text content joined, and whether it reported an error.</summary>
-public sealed record McpCallResult(string Text, bool IsError);
+public sealed record McpCallResult(string Text, bool IsError)
+{
+    /// <summary>
+    /// The text parts the server marked as meant for the person (#139), as it sent them and in its order; they are in
+    /// <see cref="Text"/> too.  Null when nothing was marked, and for an error.
+    /// </summary>
+    public IReadOnlyList<string>? ForPerson { get; init; }
+}
 
 public class McpException : Exception
 {

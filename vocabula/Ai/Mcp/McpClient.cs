@@ -129,6 +129,7 @@ public sealed class McpClient : IAsyncDisposable
         var result = await RequestAsync("tools/call", new JsonObject { ["name"] = name, ["arguments"] = arguments.DeepClone() }, cancel) as JsonObject;
         bool isError = result?["isError"]?.GetValue<bool>() == true;
         var builder = new StringBuilder();
+        List<string>? forPerson = null;
         if (result?["content"] is JsonArray content)
         {
             foreach (var part in content.OfType<JsonObject>())
@@ -139,7 +140,10 @@ public sealed class McpClient : IAsyncDisposable
                 switch (type)
                 {
                     case "text":
-                        builder.Append(part["text"]?.GetValue<string>());
+                        var text = part["text"]?.GetValue<string>();
+                        builder.Append(text);
+                        if (!isError && !string.IsNullOrWhiteSpace(text) && IsForPerson(part))
+                            (forPerson ??= []).Add(text);
                         break;
                     case "resource":
                         builder.Append(part["resource"]?["text"]?.GetValue<string>() ?? $"[resource {part["resource"]?["uri"]}]");
@@ -158,8 +162,17 @@ public sealed class McpClient : IAsyncDisposable
         // Weava's daily allowance of tool calls used up (#110): said in the person's words, the server's after it.
         if (isError && McpPresets.IsDailyLimit(builder.ToString()))
             return new McpCallResult(Strings.McpSrv_WeavaDailyLimit + "\n" + builder, true);
-        return new McpCallResult(builder.ToString(), isError);
+        return new McpCallResult(builder.ToString(), isError) { ForPerson = forPerson };
     }
+
+    /// <summary>
+    /// Whether the server marked a part of an answer as meant for the person: "user" in the part's annotations.audience
+    /// (#139), alone or with "assistant".  A mark that isn't as the specification has it counts as none.  The only place
+    /// the mark is read, so another can be added here if MCP replaces it.
+    /// </summary>
+    internal static bool IsForPerson(JsonObject part) =>
+        part["annotations"] is JsonObject annotations && annotations["audience"] is JsonArray audience
+        && audience.Any(a => a is JsonValue value && value.TryGetValue<string>(out var role) && role == "user");
 
     private async Task<JsonNode?> RequestAsync(string method, JsonObject? parameters, CancellationToken cancel)
     {

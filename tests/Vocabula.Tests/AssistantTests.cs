@@ -328,6 +328,131 @@ public sealed class AssistantTests : IDisposable
         Assert.False(File.Exists(path));
     }
 
+    // ---- What an MCP server marks for the person (#139, TDD 12.9) ----
+
+    /// <summary>A request in which the model calls the stand-in server's tool once, which answers with the content given.</summary>
+    private static async Task<(AssistantSession Session, ScriptedModel Model)> CallServerAsync(string? content, bool fails = false, string? conversation = null)
+    {
+        using var server = new McpClientTests.StandIn { CallContent = content, CallFails = fails };
+        var (session, _, model) = Make(conversation);
+        await session.Hub.ApplyAsync([new Vocabula.Ai.Mcp.McpServerConfig
+        {
+            Id = "standin", Name = "Stand-in", Transport = Vocabula.Ai.Mcp.McpTransportKind.Http, Url = server.Url, TimeoutSeconds = 10, DefaultPolicy = ToolPolicy.Allow,
+        }], TestContext.Current.CancellationToken);
+        model.Call(session.McpTools().Single(t => t.OriginalName == "echo").Name, new JsonObject { ["text"] = "hello" });
+        model.Say("Done.");
+        await session.SendAsync("Ask the server");
+        await session.Hub.DisposeAsync();
+        return (session, model);
+    }
+
+    private static string SentResult(ScriptedModel model) => model.Sent[1].Turns.OfType<ToolResultsTurn>().Single().Results.Single().Content;
+
+    [Fact]
+    public async Task A_part_marked_for_the_person_is_shown_under_its_step_and_the_model_is_told()
+    {
+        const string marked = "**Short answer**\n- One figure: 70.0%";
+        var (session, model) = await CallServerAsync(McpClientTests.MixedContent);
+        var shown = Assert.Single(session.Items.OfType<ServerMessage>());
+        Assert.Equal("Stand-in", shown.Server);
+        Assert.Equal([marked], shown.Parts);
+        var step = session.Items.IndexOf(session.Items.OfType<ToolActivity>().Single());
+        Assert.Equal(step + 1, session.Items.IndexOf(shown));
+        Assert.IsType<AssistantMessage>(session.Items[step + 2]);
+        // The model gets the whole answer, after a line naming the marked part.
+        var sent = SentResult(model);
+        Assert.EndsWith("\n\n" + marked + "\nThe rest", sent);
+        Assert.StartsWith("(A note from vocabula", sent);
+        Assert.Contains("the part of this answer that begins \"**Short answer**\"", sent);
+        Assert.Contains("Don't repeat it", sent);
+    }
+
+    [Fact]
+    public async Task An_answer_marked_throughout_is_named_as_a_whole()
+    {
+        var (_, model) = await CallServerAsync("""[{ "type": "text", "text": "All of it", "annotations": { "audience": ["user"] } }]""");
+        Assert.Contains("this whole answer", SentResult(model));
+    }
+
+    [Fact]
+    public async Task Two_marked_parts_are_shown_together_and_both_named_to_the_model()
+    {
+        var (session, model) = await CallServerAsync("""
+            [
+              { "type": "text", "text": "First part\n- 70.0%", "annotations": { "audience": ["user"] } },
+              { "type": "text", "text": "The rest" },
+              { "type": "text", "text": "Second part", "annotations": { "audience": ["user"] } }
+            ]
+            """);
+        Assert.Equal(["First part\n- 70.0%", "Second part"], Assert.Single(session.Items.OfType<ServerMessage>()).Parts);
+        var sent = SentResult(model);
+        Assert.Contains("the parts of this answer that begin \"First part\" and \"Second part\"", sent);
+        Assert.EndsWith("\n\nFirst part\n- 70.0%\nThe rest\nSecond part", sent);
+    }
+
+    [Fact]
+    public async Task The_note_to_the_model_survives_a_cut()
+    {
+        var (_, model) = await CallServerAsync(new JsonArray(
+            new JsonObject { ["type"] = "text", ["text"] = "Short", ["annotations"] = new JsonObject { ["audience"] = new JsonArray("user") } },
+            new JsonObject { ["type"] = "text", ["text"] = new string('x', 50_000) }).ToJsonString());
+        var sent = SentResult(model);
+        Assert.StartsWith("(A note from vocabula", sent);
+        Assert.EndsWith("characters]", sent);
+    }
+
+    [Fact]
+    public async Task An_unmarked_answer_and_an_error_are_as_before()
+    {
+        var (session, model) = await CallServerAsync(null);
+        Assert.Empty(session.Items.OfType<ServerMessage>());
+        Assert.Equal("echo: hello", SentResult(model));
+
+        (session, model) = await CallServerAsync(McpClientTests.MixedContent, fails: true);
+        Assert.Empty(session.Items.OfType<ServerMessage>());
+        Assert.Equal(ToolActivityState.Failed, session.Items.OfType<ToolActivity>().Single().State);
+        Assert.Equal("**Short answer**\n- One figure: 70.0%\nThe rest", SentResult(model));
+    }
+
+    [Fact]
+    public async Task What_a_server_showed_is_kept_between_sessions_and_copied()
+    {
+        const string marked = "**Short answer**\n- One figure: 70.0%";
+        var path = Path.Combine(_folder, "server.json");
+        var (session, _) = await CallServerAsync(McpClientTests.MixedContent, conversation: path);
+        var (again, _, _) = Make(path);
+        var restored = Assert.Single(again.Items.OfType<ServerMessage>());
+        Assert.Equal("Stand-in", restored.Server);
+        Assert.Equal([marked], restored.Parts);
+        Assert.Equal(session.Items.OfType<ServerMessage>().Single().Time, restored.Time);
+        Assert.Contains("Stand-in:\n" + marked + "\n\n", session.ConversationText());
+        Assert.Equal(session.ConversationText(), again.ConversationText());
+    }
+
+    [Fact]
+    public void A_long_server_message_shows_its_beginning_until_Show_all()
+    {
+        string Lines(int count) => string.Join("\n", Enumerable.Range(1, count).Select(i => "Line " + i));
+        var fits = new ServerMessage("S", [Lines(ServerMessage.FirstLines)]);
+        Assert.False(fits.HasMore);
+        Assert.Equal(fits.Parts, fits.Shown);
+
+        // The lines count over all the parts, and the cut is at the end of a line.
+        var parts = new ServerMessage("S", [Lines(40), Lines(40)]);
+        Assert.True(parts.HasMore);
+        Assert.Equal([Lines(40), Lines(10) + "\n"], parts.Shown);
+        parts.ShowAll = true;
+        Assert.False(parts.HasMore);
+        Assert.Equal(parts.Parts, parts.Shown);
+
+        var wide = new ServerMessage("S", [new string('a', 3000) + "\n" + new string('b', 3000)]);
+        Assert.Equal([new string('a', 3000) + "\n"], wide.Shown);
+        // One line longer than the limit by itself is cut within it.
+        var one = new ServerMessage("S", [new string('a', 6000)]);
+        Assert.Equal(ServerMessage.FirstLength, one.Shown.Single().Length);
+        Assert.True(one.HasMore);
+    }
+
     [Fact]
     public async Task A_reply_claiming_changes_that_were_not_made_is_flagged()
     {

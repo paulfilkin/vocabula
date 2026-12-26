@@ -297,6 +297,7 @@ public sealed class AssistantPane : Border
         ToolActivity tool => RenderTool(tool),
         ApprovalRequest approval => RenderApproval(approval),
         EntryList list => RenderEntries(list),
+        ServerMessage message => RenderServerMessage(message),
         ChangesMade changes => RenderChanges(changes),
         _ => new Border(),
     };
@@ -356,7 +357,9 @@ public sealed class AssistantPane : Border
     {
         var panel = new StackPanel { Margin = new Thickness(0, 6, 0, 6) };
         // Replies are read left to right in any interface, as the model writes them (as in the update window, TDD 10).
-        panel.Children.Add(new ChatText(message.Text));
+        var text = new ChatText(message.Text);
+        AutomationProperties.SetName(text, Strings.Assistant_Title);
+        panel.Children.Add(text);
         var copy = new Button { Style = UiKit.Res<Style>("GhostButton"), Content = Strings.Asst_Copy, FontSize = 12, Padding = new Thickness(6, 2, 6, 2), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(-6, 2, 0, 0), ToolTip = Strings.Asst_CopyTip };
         AutomationProperties.SetName(copy, Strings.Asst_CopyTip);
         copy.Click += (_, _) =>
@@ -548,6 +551,51 @@ public sealed class AssistantPane : Border
             Padding = new Thickness(10, 7, 6, 7),
             Margin = new Thickness(0, 3, 0, 3),
             Child = new NamedGroup(list.Heading) { Content = panel },
+        }.Themed(BackgroundProperty, "Surface").Themed(BorderBrushProperty, "Border");
+    }
+
+    /// <summary>
+    /// What an MCP server marked for the person (#139), formatted as a reply but in a frame headed with the server's name,
+    /// so it isn't taken for vocabula's or the Assistant's own words; Show all past the beginning.
+    /// </summary>
+    private static FrameworkElement RenderServerMessage(ServerMessage message)
+    {
+        var heading = string.Format(CultureInfo.CurrentCulture, Strings.Asst_FromServer, LanguageManager.Data(message.Server));
+        var panel = new StackPanel();
+        panel.Children.Add(new TextBlock { Text = heading, FontWeight = FontWeights.SemiBold, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) }
+            .Themed(TextBlock.ForegroundProperty, "Muted"));
+        foreach (var part in message.Shown)
+        {
+            var text = new ChatText(part)
+            {
+                Margin = new Thickness(0, 0, 0, 4),
+                // The text's own direction: English in the Arabic interface had its figures out of order ("20 of 14").
+                FlowDirection = LanguageManager.DirectionOfText(part, FlowDirection.LeftToRight),
+            };
+            AutomationProperties.SetName(text, heading);
+            panel.Children.Add(text);
+        }
+        if (message.HasMore)
+        {
+            var more = new Button
+            {
+                Style = UiKit.Res<Style>("GhostButton"),
+                Content = Strings.Asst_ShowAllText,
+                FontSize = 12,
+                Padding = new Thickness(6, 2, 6, 2),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                Margin = new Thickness(-6, 2, 0, 0),
+            };
+            more.Click += (_, _) => message.ShowAll = true;
+            panel.Children.Add(more);
+        }
+        return new Border
+        {
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(8),
+            Padding = new Thickness(10, 7, 10, 7),
+            Margin = new Thickness(0, 3, 0, 3),
+            Child = new NamedGroup(heading) { Content = panel },
         }.Themed(BackgroundProperty, "Surface").Themed(BorderBrushProperty, "Border");
     }
 

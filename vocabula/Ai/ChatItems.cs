@@ -158,6 +158,61 @@ public sealed class EntryList(string heading, IReadOnlyList<EntryRow> rows) : Ch
     public override string ToString() => Heading;
 }
 
+/// <summary>
+/// What an MCP server marked in a tool's answer as meant for the person (#139), under its step in the server's own words,
+/// with the server's name.  A long one shows its beginning until Show all is pressed.
+/// </summary>
+public sealed class ServerMessage(string server, IReadOnlyList<string> parts) : ChatItem
+{
+    /// <summary>The most lines and characters shown before Show all is pressed: high, so a caveat at the end is seldom hidden.</summary>
+    public const int FirstLines = 50;
+    public const int FirstLength = 5000;
+
+    /// <summary>The server's name as the person has it in Settings, not the one it gives itself.</summary>
+    public string Server { get; } = server;
+
+    /// <summary>The marked parts, each as the server sent it.</summary>
+    public IReadOnlyList<string> Parts { get; } = parts;
+
+    private readonly IReadOnlyList<string> _beginning = Beginning(parts);
+
+    private bool _showAll;
+    public bool ShowAll { get => _showAll; set { _showAll = value; RaiseChanged(); } }
+
+    public IReadOnlyList<string> Shown => ShowAll ? Parts : _beginning;
+
+    public bool HasMore => !ShowAll && _beginning.Sum(p => p.Length) < Parts.Sum(p => p.Length);
+
+    /// <summary>The first lines of the parts, whole lines only unless the very first is too long by itself.</summary>
+    private static List<string> Beginning(IReadOnlyList<string> parts)
+    {
+        var shown = new List<string>();
+        int lines = 0, length = 0;
+        foreach (var part in parts)
+        {
+            var end = 0;
+            while (end < part.Length)
+            {
+                var newLine = part.IndexOf('\n', end);
+                var next = newLine < 0 ? part.Length : newLine + 1;
+                if (lines == FirstLines || length + next - end > FirstLength)
+                {
+                    if (lines == 0) end = char.IsHighSurrogate(part[FirstLength - 1]) ? FirstLength - 1 : FirstLength;
+                    if (end > 0) shown.Add(part[..end]);
+                    return shown;
+                }
+                length += next - end;
+                lines++;
+                end = next;
+            }
+            shown.Add(part);
+        }
+        return shown;
+    }
+
+    public override string ToString() => string.Join("\n\n", Parts);
+}
+
 /// <summary>The Assistant, or another program, wants to use a tool that asks first: the person allows it once, always, or declines.</summary>
 public sealed class ApprovalRequest : ChatItem
 {

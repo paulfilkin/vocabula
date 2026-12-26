@@ -151,6 +151,12 @@ public sealed class McpClientTests
         /// <summary>tools/call answers with this text as an error (Weava's daily limit, #110); null for the echo.</summary>
         public string? CallError { get; set; }
 
+        /// <summary>tools/call answers with these content parts, as JSON (#139); null for the echo.</summary>
+        public string? CallContent { get; set; }
+
+        /// <summary>The answer in <see cref="CallContent"/> is reported as an error (#139).</summary>
+        public bool CallFails { get; set; }
+
         private static int FreePort()
         {
             var socket = new TcpListener(IPAddress.Loopback, 0);
@@ -213,6 +219,9 @@ public sealed class McpClientTests
                         new JsonObject { ["name"] = "erase", ["description"] = "Deletes.", ["annotations"] = new JsonObject { ["destructiveHint"] = true } }),
                 },
                 "tools/call" when CallError is { } error => new JsonObject { ["isError"] = true, ["content"] = new JsonArray(new JsonObject { ["type"] = "text", ["text"] = error }) },
+                "tools/call" when CallContent is { } parts => CallFails
+                    ? new JsonObject { ["isError"] = true, ["content"] = JsonNode.Parse(parts) }
+                    : new JsonObject { ["content"] = JsonNode.Parse(parts) },
                 "tools/call" => new JsonObject { ["content"] = new JsonArray(new JsonObject { ["type"] = "text", ["text"] = "echo: " + message["params"]?["arguments"]?["text"] }) },
                 _ => new JsonObject(),
             };
@@ -505,6 +514,62 @@ public sealed class McpClientTests
         await hub.ApplyAsync([config], Cancel);
         Assert.Equal(McpServerStatus.Off, hub.State("standin")!.Status);
         Assert.Empty(hub.State("standin")!.Tools);
+    }
+
+    // ---- Parts marked for the person (#139) ----
+
+    /// <summary>One marked part and one unmarked, as a server built with the C# SDK sends them.</summary>
+    internal const string MixedContent = """
+        [
+          { "type": "text", "text": "**Short answer**\n- One figure: 70.0%", "annotations": { "audience": ["user"] } },
+          { "type": "text", "text": "The rest" }
+        ]
+        """;
+
+    private static async Task<McpCallResult> CallAsync(string content, bool fails = false)
+    {
+        using var server = new StandIn { CallContent = content, CallFails = fails };
+        await using var hub = new McpHub();
+        await hub.ApplyAsync([new McpServerConfig { Id = "standin", Name = "Stand-in", Transport = McpTransportKind.Http, Url = server.Url, TimeoutSeconds = 10 }], Cancel);
+        return await hub.CallAsync("standin", "echo", [], Cancel);
+    }
+
+    [Fact]
+    public async Task A_part_marked_for_the_person_is_kept_apart_and_stays_in_the_text()
+    {
+        var mixed = await CallAsync(MixedContent);
+        Assert.Equal("**Short answer**\n- One figure: 70.0%\nThe rest", mixed.Text);
+        Assert.Equal(["**Short answer**\n- One figure: 70.0%"], mixed.ForPerson!);
+
+        // Marked for both is marked for the person; the parts keep their order.
+        var both = await CallAsync("""[{ "type": "text", "text": "a", "annotations": { "audience": ["user", "assistant"] } }, { "type": "text", "text": "b", "annotations": { "audience": ["user"] } }]""");
+        Assert.Equal(["a", "b"], both.ForPerson!);
+    }
+
+    [Fact]
+    public async Task An_error_has_nothing_for_the_person()
+    {
+        var failed = await CallAsync(MixedContent, fails: true);
+        Assert.True(failed.IsError);
+        Assert.Null(failed.ForPerson);
+        Assert.Contains("70.0%", failed.Text);
+    }
+
+    [Theory]
+    [InlineData("""{ "type": "text", "text": "t" }""")]
+    [InlineData("""{ "type": "text", "text": "t", "annotations": { "audience": ["assistant"] } }""")]
+    [InlineData("""{ "type": "text", "text": "t", "annotations": { "priority": 1 } }""")]
+    [InlineData("""{ "type": "text", "text": "t", "annotations": { "audience": "user" } }""")]
+    [InlineData("""{ "type": "text", "text": "t", "annotations": { "audience": [1, null, {}] } }""")]
+    [InlineData("""{ "type": "text", "text": "t", "annotations": "user" }""")]
+    public async Task A_part_without_the_mark_or_with_a_malformed_one_is_as_before(string part) =>
+        Assert.Equal(new McpCallResult("t", false), await CallAsync($"[{part}]"));
+
+    [Fact]
+    public async Task Only_text_with_something_in_it_is_shown()
+    {
+        var result = await CallAsync("""[{ "type": "image", "mimeType": "image/png", "annotations": { "audience": ["user"] } }, { "type": "text", "text": " ", "annotations": { "audience": ["user"] } }]""");
+        Assert.Null(result.ForPerson);
     }
 
     [Fact]

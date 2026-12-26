@@ -104,7 +104,8 @@ termbases; without it they are skipped.  New behaviour in the terminology librar
 `dotnet test --project "tests/Vocabula.Tests/Vocabula.Tests.csproj" -c Release -p:TreatWarningsAsErrors=true`.
 
 Command line: `--workspace <Termbases|Convert|Extract|Cloud>`, `--theme <light|dark|system|name>` (a name chooses one of
-the person's own themes), `--theme-editor` (the theme editor, for check pictures), `--assistant`,
+the person's own themes), `--theme-editor` (the theme editor, for check pictures), `--assistant` (with an invented
+exchange in check pictures and reports),
 `--language <code>` (de, ja, ar…, not saved), `--noautoupdate`, and termbase file paths to open.
 `--edit`, `--search text`, `--source name` and `--all` set up the Terms panel for check pictures (TDD 8), and
 `--entry-view terms|termfields|full` and `--entry-fields above|below|beside|off` its entry's layout.

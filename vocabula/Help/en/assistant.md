@@ -21,6 +21,7 @@ What the Assistant writes itself, such as a definition or a translation, is its 
 ## What you see
 
 - Each step the Assistant takes is a line with the tool it used.  Click it to see what was sent and what came back.
+- Some MCP servers mark part of an answer as meant for you.  It is shown under the step in a frame with the server's name, in the server's own words.  **Show all** shows the rest of a long one.
 - Searches and checks show every entry they find in a list, with **Open**, which shows the entry in the Terms panel.
 - **Allow this?** cards ask before a change: **Allow** once, **Always allow** that tool from now on, or **Decline**.  Deleting and merging entries always ask, and have no Always allow.
 - At the end of a request that changed entries, **Changed in this request** lists each change, with **Revert**, which puts them all back.  Revert works while nothing else has changed those entries since.
@@ -78,7 +79,7 @@ Servers that are on connect when the Assistant is first used, and again after yo
 
 A translation tool of one of these servers can also check that the service applies a termbase's terms: see [Translation check](translation-check.md).
 
-What a server's tools return comes from that service.  The Assistant treats it as data, and sends it to the AI model with the rest of the conversation.
+What a server's tools return comes from that service.  The Assistant treats it as data, and sends it to the AI model with the rest of the conversation.  That includes a part the server marked as meant for you.
 
 ## Other programs
 
