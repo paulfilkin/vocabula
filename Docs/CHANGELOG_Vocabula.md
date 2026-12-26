@@ -1,6 +1,6 @@
 # Vocabula changelog
 
-## 0.1.9 - unreleased
+## 0.1.9 - 26 December 2026
 
 - The Assistant shows the part of an MCP server's answer that the server marked as meant for the person: under the step,
   in the server's own words, with the server's name.  Before, the person saw only what the AI model chose to repeat
