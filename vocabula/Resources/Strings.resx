@@ -2625,6 +2625,9 @@ This can't be undone.</value>
   <data name="Asst_HitsFound" xml:space="preserve">
     <value>Hits: {0:N0}</value>
   </data>
+  <data name="Asst_FromServer" xml:space="preserve">
+    <value>From {0}</value>
+  </data>
   <data name="Asst_HitsHeading" xml:space="preserve">
     <value>{0:N0} hits for {1}</value>
   </data>
@@ -2831,6 +2834,9 @@ This can't be undone.</value>
   </data>
   <data name="Asst_SetUpBanner" xml:space="preserve">
     <value>Choose an AI model and add its API key in Settings before asking.</value>
+  </data>
+  <data name="Asst_ShowAllText" xml:space="preserve">
+    <value>Show all</value>
   </data>
   <data name="Asst_ShowAll" xml:space="preserve">
     <value>Show all {0:N0}</value>

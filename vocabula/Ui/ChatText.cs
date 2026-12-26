@@ -87,6 +87,8 @@ public sealed class ChatText : RichTextBox
                         Margin = new Thickness(0, 2, 0, 4),
                         Padding = new Thickness(18, 0, 0, 0)
                     };
+                    // A list keeps its first number: one with blank lines between its items is a list for each item (#139).
+                    if (FirstNumber(line) is { } first) list.StartIndex = first;
                     document.Blocks.Add(list);
                 }
                 var item = new Paragraph { Margin = new Thickness(0, 1, 0, 1) };
@@ -123,6 +125,10 @@ public sealed class ChatText : RichTextBox
             last.Margin = new Thickness(last.Margin.Left, last.Margin.Top, last.Margin.Right, 0);
         Document = document;
     }
+
+    /// <summary>The number a numbered list's line starts with, or null for a bullet or a number a list can't start at.</summary>
+    internal static int? FirstNumber(string line) =>
+        int.TryParse(Regex.Match(line, @"^\s*(\d+)[.)]\s").Groups[1].Value, out int number) && number > 0 ? number : null;
 
     private static bool IsTableRow(string line) => line.StartsWith('|') && line.Length > 1 && line.IndexOf('|', 1) > 0;
 
@@ -306,7 +312,8 @@ public static class MarkdownHtml
                 if (openList != kind)
                 {
                     CloseList();
-                    html.Append($"<{kind} style=\"margin:2px 0 6px 0\">");
+                    string start = ChatText.FirstNumber(line) is { } first and > 1 ? $" start=\"{first}\"" : string.Empty;
+                    html.Append($"<{kind}{start} style=\"margin:2px 0 6px 0\">");
                     openList = kind;
                 }
                 html.Append($"<li>{Inline(bullet.Groups[2].Value)}</li>");

@@ -2598,6 +2598,9 @@
   <data name="Asst_HitsFound" xml:space="preserve">
     <value>検索結果: {0:N0}</value>
   </data>
+  <data name="Asst_FromServer" xml:space="preserve">
+    <value>{0} から</value>
+  </data>
   <data name="Asst_HitsHeading" xml:space="preserve">
     <value>{1} の検索結果 {0:N0} 件</value>
   </data>
@@ -2804,6 +2807,9 @@
   </data>
   <data name="Asst_SetUpBanner" xml:space="preserve">
     <value>質問する前に、[設定] で AI モデルを選び、その API キーを追加してください。</value>
+  </data>
+  <data name="Asst_ShowAllText" xml:space="preserve">
+    <value>すべて表示</value>
   </data>
   <data name="Asst_ShowAll" xml:space="preserve">
     <value>すべて ({0:N0} 件) 表示</value>

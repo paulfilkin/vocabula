@@ -2598,6 +2598,9 @@
   <data name="Asst_HitsFound" xml:space="preserve">
     <value>일치: {0:N0}</value>
   </data>
+  <data name="Asst_FromServer" xml:space="preserve">
+    <value>{0}에서 보냄</value>
+  </data>
   <data name="Asst_HitsHeading" xml:space="preserve">
     <value>{1}에 대한 일치 {0:N0}개</value>
   </data>
@@ -2804,6 +2807,9 @@
   </data>
   <data name="Asst_SetUpBanner" xml:space="preserve">
     <value>질문하기 전에 설정에서 AI 모델을 선택하고 API 키를 추가하세요.</value>
+  </data>
+  <data name="Asst_ShowAllText" xml:space="preserve">
+    <value>모두 표시</value>
   </data>
   <data name="Asst_ShowAll" xml:space="preserve">
     <value>모두 표시({0:N0}개)</value>

@@ -86,6 +86,9 @@ public partial class MainWindow : IAssistantHost, ITermHost, IExtractHost, IClou
             ? Strings.Asst_McpRefuseSelf : null;
     }
 
+    /// <summary>The Assistant with an invented exchange, for check pictures and reports (#139).</summary>
+    internal void ShowAssistantSample() => AssistantSample.Fill(Assistant);
+
     /// <summary>The Assistant panel's body: the pane, made with the session.</summary>
     private FrameworkElement AssistantBody()
     {

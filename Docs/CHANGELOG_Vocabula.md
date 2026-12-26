@@ -1,5 +1,13 @@
 # Vocabula changelog
 
+## 0.1.9 - unreleased
+
+- The Assistant shows the part of an MCP server's answer that the server marked as meant for the person: under the step,
+  in the server's own words, with the server's name.  Before, the person saw only what the AI model chose to repeat
+  (#139).
+- Numbered lists in the Assistant's replies, the release notes and the MCP Helper keep their numbers when there are blank
+  lines between the items; every item was shown as 1 (#139).
+
 ## 0.1.8 - 24 December 2026
 
 - The installer is in the same eleven languages as the interface.  It asks which to use, with Windows' own already

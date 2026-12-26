@@ -2598,6 +2598,9 @@
   <data name="Asst_HitsFound" xml:space="preserve">
     <value>查找结果：{0:N0}</value>
   </data>
+  <data name="Asst_FromServer" xml:space="preserve">
+    <value>来自 {0}</value>
+  </data>
   <data name="Asst_HitsHeading" xml:space="preserve">
     <value>{1} 的查找结果：{0:N0} 个</value>
   </data>
@@ -2804,6 +2807,9 @@
   </data>
   <data name="Asst_SetUpBanner" xml:space="preserve">
     <value>提问前，请在“设置”中选择 AI 模型并添加其 API 密钥。</value>
+  </data>
+  <data name="Asst_ShowAllText" xml:space="preserve">
+    <value>显示全部</value>
   </data>
   <data name="Asst_ShowAll" xml:space="preserve">
     <value>显示全部 {0:N0} 个</value>

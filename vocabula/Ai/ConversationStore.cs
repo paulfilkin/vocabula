@@ -4,10 +4,10 @@ using Vocabula.Core;
 
 namespace Vocabula.Ai;
 
-/// <summary>One line of the pane as saved: a message, notice, tool activity, approval, list of entries or changes.</summary>
+/// <summary>One line of the pane as saved: a message, notice, tool activity, approval, list of entries, server's text or changes.</summary>
 public sealed class SavedChatItem
 {
-    /// <summary>user, assistant, notice, tool, entries, approval or changes.</summary>
+    /// <summary>user, assistant, notice, tool, entries, server, approval or changes.</summary>
     public string Kind { get; set; } = string.Empty;
     public DateTime Time { get; set; }
     public string? Text { get; set; }

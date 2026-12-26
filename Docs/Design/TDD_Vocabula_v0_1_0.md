@@ -2318,8 +2318,8 @@ in `Ui/`, the host in `MainWindow.Assistant.cs`.  No packages: plain HTTP and `S
 - `AssistantTool`: a name, a title (interface language), a description and JSON Schema (English, for the model), a
   policy, whether it changes things or always asks, its group, `Check`, `Describe` (the approval card's sentence) and
   `Run`.  `Costs` (#16) says whether a call would send requests to a hosted AI model: such a call asks whatever the
-  policy and Don't ask before tools run say, and its card has no Always allow.  `ToolOutcome` carries the result, a summary, a list to draw (`EntryList`, each row with Open), the change's
-  line and its undo.
+  policy and Don't ask before tools run say, and its card has no Always allow.  `ToolOutcome` carries the result, a summary, something to draw under the step (`Show`: an
+  `EntryList`, each row with Open, or a `ServerMessage`, 12.9), the change's line and its undo.
 - Termbases have short ids, "t-" and eight hex characters of a hash of the full path (`TermIds`); paths never reach the
   model.  A termbase may also be named by its name; with none, it is the chosen one or the only one.  A wrong id,
   language or field is refused with a sentence naming the tool that gives the right ones.
@@ -2366,9 +2366,18 @@ conversation sends the same bytes.  Screenshot runs keep none.
 The model and tool count, a banner while there is no key, the conversation, and the message box with Send or Stop.
 Enter sends, Shift+Enter starts a line and Esc stops: the box's own keys, as the search box's are, not commands.
 Replies are formatted Markdown (`ChatText`) with Copy; tool lines are buttons that show what was sent and what came
-back; approval cards, lists of entries and changes are named groups for screen readers; the end of a request is said
-in the status bar (a live region).  Copy the conversation and New conversation (after asking) are in the panel's
-header.
+back; approval cards, lists of entries, servers' own text and changes are named groups for screen readers; the end of a
+request is said in the status bar (a live region).  Copy the conversation and New conversation (after asking) are in the
+panel's header.
+
+- **A server's own text** (`ServerMessage`, #139, 12.9) is formatted as a reply is, in a frame headed "From" and the
+  server's name in Settings, so it isn't taken for vocabula's or the Assistant's words, and in the text's own direction
+  in any interface.  Past 50 lines or 5,000
+  characters it shows its beginning, whole lines, and Show all.  The limit is high so that a caveat at the end is seldom
+  hidden.  Copy the conversation and the saved conversation have the text as the server sent it.
+- **Numbered lists** in `ChatText` keep their first number, on screen and in Copy: a list with blank lines between its
+  items is a list for each item, and each used to start at 1 (#139).
+- `--screenshot` or `--a11y-report` with `--assistant` fills the pane with an invented exchange (`AssistantSample`).
 
 ### 12.6 Settings and other programs (`Ui/SettingsWindow.Assistant.cs`, `Ai/Server/`)
 
@@ -2443,8 +2452,16 @@ and what is written for the model stay English.
   model (`AssistantTool.ModelName`: cleaned, shortened with a hash past 64), described `[server] description`, Changes
   unless read-only, approved like vocabula's own (the card says when the server calls a tool destructive); Always allow
   is kept with the server under the tool's own name.  The prompt says where they come from and that their results are
-  data.  `ToolBudget`: OpenAI and OpenAI-compatible services take at most 128 tools (a smaller limit a service states in
-  its error is used for the rest of the session); a model on this computer gets vocabula's own tools, find_tools and 16
+  data.
+- **Parts marked for the person** (#139): a text part of an answer whose `annotations.audience` contains `user`, alone or
+  with `assistant`, is shown under the step (12.5) and goes to the model too.  `McpClient.IsForPerson` is the only place
+  the mark is read; a malformed mark counts as none.  `McpCallResult.ForPerson` holds the parts and `Text` stays the
+  whole answer, so machine translation and translation memory don't change.  A line before the answer tells the model
+  that the person has been shown the part, named by its opening words unless the whole answer is marked; it goes first
+  because long results are cut at the end (12.2).  An error shows nothing, and images and resources aren't shown.  The
+  MCP roadmap of 16 November 2026 considers deprecating these annotations; vocabula goes on supporting them if it does.
+- **How many tools are sent**: `ToolBudget`: OpenAI and OpenAI-compatible services take at most 128 tools (a smaller
+  limit a service states in its error is used for the rest of the session); a model on this computer gets vocabula's own tools, find_tools and 16
   of the servers'.  When not all fit, vocabula's own and find_tools go, then the servers' tools used or found in the
   conversation, then those whose names and descriptions best match the request; find_tools searches the rest and what it
   finds is sent from the next step.  The pane's tools line counts the servers connected and their tools.
@@ -2482,7 +2499,8 @@ and what is written for the model stay English.
   signed in with a Trados Cloud account's kept token, refused, the account missing), and Weava: the preset, the
   correction, its own credentials against a stand-in sign-in service (the token kept and reused, no typed header sent,
   each refusal's words), an account without an account ID, and the daily limit (`McpPresets.TestHost` makes the
-  stand-in Weava's for one test).
+  stand-in Weava's for one test).  Parts marked for the person (#139): marked, mixed, unmarked, malformed and an error
+  here; what is shown, sent to the model, saved and copied in `AssistantTests`.
 
 ## 13. Trados Cloud (#17)
 
