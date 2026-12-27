@@ -2087,6 +2087,20 @@ server's translation tool (12.9) and the translation is checked.
   first can inflect ("timbres-poste", "passers-by").  German matches lost by this: "Roten-Liste-Art" for
   "Rote-Liste-Art", "Geraete-Handbuch" for "Geräte-Handbuch" and "Rot-Kabel" for "rotes Kabel".  Search, extraction,
   memory lookup and Ready for AI translation don't use the property.
+- **Terms in capitals** (`TranslationCheck.InCapitals`, #147): folded and stemmed, "IT" is the same as "it" and "AIDS"
+  the same as "aid".  So a word of the term with two or more letters, all capitals, has to be in the text in the same
+  capitals, with nothing or only small letters after them; so does a term that is one capital letter.  The stems still
+  have to be equal, so the rule only takes matches away: "LEDs" is a form of "LED", "aid" isn't one of "AIDS", and "its
+  services" isn't "IT services".  A place that doesn't fit is passed over and the search goes on.  It holds with a
+  stemmer and without one, and the capitals are read from the text and the term as they are written, not folded.
+  - Compared as before: words with a digit ("SO2"), words with capitals and small letters ("MistJet"), scripts without
+    capitals, and terms of several words without a small letter ("PAPER TRAY", "COVID-19"), where the capitals are only
+    a way of writing.
+  - Matches lost by this: an abbreviation the text writes with small letters ("pdf" for "PDF", "rpm" for "RPM", "NOx"
+    for "NOX"), which the entry can have as a term of its own, and a plural in a heading in capitals ("LEDS" for
+    "LED").  A heading in capitals can't tell the two apart the other way either: "HOW IT WORKS" has "IT".
+  - The English stemmer leaves "PCs", "DVDs", "CDs" and "NGOs" as they are, so they aren't found for "PC", "DVD", "CD"
+    and "NGO"; they weren't before the rule either.
 - **The tool** (`McpTranslation`, no interface text): `TextParameters` (string or string-array parameters), `Rank`
   ("translat" in the name, then the description; file and document tools last), `Guess` (the text, source and target
   parameters by their names, then by "lang" or "locale"; two-letter codes when a language parameter's allowed values
@@ -2096,8 +2110,9 @@ server's translation tool (12.9) and the translation is checked.
   `CheckAsync` (one call through `McpHub.CallAsync`; a tool error is an `McpException` with its text).
 - Tests (`TranslationCheckTests`): the items from context sentences and statuses, a filter, a count and a seed; reading
   back by lines and as a whole, inflected, admitted and forbidden terms; whole words and unspaced scripts; hyphenated
-  compounds in German, French and English; guessing the parameters, codes, arguments and reading answers; a run against
-  the stand-in MCP server (`McpClientTests.StandIn`).
+  compounds in German, French and English; terms in capitals with the stemmer, without it and with a caller's own;
+  guessing the parameters, codes, arguments and reading answers; a run against the stand-in MCP server
+  (`McpClientTests.StandIn`).
 
 ### 9.22 Glossary documents (`Exchange/Glossary.cs`, `Exchange/GlossaryDocx.cs`, #18)
 

@@ -163,13 +163,29 @@ public static class TranslationCheck
     /// Whether a term is in a text, folded as searching does (case, widths, dashes), as whole words (anywhere in
     /// languages written without spaces); with a stemmer, word by word by their stems, except that where only the last
     /// part of a hyphenated compound inflects (<see cref="Stemmer.OnlyLastPartInflects"/>) a part joined to the next by
-    /// a hyphen, in the term or in the text, has to be the same word.  The term as found, or null.
+    /// a hyphen, in the term or in the text, has to be the same word.  A word of the term in capitals (IT, AIDS) has to
+    /// be in the same capitals in the text, where only an ending in small letters can follow (<see cref="InCapitals"/>).
+    /// The term as found, or null.
     /// </summary>
     public static string? Contains(string text, string term, CultureInfo culture, Stemmer? stemmer)
     {
         var folded = TermKey.Fold(text, culture, matchAccents: true, compact: false);
-        var key = TermKey.Fold(term, culture, matchAccents: true, compact: false).Text.Trim();
+        var foldedTerm = TermKey.Fold(term, culture, matchAccents: true, compact: false);
+        var key = foldedTerm.Text; // folding leaves no space at either end
         if (key.Length == 0) return null;
+        var termWords = TermKey.Words(key);
+        var inCapitals = InCapitals(term, foldedTerm, termWords);
+
+        // Whether a word of the text has the capitals of the term's word k, where they count.
+        bool CapitalsFit(int k, TextSpan word)
+        {
+            var (start, length) = termWords[k];
+            return !inCapitals[k]
+                || (word.Length >= length && key.AsSpan(start, length).SequenceEqual(folded.Text.AsSpan(word.Start, length))
+                    && Letters(text, folded, new TextSpan(word.Start, length)).All(Rune.IsUpper)
+                    && Letters(text, folded, new TextSpan(word.Start + length, word.Length - length)).All(Rune.IsLower));
+        }
+
         if (stemmer is null)
         {
             var unspaced = TermKey.HasUnspacedScript(key);
@@ -177,7 +193,7 @@ public static class TranslationCheck
             {
                 var before = at == 0 || !char.IsLetterOrDigit(folded.Text[at - 1]);
                 var after = at + key.Length >= folded.Text.Length || !char.IsLetterOrDigit(folded.Text[at + key.Length]);
-                if (unspaced || (before && after))
+                if ((unspaced || (before && after)) && termWords.Select((w, k) => CapitalsFit(k, new TextSpan(at + w.Start, w.Length))).All(x => x))
                 {
                     var span = folded.Original(at, key.Length);
                     return text.Substring(span.Start, span.Length);
@@ -185,7 +201,6 @@ public static class TranslationCheck
             }
             return null;
         }
-        var termWords = TermKey.Words(key);
         var termStems = termWords.Select(w => stemmer.Stem(key.Substring(w.Start, w.Length))).ToList();
         if (termStems.Count == 0) return null;
         var words = TermKey.Words(folded.Text);
@@ -194,7 +209,7 @@ public static class TranslationCheck
         // Whether the term's word k can be the text's word n; the term's last word is always compared by its stem.
         bool Same(int k, int n)
         {
-            if (termStems[k] != stems[n]) return false;
+            if (termStems[k] != stems[n] || !CapitalsFit(k, words[n])) return false;
             if (!stemmer.OnlyLastPartInflects || k == termWords.Count - 1) return true;
             if (!Joined(key, termWords, k) && !Joined(folded.Text, words, n)) return true;
             return key.AsSpan(termWords[k].Start, termWords[k].Length).SequenceEqual(folded.Text.AsSpan(words[n].Start, words[n].Length));
@@ -209,6 +224,25 @@ public static class TranslationCheck
             return text.Substring(span.Start, span.Length);
         }
         return null;
+    }
+
+    /// <summary>
+    /// Which words of a term have to be in the same capitals in a text (#147): those of two or more letters, all
+    /// capitals, and a term that is one capital letter.  None in a term of several words without a small letter
+    /// (PAPER TRAY), where the capitals are only a way of writing.
+    /// </summary>
+    private static bool[] InCapitals(string term, FoldedText folded, List<TextSpan> words)
+    {
+        var whole = new TextSpan(0, folded.Text.Length);
+        if (words.Count > 1 && Letters(term, folded, whole).All(r => Rune.IsUpper(r) || Rune.IsDigit(r))) return new bool[words.Count];
+        return words.Select(w => Letters(term, folded, w) is var letters && letters.All(Rune.IsUpper) && (letters.Count > 1 || w == whole)).ToArray();
+    }
+
+    /// <summary>The letters and digits of a part of a folded text as the original has them, full-width ones as ordinary ones.</summary>
+    private static List<Rune> Letters(string original, FoldedText folded, TextSpan part)
+    {
+        var span = folded.Original(part.Start, part.Length);
+        return original.Substring(span.Start, span.Length).Normalize(NormalizationForm.FormKC).EnumerateRunes().Where(Rune.IsLetterOrDigit).ToList();
     }
 
     /// <summary>Whether a word of a folded text is joined to the next by a hyphen alone.</summary>
