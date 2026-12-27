@@ -1,6 +1,6 @@
 # Vocabula changelog
 
-## 0.1.10 - unreleased
+## 0.1.10 - 27 December 2026
 
 - Translation check found a term in capitals where the translation had another word: "it" counted as "IT", and a
   translation with "aid" was reported as using a forbidden "AIDS".  A term in capitals is now found only in the same
