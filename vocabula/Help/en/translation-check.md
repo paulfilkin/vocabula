@@ -26,8 +26,8 @@ One row for each term and target language, with problems first:
 
 | Result | Meaning |
 |---|---|
-| Used | A preferred term is in the translation. |
-| Used in another form | A preferred term is there in another form, such as a plural, by the language's stemmer.  In a German compound with a hyphen only the last part can differ: "Geräte-Handbuchs" is a form of "Geräte-Handbuch", "Gerät-Handbuch" is a different term. |
+| Used | A preferred term is in the translation, in capitals or small letters.  A term in capitals is found only in the same capitals: "it" isn't the term "IT", and "pdf" isn't found for "PDF" unless the entry has it as a term too. |
+| Used in another form | A preferred term is there in another form, such as a plural, by the language's stemmer.  In a German compound with a hyphen only the last part can differ: "Geräte-Handbuchs" is a form of "Geräte-Handbuch", "Gerät-Handbuch" is a different term.  After a term in capitals the ending is in small letters: "LEDs" is a form of "LED", "aid" isn't a form of "AIDS". |
 | Admitted term used | An admitted term is there, and no preferred one. |
 | Not used | None of the entry's target terms is there. |
 | Forbidden term used | A term marked forbidden or deprecated is there, whatever else is. |

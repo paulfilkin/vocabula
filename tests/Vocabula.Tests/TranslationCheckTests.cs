@@ -151,6 +151,107 @@ public sealed class TranslationCheckTests : IDisposable
         Assert.Empty(results[2].ForbiddenFound);
     }
 
+    /// <summary>A caller's own stemmer that leaves words as they are.</summary>
+    private sealed class Unchanged : Stemmer
+    {
+        public override string Stem(string word) => word;
+    }
+
+    [Theory]
+    // A word in capitals is found only in the same capitals, with the stemmer and without it.
+    [InlineData("en-GB", "IT", "Switch it off.", null, null)]
+    [InlineData("en-GB", "IT", "It is computer science.", null, null)]
+    [InlineData("en-GB", "IT", "The head of IT", "IT", "IT")]
+    [InlineData("en-GB", "AIDS", "The aid arrived in March.", null, null)]
+    [InlineData("en-GB", "AIDS", "It aids digestion.", null, null)]
+    [InlineData("en-GB", "AID", "A test for AIDS", null, null)]
+    [InlineData("en-GB", "IT services", "The hotel and its services", null, null)]
+    [InlineData("en-GB", "IT services", "The IT service, and other IT Services", "IT service", "IT Services")]
+    [InlineData("es-ES", "PAR", "Papel para la impresora", null, null)]
+    [InlineData("es-ES", "PAR", "El PAR de la impresora", "PAR", "PAR")]
+    [InlineData("en-GB", "PDF", "Save the pdf.", null, null)]
+    // An ending in small letters can follow, where the stemmer takes it for one.
+    [InlineData("en-GB", "LED", "Two LEDs light up.", "LEDs", null)]
+    [InlineData("en-GB", "LED", "The path led to two LEDs.", "LEDs", null)]
+    [InlineData("en-GB", "LED", "TWO LEDS LIGHT UP", null, null)]
+    [InlineData("de-DE", "LED", "Die Farbe der LEDs", "LEDs", null)]
+    [InlineData("en-GB", "PC", "Two PCs", null, null)]
+    // A place that doesn't fit is passed over.
+    [InlineData("en-GB", "AIDS", "The aid helps patients with AIDS.", "AIDS", "AIDS")]
+    [InlineData("en-GB", "IT", "Is it for IT?", "IT", "IT")]
+    // In a heading in capitals the two can't be told apart.
+    [InlineData("en-GB", "IT", "HOW IT WORKS", "IT", "IT")]
+    // Each word in capitals counts, beside words that aren't.
+    [InlineData("de-DE", "IT-Abteilung", "Die it-abteilung und die IT-Abteilungen", "IT-Abteilungen", null)]
+    [InlineData("en-GB", ".NET", "The net and .NET", "NET", ".NET")]
+    // Accents, however they are typed, and full-width letters are still the same capitals.
+    [InlineData("fr-FR", "ÉTÉ", "Cet été, l'E\u0301TE\u0301 ouvre.", "E\u0301TE\u0301", "E\u0301TE\u0301")]
+    [InlineData("en-GB", "IT", "it, ＩＴ", "ＩＴ", "ＩＴ")]
+    [InlineData("en-GB", "PSUR", "The PS\u00ADUR is due.", "PS\u00ADUR", "PS\u00ADUR")]
+    [InlineData("ru-RU", "ВИЧ", "вич и ВИЧ", "ВИЧ", "ВИЧ")]
+    // A term that is one capital letter follows the same rule; one letter beside other words or signs doesn't.
+    [InlineData("en-GB", "S", "Bob's coat, size S", "S", "S")]
+    [InlineData("en-GB", "S", "Bob's coat", null, null)]
+    [InlineData("en-GB", "S hook", "An s hook", "s hook", "s hook")]
+    [InlineData("en-GB", "C#", "Written in c#", "c", "c#")]
+    public void A_word_in_capitals_is_found_only_in_the_same_capitals(string locale, string term, string text, string? stemmed, string? whole)
+    {
+        var culture = CultureInfo.GetCultureInfo(locale);
+        Assert.Equal(stemmed, TranslationCheck.Contains(text, term, culture, Stemmers.For(culture)));
+        Assert.Equal(whole, TranslationCheck.Contains(text, term, culture, null));
+    }
+
+    [Theory]
+    [InlineData("SO2", "The so2 level", "so2")]
+    [InlineData("so2", "The SO2 level", "SO2")]
+    [InlineData("MistJet", "The Mistjet and the MISTJET", "Mistjet")]
+    [InlineData("Mistjet", "The MistJet", "MistJet")]
+    [InlineData("LEDs", "The leds", "leds")]
+    [InlineData("PAPER TRAY", "Pull out the paper tray.", "paper tray")]
+    [InlineData("paper tray", "THE PAPER TRAY", "PAPER TRAY")]
+    [InlineData("COVID-19", "The Covid-19 vaccine", "Covid-19")]
+    [InlineData("Drucker", "Der DRUCKER läuft.", "DRUCKER")]
+    [InlineData("drucker", "Der Drucker läuft.", "Drucker")]
+    [InlineData("it", "Switch IT off.", "IT")]
+    public void Other_terms_are_found_whatever_their_case(string term, string text, string found)
+    {
+        var culture = CultureInfo.GetCultureInfo("en-GB");
+        Assert.Equal(found, TranslationCheck.Contains(text, term, culture, Stemmers.For(culture)));
+        Assert.Equal(found, TranslationCheck.Contains(text, term, culture, new Unchanged()));
+        Assert.Equal(found, TranslationCheck.Contains(text, term, culture, null));
+    }
+
+    [Fact]
+    public void A_callers_own_stemmer_follows_the_same_rule_for_capitals()
+    {
+        var en = CultureInfo.GetCultureInfo("en-GB");
+        Assert.Null(TranslationCheck.Contains("Switch it off.", "IT", en, new Unchanged()));
+        Assert.Equal("IT", TranslationCheck.Contains("Is it for IT?", "IT", en, new Unchanged()));
+        Assert.Null(TranslationCheck.Contains("Two LEDs", "LED", en, new Unchanged()));
+    }
+
+    [Fact]
+    public void A_term_in_capitals_is_not_used_where_the_translation_has_another_word()
+    {
+        TranslationTestItem[] items =
+        [
+            Item("Informatik", ["IT"]),
+            Item("die Informatik", ["IT"]),
+            Item("Leuchtdiode", ["LED"]),
+            Item("Rechnerwesen", ["informatics"], ["IT"]),
+            Item("das Rechnerwesen", ["informatics"], ["IT"]),
+            Item("Hilfe", ["aid"], forbidden: ["AIDS"]),
+            Item("die Hilfe", ["aid"], forbidden: ["AIDS"]),
+        ];
+        var translation = "1. It is computer science.\n2. It is called IT.\n3. Two LEDs\n4. It is computer science.\n5. The IT\n6. The aid arrived.\n7. The AIDS";
+        var results = TranslationCheck.Evaluate(items, translation, "EN-GB");
+        Assert.All(results, r => Assert.True(r.LineFound));
+        Assert.Equal([TranslationOutcome.NotUsed, TranslationOutcome.Used, TranslationOutcome.UsedInflected, TranslationOutcome.NotUsed,
+            TranslationOutcome.AdmittedUsed, TranslationOutcome.Used, TranslationOutcome.UsedInflected], results.Select(r => r.Outcome));
+        Assert.Empty(results[5].ForbiddenFound);
+        Assert.Equal(["AIDS"], results[6].ForbiddenFound);
+    }
+
     private static McpToolInfo Tool(string name, string schema, string description = "") =>
         new() { Name = name, Description = description, InputSchema = JsonNode.Parse(schema)!.AsObject() };
 

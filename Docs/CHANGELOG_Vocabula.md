@@ -1,5 +1,12 @@
 # Vocabula changelog
 
+## 0.1.10 - unreleased
+
+- Translation check found a term in capitals where the translation had another word: "it" counted as "IT", and a
+  translation with "aid" was reported as using a forbidden "AIDS".  A term in capitals is now found only in the same
+  capitals, with or without an ending in small letters: "LEDs" is still a form of "LED".  An abbreviation written in
+  small letters, such as "pdf" for "PDF", is no longer found, unless the entry has it as a term of its own (#147).
+
 ## 0.1.9 - 26 December 2026
 
 - The Assistant shows the part of an MCP server's answer that the server marked as meant for the person: under the step,
