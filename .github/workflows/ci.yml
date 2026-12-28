@@ -76,3 +76,22 @@ jobs:
       - name: Unit tests
         if: steps.changes.outputs.build == 'true'
         run: dotnet test --project "tests/Vocabula.Tests/Vocabula.Tests.csproj" -c Release -p:TreatWarningsAsErrors=true
+
+      # The unit tests run in a folder of their own, so they pass even when the published program has a file missing or
+      # of the wrong version. This is the command the installer's files are published with (vocabula/Vocabula.iss).
+      - name: Publish
+        if: steps.changes.outputs.build == 'true'
+        run: dotnet publish "vocabula/Vocabula.csproj" -c Release -r win-x64 --self-contained true
+
+      # Vocabula.exe is a windowed program: PowerShell waits for it, and has its exit code, only when its output is piped.
+      # With one of .NET's own start-up files missing, .NET shows a message box before vocabula runs; the variable stops it.
+      - name: Check the published program
+        if: steps.changes.outputs.build == 'true'
+        timeout-minutes: 2
+        shell: pwsh
+        env:
+          DOTNET_DISABLE_GUI_ERRORS: 1
+        run: |
+          & "vocabula/bin/Release/net10.0-windows/win-x64/publish/Vocabula.exe" --check | Out-Host
+          Write-Host "Exit code $LASTEXITCODE"
+          exit $LASTEXITCODE

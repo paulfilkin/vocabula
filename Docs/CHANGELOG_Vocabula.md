@@ -1,5 +1,12 @@
 # Vocabula changelog
 
+## 0.1.12 - unreleased
+
+- `Vocabula.exe --check` checks an installed or published vocabula without opening a window: it makes a small termbase
+  of its own in a temporary folder, opens, changes, saves and searches it, converts it to `.sdltb` and back and writes an
+  Excel file.  It ends with exit code 0, or 1 with the step that failed and the error.  Run before the installer is
+  made, it finds a fault like the one in 0.1.10's installer.  The checks on every change to vocabula run it too (#156).
+
 ## 0.1.11 - 28 December 2026
 
 - vocabula 0.1.10 couldn't open a `.ttb` termbase: it stopped with "Could not load file or assembly

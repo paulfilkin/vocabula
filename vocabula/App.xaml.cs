@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 using System.Windows;
 using Vocabula.Core;
 using Vocabula.Resources;
@@ -12,6 +13,22 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        // --check (TDD 8.1, #156): the published program checks itself without a window, for the release build and CI, which
+        // wait for its exit code.  It stands outside the one-vocabula-per-user rule and touches no settings and no log.
+        if (e.Args.Contains("--check"))
+        {
+            Log.Enabled = false;
+            using var output = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true };
+            Shutdown(SelfCheck.Run(output));
+            return;
+        }
+        Start(e);
+    }
+
+    /// <summary>Every start but --check.  A method of its own: .NET loads the DLLs a method uses when it is entered, and
+    /// with one missing, --check would end here in a crash instead of reporting it.</summary>
+    private void Start(StartupEventArgs e)
+    {
         // --mcp-relay (TDD 12): a windowless bridge between an MCP client on standard input and output (Claude Desktop) and
         // the running vocabula's server.  It stands outside the one-vocabula-per-user rule and writes no log.
         if (e.Args.Contains("--mcp-relay"))
@@ -361,7 +378,8 @@ public partial class App : Application
 /// panel.  <c>--theme-editor</c> opens the theme editor on that theme, or on a new one, for check pictures (#21).  <c>--edit</c> opens the first entry of
 /// the Terms panel in the editor (for check pictures).  <c>--zoom 200</c> zooms for this run, not saved.
 /// <c>--entry-view</c> and <c>--entry-fields</c> set the entry view's layout (#31), kept like a choice in the toolbar.
-/// <c>--export-help &lt;folder&gt;</c> writes the help pages as HTML and exits (TDD 11).
+/// <c>--export-help &lt;folder&gt;</c> writes the help pages as HTML and exits (TDD 11).  <c>--check</c> checks the
+/// published program without a window and exits (TDD 8.1); it is handled before the others are read.
 /// <c>--definition new|multilingual|edit</c> opens the New termbase window (from the glossary or the multilingual
 /// template) or the chosen termbase's definition, for check pictures (#50).
 /// <c>--filter edit|list</c> opens the Filter window with an example, or chooses the first filter in the Terms panel,
