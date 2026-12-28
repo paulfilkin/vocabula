@@ -1,6 +1,6 @@
 # Vocabula changelog
 
-## 0.1.11 - unreleased
+## 0.1.11 - 28 December 2026
 
 - vocabula 0.1.10 couldn't open a `.ttb` termbase: it stopped with "Could not load file or assembly
   'SQLitePCLRaw.core…'", because three files in its installer were of an earlier version.  0.1.8 and 0.1.9 very likely
