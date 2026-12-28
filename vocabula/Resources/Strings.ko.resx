@@ -2754,6 +2754,12 @@
   <data name="Asst_ProgramAsks" xml:space="preserve">
     <value>{0}이(가) 요청합니다: 허용할까요?</value>
   </data>
+  <data name="Asst_ProgramStopped" xml:space="preserve">
+    <value>{0}이(가) 더 이상 기다리지 않음</value>
+  </data>
+  <data name="Asst_NotAnswered" xml:space="preserve">
+    <value>제시간에 응답하지 않음</value>
+  </data>
   <data name="Asst_Provider" xml:space="preserve">
     <value>서비스</value>
   </data>

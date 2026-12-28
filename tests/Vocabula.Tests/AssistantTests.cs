@@ -476,6 +476,84 @@ public sealed class AssistantTests : IDisposable
     }
 
     [Fact]
+    public async Task A_program_that_stops_waiting_has_its_card_withdrawn()
+    {
+        var (session, host, _) = Make();
+        using var gone = new CancellationTokenSource();
+        var call = session.RunForProgramAsync(host.ToolList[1], new JsonObject { ["word"] = "pear" }, "Claude Code", CancellationToken.None, gone.Token);
+        var card = Assert.Single(session.Items.OfType<ApprovalRequest>());
+        Assert.True(card.IsPending);
+        gone.Cancel();
+        var outcome = await call;
+        Assert.True(outcome.IsError);
+        Assert.DoesNotContain("declined", outcome.Content);
+        Assert.Equal("Claude Code stopped waiting", card.Outcome);
+        Assert.Equal("Claude Code stopped waiting", Assert.Single(session.Items.OfType<ToolActivity>()).Summary);
+        // Allow pressed too late does nothing.
+        card.Answer(true, false);
+        Assert.Equal("Claude Code stopped waiting", card.Outcome);
+        Assert.Equal(["apple"], host.Words);
+    }
+
+    [Fact]
+    public async Task A_program_gone_as_Allow_is_pressed_changes_nothing()
+    {
+        var (session, host, _) = Make();
+        using var gone = new CancellationTokenSource();
+        // Allowed first, then gone, before the session goes on.
+        session.Items.CollectionChanged += (_, e) =>
+        {
+            if (e.NewItems?.OfType<ApprovalRequest>().SingleOrDefault() is not { } card) return;
+            card.Answer(true, false);
+            gone.Cancel();
+        };
+        var outcome = await session.RunForProgramAsync(host.ToolList[1], new JsonObject { ["word"] = "pear" }, "Claude Code", CancellationToken.None, gone.Token);
+        Assert.True(outcome.IsError);
+        Assert.Equal(["apple"], host.Words);
+    }
+
+    [Fact]
+    public async Task An_allowed_tool_runs_to_its_end_when_the_program_goes()
+    {
+        var (session, host, _) = Make();
+        using var gone = new CancellationTokenSource();
+        var running = new TaskCompletionSource();
+        var finish = new TaskCompletionSource();
+        var tool = new AssistantTool
+        {
+            Name = "slow_change", Title = () => "Slow change", Description = "Takes time.", Changes = true, Schema = Schema.Object(),
+            Run = async (_, cancel) =>
+            {
+                running.SetResult();
+                await finish.Task;
+                cancel.ThrowIfCancellationRequested();
+                host.Words.Add("pear");
+                return new ToolOutcome("added") { Changed = "Added pear" };
+            },
+        };
+        AnswerCards(session, allow: true);
+        var call = session.RunForProgramAsync(tool, [], "Claude Code", CancellationToken.None, gone.Token);
+        await running.Task;
+        gone.Cancel();
+        finish.SetResult();
+        Assert.False((await call).IsError);
+        Assert.Equal(["apple", "pear"], host.Words);
+        Assert.Single(session.Items.OfType<ChangesMade>());
+    }
+
+    [Fact]
+    public async Task A_card_nobody_answers_is_not_shown_as_declined()
+    {
+        var (session, host, _) = Make();
+        session.ProgramApprovalWait = TimeSpan.FromMilliseconds(50);
+        var outcome = await session.RunForProgramAsync(host.ToolList[1], new JsonObject { ["word"] = "pear" }, "Claude Code", CancellationToken.None);
+        Assert.True(outcome.IsError);
+        Assert.Contains("in time", outcome.Content);
+        Assert.Equal("Not answered in time", Assert.Single(session.Items.OfType<ApprovalRequest>()).Outcome);
+        Assert.Equal(["apple"], host.Words);
+    }
+
+    [Fact]
     public void Context_fitting_leaves_out_old_results_first()
     {
         var turns = new List<ChatTurn>

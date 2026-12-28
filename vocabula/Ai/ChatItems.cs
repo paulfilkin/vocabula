@@ -217,6 +217,7 @@ public sealed class ServerMessage(string server, IReadOnlyList<string> parts) : 
 public sealed class ApprovalRequest : ChatItem
 {
     private readonly TaskCompletionSource<(bool Allowed, bool Always)> _answer = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private int _ended;
 
     /// <param name="program">The other program asking, through the MCP server ("Claude Desktop"), or null for the Assistant.</param>
     public ApprovalRequest(AssistantTool tool, JsonObject arguments, string? program = null)
@@ -241,8 +242,7 @@ public sealed class ApprovalRequest : ChatItem
     public static ApprovalRequest Restored(string title, string description, string arguments, string outcome, string? program)
     {
         var approval = new ApprovalRequest(title, description, arguments, program);
-        approval._answer.TrySetResult((false, false));
-        approval.Outcome = outcome;
+        approval.End(false, false, outcome);
         return approval;
     }
 
@@ -262,10 +262,22 @@ public sealed class ApprovalRequest : ChatItem
 
     public Task<(bool Allowed, bool Always)> Answered => _answer.Task;
 
-    public void Answer(bool allowed, bool always)
+    /// <summary>The card went without the person's answer: the program stopped waiting, or the time was up.</summary>
+    public bool Withdrawn { get; private set; }
+
+    public void Answer(bool allowed, bool always) =>
+        End(allowed, always, !allowed ? Strings.Asst_Declined : always ? Strings.Asst_AllowedAlways : Strings.Asst_Allowed);
+
+    /// <summary>Ends the card as not allowed, with the reason shown on it; nothing if it was answered already.</summary>
+    public void Withdraw(string reason) => End(false, false, reason, withdrawn: true);
+
+    /// <summary>The first end counts, from whichever thread.  The outcome is set before those waiting go on.</summary>
+    private void End(bool allowed, bool always, string outcome, bool withdrawn = false)
     {
-        if (!_answer.TrySetResult((allowed, always))) return;
-        Outcome = !allowed ? Strings.Asst_Declined : always ? Strings.Asst_AllowedAlways : Strings.Asst_Allowed;
+        if (Interlocked.Exchange(ref _ended, 1) != 0) return;
+        Withdrawn = withdrawn;
+        Outcome = outcome;
+        _answer.SetResult((allowed, always));
         RaiseChanged();
     }
 

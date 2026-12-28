@@ -89,4 +89,4 @@ Settings › Other programs lets programs on this computer, such as Claude Deskt
 2. **Copy for Claude Desktop** copies an entry for Claude Desktop's configuration file, under `mcpServers`; it starts vocabula's relay, which reads the token itself.  Restart Claude Desktop after adding it.
 3. **Copy for Claude Code** copies the command that adds vocabula to Claude Code, with the token; run it in a terminal.
 
-vocabula must be open for programs to reach it.  A tool that changes entries asks you in the Assistant panel first, named with the program, whatever your Settings say; the change can be reverted there.  **New token** makes a new one; programs using the old one must be connected again.
+vocabula must be open for programs to reach it.  A tool that changes entries asks you in the Assistant panel first, named with the program, whatever your Settings say; the change can be reverted there.  If the program stops waiting before you answer, or you don't answer within five minutes, the question is withdrawn and nothing is changed.  **New token** makes a new one; programs using the old one must be connected again.

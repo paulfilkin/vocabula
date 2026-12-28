@@ -1501,7 +1501,11 @@ encrypted and read back, a reply claiming changes that weren't made, a program a
 context fitting.  `AssistantToolTests` run every terminology tool on a scratch termbase through a stand-in host (ids, not
 paths; refusals naming the tool to use; adding, changing, deleting, batch changes and merging, each reverted), the
 library's `AddEntries` and `UpdateEntries` with `UndoBatch`, and the MCP server over the loopback address (the token,
-a web page's Origin refused, the handshake, the tool list with its hints, a call).
+a web page's Origin refused, the handshake, the tool list with its hints, a call).  `McpServerTests` (#160) hold a call
+open as an approval does: the stream begun before the answer, progress and comment lines, JSON for a client that takes only
+that, each way of cancelling, a cancellation for another session or request doing nothing, and the relay passing a
+cancellation on and ending the session with its input.  `AssistantTests` check the card: withdrawn when the program goes,
+also as Allow is pressed, not answered in time, and an allowed tool running to its end.
 
 `SingleInstanceTests` compile in `vocabula/Core/SingleInstance.cs` and check the hand-over message, a second start
 handing its files to the first through the pipe (from another thread, as a mutex's owning thread could take it again),
@@ -2429,14 +2433,29 @@ panel's header.
   service's list), Test, Ollama's context size, thinking and starting, longest answer, steps, the person's instructions,
   Don't ask before tools run, and each tool's policy.
 - Settings › Other programs: the MCP server, off by default.  `McpServer` (from Mycelia) is MCP Streamable HTTP on
-  127.0.0.1 only, port 47831 by default (Mycelia uses 47821), with JSON answers only.  Every request needs the bearer
+  127.0.0.1 only, port 47831 by default (Mycelia uses 47821).  Every request needs the bearer
   token (32 random bytes, encrypted in the settings), and a request with a web page's Origin or another Host is
   refused.  It serves `get_context` and every tool not switched off, with `readOnlyHint` and `destructiveHint` (tools
   that always ask) from the tools themselves, and the system prompt as its instructions.  Calls run on the interface
   thread through `RunForProgramAsync`: the tool's policy applies but Don't ask before tools run doesn't, the card names
-  the program and counts as declined after five minutes, and a change is listed with Revert.  Copy for Claude Desktop
+  the program, and a change is listed with Revert.  Copy for Claude Desktop
   gives an entry that starts `Vocabula.exe --mcp-relay`, which reads the token from the settings; Copy for Claude Code
   gives the `claude mcp add` command with the token; New token makes another.  A port in use is said in the status bar.
+- Waiting for an approval (#160).  Claude Code closes the connection after 60 seconds without an answer (measured with
+  2.1.358), so a `tools/call` from a client that accepts `text/event-stream` is answered as a stream: the headers at once,
+  the result as one event, and every 15 seconds meanwhile (`McpServer.KeepAlive`) a progress notification, if the client
+  gave a `progressToken`, or a comment line.  Every other request, and a client that takes only JSON, gets one JSON
+  answer.
+- A call is cancelled by `notifications/cancelled` for it in its own session, by its connection closing (checked twice a
+  second) and by DELETE of its session; it then gets no answer.  MCP advises against taking a closed connection as a
+  cancellation.  vocabula does, because Claude Code gives no other sign and an answer could not be delivered later.
+- Cancelling withdraws a card still waiting (`ApprovalRequest.Withdraw`): it shows that the program stopped waiting, and
+  nothing is done.  A tool already allowed runs to its end, so no change is left half made; hence the two tokens of
+  `IMcpServerHost.RunAsync`, `gone` and `stop`.  A card not answered within five minutes is withdrawn as "Not answered in
+  time".  The program is told which it was, and only a person's Decline is reported as declined.
+- The relay passes cancellations on as it does every message.  When its input ends it gives open calls two seconds, then
+  ends the session, which withdraws their cards.  `App` runs it off the interface thread, which waits for it: run on
+  that thread, its first await never resumed and it answered nothing.
 
 ### 12.7 Costs (`Ai/TokenCost.cs`, #16)
 

@@ -2754,6 +2754,12 @@ Non è possibile annullare.</value>
   <data name="Asst_ProgramAsks" xml:space="preserve">
     <value>{0} chiede: consentire questa azione?</value>
   </data>
+  <data name="Asst_ProgramStopped" xml:space="preserve">
+    <value>{0} non attende più</value>
+  </data>
+  <data name="Asst_NotAnswered" xml:space="preserve">
+    <value>Nessuna risposta in tempo</value>
+  </data>
   <data name="Asst_Provider" xml:space="preserve">
     <value>Servizio</value>
   </data>

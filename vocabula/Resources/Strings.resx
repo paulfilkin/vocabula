@@ -2781,6 +2781,12 @@ This can't be undone.</value>
   <data name="Asst_ProgramAsks" xml:space="preserve">
     <value>{0} asks: allow this?</value>
   </data>
+  <data name="Asst_ProgramStopped" xml:space="preserve">
+    <value>{0} stopped waiting</value>
+  </data>
+  <data name="Asst_NotAnswered" xml:space="preserve">
+    <value>Not answered in time</value>
+  </data>
   <data name="Asst_Provider" xml:space="preserve">
     <value>Service</value>
   </data>

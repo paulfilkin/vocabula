@@ -36,7 +36,9 @@ public partial class App : Application
             Log.Enabled = false;
             var at = Array.IndexOf(e.Args, "--port");
             int? port = at >= 0 && at + 1 < e.Args.Length && int.TryParse(e.Args[at + 1], out var p) ? p : null;
-            Ai.Server.McpRelay.RunAsync(AppSettings.Load().Assistant.Server, port).GetAwaiter().GetResult();
+            var server = AppSettings.Load().Assistant.Server;
+            // Off this thread, which waits here: the relay's awaits would otherwise resume on it, and never do (#160).
+            Task.Run(() => Ai.Server.McpRelay.RunAsync(server, port)).GetAwaiter().GetResult();
             Shutdown(0);
             return;
         }

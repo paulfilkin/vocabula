@@ -166,8 +166,8 @@ public partial class MainWindow : IAssistantHost, ITermHost, IExtractHost, IClou
     string Ai.Server.IMcpServerHost.Instructions() => Dispatcher.Invoke(() => Assistant.InstructionsForPrograms());
 
     /// <summary>A program's call, run on this window's thread so its approval shows in the pane.</summary>
-    Task<ToolOutcome> Ai.Server.IMcpServerHost.RunAsync(AssistantTool tool, JsonObject arguments, string client, CancellationToken cancel) =>
-        Dispatcher.InvokeAsync(() => Assistant.RunForProgramAsync(tool, arguments, client, cancel)).Task.Unwrap();
+    Task<ToolOutcome> Ai.Server.IMcpServerHost.RunAsync(AssistantTool tool, JsonObject arguments, string client, CancellationToken gone, CancellationToken stop) =>
+        Dispatcher.InvokeAsync(() => Assistant.RunForProgramAsync(tool, arguments, client, stop, gone)).Task.Unwrap();
 
     void Ai.Server.IMcpServerHost.Log(string line) => Core.Log.Info(line);
 

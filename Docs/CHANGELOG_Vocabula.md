@@ -6,6 +6,12 @@
   of its own in a temporary folder, opens, changes, saves and searches it, converts it to `.sdltb` and back and writes an
   Excel file.  It ends with exit code 0, or 1 with the step that failed and the error.  Run before the installer is
   made, it finds a fault like the one in 0.1.10's installer.  The checks on every change to vocabula run it too (#156).
+- A change another program asked for, such as Claude Code, was still made when it was allowed after the program had
+  stopped waiting, so a program that tried again could make it twice.  The question is now withdrawn when the program
+  stops waiting, and nothing is changed.  Claude Code gave up after a minute; it now waits while the question is shown,
+  for up to five minutes.  A question left unanswered shows "Not answered in time", not "Declined" (#160).
+- Claude Desktop, connected with **Copy for Claude Desktop**, got no answer from vocabula: the relay it starts stopped at
+  the first message.  It answers now (#160).
 
 ## 0.1.11 - 28 December 2026
 

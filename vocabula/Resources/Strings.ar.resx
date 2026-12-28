@@ -2754,6 +2754,12 @@
   <data name="Asst_ProgramAsks" xml:space="preserve">
     <value>يسأل {0}: هل تسمح بهذا؟</value>
   </data>
+  <data name="Asst_ProgramStopped" xml:space="preserve">
+    <value>توقف {0} عن الانتظار</value>
+  </data>
+  <data name="Asst_NotAnswered" xml:space="preserve">
+    <value>لم تتم الإجابة في الوقت المناسب</value>
+  </data>
   <data name="Asst_Provider" xml:space="preserve">
     <value>الخدمة</value>
   </data>
