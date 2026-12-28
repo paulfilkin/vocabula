@@ -29,7 +29,7 @@ Vocabula must install and run on a machine with neither product installed.
 ├─ Vocabula.sln
 ├─ vocabula/                 the application (.NET 10, WPF, x64)
 │  ├─ Core/                  Log, SecretStore, SingleInstance (one vocabula per user; the termbase model and storage
-│  │                         are in terminology/)
+│  │                         are in terminology/), SelfCheck (--check, TDD 8.1)
 │  ├─ Ui/                    ThemeManager, Theme.xaml, Themes/Light.xaml, Dark.xaml and HighContrast.xaml, UiKit,
 │  │                         AppSettings, LanguageManager, LibraryText, SettingsWindow, ChatText, AboutWindow, ScreenshotRunner;
 │  │                         Views/ (TermbasesWorkspace and its panels), FoldPanel (folding panels, TDD 4.1),
@@ -80,7 +80,8 @@ Vocabula must install and run on a machine with neither product installed.
 │                            the flags, filters, search (Best match) and the stemmers, input models, the Assistant
 │                            and its tools and MCP server (compiled in from vocabula/Ai with Strings.resx), term
 │                            extraction, the Trados Cloud client (compiled in from vocabula/Cloud), theme files
-│                            (compiled in from vocabula/Ui/ThemeFile.cs and ThemeContrast.cs), the installer's languages
+│                            (compiled in from vocabula/Ui/ThemeFile.cs and ThemeContrast.cs), the installer's languages,
+│                            the check of the published program (compiled in from vocabula/Core/SelfCheck.cs)
 ├─ global.json               selects the Microsoft Testing Platform for dotnet test
 ├─ Docs/                     plan, research, design record (artwork and the flag set in Design/), changelog,
 │                            build progress
@@ -102,6 +103,7 @@ repository, kept on the development machine) to run the tests that read real
 termbases; without it they are skipped.  New behaviour in the terminology library comes with tests.  CI (the
 "Build and test" check on every pull request) runs them without test data:
 `dotnet test --project "tests/Vocabula.Tests/Vocabula.Tests.csproj" -c Release -p:TreatWarningsAsErrors=true`.
+It then publishes vocabula and runs `--check` on the published program (TDD 8.1).
 
 Command line: `--workspace <Termbases|Convert|Extract|Cloud>`, `--theme <light|dark|system|name>` (a name chooses one of
 the person's own themes), `--theme-editor` (the theme editor, for check pictures), `--assistant` (with an invented
@@ -116,7 +118,7 @@ memory lookup window, and
 `--extract-open <file>` the Extract workspace with that extraction opened, and `--convert <file>` (again for more) the
 Convert workspace with those files converted (`--convert-merge <language>` merged by a term in it, `--convert-filter
 <text>` filtered, `--convert-fields` the Fields window on their list instead), for check pictures and reports.  `--zoom 200` zooms for one run (not saved).  `--high-contrast` uses the high-contrast palette for one run.
-`--mcp-relay` relays MCP between standard input and output and the running vocabula's server, with no window (for Claude Desktop; TDD 12).  `--a11y-report <file>` runs like `--screenshot` and writes the accessibility report instead (TDD 6.4).  `--screenshot <png>` opens the window behind the others, draws, saves its picture and exits without reading or
+`--mcp-relay` relays MCP between standard input and output and the running vocabula's server, with no window (for Claude Desktop; TDD 12).  `--check` checks the published program with a termbase of its own, with no window, and ends with exit code 0 or 1; pipe its output so that PowerShell waits for it (`| Out-Host`; TDD 8.1).  `--a11y-report <file>` runs like `--screenshot` and writes the accessibility report instead (TDD 6.4).  `--screenshot <png>` opens the window behind the others, draws, saves its picture and exits without reading or
 writing settings or the log; `--size 1280x800` and `--scale 2` go with it.  Pictures go in `vocabula/shots/`
 (untracked).
 

@@ -452,7 +452,7 @@ into a working copy and written only on an explicit Save as .sdltb.
   (a header line, then a path a line) and exits; the running vocabula comes to the front, restored if minimised, and
   opens them as Open does, in the Termbases workspace.  A start that finds the name held but free (a vocabula that let
   go to restart in another language) is the first at once; one held but not listening (a vocabula closing) waits up
-  to 5 seconds, then runs anyway.  Screenshot, report and help-export runs stand apart.
+  to 5 seconds, then runs anyway.  Screenshot, report, help-export and `--check` runs stand apart.
 - **Termbase files** (`Ui/FileTypes.cs`, `Vocabula.iss`, #55): vocabula's file types `Vocabula.Termbase.ttb` and
   `Vocabula.Termbase.sdltb`, per user under `HKCU\Software\Classes` (so no administrator rights, and ahead of a
   registration for all users): named "vocabula termbase", with vocabula's icon (`Vocabula.exe,0`) and an open command
@@ -1121,9 +1121,34 @@ Vocabula aims at WCAG 2.2 level AA, read for a desktop program as WCAG2ICT does 
 | `--a11y-report <file>` | Run as `--screenshot` does, in front, and write the accessibility report (6.4) instead of a picture |
 | `--high-contrast` | The high-contrast palette for this run, with the system colours in use (5) |
 | `--mcp-relay [--port n]` | No window: relays MCP messages between standard input and output and the running vocabula's server (12.6), for Claude Desktop.  Outside the one-vocabula-per-user rule; no log |
+| `--check` | No window: checks the published program with a termbase of its own and ends with exit code 0, or 1 when a step fails (8.1) |
 | `--size WxH` | Window size for the picture (default 1440x900) |
 | `--zoom percent` | Zoom for this run (50 to 300), not saved (4.3) |
 | `--scale n` | Picture resolution, 0.5 to 4 (default the monitor's) |
+
+### 8.1 Checking the published program (`Core/SelfCheck.cs`, #156)
+
+`Vocabula.exe --check` finds a published program with a file missing or of the wrong version, which the unit tests
+can't: they run on the build, in a folder of their own.  The release build runs it before it makes the installer, and
+CI on every pull request that needs a build, after publishing with the installer's own command.
+
+- **Steps**: make a `.ttb` termbase with an entry; open it, change the entry and save it; open it again and read the
+  change; search for a term (by its start and in the full-text index); save the termbase as `.sdltb`; open the `.sdltb`
+  and read the entry; write the termbase to an Excel file and read it back.  The files go in a folder of their own,
+  `vocabula-check-<id>`, in the user's temporary folder, deleted at the end, also after a failure.
+- **Output**: a line on standard output for each step, `Passed: <step>`, in English and UTF-8.  The first step that
+  fails gives `Failed: <step>: <error>`, with the errors behind it on the same line, and ends the check.
+- **Exit code**: 0, or 1 when a step fails.
+- **Stands apart**: it runs while another vocabula is open, and reads and writes no settings and no log.
+- **No message box**: `App.OnStartup` does nothing before `--check`, and the rest of the start-up is a method of its own,
+  because .NET loads the DLLs a method uses when it is entered.  The steps are in a class of their own for the same
+  reason, so a DLL that can't be loaded is the failure of the step that needs it.
+- **Before vocabula runs**: with one of WPF's DLLs missing the program ends with .NET's own exit code, not 1, and the
+  error on standard error.  With `hostfxr.dll` or `hostpolicy.dll` missing .NET shows a message box of its own; a program
+  that runs `--check` prevents it by setting the environment variable `DOTNET_DISABLE_GUI_ERRORS` to 1, as CI does.
+- **Waiting for it**: `Vocabula.exe` is a windowed program, so PowerShell waits for it, and has its exit code, only when
+  its output is piped (`& .\Vocabula.exe --check | Out-Host`).
+- **Not checked**: the window, the Assistant, Trados Cloud and the installer.
 
 ## 9. Terminology library
 
@@ -1481,6 +1506,10 @@ a web page's Origin refused, the handshake, the tool list with its hints, a call
 `SingleInstanceTests` compile in `vocabula/Core/SingleInstance.cs` and check the hand-over message, a second start
 handing its files to the first through the pipe (from another thread, as a mutex's owning thread could take it again),
 and a start after the first has let go becoming the first; each test uses names of its own.
+
+`SelfCheckTests` compile in `vocabula/Core/SelfCheck.cs` (8.1) and check that every step passes with a line each, that a
+failed step ends the check with exit code 1 and its error on one line, and that the folder is deleted both times.  CI
+then publishes vocabula and runs `--check` on the published program.
 
 The shortcut table (4.4) is compiled in the same way from `vocabula/Ui/ShortcutTable.cs` (the test project uses WPF
 for its key types).  `ShortcutTableTests` check that shortcuts read back what they write, that the number pad

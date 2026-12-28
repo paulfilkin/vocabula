@@ -39,6 +39,8 @@
     <Compile Include="..\..\vocabula\Ui\ThemeContrast.cs" Link="Linked\ThemeContrast.cs" />
     <!-- And the one-vocabula-per-user hand-over (TDD 4, #55). -->
     <Compile Include="..\..\vocabula\Core\SingleInstance.cs" Link="Linked\SingleInstance.cs" />
+    <!-- And the check of the published program (TDD 8.1, #156). -->
+    <Compile Include="..\..\vocabula\Core\SelfCheck.cs" Link="Linked\SelfCheck.cs" />
     <!-- The Assistant (TDD 12): its session, providers, tools and MCP server need nothing from WPF, only the log, the
          secret store and the interface strings, which come with it. -->
     <Compile Include="..\..\vocabula\Ai\**\*.cs" Link="Linked\Ai\%(RecursiveDir)%(Filename)%(Extension)" />
