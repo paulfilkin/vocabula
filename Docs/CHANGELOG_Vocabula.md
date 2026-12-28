@@ -1,5 +1,15 @@
 # Vocabula changelog
 
+## 0.1.11 - unreleased
+
+- vocabula 0.1.10 couldn't open a `.ttb` termbase: it stopped with "Could not load file or assembly
+  'SQLitePCLRaw.core…'", because three files in its installer were of an earlier version.  0.1.8 and 0.1.9 very likely
+  had the same fault.  The installer has the right files again.  Termbases were not damaged, and nothing else has
+  changed since 0.1.10 (#154).
+- An update from 0.1.7 also brings the changes of 0.1.8, 0.1.9 and 0.1.10.  The main ones: the installer is in the
+  same eleven languages as the interface, the Assistant shows the part of an MCP server's answer that is meant for the
+  person, and Translation check tells hyphenated German compounds and terms in capitals apart from other words.
+
 ## 0.1.10 - 27 December 2026
 
 - Translation check found a term in capitals where the translation had another word: "it" counted as "IT", and a
