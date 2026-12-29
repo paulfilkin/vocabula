@@ -69,33 +69,62 @@ public sealed class SearchIndex
         return words;
     }
 
-    private Dictionary<string, int>? _byCompact, _byStems;
+    private Dictionary<string, List<int>>? _byCompact, _byStems;
 
     /// <summary>
     /// The term that is the text, folded (<see cref="MatchKind.Exact"/>), or has the same words in another form in the
-    /// same order (stricter than <see cref="MatchKind.WordForm"/>, which takes any order), or null.  For leaving out
-    /// candidate terms that are already known (#16); a lookup, not a search through every term.
+    /// same order (stricter than <see cref="MatchKind.WordForm"/>, which takes any order), or null.  A term in capitals
+    /// (AIDS) isn't a word with the same letters or stem (aid), nor the other way round (<see cref="Capitals"/>, #153).
+    /// For leaving out candidate terms that are already known (#16); a lookup, not a search through every term.
     /// </summary>
     public ListedTerm? FindSame(string text)
     {
         if (_byCompact is null)
         {
-            var byCompact = new Dictionary<string, int>(StringComparer.Ordinal);
-            var byStems = new Dictionary<string, int>(StringComparer.Ordinal);
+            var byCompact = new Dictionary<string, List<int>>(StringComparer.Ordinal);
+            var byStems = new Dictionary<string, List<int>>(StringComparer.Ordinal);
             for (var p = 0; p < _terms.Length; p++)
             {
-                byCompact.TryAdd(_terms[p].Compact.Text, p);
-                if (_terms[p].Words.Length > 0) byStems.TryAdd(StemKey(_terms[p].Words), p);
+                Add(byCompact, _terms[p].Compact.Text, p);
+                if (_terms[p].Words.Length > 0) Add(byStems, StemKey(_terms[p].Words), p);
             }
             _byStems = byStems;
             _byCompact = byCompact;
         }
         var compact = TermKey.Fold(text, _list.Culture, MatchAccents, compact: true).Text;
         if (compact.Length == 0) return null;
-        if (_byCompact.TryGetValue(compact, out var position)) return _list[position];
+        if (_byCompact.TryGetValue(compact, out var positions)
+            && First(positions, term => Capitals.CompareFolded(term, text, _list.Culture, MatchAccents)) is { } same) return same;
         var words = WordsOf(text);
-        return words.Length > 0 && _byStems!.TryGetValue(StemKey(words), out position) ? _list[position] : null;
+        return words.Length > 0 && _byStems!.TryGetValue(StemKey(words), out positions)
+            ? First(positions, term => Capitals.CompareStemmed(term, text, _list.Culture, MatchAccents)) : null;
+
+        static void Add(Dictionary<string, List<int>> table, string key, int position)
+        {
+            if (!table.TryGetValue(key, out var at)) table[key] = at = [];
+            at.Add(position);
+        }
     }
+
+    /// <summary>The first of these terms whose capitals go with the text's, one in the same capitals before the others.</summary>
+    private ListedTerm? First(List<int> positions, Func<string, CapitalsMatch> compare)
+    {
+        ListedTerm? plain = null;
+        foreach (var position in positions)
+        {
+            var match = compare(_list[position].Text);
+            if (match == CapitalsMatch.InCapitals) return _list[position];
+            if (match == CapitalsMatch.Plain) plain ??= _list[position];
+        }
+        return plain;
+    }
+
+    /// <summary>
+    /// A candidate's forms to look up, given the one it is shown in: a text's "aid" and "AIDS" are forms of one
+    /// candidate, and the form shown decides which of the two it is (#153).
+    /// </summary>
+    internal IEnumerable<string> FormsLike(string shown, IEnumerable<(string Form, int Count)> forms) =>
+        forms.Select(f => f.Form).Where(f => f == shown || Capitals.CompareStemmed(shown, f, _list.Culture, MatchAccents) != CapitalsMatch.Different);
 
     private static string StemKey(Word[] words) => string.Join(' ', words.Select(w => w.Stem));
 

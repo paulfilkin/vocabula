@@ -182,13 +182,14 @@ public static class CandidateExtractor
 
     /// <summary>
     /// Marks the candidates already in a termbase index: a term that is the candidate folded, or the same words in
-    /// another form in the same order (<see cref="SearchIndex.FindSame"/>).
+    /// another form in the same order (<see cref="SearchIndex.FindSame"/>).  The form shown decides for a candidate with
+    /// forms that are in capitals and forms that aren't.
     /// </summary>
     public static void MarkKnown(IEnumerable<TermCandidate> candidates, SearchIndex index)
     {
         foreach (var candidate in candidates)
         {
-            var known = candidate.Forms.Select(f => index.FindSame(f.Form)).FirstOrDefault(k => k is not null);
+            var known = index.FormsLike(candidate.Text, candidate.Forms).Select(index.FindSame).FirstOrDefault(k => k is not null);
             candidate.Known = known;
         }
     }
