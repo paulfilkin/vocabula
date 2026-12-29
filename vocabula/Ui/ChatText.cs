@@ -12,6 +12,7 @@ namespace Vocabula.Ui;
 /// *italic*, `code`, # headings, - and 1. lists, | tables |, [links](https://...) and bare https:// addresses, which open
 /// in the browser.  Only http and https links are opened.  Ported from Mycelia's Ui/ChatText.cs (itself from
 /// multifariousStudio's Controls/ChatText.cs); the update window shows release notes with it (TDD 10).
+/// It reads in the direction of its text, not the interface's (TDD 6.2).
 /// </summary>
 public sealed class ChatText : RichTextBox
 {
@@ -53,6 +54,8 @@ public sealed class ChatText : RichTextBox
 
     private void Render(string markdown)
     {
+        // The text's own direction in any interface: English in the Arabic one had its figures out of order ("20 of 14", #141).
+        FlowDirection = LanguageManager.DirectionOfMost(markdown);
         var document = new FlowDocument { PagePadding = new Thickness(0) };
         // The theme's interface font and size (#105).
         document.SetResourceReference(FlowDocument.FontFamilyProperty, "UiFont");

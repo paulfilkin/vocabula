@@ -5,8 +5,8 @@ namespace Vocabula.Ui;
 
 /// <summary>
 /// An invented exchange for check pictures of the Assistant (--screenshot with --assistant, #139): a search's list, an MCP
-/// server's answer with a part marked for the person, a reply with a numbered list, and a card waiting.  Nothing is sent
-/// to a model or a server, and nothing is kept.
+/// server's answer with a part marked for the person, a reply with a numbered list, a question and reply in Arabic, and a card
+/// waiting.  Nothing is sent to a model or a server, and nothing is kept.
 /// </summary>
 internal static class AssistantSample
 {
@@ -24,6 +24,9 @@ internal static class AssistantSample
         session.Items.Add(Step("Check consistency", "{ \"term\": \"scanner\" }", forPerson + "\nSegment 4: Abtaster\nSegment 9: Abtaster", "Short answer: preferred term used 70.0%"));
         session.Items.Add(new ServerMessage("Example server", [forPerson]));
         session.Items.Add(new AssistantMessage("The other six segments use **Abtaster**. To put them right:\n\n1. Add Abtaster to the entry as a forbidden term.\n\n2. Check the translation again.\n\n3. Correct the segments it lists."));
+        // Arabic that begins with an English term, which still reads right to left (#141).
+        session.Items.Add(new UserMessage("ما ترجمة scanner المفضلة؟", ""));
+        session.Items.Add(new AssistantMessage("scanner تُترجم إلى **Scanner** في 14 من 20 مقطعًا. الخطوات التالية:\n\n1. أضف Abtaster إلى الإدخال كمصطلح محظور.\n2. تحقق من الترجمة مرة أخرى."));
         if (session.Tools().FirstOrDefault(t => t.Name == "update_entries") is { } tool)
             session.Items.Add(ApprovalRequest.Sample(tool, "Add the term Abtaster to entry 12 in Medical.", new JsonObject { ["termbase"] = "t-1a2b3c4d", ["entry"] = 12 }));
     }

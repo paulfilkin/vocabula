@@ -1005,6 +1005,12 @@ Content keeps its own direction:
 - A paragraph in the other direction from the interface (an English term in an Arabic interface, an Arabic term in
   an English one) is aligned to the interface's start edge, beside its language's bar, and reads in its own
   direction.
+- Longer text written by a person or a model (the Assistant's replies, a server's own text, the MCP Helper's instructions
+  and answers, and the questions put to both) reads in the direction of most of its letters, leaving out code and web
+  addresses (`TextDirection.MostlyRightToLeft`, #141).  By its first letter, an Arabic reply that begins with an English
+  term would read left to right.  One direction goes for the whole text, streamed or not, and it is aligned to its own
+  start edge, so that bullets and numbers are beside it.  Text without letters reads left to right.  `ChatText` sets the
+  direction whenever its text is set; the release notes, always in English, are set left to right (10).
 - In a link chip in the editor the arrow points from the text to the target in the interface's reading direction.
 
 `--screenshot` flips a right-to-left picture back, as `RenderTargetBitmap` draws the root with its mirroring.
@@ -2416,7 +2422,7 @@ Enter sends, Shift+Enter starts a line and Esc stops: the box's own keys, as the
 Replies are formatted Markdown (`ChatText`) with Copy; tool lines are buttons that show what was sent and what came
 back; approval cards, lists of entries, servers' own text and changes are named groups for screen readers; the end of a
 request is said in the status bar (a live region).  Copy the conversation and New conversation (after asking) are in the
-panel's header.
+panel's header.  Replies and the person's messages read in the direction of their own text (6.2, #141).
 
 - **A server's own text** (`ServerMessage`, #139, 12.9) is formatted as a reply is, in a frame headed "From" and the
   server's name in Settings, so it isn't taken for vocabula's or the Assistant's words, and in the text's own direction

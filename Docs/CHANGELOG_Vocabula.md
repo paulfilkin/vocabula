@@ -12,6 +12,9 @@
   for up to five minutes.  A question left unanswered shows "Not answered in time", not "Declined" (#160).
 - Claude Desktop, connected with **Copy for Claude Desktop**, got no answer from vocabula: the relay it starts stopped at
   the first message.  It answers now (#160).
+- With vocabula in Arabic or Hebrew, the Assistant's replies in English had full stops and colons at the wrong end of the
+  line, and figures could be read in the wrong order.  A reply now reads in the direction of its own language in any
+  interface language, and so do your own messages and the text in the MCP Helper (#141).
 
 ## 0.1.11 - 28 December 2026
 

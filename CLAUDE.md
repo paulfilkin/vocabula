@@ -50,6 +50,7 @@ Vocabula must install and run on a machine with neither product installed.
 │  │                         Views/Cloud* (the Cloud workspace, its windows and screenshot samples, #17), Views/Convert* (the
 │  │                         Convert workspace, #19, and its field list, #83),
 │  │                         SettingsWindow.Mcp and McpHelperWindow (other MCP servers, #22),
+│  │                         TextDirection (which way a text reads, no WPF, TDD 6.2, #141),
 │  │                         ThemeFile and ThemeContrast (themes of the person's own and the contrast pairs, no WPF),
 │  │                         ThemeEditorWindow and SettingsWindow.Themes (the Themes page, TDD 5.3, #21)
 │  ├─ Ai/                    the Assistant (TDD 12, #18), no WPF: AssistantSession (the request loop), ChatProviders,
@@ -80,7 +81,8 @@ Vocabula must install and run on a machine with neither product installed.
 │                            the flags, filters, search (Best match) and the stemmers, input models, the Assistant
 │                            and its tools and MCP server (compiled in from vocabula/Ai with Strings.resx), term
 │                            extraction, the Trados Cloud client (compiled in from vocabula/Cloud), theme files
-│                            (compiled in from vocabula/Ui/ThemeFile.cs and ThemeContrast.cs), the installer's languages,
+│                            (compiled in from vocabula/Ui/ThemeFile.cs and ThemeContrast.cs), the direction of text
+│                            (compiled in from vocabula/Ui/TextDirection.cs), the installer's languages,
 │                            the check of the published program (compiled in from vocabula/Core/SelfCheck.cs)
 ├─ global.json               selects the Microsoft Testing Platform for dotnet test
 ├─ Docs/                     plan, research, design record (artwork and the flag set in Design/), changelog,
