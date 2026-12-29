@@ -296,7 +296,7 @@ public sealed class AssistantToolTests : IDisposable
     {
         public IReadOnlyList<AssistantTool> Tools() => tools;
         public string Instructions() => "Rules.";
-        public Task<ToolOutcome> RunAsync(AssistantTool tool, JsonObject arguments, string client, CancellationToken cancel) => tool.Run(arguments, cancel);
+        public Task<ToolOutcome> RunAsync(AssistantTool tool, JsonObject arguments, string client, CancellationToken gone, CancellationToken stop) => tool.Run(arguments, stop);
         public void Log(string line) { }
     }
 

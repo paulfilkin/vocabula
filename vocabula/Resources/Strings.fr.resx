@@ -2754,6 +2754,12 @@ Cette opération est irréversible.</value>
   <data name="Asst_ProgramAsks" xml:space="preserve">
     <value>{0} demande : autoriser cette action ?</value>
   </data>
+  <data name="Asst_ProgramStopped" xml:space="preserve">
+    <value>{0} n'attend plus</value>
+  </data>
+  <data name="Asst_NotAnswered" xml:space="preserve">
+    <value>Sans réponse dans le délai</value>
+  </data>
   <data name="Asst_Provider" xml:space="preserve">
     <value>Service</value>
   </data>

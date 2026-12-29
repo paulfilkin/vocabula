@@ -20,6 +20,9 @@ public static class McpRelay
 {
     public const string TokenVariable = "VOCABULA_MCP_TOKEN";
 
+    /// <summary>How long calls still open have to finish once the client has ended the input.</summary>
+    private static readonly TimeSpan LastAnswers = TimeSpan.FromSeconds(2);
+
     /// <param name="settings">vocabula's MCP server settings, read from settings.json by the caller.</param>
     public static async Task RunAsync(McpServerSettings settings, int? portOverride)
     {
@@ -32,6 +35,13 @@ public static class McpRelay
 
         var input = new StreamReader(Console.OpenStandardInput(), new UTF8Encoding(false));
         var output = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true, NewLine = "\n" };
+        await RelayAsync(input, output, token, port, refusal);
+    }
+
+    /// <summary>Relays from input to output until the input ends.</summary>
+    /// <param name="refusal">Answers every request with this error instead, or null.</param>
+    public static async Task RelayAsync(TextReader input, TextWriter output, string token, int port, string? refusal)
+    {
         var writeLock = new SemaphoreSlim(1, 1);
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(6) };
         var endpoint = $"http://127.0.0.1:{port}{McpServer.EndpointPath}";
@@ -101,9 +111,8 @@ public static class McpRelay
             else running.Add(task);
             running.RemoveAll(t => t.IsCompleted);
         }
-        await Task.WhenAll(running);
-
-        // The client has gone: end the session.
+        // The client has gone: end the session, which withdraws an approval still waiting for one of its calls (#160).
+        await Task.WhenAny(Task.WhenAll(running), Task.Delay(LastAnswers));
         if (session is not null && refusal is null)
         {
             try
@@ -112,6 +121,8 @@ public static class McpRelay
                 end.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
                 end.Headers.TryAddWithoutValidation("Mcp-Session-Id", session);
                 using var _ = await http.SendAsync(end);
+                // The calls just withdrawn end without an answer; closing the client under them would write an error for each.
+                await Task.WhenAny(Task.WhenAll(running), Task.Delay(LastAnswers));
             }
             catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
             {

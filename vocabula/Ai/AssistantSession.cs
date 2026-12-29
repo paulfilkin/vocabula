@@ -805,8 +805,8 @@ public sealed class AssistantSession
 
     // ---- Calls from other programs (the MCP server) ----
 
-    /// <summary>How long an approval for another program waits before it counts as declined.</summary>
-    public static readonly TimeSpan ProgramApprovalWait = TimeSpan.FromMinutes(5);
+    /// <summary>How long an approval for another program waits before it is withdrawn.</summary>
+    public TimeSpan ProgramApprovalWait { get; set; } = TimeSpan.FromMinutes(5);
 
     /// <summary>The pane must be on show (and open) for an approval card; set by the window.</summary>
     public Action? ShowForApproval { get; set; }
@@ -815,10 +815,12 @@ public sealed class AssistantSession
     /// A tool called by another program through vocabula's MCP server, on the UI thread.  The tool's policy applies, but
     /// "Don't ask before tools run" doesn't: a change from another program is always asked about.  The card and the
     /// tool's row show in the pane, named by the program; they are not part of the Assistant's own conversation with its
-    /// model.  An approval not answered within five minutes counts as declined.  A change is listed with Revert, as at the
-    /// end of a request.
+    /// model.  An approval not answered within five minutes is withdrawn, and so is one whose program no longer waits
+    /// (#160); nothing is done then.  A change is listed with Revert, as at the end of a request.
     /// </summary>
-    public async Task<ToolOutcome> RunForProgramAsync(AssistantTool tool, JsonObject arguments, string program, CancellationToken cancel)
+    /// <param name="cancel">The server is stopping: a card counts as declined, and a running tool is cancelled.</param>
+    /// <param name="gone">The program no longer waits: a card is withdrawn, but a tool that was allowed runs to its end.</param>
+    public async Task<ToolOutcome> RunForProgramAsync(AssistantTool tool, JsonObject arguments, string program, CancellationToken cancel, CancellationToken gone = default)
     {
         if (tool.Policy == ToolPolicy.Off) return new ToolOutcome($"{tool.Name} is switched off in vocabula's Settings.", true);
         if (tool.Check?.Invoke(arguments) is { } refused) return refused;
@@ -827,18 +829,24 @@ public sealed class AssistantSession
             ShowForApproval?.Invoke();
             var approval = new ApprovalRequest(tool, arguments, program);
             Items.Add(approval);
-            using var wait = CancellationTokenSource.CreateLinkedTokenSource(cancel);
-            wait.CancelAfter(ProgramApprovalWait);
-            using (wait.Token.Register(() => approval.Answer(false, false)))
+            var stoppedWaiting = string.Format(Strings.Asst_ProgramStopped, AssistantText.Data(program));
+            using var expiry = new CancellationTokenSource(ProgramApprovalWait);
+            using (cancel.Register(() => approval.Answer(false, false)))
+            using (gone.Register(() => approval.Withdraw(stoppedWaiting)))
+            using (expiry.Token.Register(() => approval.Withdraw(Strings.Asst_NotAnswered)))
             {
                 var (allowed, always) = await approval.Answered;
-                if (!allowed)
-                {
-                    Items.Add(new ToolActivity(tool, arguments, program) { State = ToolActivityState.Declined, Summary = Strings.Asst_Declined });
-                    SaveConversation();
-                    return new ToolOutcome("The person declined this in vocabula, so nothing was done. Don't try it again unless they ask.", true);
-                }
                 if (always) AllowAlways(tool);
+                // Checked again: the program can go at the moment the person presses Allow.
+                if (!allowed || gone.IsCancellationRequested)
+                {
+                    Items.Add(new ToolActivity(tool, arguments, program) { State = ToolActivityState.Declined, Summary = allowed ? stoppedWaiting : approval.Outcome });
+                    SaveConversation();
+                    return new ToolOutcome(
+                        gone.IsCancellationRequested ? "The call was cancelled before the person allowed it in vocabula, so nothing was done."
+                        : approval.Withdrawn ? "The person didn't answer in vocabula in time, so nothing was done. Ask them before you try it again."
+                        : "The person declined this in vocabula, so nothing was done. Don't try it again unless they ask.", true);
+                }
             }
         }
         var activity = new ToolActivity(tool, arguments, program);
