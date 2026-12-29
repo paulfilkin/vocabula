@@ -15,6 +15,9 @@
 - With vocabula in Arabic or Hebrew, the Assistant's replies in English had full stops and colons at the wrong end of the
   line, and figures could be read in the wrong order.  A reply now reads in the direction of its own language in any
   interface language, and so do your own messages and the text in the MCP Helper (#141).
+- Term extraction took a word for a term in capitals already in the termbase and left it out of the list: "aid" with
+  "AIDS" in the termbase, for example.  It now compares the capitals, for terms and for **Different translation?**, so
+  "aid" shows as new.  A heading in capitals, such as "WARNING", is still the termbase's "warning" (#153).
 
 ## 0.1.11 - 28 December 2026
 

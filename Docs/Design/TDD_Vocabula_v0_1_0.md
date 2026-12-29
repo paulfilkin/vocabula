@@ -1722,11 +1722,22 @@ Candidates by statistics (`Extraction/Candidates.cs`, `Tokens.cs`, `StopWords.cs
   short sentence of five words or fewer outranks the phrases inside it, as C-value counts them nested.
 - `MarkKnown(candidates, index)` sets `Known` from `SearchIndex.FindSame`: a term that is a form folded
   (`MatchKind.Exact`) or has the same words in another form in the same order, by dictionaries built on first use.
+- **Terms in capitals** (`Search/Capitals.cs`, #153): folded and stemmed, "AIDS" is the same as "aid" and "IT" the same
+  as "it", so `FindSame` compares the capitals too, by the rule Translation check has (9.21).
+  - The term's capitals count: "aid" isn't the termbase's "AIDS", nor "pdf" its "PDF"; "LEDs" is its "LED".
+  - The text's capitals count where only the stem is the same: "AIDS" isn't the termbase's "aid", nor "TRAYS" its
+    "tray".  Where the letters are the same they don't, as a heading in capitals can't be told from an abbreviation:
+    "WARNING" is "warning", and "PIN" is "pin".
+  - Every term with the same key is tried, one in the same capitals first, so a termbase with "aid" and "AIDS" gives
+    each its own.
+  - Extraction joins a text's "aid" and "AIDS" into one candidate.  The form shown, the most frequent, decides whether
+    it is known: the forms whose capitals make them another term are not looked up (`SearchIndex.FormsLike`).
 - On the development machine: 80,767 English segments of a TMX in 1.4 s at 258 MB, 33,239 Italian in 1.7 s.
   Without a general-language comparison, common words (use, select; essere, deve) rank high; judging termhood is
   the model's step.
 - Tests (`CandidateTests`): sequences and stop words, C-value, grouping by stem, documents, Japanese, Chinese, known
-  terms, each language's list.  (`StopWordTests`, #47): the Welsh list, `Frequent`, own words added and taken out, a
+  terms, each language's list.  (`KnownTermCapitalsTests`, #153): terms and texts in capitals, both in one termbase,
+  both in one candidate, translations.  (`StopWordTests`, #47): the Welsh list, `Frequent`, own words added and taken out, a
   run with the list given, the changes kept and Reject as stop words, the AI model run on the list as it stands.
 
 Pairing by statistics (`Extraction/Pairing.cs`):
@@ -1748,7 +1759,7 @@ Pairing by statistics (`Extraction/Pairing.cs`):
   least `MinCooccurrences`), `Unmatched` and `DifferentTranslations`.
 - `TermPairing.CompareWithTermbase(pairings, targetTerms)`: for a candidate with `Known`, its entry's terms in the
   target language (`KnownTargets`), and `DifferentFromTermbase` when none of them is `FindSame` of a form of the
-  preferred translation ("different translation?").
+  preferred translation ("different translation?"), with the same rule for terms in capitals (#153).
 - On the development machine: 74,405 candidates of the English-Hebrew TMX paired in 2.3 s, 469 MB at the peak
   for reading, candidates and pairing together.  Different inflections are separate suggestions (statele membre,
   statelor membre); base forms are the model's step.
@@ -2126,7 +2137,7 @@ server's translation tool (12.9) and the translation is checked.
   first can inflect ("timbres-poste", "passers-by").  German matches lost by this: "Roten-Liste-Art" for
   "Rote-Liste-Art", "Geraete-Handbuch" for "Geräte-Handbuch" and "Rot-Kabel" for "rotes Kabel".  Search, extraction,
   memory lookup and Ready for AI translation don't use the property.
-- **Terms in capitals** (`TranslationCheck.InCapitals`, #147): folded and stemmed, "IT" is the same as "it" and "AIDS"
+- **Terms in capitals** (`Search/Capitals.cs`, #147): folded and stemmed, "IT" is the same as "it" and "AIDS"
   the same as "aid".  So a word of the term with two or more letters, all capitals, has to be in the text in the same
   capitals, with nothing or only small letters after them; so does a term that is one capital letter.  The stems still
   have to be equal, so the rule only takes matches away: "LEDs" is a form of "LED", "aid" isn't one of "AIDS", and "its

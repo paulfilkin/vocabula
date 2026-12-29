@@ -377,7 +377,7 @@ public static class TermPairing
             }
             pairing.KnownTargets = targets;
             pairing.DifferentFromTermbase = pairing.Preferred is { } preferred
-                && !preferred.Forms.Any(f => index.FindSame(f.Form) is { } same && same.EntryId == known.EntryId);
+                && !index.FormsLike(preferred.Text, preferred.Forms).Any(f => index.FindSame(f) is { } same && same.EntryId == known.EntryId);
         }
     }
 }

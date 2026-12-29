@@ -81,6 +81,8 @@ To build a list as you go: run with the AI model steps off, which is quick and c
 
 The list shows each candidate's review state, term, translation, occurrences, the number of documents, its score, what found it (statistics, the AI model, or both) and notes: already in the termbase, translated more than one way, or **Different translation?** when the termbase translates it otherwise.  Click a heading to sort by it.  Filter with the box, choose which to show, and tick **Terms in the termbase** to see those too.
 
+A term in capitals isn't the same as a word in small letters: "aid" is new when the termbase has only "AIDS", and "AIDS" is new when it has only "aid".  A heading in capitals, such as "WARNING", counts as the termbase's "warning".  When a text has both "aid" and "AIDS", they are one candidate, and the more frequent of the two decides whether it is in the termbase.
+
 | Command | What it does |
 |---|---|
 | Accept (Alt+A), Reject (Alt+R) | Marks the chosen candidates, and moves on to the next.  Again takes the mark away. |
