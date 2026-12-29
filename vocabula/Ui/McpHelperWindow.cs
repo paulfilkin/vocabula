@@ -648,7 +648,7 @@ public sealed class McpHelperWindow : Window
     {
         var bubble = new Border
         {
-            Child = new TextBlock { Text = question, TextWrapping = TextWrapping.Wrap },
+            Child = new TextBlock { Text = question, TextWrapping = TextWrapping.Wrap, FlowDirection = LanguageManager.DirectionOfMost(question) },
             Padding = new Thickness(10, 6, 10, 6),
             CornerRadius = new CornerRadius(8, 8, 2, 8),
             BorderThickness = new Thickness(1),

@@ -333,6 +333,7 @@ public sealed class AssistantPane : Border
             BorderThickness = new Thickness(0),
             Background = Brushes.Transparent,
             Padding = new Thickness(0),
+            FlowDirection = LanguageManager.DirectionOfMost(user.Text),
         }.Themed(Control.ForegroundProperty, "Ink");
         AutomationProperties.SetName(text, Strings.Asst_You);
         panel.Children.Add(new Border
@@ -356,7 +357,7 @@ public sealed class AssistantPane : Border
     private static FrameworkElement RenderAssistant(AssistantMessage message)
     {
         var panel = new StackPanel { Margin = new Thickness(0, 6, 0, 6) };
-        // Replies are read left to right in any interface, as the model writes them (as in the update window, TDD 10).
+        // A reply reads in the direction of its own text in any interface, which ChatText sets (TDD 6.2).
         var text = new ChatText(message.Text);
         AutomationProperties.SetName(text, Strings.Assistant_Title);
         panel.Children.Add(text);
@@ -566,12 +567,7 @@ public sealed class AssistantPane : Border
             .Themed(TextBlock.ForegroundProperty, "Muted"));
         foreach (var part in message.Shown)
         {
-            var text = new ChatText(part)
-            {
-                Margin = new Thickness(0, 0, 0, 4),
-                // The text's own direction: English in the Arabic interface had its figures out of order ("20 of 14").
-                FlowDirection = LanguageManager.DirectionOfText(part, FlowDirection.LeftToRight),
-            };
+            var text = new ChatText(part) { Margin = new Thickness(0, 0, 0, 4) };
             AutomationProperties.SetName(text, heading);
             panel.Children.Add(text);
         }

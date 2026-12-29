@@ -137,11 +137,18 @@ public static class LanguageManager
         if (string.IsNullOrEmpty(text)) return fallback;
         foreach (var ch in text)
         {
-            if (ch is >= '֐' and <= 'ࣿ' or >= 'יִ' and <= '﷿' or >= 'ﹰ' and <= '﻿') return FlowDirection.RightToLeft;
+            if (TextDirection.IsRightToLeft(ch)) return FlowDirection.RightToLeft;
             if (char.IsLetter(ch)) return FlowDirection.LeftToRight;
         }
         return fallback;
     }
+
+    /// <summary>
+    /// The direction of a longer text (a reply, a question) by most of its letters, as it may begin with a term in another
+    /// language (<see cref="TextDirection.MostlyRightToLeft"/>, #141); left to right without letters, which keeps figures in order.
+    /// </summary>
+    public static FlowDirection DirectionOfMost(string? text) =>
+        TextDirection.MostlyRightToLeft(text) == true ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 
     /// <summary>
     /// Text that is data in a language of its own (a term, a segment, a name): drawn in that direction, and aligned to

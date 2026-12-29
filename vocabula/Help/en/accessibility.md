@@ -29,4 +29,4 @@ Every control has a name.  The terms list reads each term (and a search hit's sc
 
 ## Languages
 
-The interface is in eleven languages, chosen with the language button in the top bar.  In Arabic and Hebrew the whole window reads right to left.  Terms always read in their own language's direction.  These help pages are in English for now.
+The interface is in eleven languages, chosen with the language button in the top bar.  In Arabic and Hebrew the whole window reads right to left.  Terms always read in their own language's direction, and so do your messages to the Assistant and its replies.  These help pages are in English for now.
