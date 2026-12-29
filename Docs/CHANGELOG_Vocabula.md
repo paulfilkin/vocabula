@@ -1,6 +1,6 @@
 # Vocabula changelog
 
-## 0.1.12 - unreleased
+## 0.1.12 - 29 December 2026
 
 - `Vocabula.exe --check` checks an installed or published vocabula without opening a window: it makes a small termbase
   of its own in a temporary folder, opens, changes, saves and searches it, converts it to `.sdltb` and back and writes an
